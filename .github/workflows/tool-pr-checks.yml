@@ -2,8 +2,6 @@ name: Tool pull-request checks
 
 on:
   pull_request:
-    paths:
-      - 'tools/**'
 
 permissions:
   contents: read
