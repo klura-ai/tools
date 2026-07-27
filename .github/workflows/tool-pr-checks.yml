@@ -20,4 +20,11 @@ jobs:
       - run: npm ci
       - run: node scripts/check-pr-paths.js "${{ github.event.pull_request.base.sha }}" "${{ github.event.pull_request.head.sha }}"
       - run: npm run check
-      - run: node scripts/build-static-registry.js --registry-origin https://registry.klura.ai --output "$RUNNER_TEMP/registry" --unsigned
+      - run: node scripts/build-static-registry.js --registry-origin https://registry.klura.ai --output "$RUNNER_TEMP/head-registry" --unsigned
+      - run: node scripts/package-review.js --deployment "$RUNNER_TEMP/head-registry" --output "$RUNNER_TEMP/head-review.json"
+      - run: git worktree add --detach "$RUNNER_TEMP/base-worktree" "${{ github.event.pull_request.base.sha }}"
+      - run: node scripts/build-static-registry.js --registry-origin https://registry.klura.ai --source-root "$RUNNER_TEMP/base-worktree/tools" --allow-empty --output "$RUNNER_TEMP/base-registry" --unsigned
+      - run: node scripts/package-review.js --deployment "$RUNNER_TEMP/base-registry" --output "$RUNNER_TEMP/base-review.json"
+      - run: node scripts/render-review-diff.js --base "$RUNNER_TEMP/base-review.json" --head "$RUNNER_TEMP/head-review.json" >> "$GITHUB_STEP_SUMMARY"
+      - if: ${{ always() }}
+        run: git worktree remove --force "$RUNNER_TEMP/base-worktree"

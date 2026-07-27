@@ -9,11 +9,59 @@ tools/<package-id>/
   registry.json
   package.source.json
   releases/<older-version>/package.source.json
+  fixtures/
+    <fixture-id>.json
 ```
 
 `package.source.json` is the current stable package source. `registry.json` holds explicit human-reviewed catalog metadata and every released version's immutable source path, state, and runtime range. A version's source file is never edited after release; a new package version adds another source file and updates `stable_version` in the same pull request.
 
-The pull-request workflow has no Pages or signing credential. It permits only a package's `registry.json`, current or immutable release source, and direct JSON fixtures; workflow, package, script, policy, and arbitrary package-file changes fail the source-only check. It compiles every source through `@klura/runtime/factory-compiler` and verifies the unsigned static artifact. After a maintainer merges, the protected workflow repeats those checks, creates the content-addressed package JSON files, signs only the RFC-8785 registry payload, and deploys GitHub Pages. The private key is supplied only to that protected workflow as `KLURA_REGISTRY_SIGNING_KEY`.
+The pull-request workflow has no Pages or signing credential. It permits only a package's `registry.json`, current or immutable release source, and direct JSON fixtures; workflow, package, script, policy, and arbitrary package-file changes fail the source-only check. It compiles every source through `@klura/runtime/factory-compiler`, runs its fixtures through the public consumer runtime, and verifies the unsigned static artifact. It then writes an exact machine-derived diff of permissions, origins, request budgets, browser resource rules, and collection run limits into the pull-request summary. After a maintainer merges, the protected workflow repeats those checks, creates the content-addressed package JSON files, signs only the RFC-8785 registry payload, and deploys GitHub Pages. The private key is supplied only to that protected workflow as `KLURA_REGISTRY_SIGNING_KEY`.
+
+## Fixtures
+
+Every released capability needs a `call` fixture; every collection capability also needs a `run` fixture. Fixtures are direct files in `fixtures/` and must be sanitized: never put credentials, browser state, private account data, or authentication headers in them.
+
+```json
+{
+  "fixture_schema_version": 1,
+  "kind": "call",
+  "version": "1.0.0",
+  "capability": "lookup",
+  "input": { "id": "example" },
+  "responses": [
+    {
+      "strategy_id": "lookup_request",
+      "response": {
+        "status": 200,
+        "headers": { "content-type": "application/json" },
+        "media_type": "application/json",
+        "body_kind": "json_object",
+        "body": { "id": "example" },
+        "target_requests": 1
+      }
+    }
+  ],
+  "expected": {
+    "result": {
+      "kind": "outcome",
+      "outcome_id": "found",
+      "outcome_class": "success",
+      "case_id": "response_found",
+      "data": { "id": "example" },
+      "retry_after_ms": null,
+      "attempts": 1
+    }
+  },
+  "caller_bounds": null,
+  "input_mode_id": null
+}
+```
+
+Fixtures are strict. A `call` fixture must set both `caller_bounds` and `input_mode_id` to `null`; its expected value is the complete typed call result. A `run` fixture instead supplies a caller-bounds object, optional input mode, complete typed run result, and the complete committed item list. Each declared response must be consumed in order. The runtime evaluates the package's actual structural outcome contract; fixtures do not use response-text matching.
+
+## Maintainer review
+
+Open the **Tool pull-request checks** summary before merging. The `Tool permission review` table is the exact reviewed projection, rather than an LLM summary: request and navigation origins, origin traffic policies, browser egress rules, transport request templates, retries, timeouts, per-call limits, and collection policy are all compared leaf-by-leaf with the base branch. A normal tool release is then one human action: click **Merge**.
 
 The registry's custom domain is `registry.klura.ai`. Before first deployment, configure GitHub Pages for this repository and add the DNS record required by GitHub for that domain. Generate the Ed25519 key on a trusted machine, put its private key in the protected repository secret, and compile its public key into a runtime release before publishing a package. Do not add a key file to this repository.
 

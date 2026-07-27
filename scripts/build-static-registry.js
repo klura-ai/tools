@@ -4,12 +4,12 @@
 const { createPrivateKey, randomUUID } = require('node:crypto');
 const fs = require('node:fs');
 const path = require('node:path');
+const { verifyToolFixtures } = require('./verify-tool-fixtures');
 
 const ROOT = path.resolve(__dirname, '..');
-const SOURCE_ROOT = path.join(ROOT, 'tools');
 
 function parseArguments(argv) {
-  const options = { unsigned: false };
+  const options = { allowEmpty: false, unsigned: false };
   for (let index = 0; index < argv.length; index += 1) {
     const argument = argv[index];
     if (argument === '--unsigned') {
@@ -17,7 +17,12 @@ function parseArguments(argv) {
       options.unsigned = true;
       continue;
     }
-    if (argument === '--registry-origin' || argument === '--output') {
+    if (argument === '--allow-empty') {
+      if (options.allowEmpty) throw new Error('duplicate --allow-empty');
+      options.allowEmpty = true;
+      continue;
+    }
+    if (argument === '--registry-origin' || argument === '--output' || argument === '--source-root') {
       if (options[argument] !== undefined) throw new Error(`duplicate ${argument}`);
       const value = argv[index + 1];
       if (!value || value.startsWith('--')) throw new Error(`${argument} requires a value`);
@@ -27,7 +32,7 @@ function parseArguments(argv) {
     }
     if (argument === '--help') {
       process.stdout.write(
-        'usage: build-static-registry.js --registry-origin <https-origin> --output <directory> [--unsigned]\n',
+        'usage: build-static-registry.js --registry-origin <https-origin> --output <directory> [--source-root <directory>] [--allow-empty] [--unsigned]\n',
       );
       process.exit(0);
     }
@@ -39,6 +44,8 @@ function parseArguments(argv) {
   return {
     registryOrigin: options['--registry-origin'],
     output: path.resolve(ROOT, options['--output']),
+    sourceRoot: path.resolve(ROOT, options['--source-root'] ?? 'tools'),
+    allowEmpty: options.allowEmpty,
     unsigned: options.unsigned,
   };
 }
@@ -80,10 +87,21 @@ function sourceFile(packageDirectory, relativePath) {
   return resolved;
 }
 
-function readReleaseInputs(parseStrictJson, compileRegistryReleaseEntry) {
+function releaseSourceVersion(relativePath) {
+  if (relativePath === 'package.source.json') return null;
+  const match = /^releases\/([^/]+)\/package\.source\.json$/.exec(relativePath);
+  if (!match) {
+    throw new Error(
+      'release source must be package.source.json or releases/<version>/package.source.json',
+    );
+  }
+  return match[1];
+}
+
+async function readReleaseInputs(runtime, compileRegistryReleaseEntry) {
   let packageDirectories;
   try {
-    packageDirectories = fs.readdirSync(SOURCE_ROOT, { withFileTypes: true });
+    packageDirectories = fs.readdirSync(currentOptions.sourceRoot, { withFileTypes: true });
   } catch (error) {
     if (error && error.code === 'ENOENT') return [];
     throw error;
@@ -91,9 +109,13 @@ function readReleaseInputs(parseStrictJson, compileRegistryReleaseEntry) {
   const packages = [];
   for (const entry of packageDirectories.sort((left, right) => left.name.localeCompare(right.name))) {
     if (!entry.isDirectory() || entry.isSymbolicLink()) continue;
-    const packageDirectory = path.join(SOURCE_ROOT, entry.name);
+    const packageDirectory = path.join(currentOptions.sourceRoot, entry.name);
     const manifest = parseExactRecord(
-      readStrictJson(path.join(packageDirectory, 'registry.json'), `tools/${entry.name}/registry.json`, parseStrictJson),
+      readStrictJson(
+        path.join(packageDirectory, 'registry.json'),
+        `tools/${entry.name}/registry.json`,
+        runtime.parseStrictJson,
+      ),
       `tools/${entry.name}/registry.json`,
       ['registry_catalog_schema_version', 'display_name', 'description', 'domains', 'tags', 'stable_version', 'releases'],
     );
@@ -109,12 +131,13 @@ function readReleaseInputs(parseStrictJson, compileRegistryReleaseEntry) {
         `tools/${entry.name}/registry.json.releases[${index}]`,
         ['source', 'state', 'runtime_range'],
       );
-      return compileRegistryReleaseEntry({
+      const pathVersion = releaseSourceVersion(releaseRecord.source);
+      const compiled = compileRegistryReleaseEntry({
         registry_origin: currentOptions.registryOrigin,
         package_source: readStrictJson(
           sourceFile(packageDirectory, releaseRecord.source),
           `tools/${entry.name}/${releaseRecord.source}`,
-          parseStrictJson,
+          runtime.parseStrictJson,
         ),
         catalog: {
           display_name: manifest.display_name,
@@ -125,7 +148,29 @@ function readReleaseInputs(parseStrictJson, compileRegistryReleaseEntry) {
           runtime_range: releaseRecord.runtime_range,
         },
       });
+      if (pathVersion !== null && pathVersion !== compiled.package.package.version) {
+        throw new Error(
+          `tools/${entry.name}/${releaseRecord.source} must contain version ${pathVersion}`,
+        );
+      }
+      if (
+        releaseRecord.source === 'package.source.json' &&
+        compiled.package.package.version !== manifest.stable_version
+      ) {
+        throw new Error(
+          `tools/${entry.name}/package.source.json must contain stable_version ${manifest.stable_version}`,
+        );
+      }
+      return compiled;
     });
+    for (const compiled of compiledEntries) {
+      if (compiled.package.package.package_id !== entry.name) {
+        throw new Error(
+          `tools/${entry.name} must match package_id ${compiled.package.package.package_id}`,
+        );
+      }
+    }
+    await verifyToolFixtures({ packageDirectory, entries: compiledEntries, runtime });
     packages.push({ stable_version: manifest.stable_version, entries: compiledEntries });
   }
   return packages;
@@ -152,12 +197,9 @@ function writeStaticDeployment(output, indexText, artifacts, host) {
 
 let currentOptions;
 
-function main() {
+async function main() {
   currentOptions = parseArguments(process.argv.slice(2));
-  const {
-    canonicalJson,
-    parseStrictJson,
-  } = require('@klura/runtime/consumer');
+  const runtime = require('@klura/runtime/consumer');
   const {
     compileStaticRegistryIndex,
     signStaticRegistryIndex,
@@ -166,8 +208,13 @@ function main() {
   if (registryOrigin.protocol !== 'https:' || registryOrigin.pathname !== '/' || registryOrigin.search) {
     throw new Error('--registry-origin must be a canonical HTTPS origin');
   }
-  const packages = readReleaseInputs(parseStrictJson, require('@klura/runtime/factory-compiler').compileRegistryReleaseEntry);
-  if (packages.length === 0) throw new Error('tools/ must contain at least one package directory');
+  const packages = await readReleaseInputs(
+    runtime,
+    require('@klura/runtime/factory-compiler').compileRegistryReleaseEntry,
+  );
+  if (packages.length === 0 && !currentOptions.allowEmpty) {
+    throw new Error('tools/ must contain at least one package directory');
+  }
   const now = new Date();
   const generatedAt = now.toISOString().replace(/\.\d{3}Z$/, 'Z');
   const expiresAt = new Date(now.getTime() + 6 * 24 * 60 * 60 * 1000)
@@ -192,10 +239,18 @@ function main() {
   }
   writeStaticDeployment(
     currentOptions.output,
-    canonicalJson(deployed),
+    runtime.canonicalJson(deployed),
     artifacts,
     registryOrigin.hostname,
   );
 }
 
-main();
+if (require.main === module) {
+  main().catch((error) => {
+    process.nextTick(() => {
+      throw error;
+    });
+  });
+}
+
+module.exports = { parseArguments, releaseSourceVersion };
