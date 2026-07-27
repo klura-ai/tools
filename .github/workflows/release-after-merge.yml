@@ -1,0 +1,48 @@
+name: Release static registry after merge
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'tools/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+  pages: write
+  id-token: write
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: github-pages
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - run: node scripts/build-static-registry.js --registry-origin https://registry.klura.ai --output public
+        env:
+          KLURA_REGISTRY_SIGNING_KEY: ${{ secrets.KLURA_REGISTRY_SIGNING_KEY }}
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+      - id: deployment
+        uses: actions/deploy-pages@v4
+
+  report-failure:
+    if: ${{ failure() }}
+    needs: deploy
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh issue create --title "Static registry release failed" --body "The post-merge static registry release failed for commit $GITHUB_SHA. The prior Pages deployment remains authoritative."

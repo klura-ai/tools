@@ -1,0 +1,19 @@
+{
+  "name": "@klura/tools-registry",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Source and static release tooling for the klura public tool registry",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "check": "node --check scripts/build-static-registry.js && node --check scripts/check-pr-paths.js",
+    "build:unsigned": "node scripts/build-static-registry.js --registry-origin https://registry.klura.ai --output public --unsigned",
+    "build:release": "node scripts/build-static-registry.js --registry-origin https://registry.klura.ai --output public",
+    "check:pr-paths": "node scripts/check-pr-paths.js"
+  },
+  "dependencies": {
+    "@klura/runtime": "^0.6.2"
+  }
+}
+
