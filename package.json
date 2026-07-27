@@ -7,7 +7,8 @@
     "node": ">=20.0.0"
   },
   "scripts": {
-    "check": "node --check scripts/build-static-registry.js && node --check scripts/check-pr-paths.js",
+    "check": "node --check scripts/build-static-registry.js && node --check scripts/check-pr-paths.js && npm run test",
+    "test": "node --test scripts/*.test.js",
     "build:unsigned": "node scripts/build-static-registry.js --registry-origin https://registry.klura.ai --output public --unsigned",
     "build:release": "node scripts/build-static-registry.js --registry-origin https://registry.klura.ai --output public",
     "check:pr-paths": "node scripts/check-pr-paths.js"
@@ -16,4 +17,3 @@
     "@klura/runtime": "^0.6.2"
   }
 }
-

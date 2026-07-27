@@ -37,7 +37,7 @@ jobs:
         uses: actions/deploy-pages@v4
 
   report-failure:
-    if: ${{ failure() }}
+    if: ${{ always() && needs.deploy.result == 'failure' }}
     needs: deploy
     runs-on: ubuntu-latest
     permissions:
