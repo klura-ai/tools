@@ -1,0 +1,46 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "call",
+  "version": "1.0.0",
+  "capability": "get_story",
+  "input": {"story_id": "8863"},
+  "responses": [
+    {
+      "strategy_id": "hackernews_get_story",
+      "response": {
+        "status": 200,
+        "headers": {"content-type": "application/json"},
+        "media_type": "application/json",
+        "body_kind": "json_object",
+        "body": {
+          "id": 8863,
+          "type": "story",
+          "title": "My YC app: Dropbox - Throw away your USB drive",
+          "author": "dhouston",
+          "created_at": "2007-04-04T19:16:40.000Z",
+          "points": 104
+        },
+        "target_requests": 1
+      }
+    }
+  ],
+  "expected": {
+    "result": {
+      "kind": "outcome",
+      "outcome_id": "story",
+      "outcome_class": "success",
+      "case_id": "story_metadata",
+      "data": {
+        "id": 8863,
+        "title": "My YC app: Dropbox - Throw away your USB drive",
+        "author": "dhouston",
+        "created_at": "2007-04-04T19:16:40.000Z",
+        "points": 104
+      },
+      "retry_after_ms": null,
+      "attempts": 1
+    }
+  },
+  "caller_bounds": null,
+  "input_mode_id": null
+}

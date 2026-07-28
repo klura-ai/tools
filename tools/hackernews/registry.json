@@ -1,7 +1,7 @@
 {
   "registry_catalog_schema_version": 1,
   "display_name": "Hacker News",
-  "description": "Search recent public Hacker News stories locally.",
+  "description": "Search and inspect public Hacker News stories locally.",
   "domains": [
     "ycombinator.com"
   ],
