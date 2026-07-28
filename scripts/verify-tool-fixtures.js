@@ -221,6 +221,11 @@ function executeFixture(fixture, entry, runtime) {
         capabilities: entry.package.package.capabilities,
         input: fixture.input,
         caller_bounds: fixture.caller_bounds,
+        output: {
+          kind: 'file',
+          requested_path: path.join(home, 'fixture-output.ndjson'),
+          format: 'ndjson',
+        },
         ...(fixture.input_mode_id === null ? {} : { input_mode_id: fixture.input_mode_id }),
       })
       .then((result) => {
