@@ -41,9 +41,8 @@
           "type": "object",
           "properties": {
             "question_id": {
-              "type": "string",
-              "minLength": 1,
-              "maxLength": 32
+              "type": "integer",
+              "minimum": 1
             }
           },
           "required": ["question_id"],
@@ -71,7 +70,10 @@
                   {"op": "literal", "value": "/2.3/questions/"},
                   {
                     "op": "url_encode",
-                    "value": {"op": "input", "pointer": "/question_id"}
+                    "value": {
+                      "op": "to_string",
+                      "value": {"op": "input", "pointer": "/question_id"}
+                    }
                   }
                 ]
               },
@@ -140,7 +142,14 @@
                   ]
                 },
                 "projection": {"kind": "json_pointer", "pointer": "/items/0"},
-                "assertions": [],
+                "assertions": [
+                  {
+                    "assertion_id": "returned_question_matches_input",
+                    "kind": "input_output_equal",
+                    "input_pointer": "/question_id",
+                    "output_pointer": "/question_id"
+                  }
+                ],
                 "retry_after": null
               }
             ]

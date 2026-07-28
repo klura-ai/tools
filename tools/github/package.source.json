@@ -182,7 +182,21 @@
                     "archived": {"kind": "json_pointer", "pointer": "/archived"}
                   }
                 },
-                "assertions": [],
+                "assertions": [
+                  {
+                    "assertion_id": "returned_repository_matches_input",
+                    "kind": "input_output_expression_equal",
+                    "input_expression": {
+                      "op": "concat",
+                      "values": [
+                        {"op": "input", "pointer": "/owner"},
+                        {"op": "literal", "value": "/"},
+                        {"op": "input", "pointer": "/repository"}
+                      ]
+                    },
+                    "output_pointer": "/full_name"
+                  }
+                ],
                 "retry_after": null
               }
             ]

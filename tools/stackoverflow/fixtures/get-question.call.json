@@ -3,7 +3,7 @@
   "kind": "call",
   "version": "1.0.0",
   "capability": "get_question",
-  "input": {"question_id": "11227809"},
+  "input": {"question_id": 11227809},
   "responses": [
     {
       "strategy_id": "stackoverflow_get_question",

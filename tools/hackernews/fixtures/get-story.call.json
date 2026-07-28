@@ -3,7 +3,7 @@
   "kind": "call",
   "version": "1.0.0",
   "capability": "get_story",
-  "input": {"story_id": "8863"},
+  "input": {"story_id": 8863},
   "responses": [
     {
       "strategy_id": "hackernews_get_story",
