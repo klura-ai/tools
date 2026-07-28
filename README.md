@@ -24,7 +24,7 @@ klura run github.search_repositories --input '{"query":"web scraping"}' --output
 | IKEA Sweden | `ikea.search_products` | Product search results | Yes |
 | GitHub | `github.search_repositories`, `github.get_repository`, `github.get_latest_release` | Public repository search, metadata, and latest release | Search only |
 | Hacker News | `hackernews.search_stories`, `hackernews.get_story` | Recent matching stories and verified story metadata | Search only |
-| npm | `npm.search_packages`, `npm.get_weekly_downloads` | Public package search and weekly downloads | Search only |
+| npm | `npm.search_packages`, `npm.get_latest_package`, `npm.get_weekly_downloads` | Public package search, latest-version metadata, and weekly downloads | Search only |
 | Stack Overflow | `stackoverflow.search_questions`, `stackoverflow.get_question` | Public question search and verified question metadata | Search only |
 
 Open a package directory under [`tools/`](tools/) to inspect its input/output contract, allowed origins, result verification, run limits, and sanitized fixtures. Public capabilities are the product surface; helper capabilities that implement pagination stay internal to their collection graph and cannot be installed or called directly.
