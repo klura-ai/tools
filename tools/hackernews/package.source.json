@@ -1,0 +1,857 @@
+{
+  "package_source_schema_version": 1,
+  "package": {
+    "package_schema_version": 1,
+    "package_id": "hackernews",
+    "version": "1.0.0",
+    "authentication_contracts": {},
+    "capabilities": {
+      "search_stories": {
+        "description": "Search recent Hacker News stories by query. Run it to collect up to five result pages.",
+        "visibility": "public",
+        "effect": "read",
+        "authentication": {
+          "mode": "none"
+        },
+        "request_origins": [
+          "https://hn.algolia.com"
+        ],
+        "navigation_origins": [],
+        "origin_traffic_policies": [
+          {
+            "origin": "https://hn.algolia.com",
+            "max_concurrency": 1,
+            "requests_per_second": 1,
+            "burst": 1,
+            "min_delay_ms": 1000,
+            "max_redirect_hops": 0,
+            "circuit_breaker": {
+              "transient_failure_threshold": 2,
+              "transient_window_ms": 30000,
+              "cooldown_ms": 60000
+            }
+          }
+        ],
+        "browser_resources": null,
+        "max_target_requests_per_call": 1,
+        "max_encoded_outcome_bytes": 16384,
+        "call_timeouts": {
+          "per_request_timeout_ms": 15000,
+          "total_timeout_ms": 20000
+        },
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "query": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256
+            }
+          },
+          "required": [
+            "query"
+          ],
+          "additionalProperties": false
+        },
+        "call_retry_policy": {
+          "max_retries": 0,
+          "on": [],
+          "base_delay_ms": 100,
+          "max_delay_ms": 100,
+          "jitter_ratio": 0,
+          "honor_structural_retry_after": false
+        },
+        "strategies": [
+          {
+            "kind": "http_request",
+            "context": "node",
+            "request": {
+              "strategy_id": "hackernews_search_stories_first_page",
+              "method": "GET",
+              "base_url": "https://hn.algolia.com",
+              "endpoint": {
+                "op": "literal",
+                "value": "/api/v1/search_by_date"
+              },
+              "headers": {
+                "accept": {
+                  "op": "literal",
+                  "value": "application/json"
+                }
+              },
+              "query": {
+                "query": {
+                  "op": "input",
+                  "pointer": "/query"
+                },
+                "tags": {
+                  "op": "literal",
+                  "value": "story"
+                },
+                "page": {
+                  "op": "literal",
+                  "value": "0"
+                },
+                "hitsPerPage": {
+                  "op": "literal",
+                  "value": "20"
+                }
+              },
+              "body": null,
+              "response_body_limit_bytes": 524288
+            },
+            "projection": {
+              "kind": "json"
+            },
+            "prerequisites": [],
+            "replay": "safe_read"
+          }
+        ],
+        "outcomes": [
+          {
+            "outcome_id": "stories",
+            "class": "success",
+            "output_schema": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 20,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64
+                  },
+                  "title": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 1024
+                  },
+                  "author": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 256
+                  },
+                  "created_at": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64
+                  },
+                  "points": {
+                    "type": "integer",
+                    "minimum": 0
+                  }
+                },
+                "required": [
+                  "id",
+                  "title",
+                  "author",
+                  "created_at",
+                  "points"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "cases": [
+              {
+                "case_id": "stories_page",
+                "strategy_ids": [
+                  "hackernews_search_stories_first_page"
+                ],
+                "matcher": {
+                  "op": "all",
+                  "items": [
+                    {
+                      "op": "status_in",
+                      "values": [
+                        200
+                      ]
+                    },
+                    {
+                      "op": "body_kind",
+                      "value": "json_object"
+                    },
+                    {
+                      "op": "json_pointer",
+                      "pointer": "/hits",
+                      "test": "type",
+                      "value": null,
+                      "expected_type": "array"
+                    },
+                    {
+                      "op": "array_length",
+                      "pointer": "/hits",
+                      "compare": "gte",
+                      "value": 1
+                    }
+                  ]
+                },
+                "projection": {
+                  "kind": "json_array_map",
+                  "items_pointer": "/hits",
+                  "include_when": null,
+                  "projection": {
+                    "op": "object",
+                    "entries": {
+                      "id": {
+                        "op": "get",
+                        "from": "raw_item",
+                        "pointer": "/objectID"
+                      },
+                      "title": {
+                        "op": "get",
+                        "from": "raw_item",
+                        "pointer": "/title"
+                      },
+                      "author": {
+                        "op": "get",
+                        "from": "raw_item",
+                        "pointer": "/author"
+                      },
+                      "created_at": {
+                        "op": "get",
+                        "from": "raw_item",
+                        "pointer": "/created_at"
+                      },
+                      "points": {
+                        "op": "get",
+                        "from": "raw_item",
+                        "pointer": "/points"
+                      }
+                    }
+                  }
+                },
+                "assertions": [],
+                "retry_after": null
+              }
+            ]
+          },
+          {
+            "outcome_id": "no_stories",
+            "class": "domain_error",
+            "output_schema": null,
+            "cases": [
+              {
+                "case_id": "empty_stories_page",
+                "strategy_ids": [
+                  "hackernews_search_stories_first_page"
+                ],
+                "matcher": {
+                  "op": "all",
+                  "items": [
+                    {
+                      "op": "status_in",
+                      "values": [
+                        200
+                      ]
+                    },
+                    {
+                      "op": "body_kind",
+                      "value": "json_object"
+                    },
+                    {
+                      "op": "json_pointer",
+                      "pointer": "/hits",
+                      "test": "type",
+                      "value": null,
+                      "expected_type": "array"
+                    },
+                    {
+                      "op": "array_length",
+                      "pointer": "/hits",
+                      "compare": "eq",
+                      "value": 0
+                    }
+                  ]
+                },
+                "projection": {
+                  "kind": "none"
+                },
+                "assertions": [],
+                "retry_after": null
+              }
+            ]
+          },
+          {
+            "outcome_id": "rate_limited",
+            "class": "rate_limited",
+            "output_schema": null,
+            "cases": [
+              {
+                "case_id": "hn_search_rate_limit",
+                "strategy_ids": [
+                  "hackernews_search_stories_first_page"
+                ],
+                "matcher": {
+                  "op": "status_in",
+                  "values": [
+                    403,
+                    429
+                  ]
+                },
+                "projection": {
+                  "kind": "none"
+                },
+                "assertions": [],
+                "retry_after": null
+              }
+            ]
+          },
+          {
+            "outcome_id": "upstream_unavailable",
+            "class": "upstream_unavailable",
+            "output_schema": null,
+            "cases": [
+              {
+                "case_id": "hn_search_server_error",
+                "strategy_ids": [
+                  "hackernews_search_stories_first_page"
+                ],
+                "matcher": {
+                  "op": "status_in",
+                  "values": [
+                    500,
+                    502,
+                    503,
+                    504
+                  ]
+                },
+                "projection": {
+                  "kind": "none"
+                },
+                "assertions": [],
+                "retry_after": null
+              }
+            ]
+          }
+        ],
+        "control": null,
+        "collection": {
+          "collection_schema_version": 1,
+          "input_modes": {
+            "ordered_mode_ids": [
+              "query"
+            ],
+            "conflict_policy": "reject",
+            "modes": [
+              {
+                "id": "query",
+                "populated_when": {
+                  "op": "exists",
+                  "ref": {
+                    "from": "args",
+                    "pointer": "/query"
+                  }
+                },
+                "roots": [
+                  {
+                    "task_kind": "stories_page",
+                    "seed": {
+                      "kind": "once",
+                      "input": {
+                        "query": {
+                          "op": "get",
+                          "from": "args",
+                          "pointer": "/query"
+                        },
+                        "page": {
+                          "op": "literal",
+                          "value": 0
+                        }
+                      },
+                      "start_url": null
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "start_url_templates": [],
+          "item_schema": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64
+              },
+              "title": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 1024
+              },
+              "author": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              },
+              "created_at": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64
+              },
+              "points": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "required": [
+              "id",
+              "title",
+              "author",
+              "created_at",
+              "points"
+            ],
+            "additionalProperties": false
+          },
+          "item_identity": {
+            "pointers": [
+              "/id"
+            ]
+          },
+          "inline_output_bound": null,
+          "semantic_stops": [],
+          "csv_columns": [
+            {
+              "name": "id",
+              "pointer": "/id"
+            },
+            {
+              "name": "title",
+              "pointer": "/title"
+            },
+            {
+              "name": "author",
+              "pointer": "/author"
+            },
+            {
+              "name": "points",
+              "pointer": "/points"
+            },
+            {
+              "name": "created_at",
+              "pointer": "/created_at"
+            }
+          ],
+          "task_kinds": [
+            {
+              "id": "stories_page",
+              "capability": "search_stories_page",
+              "task_role": "page",
+              "page_outcome_ids": [
+                "stories"
+              ],
+              "terminal_outcome_ids": [
+                "no_stories"
+              ],
+              "emit": {
+                "items_pointer": "",
+                "cardinality": "array",
+                "projection": {
+                  "op": "get",
+                  "from": "raw_item",
+                  "pointer": ""
+                },
+                "limit": null
+              },
+              "pagination": {
+                "contract": {
+                  "kind": "counter",
+                  "continue_when": {
+                    "op": "array_length",
+                    "ref": {
+                      "from": "task_data",
+                      "pointer": ""
+                    },
+                    "relation": "eq",
+                    "value": 20
+                  },
+                  "exhausted_when": {
+                    "op": "not",
+                    "predicate": {
+                      "op": "array_length",
+                      "ref": {
+                        "from": "task_data",
+                        "pointer": ""
+                      },
+                      "relation": "eq",
+                      "value": 20
+                    }
+                  },
+                  "bind_input": "page",
+                  "step": 1
+                },
+                "max_pages_per_chain": {
+                  "id": "story_search_pages",
+                  "kind": "caller",
+                  "default": 5,
+                  "maximum": 5
+                }
+              },
+              "fanout": [],
+              "on_failure": "stop_run"
+            }
+          ],
+          "max_fanout_depth": 0,
+          "run_policy": {
+            "max_concurrency": 1,
+            "per_request_timeout_ms": 15000,
+            "total_timeout_ms": 90000,
+            "max_requests": 5,
+            "max_tasks": 5,
+            "max_pages": 5,
+            "max_items": 100,
+            "max_encoded_item_bytes": 1536,
+            "max_output_bytes": 153600,
+            "retry": {
+              "max_retries": 0,
+              "on": [],
+              "base_delay_ms": 100,
+              "max_delay_ms": 100,
+              "jitter_ratio": 0,
+              "honor_structural_retry_after": false
+            },
+            "durable": {
+              "max_frontier_bytes": 8192,
+              "max_data_spool_bytes": 262144,
+              "max_journal_bytes": 393432,
+              "max_journal_frames": 128,
+              "max_reorder_buffer_bytes": 32768,
+              "max_local_state_bytes": 262144
+            }
+          }
+        }
+      },
+      "search_stories_page": {
+        "description": "Fetch one numbered page of Hacker News story search results.",
+        "visibility": "internal",
+        "effect": "read",
+        "authentication": {
+          "mode": "none"
+        },
+        "request_origins": [
+          "https://hn.algolia.com"
+        ],
+        "navigation_origins": [],
+        "origin_traffic_policies": [
+          {
+            "origin": "https://hn.algolia.com",
+            "max_concurrency": 1,
+            "requests_per_second": 1,
+            "burst": 1,
+            "min_delay_ms": 1000,
+            "max_redirect_hops": 0,
+            "circuit_breaker": {
+              "transient_failure_threshold": 2,
+              "transient_window_ms": 30000,
+              "cooldown_ms": 60000
+            }
+          }
+        ],
+        "browser_resources": null,
+        "max_target_requests_per_call": 1,
+        "max_encoded_outcome_bytes": 16384,
+        "call_timeouts": {
+          "per_request_timeout_ms": 15000,
+          "total_timeout_ms": 20000
+        },
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "query": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256
+            },
+            "page": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 49
+            }
+          },
+          "required": [
+            "query",
+            "page"
+          ],
+          "additionalProperties": false
+        },
+        "call_retry_policy": {
+          "max_retries": 0,
+          "on": [],
+          "base_delay_ms": 100,
+          "max_delay_ms": 100,
+          "jitter_ratio": 0,
+          "honor_structural_retry_after": false
+        },
+        "strategies": [
+          {
+            "kind": "http_request",
+            "context": "node",
+            "request": {
+              "strategy_id": "hackernews_search_stories_page",
+              "method": "GET",
+              "base_url": "https://hn.algolia.com",
+              "endpoint": {
+                "op": "literal",
+                "value": "/api/v1/search_by_date"
+              },
+              "headers": {
+                "accept": {
+                  "op": "literal",
+                  "value": "application/json"
+                }
+              },
+              "query": {
+                "query": {
+                  "op": "input",
+                  "pointer": "/query"
+                },
+                "tags": {
+                  "op": "literal",
+                  "value": "story"
+                },
+                "page": {
+                  "op": "input",
+                  "pointer": "/page"
+                },
+                "hitsPerPage": {
+                  "op": "literal",
+                  "value": "20"
+                }
+              },
+              "body": null,
+              "response_body_limit_bytes": 524288
+            },
+            "projection": {
+              "kind": "json"
+            },
+            "prerequisites": [],
+            "replay": "safe_read"
+          }
+        ],
+        "outcomes": [
+          {
+            "outcome_id": "stories",
+            "class": "success",
+            "output_schema": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 20,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64
+                  },
+                  "title": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 1024
+                  },
+                  "author": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 256
+                  },
+                  "created_at": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64
+                  },
+                  "points": {
+                    "type": "integer",
+                    "minimum": 0
+                  }
+                },
+                "required": [
+                  "id",
+                  "title",
+                  "author",
+                  "created_at",
+                  "points"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "cases": [
+              {
+                "case_id": "stories_page",
+                "strategy_ids": [
+                  "hackernews_search_stories_page"
+                ],
+                "matcher": {
+                  "op": "all",
+                  "items": [
+                    {
+                      "op": "status_in",
+                      "values": [
+                        200
+                      ]
+                    },
+                    {
+                      "op": "body_kind",
+                      "value": "json_object"
+                    },
+                    {
+                      "op": "json_pointer",
+                      "pointer": "/hits",
+                      "test": "type",
+                      "value": null,
+                      "expected_type": "array"
+                    },
+                    {
+                      "op": "array_length",
+                      "pointer": "/hits",
+                      "compare": "gte",
+                      "value": 1
+                    }
+                  ]
+                },
+                "projection": {
+                  "kind": "json_array_map",
+                  "items_pointer": "/hits",
+                  "include_when": null,
+                  "projection": {
+                    "op": "object",
+                    "entries": {
+                      "id": {
+                        "op": "get",
+                        "from": "raw_item",
+                        "pointer": "/objectID"
+                      },
+                      "title": {
+                        "op": "get",
+                        "from": "raw_item",
+                        "pointer": "/title"
+                      },
+                      "author": {
+                        "op": "get",
+                        "from": "raw_item",
+                        "pointer": "/author"
+                      },
+                      "created_at": {
+                        "op": "get",
+                        "from": "raw_item",
+                        "pointer": "/created_at"
+                      },
+                      "points": {
+                        "op": "get",
+                        "from": "raw_item",
+                        "pointer": "/points"
+                      }
+                    }
+                  }
+                },
+                "assertions": [],
+                "retry_after": null
+              }
+            ]
+          },
+          {
+            "outcome_id": "no_stories",
+            "class": "domain_error",
+            "output_schema": null,
+            "cases": [
+              {
+                "case_id": "empty_stories_page",
+                "strategy_ids": [
+                  "hackernews_search_stories_page"
+                ],
+                "matcher": {
+                  "op": "all",
+                  "items": [
+                    {
+                      "op": "status_in",
+                      "values": [
+                        200
+                      ]
+                    },
+                    {
+                      "op": "body_kind",
+                      "value": "json_object"
+                    },
+                    {
+                      "op": "json_pointer",
+                      "pointer": "/hits",
+                      "test": "type",
+                      "value": null,
+                      "expected_type": "array"
+                    },
+                    {
+                      "op": "array_length",
+                      "pointer": "/hits",
+                      "compare": "eq",
+                      "value": 0
+                    }
+                  ]
+                },
+                "projection": {
+                  "kind": "none"
+                },
+                "assertions": [],
+                "retry_after": null
+              }
+            ]
+          },
+          {
+            "outcome_id": "rate_limited",
+            "class": "rate_limited",
+            "output_schema": null,
+            "cases": [
+              {
+                "case_id": "hn_search_rate_limit",
+                "strategy_ids": [
+                  "hackernews_search_stories_page"
+                ],
+                "matcher": {
+                  "op": "status_in",
+                  "values": [
+                    403,
+                    429
+                  ]
+                },
+                "projection": {
+                  "kind": "none"
+                },
+                "assertions": [],
+                "retry_after": null
+              }
+            ]
+          },
+          {
+            "outcome_id": "upstream_unavailable",
+            "class": "upstream_unavailable",
+            "output_schema": null,
+            "cases": [
+              {
+                "case_id": "hn_search_server_error",
+                "strategy_ids": [
+                  "hackernews_search_stories_page"
+                ],
+                "matcher": {
+                  "op": "status_in",
+                  "values": [
+                    500,
+                    502,
+                    503,
+                    504
+                  ]
+                },
+                "projection": {
+                  "kind": "none"
+                },
+                "assertions": [],
+                "retry_after": null
+              }
+            ]
+          }
+        ],
+        "control": null,
+        "collection": null
+      }
+    }
+  }
+}

@@ -1,0 +1,376 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "run",
+  "version": "1.0.0",
+  "capability": "search_stories",
+  "input": {
+    "query": "typescript"
+  },
+  "responses": [
+    {
+      "strategy_id": "hackernews_search_stories_page",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "media_type": "application/json",
+        "body_kind": "json_object",
+        "body": {
+          "hits": [
+            {
+              "objectID": "9000001",
+              "title": "Story 1",
+              "author": "author1",
+              "created_at": "2026-07-22T12:00:00.000Z",
+              "points": 1
+            },
+            {
+              "objectID": "9000002",
+              "title": "Story 2",
+              "author": "author2",
+              "created_at": "2026-07-23T12:00:00.000Z",
+              "points": 2
+            },
+            {
+              "objectID": "9000003",
+              "title": "Story 3",
+              "author": "author3",
+              "created_at": "2026-07-24T12:00:00.000Z",
+              "points": 3
+            },
+            {
+              "objectID": "9000004",
+              "title": "Story 4",
+              "author": "author4",
+              "created_at": "2026-07-25T12:00:00.000Z",
+              "points": 4
+            },
+            {
+              "objectID": "9000005",
+              "title": "Story 5",
+              "author": "author5",
+              "created_at": "2026-07-26T12:00:00.000Z",
+              "points": 5
+            },
+            {
+              "objectID": "9000006",
+              "title": "Story 6",
+              "author": "author6",
+              "created_at": "2026-07-27T12:00:00.000Z",
+              "points": 6
+            },
+            {
+              "objectID": "9000007",
+              "title": "Story 7",
+              "author": "author7",
+              "created_at": "2026-07-28T12:00:00.000Z",
+              "points": 7
+            },
+            {
+              "objectID": "9000008",
+              "title": "Story 8",
+              "author": "author8",
+              "created_at": "2026-07-21T12:00:00.000Z",
+              "points": 8
+            },
+            {
+              "objectID": "9000009",
+              "title": "Story 9",
+              "author": "author9",
+              "created_at": "2026-07-22T12:00:00.000Z",
+              "points": 9
+            },
+            {
+              "objectID": "9000010",
+              "title": "Story 10",
+              "author": "author10",
+              "created_at": "2026-07-23T12:00:00.000Z",
+              "points": 10
+            },
+            {
+              "objectID": "9000011",
+              "title": "Story 11",
+              "author": "author11",
+              "created_at": "2026-07-24T12:00:00.000Z",
+              "points": 11
+            },
+            {
+              "objectID": "9000012",
+              "title": "Story 12",
+              "author": "author12",
+              "created_at": "2026-07-25T12:00:00.000Z",
+              "points": 12
+            },
+            {
+              "objectID": "9000013",
+              "title": "Story 13",
+              "author": "author13",
+              "created_at": "2026-07-26T12:00:00.000Z",
+              "points": 13
+            },
+            {
+              "objectID": "9000014",
+              "title": "Story 14",
+              "author": "author14",
+              "created_at": "2026-07-27T12:00:00.000Z",
+              "points": 14
+            },
+            {
+              "objectID": "9000015",
+              "title": "Story 15",
+              "author": "author15",
+              "created_at": "2026-07-28T12:00:00.000Z",
+              "points": 15
+            },
+            {
+              "objectID": "9000016",
+              "title": "Story 16",
+              "author": "author16",
+              "created_at": "2026-07-21T12:00:00.000Z",
+              "points": 16
+            },
+            {
+              "objectID": "9000017",
+              "title": "Story 17",
+              "author": "author17",
+              "created_at": "2026-07-22T12:00:00.000Z",
+              "points": 17
+            },
+            {
+              "objectID": "9000018",
+              "title": "Story 18",
+              "author": "author18",
+              "created_at": "2026-07-23T12:00:00.000Z",
+              "points": 18
+            },
+            {
+              "objectID": "9000019",
+              "title": "Story 19",
+              "author": "author19",
+              "created_at": "2026-07-24T12:00:00.000Z",
+              "points": 19
+            },
+            {
+              "objectID": "9000020",
+              "title": "Story 20",
+              "author": "author20",
+              "created_at": "2026-07-25T12:00:00.000Z",
+              "points": 20
+            }
+          ],
+          "page": 0,
+          "nbPages": 2,
+          "hitsPerPage": 20
+        },
+        "target_requests": 1
+      }
+    },
+    {
+      "strategy_id": "hackernews_search_stories_page",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "media_type": "application/json",
+        "body_kind": "json_object",
+        "body": {
+          "hits": [
+            {
+              "objectID": "9000021",
+              "title": "Story 21",
+              "author": "author21",
+              "created_at": "2026-07-26T12:00:00.000Z",
+              "points": 21
+            },
+            {
+              "objectID": "9000022",
+              "title": "Story 22",
+              "author": "author22",
+              "created_at": "2026-07-27T12:00:00.000Z",
+              "points": 22
+            }
+          ],
+          "page": 0,
+          "nbPages": 2,
+          "hitsPerPage": 20
+        },
+        "target_requests": 1
+      }
+    }
+  ],
+  "expected": {
+    "result": {
+      "kind": "scrape_outcome",
+      "stop": {
+        "kind": "source_exhausted"
+      },
+      "summary": {
+        "items_emitted": 22,
+        "items_duplicate": 0,
+        "tasks_completed": 2,
+        "tasks_failed": 0,
+        "target_requests": 2
+      }
+    },
+    "items": [
+      {
+        "id": "9000001",
+        "title": "Story 1",
+        "author": "author1",
+        "created_at": "2026-07-22T12:00:00.000Z",
+        "points": 1
+      },
+      {
+        "id": "9000002",
+        "title": "Story 2",
+        "author": "author2",
+        "created_at": "2026-07-23T12:00:00.000Z",
+        "points": 2
+      },
+      {
+        "id": "9000003",
+        "title": "Story 3",
+        "author": "author3",
+        "created_at": "2026-07-24T12:00:00.000Z",
+        "points": 3
+      },
+      {
+        "id": "9000004",
+        "title": "Story 4",
+        "author": "author4",
+        "created_at": "2026-07-25T12:00:00.000Z",
+        "points": 4
+      },
+      {
+        "id": "9000005",
+        "title": "Story 5",
+        "author": "author5",
+        "created_at": "2026-07-26T12:00:00.000Z",
+        "points": 5
+      },
+      {
+        "id": "9000006",
+        "title": "Story 6",
+        "author": "author6",
+        "created_at": "2026-07-27T12:00:00.000Z",
+        "points": 6
+      },
+      {
+        "id": "9000007",
+        "title": "Story 7",
+        "author": "author7",
+        "created_at": "2026-07-28T12:00:00.000Z",
+        "points": 7
+      },
+      {
+        "id": "9000008",
+        "title": "Story 8",
+        "author": "author8",
+        "created_at": "2026-07-21T12:00:00.000Z",
+        "points": 8
+      },
+      {
+        "id": "9000009",
+        "title": "Story 9",
+        "author": "author9",
+        "created_at": "2026-07-22T12:00:00.000Z",
+        "points": 9
+      },
+      {
+        "id": "9000010",
+        "title": "Story 10",
+        "author": "author10",
+        "created_at": "2026-07-23T12:00:00.000Z",
+        "points": 10
+      },
+      {
+        "id": "9000011",
+        "title": "Story 11",
+        "author": "author11",
+        "created_at": "2026-07-24T12:00:00.000Z",
+        "points": 11
+      },
+      {
+        "id": "9000012",
+        "title": "Story 12",
+        "author": "author12",
+        "created_at": "2026-07-25T12:00:00.000Z",
+        "points": 12
+      },
+      {
+        "id": "9000013",
+        "title": "Story 13",
+        "author": "author13",
+        "created_at": "2026-07-26T12:00:00.000Z",
+        "points": 13
+      },
+      {
+        "id": "9000014",
+        "title": "Story 14",
+        "author": "author14",
+        "created_at": "2026-07-27T12:00:00.000Z",
+        "points": 14
+      },
+      {
+        "id": "9000015",
+        "title": "Story 15",
+        "author": "author15",
+        "created_at": "2026-07-28T12:00:00.000Z",
+        "points": 15
+      },
+      {
+        "id": "9000016",
+        "title": "Story 16",
+        "author": "author16",
+        "created_at": "2026-07-21T12:00:00.000Z",
+        "points": 16
+      },
+      {
+        "id": "9000017",
+        "title": "Story 17",
+        "author": "author17",
+        "created_at": "2026-07-22T12:00:00.000Z",
+        "points": 17
+      },
+      {
+        "id": "9000018",
+        "title": "Story 18",
+        "author": "author18",
+        "created_at": "2026-07-23T12:00:00.000Z",
+        "points": 18
+      },
+      {
+        "id": "9000019",
+        "title": "Story 19",
+        "author": "author19",
+        "created_at": "2026-07-24T12:00:00.000Z",
+        "points": 19
+      },
+      {
+        "id": "9000020",
+        "title": "Story 20",
+        "author": "author20",
+        "created_at": "2026-07-25T12:00:00.000Z",
+        "points": 20
+      },
+      {
+        "id": "9000021",
+        "title": "Story 21",
+        "author": "author21",
+        "created_at": "2026-07-26T12:00:00.000Z",
+        "points": 21
+      },
+      {
+        "id": "9000022",
+        "title": "Story 22",
+        "author": "author22",
+        "created_at": "2026-07-27T12:00:00.000Z",
+        "points": 22
+      }
+    ]
+  },
+  "caller_bounds": {},
+  "input_mode_id": "query"
+}
