@@ -1,0 +1,47 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "call",
+  "version": "1.0.0",
+  "capability": "get_user",
+  "input": {"user_id": 22656},
+  "responses": [
+    {
+      "strategy_id": "stackoverflow_get_user",
+      "response": {
+        "status": 200,
+        "headers": {"content-type": "application/json"},
+        "media_type": "application/json",
+        "body_kind": "json_object",
+        "body": {
+          "items": [
+            {
+              "user_id": 22656,
+              "display_name": "Jon Skeet",
+              "link": "https://stackoverflow.com/users/22656/jon-skeet",
+              "reputation": 1528862
+            }
+          ]
+        },
+        "target_requests": 1
+      }
+    }
+  ],
+  "expected": {
+    "result": {
+      "kind": "outcome",
+      "outcome_id": "user",
+      "outcome_class": "success",
+      "case_id": "user_result",
+      "data": {
+        "user_id": 22656,
+        "display_name": "Jon Skeet",
+        "link": "https://stackoverflow.com/users/22656/jon-skeet",
+        "reputation": 1528862
+      },
+      "retry_after_ms": null,
+      "attempts": 1
+    }
+  },
+  "caller_bounds": null,
+  "input_mode_id": null
+}
