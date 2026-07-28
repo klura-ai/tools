@@ -1,0 +1,75 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "call",
+  "version": "1.0.0",
+  "capability": "search_questions_page",
+  "input": {
+    "query": "typescript",
+    "page": 2
+  },
+  "responses": [
+    {
+      "strategy_id": "stackoverflow_search_questions_page",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "media_type": "application/json",
+        "body_kind": "json_object",
+        "body": {
+          "items": [
+            {
+              "question_id": 1000002,
+              "title": "Question 2",
+              "link": "https://stackoverflow.com/questions/1000002/question-2",
+              "score": 0,
+              "answer_count": 2,
+              "creation_date": 1785100002,
+              "last_activity_date": 1785200002,
+              "is_answered": true,
+              "tags": [
+                "typescript",
+                "javascript"
+              ]
+            }
+          ],
+          "has_more": false,
+          "quota_remaining": 298
+        },
+        "target_requests": 1
+      }
+    }
+  ],
+  "expected": {
+    "result": {
+      "kind": "outcome",
+      "outcome_id": "questions_final",
+      "outcome_class": "success",
+      "case_id": "questions_final_page",
+      "data": {
+        "items": [
+          {
+            "question_id": 1000002,
+            "title": "Question 2",
+            "link": "https://stackoverflow.com/questions/1000002/question-2",
+            "score": 0,
+            "answer_count": 2,
+            "creation_date": 1785100002,
+            "last_activity_date": 1785200002,
+            "is_answered": true,
+            "tags": [
+              "typescript",
+              "javascript"
+            ]
+          }
+        ],
+        "has_more": false
+      },
+      "retry_after_ms": null,
+      "attempts": 1
+    }
+  },
+  "caller_bounds": null,
+  "input_mode_id": null
+}

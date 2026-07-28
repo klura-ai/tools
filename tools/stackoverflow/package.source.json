@@ -1,0 +1,1417 @@
+{
+  "package_source_schema_version": 1,
+  "package": {
+    "package_schema_version": 1,
+    "package_id": "stackoverflow",
+    "version": "1.0.0",
+    "authentication_contracts": {},
+    "capabilities": {
+      "search_questions": {
+        "description": "Search public Stack Overflow questions by query. Run it to collect up to five pages.",
+        "visibility": "public",
+        "effect": "read",
+        "authentication": {
+          "mode": "none"
+        },
+        "request_origins": [
+          "https://api.stackexchange.com"
+        ],
+        "navigation_origins": [],
+        "origin_traffic_policies": [
+          {
+            "origin": "https://api.stackexchange.com",
+            "max_concurrency": 1,
+            "requests_per_second": 1,
+            "burst": 1,
+            "min_delay_ms": 1000,
+            "max_redirect_hops": 0,
+            "circuit_breaker": {
+              "transient_failure_threshold": 2,
+              "transient_window_ms": 30000,
+              "cooldown_ms": 60000
+            }
+          }
+        ],
+        "browser_resources": null,
+        "max_target_requests_per_call": 1,
+        "max_encoded_outcome_bytes": 16384,
+        "call_timeouts": {
+          "per_request_timeout_ms": 15000,
+          "total_timeout_ms": 20000
+        },
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "query": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256
+            }
+          },
+          "required": [
+            "query"
+          ],
+          "additionalProperties": false
+        },
+        "call_retry_policy": {
+          "max_retries": 0,
+          "on": [],
+          "base_delay_ms": 100,
+          "max_delay_ms": 100,
+          "jitter_ratio": 0,
+          "honor_structural_retry_after": false
+        },
+        "strategies": [
+          {
+            "kind": "http_request",
+            "context": "node",
+            "request": {
+              "strategy_id": "stackoverflow_search_questions_first_page",
+              "method": "GET",
+              "base_url": "https://api.stackexchange.com",
+              "endpoint": {
+                "op": "literal",
+                "value": "/2.3/search/advanced"
+              },
+              "headers": {
+                "accept": {
+                  "op": "literal",
+                  "value": "application/json"
+                }
+              },
+              "query": {
+                "site": {
+                  "op": "literal",
+                  "value": "stackoverflow"
+                },
+                "q": {
+                  "op": "input",
+                  "pointer": "/query"
+                },
+                "page": {
+                  "op": "literal",
+                  "value": "1"
+                },
+                "pagesize": {
+                  "op": "literal",
+                  "value": "10"
+                },
+                "order": {
+                  "op": "literal",
+                  "value": "desc"
+                },
+                "sort": {
+                  "op": "literal",
+                  "value": "activity"
+                }
+              },
+              "body": null,
+              "response_body_limit_bytes": 524288
+            },
+            "projection": {
+              "kind": "json"
+            },
+            "prerequisites": [],
+            "replay": "safe_read"
+          }
+        ],
+        "outcomes": [
+          {
+            "outcome_id": "questions",
+            "class": "success",
+            "output_schema": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 20,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "question_id": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "title": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 1024
+                  },
+                  "link": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 2048
+                  },
+                  "score": {
+                    "type": "integer"
+                  },
+                  "answer_count": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "creation_date": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "last_activity_date": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "is_answered": {
+                    "type": "boolean"
+                  },
+                  "tags": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 10,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 128
+                    }
+                  }
+                },
+                "required": [
+                  "question_id",
+                  "title",
+                  "link",
+                  "score",
+                  "answer_count",
+                  "creation_date",
+                  "last_activity_date",
+                  "is_answered",
+                  "tags"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "cases": [
+              {
+                "case_id": "questions_page",
+                "strategy_ids": [
+                  "stackoverflow_search_questions_first_page"
+                ],
+                "matcher": {
+                  "op": "all",
+                  "items": [
+                    {
+                      "op": "status_in",
+                      "values": [
+                        200
+                      ]
+                    },
+                    {
+                      "op": "body_kind",
+                      "value": "json_object"
+                    },
+                    {
+                      "op": "not",
+                      "item": {
+                        "op": "json_pointer",
+                        "pointer": "/backoff",
+                        "test": "exists",
+                        "value": null,
+                        "expected_type": null
+                      }
+                    },
+                    {
+                      "op": "json_pointer",
+                      "pointer": "/items",
+                      "test": "type",
+                      "value": null,
+                      "expected_type": "array"
+                    },
+                    {
+                      "op": "array_length",
+                      "pointer": "/items",
+                      "compare": "gte",
+                      "value": 1
+                    },
+                    {
+                      "op": "json_pointer",
+                      "pointer": "/has_more",
+                      "test": "type",
+                      "value": null,
+                      "expected_type": "boolean"
+                    }
+                  ]
+                },
+                "projection": {
+                  "kind": "json_array_map",
+                  "items_pointer": "/items",
+                  "include_when": null,
+                  "projection": {
+                    "op": "object",
+                    "entries": {
+                      "question_id": {
+                        "op": "get",
+                        "from": "raw_item",
+                        "pointer": "/question_id"
+                      },
+                      "title": {
+                        "op": "get",
+                        "from": "raw_item",
+                        "pointer": "/title"
+                      },
+                      "link": {
+                        "op": "get",
+                        "from": "raw_item",
+                        "pointer": "/link"
+                      },
+                      "score": {
+                        "op": "get",
+                        "from": "raw_item",
+                        "pointer": "/score"
+                      },
+                      "answer_count": {
+                        "op": "get",
+                        "from": "raw_item",
+                        "pointer": "/answer_count"
+                      },
+                      "creation_date": {
+                        "op": "get",
+                        "from": "raw_item",
+                        "pointer": "/creation_date"
+                      },
+                      "last_activity_date": {
+                        "op": "get",
+                        "from": "raw_item",
+                        "pointer": "/last_activity_date"
+                      },
+                      "is_answered": {
+                        "op": "get",
+                        "from": "raw_item",
+                        "pointer": "/is_answered"
+                      },
+                      "tags": {
+                        "op": "get",
+                        "from": "raw_item",
+                        "pointer": "/tags"
+                      }
+                    }
+                  }
+                },
+                "assertions": [],
+                "retry_after": null
+              }
+            ]
+          },
+          {
+            "outcome_id": "no_questions",
+            "class": "domain_error",
+            "output_schema": null,
+            "cases": [
+              {
+                "case_id": "empty_final_page",
+                "strategy_ids": [
+                  "stackoverflow_search_questions_first_page"
+                ],
+                "matcher": {
+                  "op": "all",
+                  "items": [
+                    {
+                      "op": "status_in",
+                      "values": [
+                        200
+                      ]
+                    },
+                    {
+                      "op": "body_kind",
+                      "value": "json_object"
+                    },
+                    {
+                      "op": "not",
+                      "item": {
+                        "op": "json_pointer",
+                        "pointer": "/backoff",
+                        "test": "exists",
+                        "value": null,
+                        "expected_type": null
+                      }
+                    },
+                    {
+                      "op": "json_pointer",
+                      "pointer": "/items",
+                      "test": "type",
+                      "value": null,
+                      "expected_type": "array"
+                    },
+                    {
+                      "op": "array_length",
+                      "pointer": "/items",
+                      "compare": "eq",
+                      "value": 0
+                    },
+                    {
+                      "op": "json_pointer",
+                      "pointer": "/has_more",
+                      "test": "equals",
+                      "value": false,
+                      "expected_type": null
+                    }
+                  ]
+                },
+                "projection": {
+                  "kind": "none"
+                },
+                "assertions": [],
+                "retry_after": null
+              }
+            ]
+          },
+          {
+            "outcome_id": "backoff_required",
+            "class": "rate_limited",
+            "output_schema": null,
+            "cases": [
+              {
+                "case_id": "declared_api_backoff",
+                "strategy_ids": [
+                  "stackoverflow_search_questions_first_page"
+                ],
+                "matcher": {
+                  "op": "all",
+                  "items": [
+                    {
+                      "op": "status_in",
+                      "values": [
+                        200
+                      ]
+                    },
+                    {
+                      "op": "body_kind",
+                      "value": "json_object"
+                    },
+                    {
+                      "op": "json_pointer",
+                      "pointer": "/backoff",
+                      "test": "type",
+                      "value": null,
+                      "expected_type": "number"
+                    }
+                  ]
+                },
+                "projection": {
+                  "kind": "none"
+                },
+                "assertions": [],
+                "retry_after": {
+                  "kind": "json_number",
+                  "pointer": "/backoff",
+                  "unit": "seconds",
+                  "minimum": 1,
+                  "maximum": 900
+                }
+              },
+              {
+                "case_id": "http_rate_limit",
+                "strategy_ids": [
+                  "stackoverflow_search_questions_first_page"
+                ],
+                "matcher": {
+                  "op": "status_in",
+                  "values": [
+                    429
+                  ]
+                },
+                "projection": {
+                  "kind": "none"
+                },
+                "assertions": [],
+                "retry_after": null
+              }
+            ]
+          },
+          {
+            "outcome_id": "invalid_query",
+            "class": "caller_error",
+            "output_schema": null,
+            "cases": [
+              {
+                "case_id": "invalid_search_request",
+                "strategy_ids": [
+                  "stackoverflow_search_questions_first_page"
+                ],
+                "matcher": {
+                  "op": "status_in",
+                  "values": [
+                    400
+                  ]
+                },
+                "projection": {
+                  "kind": "none"
+                },
+                "assertions": [],
+                "retry_after": null
+              }
+            ]
+          },
+          {
+            "outcome_id": "upstream_unavailable",
+            "class": "upstream_unavailable",
+            "output_schema": null,
+            "cases": [
+              {
+                "case_id": "server_error",
+                "strategy_ids": [
+                  "stackoverflow_search_questions_first_page"
+                ],
+                "matcher": {
+                  "op": "status_in",
+                  "values": [
+                    500,
+                    502,
+                    503,
+                    504
+                  ]
+                },
+                "projection": {
+                  "kind": "none"
+                },
+                "assertions": [],
+                "retry_after": null
+              }
+            ]
+          }
+        ],
+        "control": null,
+        "collection": {
+          "collection_schema_version": 1,
+          "input_modes": {
+            "ordered_mode_ids": [
+              "query"
+            ],
+            "conflict_policy": "reject",
+            "modes": [
+              {
+                "id": "query",
+                "populated_when": {
+                  "op": "exists",
+                  "ref": {
+                    "from": "args",
+                    "pointer": "/query"
+                  }
+                },
+                "roots": [
+                  {
+                    "task_kind": "questions_page",
+                    "seed": {
+                      "kind": "once",
+                      "input": {
+                        "query": {
+                          "op": "get",
+                          "from": "args",
+                          "pointer": "/query"
+                        },
+                        "page": {
+                          "op": "literal",
+                          "value": 1
+                        }
+                      },
+                      "start_url": null
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "start_url_templates": [],
+          "item_schema": {
+            "type": "object",
+            "properties": {
+              "question_id": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "title": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 1024
+              },
+              "link": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 2048
+              },
+              "score": {
+                "type": "integer"
+              },
+              "answer_count": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "creation_date": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "last_activity_date": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "is_answered": {
+                "type": "boolean"
+              },
+              "tags": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 10,
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                }
+              }
+            },
+            "required": [
+              "question_id",
+              "title",
+              "link",
+              "score",
+              "answer_count",
+              "creation_date",
+              "last_activity_date",
+              "is_answered",
+              "tags"
+            ],
+            "additionalProperties": false
+          },
+          "item_identity": {
+            "pointers": [
+              "/question_id"
+            ]
+          },
+          "inline_output_bound": null,
+          "semantic_stops": [],
+          "csv_columns": [
+            {
+              "name": "question_id",
+              "pointer": "/question_id"
+            },
+            {
+              "name": "title",
+              "pointer": "/title"
+            },
+            {
+              "name": "link",
+              "pointer": "/link"
+            },
+            {
+              "name": "score",
+              "pointer": "/score"
+            },
+            {
+              "name": "answer_count",
+              "pointer": "/answer_count"
+            },
+            {
+              "name": "creation_date",
+              "pointer": "/creation_date"
+            },
+            {
+              "name": "last_activity_date",
+              "pointer": "/last_activity_date"
+            },
+            {
+              "name": "is_answered",
+              "pointer": "/is_answered"
+            },
+            {
+              "name": "tags",
+              "pointer": "/tags"
+            }
+          ],
+          "task_kinds": [
+            {
+              "id": "questions_page",
+              "capability": "search_questions_page",
+              "task_role": "page",
+              "page_outcome_ids": [
+                "questions_with_next",
+                "questions_final"
+              ],
+              "terminal_outcome_ids": [
+                "no_questions"
+              ],
+              "emit": {
+                "items_pointer": "/items",
+                "cardinality": "array",
+                "projection": {
+                  "op": "get",
+                  "from": "raw_item",
+                  "pointer": ""
+                },
+                "limit": null
+              },
+              "pagination": {
+                "contract": {
+                  "kind": "counter",
+                  "continue_when": {
+                    "op": "equals",
+                    "left": {
+                      "kind": "ref",
+                      "ref": {
+                        "from": "task_data",
+                        "pointer": "/has_more"
+                      }
+                    },
+                    "right": {
+                      "kind": "literal",
+                      "value": true
+                    }
+                  },
+                  "exhausted_when": {
+                    "op": "equals",
+                    "left": {
+                      "kind": "ref",
+                      "ref": {
+                        "from": "task_data",
+                        "pointer": "/has_more"
+                      }
+                    },
+                    "right": {
+                      "kind": "literal",
+                      "value": false
+                    }
+                  },
+                  "bind_input": "page",
+                  "step": 1
+                },
+                "max_pages_per_chain": {
+                  "id": "question_search_pages",
+                  "kind": "caller",
+                  "default": 5,
+                  "maximum": 5
+                }
+              },
+              "fanout": [],
+              "on_failure": "stop_run"
+            }
+          ],
+          "max_fanout_depth": 0,
+          "run_policy": {
+            "max_concurrency": 1,
+            "per_request_timeout_ms": 15000,
+            "total_timeout_ms": 90000,
+            "max_requests": 5,
+            "max_tasks": 5,
+            "max_pages": 5,
+        "max_items": 50,
+        "max_encoded_item_bytes": 2048,
+        "max_output_bytes": 102400,
+            "retry": {
+              "max_retries": 0,
+              "on": [],
+              "base_delay_ms": 100,
+              "max_delay_ms": 100,
+              "jitter_ratio": 0,
+              "honor_structural_retry_after": false
+            },
+            "durable": {
+              "max_frontier_bytes": 8192,
+              "max_data_spool_bytes": 524288,
+              "max_journal_bytes": 393432,
+              "max_journal_frames": 128,
+              "max_reorder_buffer_bytes": 65536,
+              "max_local_state_bytes": 524288
+            }
+          }
+        }
+      },
+      "search_questions_page": {
+        "description": "Fetch one numbered Stack Overflow question-search page.",
+        "visibility": "internal",
+        "effect": "read",
+        "authentication": {
+          "mode": "none"
+        },
+        "request_origins": [
+          "https://api.stackexchange.com"
+        ],
+        "navigation_origins": [],
+        "origin_traffic_policies": [
+          {
+            "origin": "https://api.stackexchange.com",
+            "max_concurrency": 1,
+            "requests_per_second": 1,
+            "burst": 1,
+            "min_delay_ms": 1000,
+            "max_redirect_hops": 0,
+            "circuit_breaker": {
+              "transient_failure_threshold": 2,
+              "transient_window_ms": 30000,
+              "cooldown_ms": 60000
+            }
+          }
+        ],
+        "browser_resources": null,
+        "max_target_requests_per_call": 1,
+        "max_encoded_outcome_bytes": 16384,
+        "call_timeouts": {
+          "per_request_timeout_ms": 15000,
+          "total_timeout_ms": 20000
+        },
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "query": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256
+            },
+            "page": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 5
+            }
+          },
+          "required": [
+            "query",
+            "page"
+          ],
+          "additionalProperties": false
+        },
+        "call_retry_policy": {
+          "max_retries": 0,
+          "on": [],
+          "base_delay_ms": 100,
+          "max_delay_ms": 100,
+          "jitter_ratio": 0,
+          "honor_structural_retry_after": false
+        },
+        "strategies": [
+          {
+            "kind": "http_request",
+            "context": "node",
+            "request": {
+              "strategy_id": "stackoverflow_search_questions_page",
+              "method": "GET",
+              "base_url": "https://api.stackexchange.com",
+              "endpoint": {
+                "op": "literal",
+                "value": "/2.3/search/advanced"
+              },
+              "headers": {
+                "accept": {
+                  "op": "literal",
+                  "value": "application/json"
+                }
+              },
+              "query": {
+                "site": {
+                  "op": "literal",
+                  "value": "stackoverflow"
+                },
+                "q": {
+                  "op": "input",
+                  "pointer": "/query"
+                },
+                "page": {
+                  "op": "input",
+                  "pointer": "/page"
+                },
+                "pagesize": {
+                  "op": "literal",
+                  "value": "10"
+                },
+                "order": {
+                  "op": "literal",
+                  "value": "desc"
+                },
+                "sort": {
+                  "op": "literal",
+                  "value": "activity"
+                }
+              },
+              "body": null,
+              "response_body_limit_bytes": 524288
+            },
+            "projection": {
+              "kind": "json"
+            },
+            "prerequisites": [],
+            "replay": "safe_read"
+          }
+        ],
+        "outcomes": [
+          {
+            "outcome_id": "questions_with_next",
+            "class": "success",
+            "output_schema": {
+              "type": "object",
+              "properties": {
+                "items": {
+                  "type": "array",
+                  "minItems": 1,
+                  "maxItems": 20,
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "question_id": {
+                        "type": "integer",
+                        "minimum": 1
+                      },
+                      "title": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 1024
+                      },
+                      "link": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 2048
+                      },
+                      "score": {
+                        "type": "integer"
+                      },
+                      "answer_count": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "creation_date": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "last_activity_date": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "is_answered": {
+                        "type": "boolean"
+                      },
+                      "tags": {
+                        "type": "array",
+                        "minItems": 1,
+                        "maxItems": 10,
+                        "items": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 128
+                        }
+                      }
+                    },
+                    "required": [
+                      "question_id",
+                      "title",
+                      "link",
+                      "score",
+                      "answer_count",
+                      "creation_date",
+                      "last_activity_date",
+                      "is_answered",
+                      "tags"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "has_more": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "items",
+                "has_more"
+              ],
+              "additionalProperties": false
+            },
+            "cases": [
+              {
+                "case_id": "questions_page_with_next",
+                "strategy_ids": [
+                  "stackoverflow_search_questions_page"
+                ],
+                "matcher": {
+                  "op": "all",
+                  "items": [
+                    {
+                      "op": "status_in",
+                      "values": [
+                        200
+                      ]
+                    },
+                    {
+                      "op": "body_kind",
+                      "value": "json_object"
+                    },
+                    {
+                      "op": "not",
+                      "item": {
+                        "op": "json_pointer",
+                        "pointer": "/backoff",
+                        "test": "exists",
+                        "value": null,
+                        "expected_type": null
+                      }
+                    },
+                    {
+                      "op": "json_pointer",
+                      "pointer": "/items",
+                      "test": "type",
+                      "value": null,
+                      "expected_type": "array"
+                    },
+                    {
+                      "op": "array_length",
+                      "pointer": "/items",
+                      "compare": "gte",
+                      "value": 1
+                    },
+                    {
+                      "op": "json_pointer",
+                      "pointer": "/has_more",
+                      "test": "equals",
+                      "value": true,
+                      "expected_type": null
+                    }
+                  ]
+                },
+                "projection": {
+                  "kind": "json_object",
+                  "entries": {
+                    "items": {
+                      "kind": "json_array_map",
+                      "items_pointer": "/items",
+                      "include_when": null,
+                      "projection": {
+                        "op": "object",
+                        "entries": {
+                          "question_id": {
+                            "op": "get",
+                            "from": "raw_item",
+                            "pointer": "/question_id"
+                          },
+                          "title": {
+                            "op": "get",
+                            "from": "raw_item",
+                            "pointer": "/title"
+                          },
+                          "link": {
+                            "op": "get",
+                            "from": "raw_item",
+                            "pointer": "/link"
+                          },
+                          "score": {
+                            "op": "get",
+                            "from": "raw_item",
+                            "pointer": "/score"
+                          },
+                          "answer_count": {
+                            "op": "get",
+                            "from": "raw_item",
+                            "pointer": "/answer_count"
+                          },
+                          "creation_date": {
+                            "op": "get",
+                            "from": "raw_item",
+                            "pointer": "/creation_date"
+                          },
+                          "last_activity_date": {
+                            "op": "get",
+                            "from": "raw_item",
+                            "pointer": "/last_activity_date"
+                          },
+                          "is_answered": {
+                            "op": "get",
+                            "from": "raw_item",
+                            "pointer": "/is_answered"
+                          },
+                          "tags": {
+                            "op": "get",
+                            "from": "raw_item",
+                            "pointer": "/tags"
+                          }
+                        }
+                      }
+                    },
+                    "has_more": {
+                      "kind": "json_pointer",
+                      "pointer": "/has_more"
+                    }
+                  }
+                },
+                "assertions": [],
+                "retry_after": null
+              }
+            ]
+          },
+          {
+            "outcome_id": "questions_final",
+            "class": "success",
+            "output_schema": {
+              "type": "object",
+              "properties": {
+                "items": {
+                  "type": "array",
+                  "minItems": 1,
+                  "maxItems": 20,
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "question_id": {
+                        "type": "integer",
+                        "minimum": 1
+                      },
+                      "title": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 1024
+                      },
+                      "link": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 2048
+                      },
+                      "score": {
+                        "type": "integer"
+                      },
+                      "answer_count": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "creation_date": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "last_activity_date": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "is_answered": {
+                        "type": "boolean"
+                      },
+                      "tags": {
+                        "type": "array",
+                        "minItems": 1,
+                        "maxItems": 10,
+                        "items": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 128
+                        }
+                      }
+                    },
+                    "required": [
+                      "question_id",
+                      "title",
+                      "link",
+                      "score",
+                      "answer_count",
+                      "creation_date",
+                      "last_activity_date",
+                      "is_answered",
+                      "tags"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "has_more": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "items",
+                "has_more"
+              ],
+              "additionalProperties": false
+            },
+            "cases": [
+              {
+                "case_id": "questions_final_page",
+                "strategy_ids": [
+                  "stackoverflow_search_questions_page"
+                ],
+                "matcher": {
+                  "op": "all",
+                  "items": [
+                    {
+                      "op": "status_in",
+                      "values": [
+                        200
+                      ]
+                    },
+                    {
+                      "op": "body_kind",
+                      "value": "json_object"
+                    },
+                    {
+                      "op": "not",
+                      "item": {
+                        "op": "json_pointer",
+                        "pointer": "/backoff",
+                        "test": "exists",
+                        "value": null,
+                        "expected_type": null
+                      }
+                    },
+                    {
+                      "op": "json_pointer",
+                      "pointer": "/items",
+                      "test": "type",
+                      "value": null,
+                      "expected_type": "array"
+                    },
+                    {
+                      "op": "array_length",
+                      "pointer": "/items",
+                      "compare": "gte",
+                      "value": 1
+                    },
+                    {
+                      "op": "json_pointer",
+                      "pointer": "/has_more",
+                      "test": "equals",
+                      "value": false,
+                      "expected_type": null
+                    }
+                  ]
+                },
+                "projection": {
+                  "kind": "json_object",
+                  "entries": {
+                    "items": {
+                      "kind": "json_array_map",
+                      "items_pointer": "/items",
+                      "include_when": null,
+                      "projection": {
+                        "op": "object",
+                        "entries": {
+                          "question_id": {
+                            "op": "get",
+                            "from": "raw_item",
+                            "pointer": "/question_id"
+                          },
+                          "title": {
+                            "op": "get",
+                            "from": "raw_item",
+                            "pointer": "/title"
+                          },
+                          "link": {
+                            "op": "get",
+                            "from": "raw_item",
+                            "pointer": "/link"
+                          },
+                          "score": {
+                            "op": "get",
+                            "from": "raw_item",
+                            "pointer": "/score"
+                          },
+                          "answer_count": {
+                            "op": "get",
+                            "from": "raw_item",
+                            "pointer": "/answer_count"
+                          },
+                          "creation_date": {
+                            "op": "get",
+                            "from": "raw_item",
+                            "pointer": "/creation_date"
+                          },
+                          "last_activity_date": {
+                            "op": "get",
+                            "from": "raw_item",
+                            "pointer": "/last_activity_date"
+                          },
+                          "is_answered": {
+                            "op": "get",
+                            "from": "raw_item",
+                            "pointer": "/is_answered"
+                          },
+                          "tags": {
+                            "op": "get",
+                            "from": "raw_item",
+                            "pointer": "/tags"
+                          }
+                        }
+                      }
+                    },
+                    "has_more": {
+                      "kind": "json_pointer",
+                      "pointer": "/has_more"
+                    }
+                  }
+                },
+                "assertions": [],
+                "retry_after": null
+              }
+            ]
+          },
+          {
+            "outcome_id": "no_questions",
+            "class": "domain_error",
+            "output_schema": null,
+            "cases": [
+              {
+                "case_id": "empty_final_page",
+                "strategy_ids": [
+                  "stackoverflow_search_questions_page"
+                ],
+                "matcher": {
+                  "op": "all",
+                  "items": [
+                    {
+                      "op": "status_in",
+                      "values": [
+                        200
+                      ]
+                    },
+                    {
+                      "op": "body_kind",
+                      "value": "json_object"
+                    },
+                    {
+                      "op": "not",
+                      "item": {
+                        "op": "json_pointer",
+                        "pointer": "/backoff",
+                        "test": "exists",
+                        "value": null,
+                        "expected_type": null
+                      }
+                    },
+                    {
+                      "op": "json_pointer",
+                      "pointer": "/items",
+                      "test": "type",
+                      "value": null,
+                      "expected_type": "array"
+                    },
+                    {
+                      "op": "array_length",
+                      "pointer": "/items",
+                      "compare": "eq",
+                      "value": 0
+                    },
+                    {
+                      "op": "json_pointer",
+                      "pointer": "/has_more",
+                      "test": "equals",
+                      "value": false,
+                      "expected_type": null
+                    }
+                  ]
+                },
+                "projection": {
+                  "kind": "none"
+                },
+                "assertions": [],
+                "retry_after": null
+              }
+            ]
+          },
+          {
+            "outcome_id": "backoff_required",
+            "class": "rate_limited",
+            "output_schema": null,
+            "cases": [
+              {
+                "case_id": "declared_api_backoff",
+                "strategy_ids": [
+                  "stackoverflow_search_questions_page"
+                ],
+                "matcher": {
+                  "op": "all",
+                  "items": [
+                    {
+                      "op": "status_in",
+                      "values": [
+                        200
+                      ]
+                    },
+                    {
+                      "op": "body_kind",
+                      "value": "json_object"
+                    },
+                    {
+                      "op": "json_pointer",
+                      "pointer": "/backoff",
+                      "test": "type",
+                      "value": null,
+                      "expected_type": "number"
+                    }
+                  ]
+                },
+                "projection": {
+                  "kind": "none"
+                },
+                "assertions": [],
+                "retry_after": {
+                  "kind": "json_number",
+                  "pointer": "/backoff",
+                  "unit": "seconds",
+                  "minimum": 1,
+                  "maximum": 900
+                }
+              },
+              {
+                "case_id": "http_rate_limit",
+                "strategy_ids": [
+                  "stackoverflow_search_questions_page"
+                ],
+                "matcher": {
+                  "op": "status_in",
+                  "values": [
+                    429
+                  ]
+                },
+                "projection": {
+                  "kind": "none"
+                },
+                "assertions": [],
+                "retry_after": null
+              }
+            ]
+          },
+          {
+            "outcome_id": "invalid_query",
+            "class": "caller_error",
+            "output_schema": null,
+            "cases": [
+              {
+                "case_id": "invalid_search_request",
+                "strategy_ids": [
+                  "stackoverflow_search_questions_page"
+                ],
+                "matcher": {
+                  "op": "status_in",
+                  "values": [
+                    400
+                  ]
+                },
+                "projection": {
+                  "kind": "none"
+                },
+                "assertions": [],
+                "retry_after": null
+              }
+            ]
+          },
+          {
+            "outcome_id": "upstream_unavailable",
+            "class": "upstream_unavailable",
+            "output_schema": null,
+            "cases": [
+              {
+                "case_id": "server_error",
+                "strategy_ids": [
+                  "stackoverflow_search_questions_page"
+                ],
+                "matcher": {
+                  "op": "status_in",
+                  "values": [
+                    500,
+                    502,
+                    503,
+                    504
+                  ]
+                },
+                "projection": {
+                  "kind": "none"
+                },
+                "assertions": [],
+                "retry_after": null
+              }
+            ]
+          }
+        ],
+        "control": null,
+        "collection": null
+      }
+    }
+  }
+}
