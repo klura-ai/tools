@@ -6,6 +6,191 @@
     "version": "1.0.0",
     "authentication_contracts": {},
     "capabilities": {
+      "get_weekly_downloads": {
+        "description": "Get the verified npm download total for the last week.",
+        "visibility": "public",
+        "effect": "read",
+        "authentication": {
+          "mode": "none"
+        },
+        "request_origins": [
+          "https://api.npmjs.org"
+        ],
+        "navigation_origins": [],
+        "origin_traffic_policies": [
+          {
+            "origin": "https://api.npmjs.org",
+            "max_concurrency": 1,
+            "requests_per_second": 1,
+            "burst": 1,
+            "min_delay_ms": 1000,
+            "max_redirect_hops": 0,
+            "circuit_breaker": {
+              "transient_failure_threshold": 2,
+              "transient_window_ms": 30000,
+              "cooldown_ms": 60000
+            }
+          }
+        ],
+        "browser_resources": null,
+        "max_target_requests_per_call": 1,
+        "max_encoded_outcome_bytes": 1024,
+        "call_timeouts": {
+          "per_request_timeout_ms": 15000,
+          "total_timeout_ms": 20000
+        },
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "package": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 214
+            }
+          },
+          "required": [
+            "package"
+          ],
+          "additionalProperties": false
+        },
+        "call_retry_policy": {
+          "max_retries": 0,
+          "on": [],
+          "base_delay_ms": 100,
+          "max_delay_ms": 100,
+          "jitter_ratio": 0,
+          "honor_structural_retry_after": false
+        },
+        "strategies": [
+          {
+            "kind": "http_request",
+            "context": "node",
+            "request": {
+              "strategy_id": "npm_get_weekly_downloads",
+              "method": "GET",
+              "base_url": "https://api.npmjs.org",
+              "endpoint": {
+                "op": "concat",
+                "values": [
+                  {"op": "literal", "value": "/downloads/point/last-week/"},
+                  {
+                    "op": "url_encode",
+                    "value": {"op": "input", "pointer": "/package"}
+                  }
+                ]
+              },
+              "headers": {
+                "accept": {"op": "literal", "value": "application/json"}
+              },
+              "query": {},
+              "body": null,
+              "response_body_limit_bytes": 65536
+            },
+            "projection": {"kind": "json"},
+            "prerequisites": [],
+            "replay": "safe_read"
+          }
+        ],
+        "outcomes": [
+          {
+            "outcome_id": "weekly_downloads",
+            "class": "success",
+            "output_schema": {
+              "type": "object",
+              "properties": {
+                "package": {"type": "string", "minLength": 1, "maxLength": 214},
+                "downloads": {"type": "integer", "minimum": 0},
+                "start": {"type": "string", "minLength": 10, "maxLength": 10},
+                "end": {"type": "string", "minLength": 10, "maxLength": 10}
+              },
+              "required": ["package", "downloads", "start", "end"],
+              "additionalProperties": false
+            },
+            "cases": [
+              {
+                "case_id": "weekly_download_total",
+                "strategy_ids": ["npm_get_weekly_downloads"],
+                "matcher": {
+                  "op": "all",
+                  "items": [
+                    {"op": "status_in", "values": [200]},
+                    {"op": "body_kind", "value": "json_object"},
+                    {"op": "json_pointer", "pointer": "/package", "test": "type", "value": null, "expected_type": "string"},
+                    {"op": "json_pointer", "pointer": "/downloads", "test": "type", "value": null, "expected_type": "number"},
+                    {"op": "json_pointer", "pointer": "/start", "test": "type", "value": null, "expected_type": "string"},
+                    {"op": "json_pointer", "pointer": "/end", "test": "type", "value": null, "expected_type": "string"}
+                  ]
+                },
+                "projection": {
+                  "kind": "json_object",
+                  "entries": {
+                    "package": {"kind": "json_pointer", "pointer": "/package"},
+                    "downloads": {"kind": "json_pointer", "pointer": "/downloads"},
+                    "start": {"kind": "json_pointer", "pointer": "/start"},
+                    "end": {"kind": "json_pointer", "pointer": "/end"}
+                  }
+                },
+                "assertions": [
+                  {
+                    "assertion_id": "returned_package_matches_input",
+                    "kind": "input_output_equal",
+                    "input_pointer": "/package",
+                    "output_pointer": "/package"
+                  }
+                ],
+                "retry_after": null
+              }
+            ]
+          },
+          {
+            "outcome_id": "package_not_found",
+            "class": "domain_error",
+            "output_schema": null,
+            "cases": [
+              {
+                "case_id": "downloads_package_not_found",
+                "strategy_ids": ["npm_get_weekly_downloads"],
+                "matcher": {"op": "status_in", "values": [404]},
+                "projection": {"kind": "none"},
+                "assertions": [],
+                "retry_after": null
+              }
+            ]
+          },
+          {
+            "outcome_id": "rate_limited",
+            "class": "rate_limited",
+            "output_schema": null,
+            "cases": [
+              {
+                "case_id": "downloads_rate_limit",
+                "strategy_ids": ["npm_get_weekly_downloads"],
+                "matcher": {"op": "status_in", "values": [403, 429]},
+                "projection": {"kind": "none"},
+                "assertions": [],
+                "retry_after": null
+              }
+            ]
+          },
+          {
+            "outcome_id": "upstream_unavailable",
+            "class": "upstream_unavailable",
+            "output_schema": null,
+            "cases": [
+              {
+                "case_id": "downloads_server_error",
+                "strategy_ids": ["npm_get_weekly_downloads"],
+                "matcher": {"op": "status_in", "values": [500, 502, 503, 504]},
+                "projection": {"kind": "none"},
+                "assertions": [],
+                "retry_after": null
+              }
+            ]
+          }
+        ],
+        "control": null,
+        "collection": null
+      },
       "search_packages": {
         "description": "Search public npm packages by query. Run it to collect up to five result pages.",
         "visibility": "public",

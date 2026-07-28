@@ -1,0 +1,43 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "call",
+  "version": "1.0.0",
+  "capability": "get_weekly_downloads",
+  "input": {"package": "typescript"},
+  "responses": [
+    {
+      "strategy_id": "npm_get_weekly_downloads",
+      "response": {
+        "status": 200,
+        "headers": {"content-type": "application/json"},
+        "media_type": "application/json",
+        "body_kind": "json_object",
+        "body": {
+          "downloads": 244837253,
+          "start": "2026-07-18",
+          "end": "2026-07-24",
+          "package": "typescript"
+        },
+        "target_requests": 1
+      }
+    }
+  ],
+  "expected": {
+    "result": {
+      "kind": "outcome",
+      "outcome_id": "weekly_downloads",
+      "outcome_class": "success",
+      "case_id": "weekly_download_total",
+      "data": {
+        "package": "typescript",
+        "downloads": 244837253,
+        "start": "2026-07-18",
+        "end": "2026-07-24"
+      },
+      "retry_after_ms": null,
+      "attempts": 1
+    }
+  },
+  "caller_bounds": null,
+  "input_mode_id": null
+}

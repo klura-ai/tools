@@ -1,7 +1,7 @@
 {
   "registry_catalog_schema_version": 1,
   "display_name": "npm Registry",
-  "description": "Search public npm packages locally.",
+  "description": "Search public npm packages and inspect weekly downloads locally.",
   "domains": [
     "npmjs.com"
   ],
