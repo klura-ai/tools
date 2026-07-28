@@ -1,0 +1,680 @@
+{
+  "package_source_schema_version": 1,
+  "package": {
+    "package_schema_version": 1,
+    "package_id": "ikea",
+    "version": "1.0.0",
+    "authentication_contracts": {},
+    "capabilities": {
+      "search_products": {
+        "description": "Search the first IKEA Sweden product-results page by query.",
+        "visibility": "public",
+        "effect": "read",
+        "authentication": {
+          "mode": "none"
+        },
+        "request_origins": ["https://sik.search.blue.cdtapps.com"],
+        "navigation_origins": [],
+        "origin_traffic_policies": [
+          {
+            "origin": "https://sik.search.blue.cdtapps.com",
+            "max_concurrency": 1,
+            "requests_per_second": 1,
+            "burst": 1,
+            "min_delay_ms": 1000,
+            "max_redirect_hops": 0,
+            "circuit_breaker": {
+              "transient_failure_threshold": 2,
+              "transient_window_ms": 30000,
+              "cooldown_ms": 60000
+            }
+          }
+        ],
+        "browser_resources": null,
+        "max_target_requests_per_call": 1,
+        "max_encoded_outcome_bytes": 16384,
+        "call_timeouts": {
+          "per_request_timeout_ms": 15000,
+          "total_timeout_ms": 20000
+        },
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "query": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            }
+          },
+          "required": ["query"],
+          "additionalProperties": false
+        },
+        "call_retry_policy": {
+          "max_retries": 0,
+          "on": [],
+          "base_delay_ms": 100,
+          "max_delay_ms": 100,
+          "jitter_ratio": 0,
+          "honor_structural_retry_after": false
+        },
+        "strategies": [
+          {
+            "kind": "http_request",
+            "context": "node",
+            "request": {
+              "strategy_id": "ikea_search_v20250507",
+              "method": "POST",
+              "base_url": "https://sik.search.blue.cdtapps.com",
+              "endpoint": {
+                "op": "literal",
+                "value": "/se/sv/search"
+              },
+              "headers": {
+                "content-type": {
+                  "op": "literal",
+                  "value": "text/plain;charset=UTF-8"
+                }
+              },
+              "query": {
+                "c": {
+                  "op": "literal",
+                  "value": "sr"
+                },
+                "v": {
+                  "op": "literal",
+                  "value": "20250507"
+                }
+              },
+              "body": {
+                "op": "json_encode",
+                "value": {
+                  "op": "object",
+                  "fields": {
+                    "searchParameters": {
+                      "op": "object",
+                      "fields": {
+                        "input": {
+                          "op": "input",
+                          "pointer": "/query"
+                        },
+                        "type": {
+                          "op": "literal",
+                          "value": "QUERY"
+                        }
+                      }
+                    },
+                    "allowAutocorrect": {
+                      "op": "literal",
+                      "value": true
+                    },
+                    "isUserLoggedIn": {
+                      "op": "literal",
+                      "value": false
+                    },
+                    "isB2B": {
+                      "op": "literal",
+                      "value": false
+                    },
+                    "listingABTest": {
+                      "op": "literal",
+                      "value": false
+                    },
+                    "components": {
+                      "op": "array",
+                      "items": [
+                        {
+                          "op": "object",
+                          "fields": {
+                            "component": {
+                              "op": "literal",
+                              "value": "PRIMARY_AREA"
+                            },
+                            "columns": {
+                              "op": "literal",
+                              "value": 4
+                            },
+                            "types": {
+                              "op": "object",
+                              "fields": {
+                                "main": {
+                                  "op": "literal",
+                                  "value": "PRODUCT"
+                                },
+                                "breakouts": {
+                                  "op": "array",
+                                  "items": [
+                                    {
+                                      "op": "literal",
+                                      "value": "PLANNER"
+                                    },
+                                    {
+                                      "op": "literal",
+                                      "value": "CATEGORY"
+                                    },
+                                    {
+                                      "op": "literal",
+                                      "value": "CONTENT"
+                                    },
+                                    {
+                                      "op": "literal",
+                                      "value": "MATTRESS_WARRANTY"
+                                    },
+                                    {
+                                      "op": "literal",
+                                      "value": "FINANCIAL_SERVICES"
+                                    }
+                                  ]
+                                }
+                              }
+                            },
+                            "filterConfig": {
+                              "op": "object",
+                              "fields": {
+                                "subcategories-style": {
+                                  "op": "literal",
+                                  "value": "tree-navigation"
+                                },
+                                "max-num-filters": {
+                                  "op": "literal",
+                                  "value": 4
+                                },
+                                "presetFilters": {
+                                  "op": "literal",
+                                  "value": false
+                                }
+                              }
+                            },
+                            "window": {
+                              "op": "object",
+                              "fields": {
+                                "size": {
+                                  "op": "literal",
+                                  "value": 24
+                                },
+                                "offset": {
+                                  "op": "literal",
+                                  "value": 0
+                                }
+                              }
+                            },
+                            "allVariants": {
+                              "op": "literal",
+                              "value": false
+                            },
+                            "forceFilterCalculation": {
+                              "op": "literal",
+                              "value": true
+                            }
+                          }
+                        },
+                        {
+                          "op": "object",
+                          "fields": {
+                            "component": {
+                              "op": "literal",
+                              "value": "CONTENT_AREA"
+                            },
+                            "types": {
+                              "op": "object",
+                              "fields": {
+                                "main": {
+                                  "op": "literal",
+                                  "value": "CONTENT"
+                                },
+                                "breakouts": {
+                                  "op": "array",
+                                  "items": []
+                                }
+                              }
+                            },
+                            "window": {
+                              "op": "object",
+                              "fields": {
+                                "size": {
+                                  "op": "literal",
+                                  "value": 12
+                                },
+                                "offset": {
+                                  "op": "literal",
+                                  "value": 0
+                                }
+                              }
+                            }
+                          }
+                        },
+                        {
+                          "op": "object",
+                          "fields": {
+                            "component": {
+                              "op": "literal",
+                              "value": "RELATED_SEARCHES"
+                            }
+                          }
+                        },
+                        {
+                          "op": "object",
+                          "fields": {
+                            "component": {
+                              "op": "literal",
+                              "value": "QUESTIONS_AND_ANSWERS"
+                            }
+                          }
+                        },
+                        {
+                          "op": "object",
+                          "fields": {
+                            "component": {
+                              "op": "literal",
+                              "value": "STORES"
+                            }
+                          }
+                        },
+                        {
+                          "op": "object",
+                          "fields": {
+                            "component": {
+                              "op": "literal",
+                              "value": "CATEGORIES"
+                            }
+                          }
+                        },
+                        {
+                          "op": "object",
+                          "fields": {
+                            "component": {
+                              "op": "literal",
+                              "value": "SIMILAR_PRODUCTS"
+                            }
+                          }
+                        },
+                        {
+                          "op": "object",
+                          "fields": {
+                            "component": {
+                              "op": "literal",
+                              "value": "SEARCH_SUMMARY"
+                            }
+                          }
+                        },
+                        {
+                          "op": "object",
+                          "fields": {
+                            "component": {
+                              "op": "literal",
+                              "value": "PAGE_MESSAGES"
+                            }
+                          }
+                        },
+                        {
+                          "op": "object",
+                          "fields": {
+                            "component": {
+                              "op": "literal",
+                              "value": "RELATED_CATEGORIES"
+                            }
+                          }
+                        },
+                        {
+                          "op": "object",
+                          "fields": {
+                            "component": {
+                              "op": "literal",
+                              "value": "PRODUCT_GROUP"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              "response_body_limit_bytes": 524288
+            },
+            "projection": {
+              "kind": "json"
+            },
+            "prerequisites": [],
+            "replay": "safe_read"
+          }
+        ],
+        "outcomes": [
+          {
+            "outcome_id": "products",
+            "class": "success",
+            "output_schema": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 24,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64
+                  },
+                  "name": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 160
+                  },
+                  "type": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 160
+                  },
+                  "url": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 2048
+                  },
+                  "currency": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 8
+                  },
+                  "price": {
+                    "type": "integer",
+                    "minimum": 0
+                  }
+                },
+                "required": ["id", "name", "type", "url", "currency", "price"],
+                "additionalProperties": false
+              }
+            },
+            "cases": [
+              {
+                "case_id": "products_page",
+                "strategy_ids": ["ikea_search_v20250507"],
+                "matcher": {
+                  "op": "all",
+                  "items": [
+                    {
+                      "op": "status_in",
+                      "values": [200]
+                    },
+                    {
+                      "op": "body_kind",
+                      "value": "json_object"
+                    },
+                    {
+                      "op": "json_pointer",
+                      "pointer": "/results/3/component",
+                      "test": "equals",
+                      "value": "PRIMARY_AREA",
+                      "expected_type": null
+                    },
+                    {
+                      "op": "json_pointer",
+                      "pointer": "/results/3/items",
+                      "test": "type",
+                      "value": null,
+                      "expected_type": "array"
+                    },
+                    {
+                      "op": "array_length",
+                      "pointer": "/results/3/items",
+                      "compare": "gte",
+                      "value": 1
+                    }
+                  ]
+                },
+                "projection": {
+                  "kind": "json_array_map",
+                  "items_pointer": "/results/3/items",
+                  "include_when": {
+                    "op": "equals",
+                    "left": {
+                      "kind": "ref",
+                      "ref": {
+                        "from": "raw_item",
+                        "pointer": "/type"
+                      }
+                    },
+                    "right": {
+                      "kind": "literal",
+                      "value": "PRODUCT"
+                    }
+                  },
+                  "projection": {
+                    "op": "object",
+                    "entries": {
+                      "id": {
+                        "op": "get",
+                        "from": "raw_item",
+                        "pointer": "/product/id"
+                      },
+                      "name": {
+                        "op": "get",
+                        "from": "raw_item",
+                        "pointer": "/product/name"
+                      },
+                      "type": {
+                        "op": "get",
+                        "from": "raw_item",
+                        "pointer": "/product/typeName"
+                      },
+                      "url": {
+                        "op": "get",
+                        "from": "raw_item",
+                        "pointer": "/product/pipUrl"
+                      },
+                      "currency": {
+                        "op": "get",
+                        "from": "raw_item",
+                        "pointer": "/product/salesPrice/currencyCode"
+                      },
+                      "price": {
+                        "op": "get",
+                        "from": "raw_item",
+                        "pointer": "/product/salesPrice/numeral"
+                      }
+                    }
+                  }
+                },
+                "assertions": [],
+                "retry_after": null
+              }
+            ]
+          },
+          {
+            "outcome_id": "no_products",
+            "class": "domain_error",
+            "output_schema": null,
+            "cases": [
+              {
+                "case_id": "empty_page",
+                "strategy_ids": ["ikea_search_v20250507"],
+                "matcher": {
+                  "op": "all",
+                  "items": [
+                    {
+                      "op": "status_in",
+                      "values": [200]
+                    },
+                    {
+                      "op": "body_kind",
+                      "value": "json_object"
+                    },
+                    {
+                      "op": "json_pointer",
+                      "pointer": "/results/3/component",
+                      "test": "equals",
+                      "value": "PRIMARY_AREA",
+                      "expected_type": null
+                    },
+                    {
+                      "op": "array_length",
+                      "pointer": "/results/3/items",
+                      "compare": "eq",
+                      "value": 0
+                    }
+                  ]
+                },
+                "projection": {
+                  "kind": "none"
+                },
+                "assertions": [],
+                "retry_after": null
+              }
+            ]
+          }
+        ],
+        "control": null,
+        "collection": {
+          "collection_schema_version": 1,
+          "input_modes": {
+            "ordered_mode_ids": ["query"],
+            "conflict_policy": "reject",
+            "modes": [
+              {
+                "id": "query",
+                "populated_when": {
+                  "op": "exists",
+                  "ref": {
+                    "from": "args",
+                    "pointer": "/query"
+                  }
+                },
+                "roots": [
+                  {
+                    "task_kind": "search_page",
+                    "seed": {
+                      "kind": "once",
+                      "input": {
+                        "query": {
+                          "op": "get",
+                          "from": "args",
+                          "pointer": "/query"
+                        }
+                      },
+                      "start_url": null
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "start_url_templates": [],
+          "item_schema": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 160
+              },
+              "type": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 160
+              },
+              "url": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 2048
+              },
+              "currency": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 8
+              },
+              "price": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "required": ["id", "name", "type", "url", "currency", "price"],
+            "additionalProperties": false
+          },
+          "item_identity": {
+            "pointers": ["/id"]
+          },
+          "inline_output_bound": null,
+          "semantic_stops": [],
+          "csv_columns": [
+            {
+              "name": "id",
+              "pointer": "/id"
+            },
+            {
+              "name": "name",
+              "pointer": "/name"
+            },
+            {
+              "name": "type",
+              "pointer": "/type"
+            },
+            {
+              "name": "price",
+              "pointer": "/price"
+            },
+            {
+              "name": "currency",
+              "pointer": "/currency"
+            },
+            {
+              "name": "url",
+              "pointer": "/url"
+            }
+          ],
+          "task_kinds": [
+            {
+              "id": "search_page",
+              "capability": "search_products",
+              "task_role": "page",
+              "page_outcome_ids": ["products"],
+              "terminal_outcome_ids": ["no_products"],
+              "emit": {
+                "items_pointer": "",
+                "cardinality": "array",
+                "projection": {
+                  "op": "get",
+                  "from": "raw_item",
+                  "pointer": ""
+                },
+                "limit": null
+              },
+              "pagination": null,
+              "fanout": [],
+              "on_failure": "stop_run"
+            }
+          ],
+          "max_fanout_depth": 0,
+          "run_policy": {
+            "max_concurrency": 1,
+            "per_request_timeout_ms": 15000,
+            "total_timeout_ms": 20000,
+            "max_requests": 1,
+            "max_tasks": 1,
+            "max_pages": 1,
+            "max_items": 24,
+            "max_encoded_item_bytes": 1024,
+            "max_output_bytes": 24576,
+            "retry": {
+              "max_retries": 0,
+              "on": [],
+              "base_delay_ms": 100,
+              "max_delay_ms": 100,
+              "jitter_ratio": 0,
+              "honor_structural_retry_after": false
+            },
+            "durable": {
+              "max_frontier_bytes": 2048,
+              "max_data_spool_bytes": 32768,
+              "max_journal_bytes": 393432,
+              "max_journal_frames": 32,
+              "max_reorder_buffer_bytes": 4096,
+              "max_local_state_bytes": 65536
+            }
+          }
+        }
+      }
+    }
+  }
+}

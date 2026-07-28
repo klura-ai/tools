@@ -1,0 +1,50 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "call",
+  "version": "1.0.0",
+  "capability": "search_products",
+  "input": {"query": "billy"},
+  "responses": [
+    {
+      "strategy_id": "ikea_search_v20250507",
+      "response": {
+        "status": 200,
+        "headers": {"content-type": "application/json"},
+        "media_type": "application/json",
+        "body_kind": "json_object",
+        "body": {
+          "results": [
+            {"component": "STORES"},
+            {"component": "PAGE_MESSAGES"},
+            {"component": "SEARCH_SUMMARY"},
+            {
+              "component": "PRIMARY_AREA",
+              "items": [
+                {"type": "PRODUCT", "product": {"id": "00263850", "name": "BILLY", "typeName": "Bokhylla", "pipUrl": "https://www.ikea.com/se/sv/p/billy-bokhylla-vit-00263850/", "salesPrice": {"currencyCode": "SEK", "numeral": 699}}},
+                {"type": "CONTENT", "content": {"id": "guide"}},
+                {"type": "PRODUCT", "product": {"id": "50263838", "name": "BILLY", "typeName": "Bokhylla", "pipUrl": "https://www.ikea.com/se/sv/p/billy-bokhylla-vit-50263838/", "salesPrice": {"currencyCode": "SEK", "numeral": 499}}}
+              ]
+            }
+          ]
+        },
+        "target_requests": 1
+      }
+    }
+  ],
+  "expected": {
+    "result": {
+      "kind": "outcome",
+      "outcome_id": "products",
+      "outcome_class": "success",
+      "case_id": "products_page",
+      "data": [
+        {"id": "00263850", "name": "BILLY", "type": "Bokhylla", "url": "https://www.ikea.com/se/sv/p/billy-bokhylla-vit-00263850/", "currency": "SEK", "price": 699},
+        {"id": "50263838", "name": "BILLY", "type": "Bokhylla", "url": "https://www.ikea.com/se/sv/p/billy-bokhylla-vit-50263838/", "currency": "SEK", "price": 499}
+      ],
+      "retry_after_ms": null,
+      "attempts": 1
+    }
+  },
+  "caller_bounds": null,
+  "input_mode_id": null
+}

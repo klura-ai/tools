@@ -1,0 +1,40 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "call",
+  "version": "1.0.0",
+  "capability": "search_products",
+  "input": {"query": "does-not-exist"},
+  "responses": [
+    {
+      "strategy_id": "ikea_search_v20250507",
+      "response": {
+        "status": 200,
+        "headers": {"content-type": "application/json"},
+        "media_type": "application/json",
+        "body_kind": "json_object",
+        "body": {
+          "results": [
+            {"component": "STORES"},
+            {"component": "PAGE_MESSAGES"},
+            {"component": "SEARCH_SUMMARY"},
+            {"component": "PRIMARY_AREA", "items": []}
+          ]
+        },
+        "target_requests": 1
+      }
+    }
+  ],
+  "expected": {
+    "result": {
+      "kind": "outcome",
+      "outcome_id": "no_products",
+      "outcome_class": "domain_error",
+      "case_id": "empty_page",
+      "data": null,
+      "retry_after_ms": null,
+      "attempts": 1
+    }
+  },
+  "caller_bounds": null,
+  "input_mode_id": null
+}
