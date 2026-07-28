@@ -261,6 +261,7 @@ function runFixture() {
   fixture.expected = {
     result: {
       kind: 'scrape_outcome',
+      stop: { kind: 'source_exhausted' },
       summary: {
         items_emitted: 1,
         items_duplicate: 0,

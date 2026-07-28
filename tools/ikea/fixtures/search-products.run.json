@@ -34,6 +34,7 @@
   "expected": {
     "result": {
       "kind": "scrape_outcome",
+      "stop": {"kind": "source_exhausted"},
       "summary": {"items_emitted": 2, "items_duplicate": 0, "tasks_completed": 1, "tasks_failed": 0, "target_requests": 1}
     },
     "items": [
