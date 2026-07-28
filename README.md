@@ -80,4 +80,8 @@ This repository's workflows are not a substitute for GitHub repository policy. C
 
 If a policy/workflow change is genuinely needed later, make it a separate maintainer-reviewed administration change. Its source-only check should fail by design; do not bundle it with a tool release or temporarily expose the signing secret to a pull-request workflow.
 
-No tool has been added yet. The first package pull request should add one complete `tools/<package-id>/` directory and its fixtures.
+## Initial package
+
+The repository's first package source is `tools/ikea/`: `ikea@1.0.0` provides an anonymous, read-only IKEA Sweden product search. It returns the first declared product-results page only (at most 24 products); it does not claim to enumerate the whole catalog.
+
+The source becomes installable only after `@klura/runtime@0.6.3` is published and the protected post-merge Pages workflow signs and deploys the registry. A source commit by itself is not a public registry release.
