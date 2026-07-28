@@ -1,0 +1,42 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "call",
+  "version": "1.0.0",
+  "capability": "get_comment",
+  "input": {"comment_id": 2921983},
+  "responses": [
+    {
+      "strategy_id": "hackernews_get_comment",
+      "response": {
+        "status": 200,
+        "headers": {"content-type": "application/json"},
+        "media_type": "application/json",
+        "body_kind": "json_object",
+        "body": {
+          "id": 2921983,
+          "type": "comment",
+          "created_at": "2011-08-24T18:38:47.000Z",
+          "story_id": 2921506
+        },
+        "target_requests": 1
+      }
+    }
+  ],
+  "expected": {
+    "result": {
+      "kind": "outcome",
+      "outcome_id": "comment",
+      "outcome_class": "success",
+      "case_id": "comment_metadata",
+      "data": {
+        "id": 2921983,
+        "created_at": "2011-08-24T18:38:47.000Z",
+        "story_id": 2921506
+      },
+      "retry_after_ms": null,
+      "attempts": 1
+    }
+  },
+  "caller_bounds": null,
+  "input_mode_id": null
+}
