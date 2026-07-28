@@ -1,0 +1,47 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "call",
+  "version": "1.0.0",
+  "capability": "get_latest_release",
+  "input": {"owner": "nodejs", "repository": "node"},
+  "responses": [
+    {
+      "strategy_id": "github_get_latest_release",
+      "response": {
+        "status": 200,
+        "headers": {"content-type": "application/json"},
+        "media_type": "application/json",
+        "body_kind": "json_object",
+        "body": {
+          "id": 350897450,
+          "html_url": "https://github.com/nodejs/node/releases/tag/v26.5.0",
+          "tag_name": "v26.5.0",
+          "published_at": "2026-07-08T11:59:40Z",
+          "prerelease": false,
+          "draft": false
+        },
+        "target_requests": 1
+      }
+    }
+  ],
+  "expected": {
+    "result": {
+      "kind": "outcome",
+      "outcome_id": "release",
+      "outcome_class": "success",
+      "case_id": "latest_release_metadata",
+      "data": {
+        "id": 350897450,
+        "html_url": "https://github.com/nodejs/node/releases/tag/v26.5.0",
+        "tag_name": "v26.5.0",
+        "published_at": "2026-07-08T11:59:40Z",
+        "prerelease": false,
+        "draft": false
+      },
+      "retry_after_ms": null,
+      "attempts": 1
+    }
+  },
+  "caller_bounds": null,
+  "input_mode_id": null
+}
