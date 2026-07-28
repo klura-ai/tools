@@ -1,0 +1,36 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "run",
+  "version": "1.0.0",
+  "capability": "browse_front_page",
+  "input": {},
+  "responses": [
+    {
+      "strategy_id": "hackernews_browse_front_page",
+      "response": {
+        "status": 200,
+        "headers": {"content-type": "text/html"},
+        "media_type": "application/json",
+        "body_kind": "json_array",
+        "body": [
+          {"story_id": "49080664", "title": "7.1 Earthquake in Japan", "url": "https://www.data.jma.go.jp/multi/quake/quake_detail.html?eventID=20260728163528&lang=en"},
+          {"story_id": "49076057", "title": "Our position on open-weights models", "url": "https://www.anthropic.com/news/position-open-weights-models"}
+        ],
+        "target_requests": 1
+      }
+    }
+  ],
+  "expected": {
+    "result": {
+      "kind": "scrape_outcome",
+      "stop": {"kind": "source_exhausted"},
+      "summary": {"items_emitted": 2, "items_duplicate": 0, "tasks_completed": 1, "tasks_failed": 0, "target_requests": 1}
+    },
+    "items": [
+      {"story_id": "49080664", "title": "7.1 Earthquake in Japan", "url": "https://www.data.jma.go.jp/multi/quake/quake_detail.html?eventID=20260728163528&lang=en"},
+      {"story_id": "49076057", "title": "Our position on open-weights models", "url": "https://www.anthropic.com/news/position-open-weights-models"}
+    ]
+  },
+  "caller_bounds": {},
+  "input_mode_id": "front_page"
+}
