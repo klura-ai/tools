@@ -3,6 +3,7 @@
   "private": true,
   "version": "0.1.0",
   "description": "Source and static release tooling for the klura public tool registry",
+  "license": "BUSL-1.1",
   "engines": {
     "node": ">=20.0.0"
   },

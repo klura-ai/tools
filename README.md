@@ -31,7 +31,7 @@ Open a package directory under [`tools/`](tools/) to inspect its input/output co
 
 ## Free local use, including internal commercial use
 
-The klura runtime is source-available under BUSL-1.1. Its Additional Use Grant permits production use on your own machine or inside your company, including ordinary internal commercial use. It does **not** permit offering klura to third parties as a hosted or managed service, exposing its functionality to third parties through an API, SDK, or other interface, operating a competing service, or selling/reselling access. The [runtime license](https://github.com/klura-ai/klura/blob/main/runtime/LICENSE) controls.
+The catalog and klura runtime are source-available under BUSL-1.1. Their Additional Use Grant permits production use on your own machine or inside your company, including ordinary internal commercial use. It does **not** permit offering klura to third parties as a hosted or managed service, exposing its functionality to third parties through an API, SDK, or other interface, operating a competing service, or selling/reselling access. See this repository's [license](LICENSE) and the [runtime license](https://github.com/klura-ai/klura/blob/main/runtime/LICENSE) for the controlling terms.
 
 Target sites and networks may impose their own terms, access controls, rate limits, and costs. A maintained tool is not an SLA or a promise of unlimited collection.
 
