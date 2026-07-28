@@ -1,6 +1,45 @@
-# klura tools
+# AI-built web-data tools that run locally
 
-The public, GitHub-hosted registry of maintained local klura read tools.
+Install a maintained tool, call it once, or run it as a bounded scrape. Klura keeps execution, browser sessions, and output on your machine. There is no klura account, hosted runner, or per-run klura fee.
+
+```text
+search → inspect → install → call once or run a bounded scrape
+```
+
+```bash
+npm install -g @klura/runtime
+
+klura search repositories
+klura show github.search_repositories
+klura install github
+klura run github.search_repositories --input '{"query":"web scraping"}' --output repositories.ndjson
+```
+
+`call` returns one typed, verified result. `run` uses the same capability as a finite collection job: it has declared item, page, request, timeout, and output limits; it can be detached, inspected, cancelled, and explicitly resumed. A successful HTTP response or an empty page is not automatically success: each tool declares the structural outcomes that are valid for that capability.
+
+## Catalog
+
+| Site | Capability | What it returns | Bounded run |
+| --- | --- | --- | --- |
+| IKEA Sweden | `ikea.search_products` | Product search results | Yes |
+| GitHub | `github.search_repositories` | Public repository search results | Yes |
+| Hacker News | `hackernews.search_stories` | Recent matching stories | Yes |
+| npm | `npm.search_packages` | Public package search results | Yes |
+| Stack Overflow | `stackoverflow.search_questions` | Public question search results | Yes |
+
+Open a package directory under [`tools/`](tools/) to inspect its input/output contract, allowed origins, result verification, run limits, and sanitized fixtures. Public capabilities are the product surface; helper capabilities that implement pagination stay internal to their collection graph and cannot be installed or called directly.
+
+## Free local use, including internal commercial use
+
+The klura runtime is source-available under BUSL-1.1. Its Additional Use Grant permits production use on your own machine or inside your company, including ordinary internal commercial use. It does **not** permit offering klura to third parties as a hosted or managed service, exposing its functionality to third parties through an API, SDK, or other interface, operating a competing service, or selling/reselling access. The [runtime license](https://github.com/klura-ai/klura/blob/main/runtime/LICENSE) controls.
+
+Target sites and networks may impose their own terms, access controls, rate limits, and costs. A maintained tool is not an SLA or a promise of unlimited collection.
+
+## How releases work
+
+The catalog is GitHub-hosted. Tool source is reviewed in this repository; after the maintainer clicks **Merge**, a protected workflow rebuilds, verifies, signs, and publishes the static registry. Users then explicitly choose a signed tool version with `klura install`. There is no automatic mutation of installed tools and no runtime telemetry in v1.
+
+## Contributing a tool
 
 Each package lives at `tools/<package-id>/`:
 
@@ -80,8 +119,6 @@ This repository's workflows are not a substitute for GitHub repository policy. C
 
 If a policy/workflow change is genuinely needed later, make it a separate maintainer-reviewed administration change. Its source-only check should fail by design; do not bundle it with a tool release or temporarily expose the signing secret to a pull-request workflow.
 
-## Initial package
+## Release status
 
-The repository's first package source is `tools/ikea/`: `ikea@1.0.0` provides an anonymous, read-only IKEA Sweden product search. It returns the first declared product-results page only (at most 24 products); it does not claim to enumerate the whole catalog.
-
-The source becomes installable only after `@klura/runtime@0.6.3` is published and the protected post-merge Pages workflow signs and deploys the registry. A source commit by itself is not a public registry release.
+The directories in this repository are reviewed source packages, not a registry release by themselves. A package becomes installable only after a compatible `@klura/runtime` version is published and the protected post-merge workflow has signed and deployed the static registry. Until then, source commits must not be presented as downloadable tool releases.
