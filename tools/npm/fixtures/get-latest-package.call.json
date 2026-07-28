@@ -1,0 +1,33 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "call",
+  "version": "1.0.0",
+  "capability": "get_latest_package",
+  "input": {"package": "typescript"},
+  "responses": [
+    {
+      "strategy_id": "npm_get_latest_package",
+      "response": {
+        "status": 200,
+        "headers": {"content-type": "application/json"},
+        "media_type": "application/json",
+        "body_kind": "json_object",
+        "body": {"name": "typescript", "version": "7.0.2"},
+        "target_requests": 1
+      }
+    }
+  ],
+  "expected": {
+    "result": {
+      "kind": "outcome",
+      "outcome_id": "latest_package",
+      "outcome_class": "success",
+      "case_id": "latest_package_metadata",
+      "data": {"package": "typescript", "version": "7.0.2"},
+      "retry_after_ms": null,
+      "attempts": 1
+    }
+  },
+  "caller_bounds": null,
+  "input_mode_id": null
+}
