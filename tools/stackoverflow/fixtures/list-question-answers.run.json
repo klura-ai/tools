@@ -1,0 +1,44 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "run",
+  "version": "1.0.0",
+  "capability": "list_question_answers",
+  "input": {"question_id": 11227809},
+  "responses": [
+    {
+      "strategy_id": "stackoverflow_list_question_answers_page",
+      "response": {
+        "status": 200,
+        "headers": {"content-type": "application/json"},
+        "media_type": "application/json",
+        "body_kind": "json_object",
+        "body": {
+          "items": [
+            {"answer_id": 79860452, "question_id": 11227809, "is_accepted": false, "score": -2, "creation_date": 1767579672, "last_activity_date": 1767580302},
+            {"answer_id": 11227902, "question_id": 11227809, "is_accepted": true, "score": 12, "creation_date": 1340165144, "last_activity_date": 1710000000}
+          ]
+        },
+        "target_requests": 1
+      }
+    }
+  ],
+  "expected": {
+    "result": {
+      "kind": "scrape_outcome",
+      "stop": {"kind": "source_exhausted"},
+      "summary": {
+        "items_emitted": 2,
+        "items_duplicate": 0,
+        "tasks_completed": 1,
+        "tasks_failed": 0,
+        "target_requests": 1
+      }
+    },
+    "items": [
+      {"answer_id": 79860452, "question_id": 11227809, "is_accepted": false, "score": -2, "creation_date": 1767579672, "last_activity_date": 1767580302},
+      {"answer_id": 11227902, "question_id": 11227809, "is_accepted": true, "score": 12, "creation_date": 1340165144, "last_activity_date": 1710000000}
+    ]
+  },
+  "caller_bounds": {},
+  "input_mode_id": "question"
+}
