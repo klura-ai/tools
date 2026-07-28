@@ -1,0 +1,33 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "call",
+  "version": "1.0.0",
+  "capability": "get_user",
+  "input": {"username": "pg"},
+  "responses": [
+    {
+      "strategy_id": "hackernews_get_user",
+      "response": {
+        "status": 200,
+        "headers": {"content-type": "application/json"},
+        "media_type": "application/json",
+        "body_kind": "json_object",
+        "body": {"username": "pg", "karma": 157316},
+        "target_requests": 1
+      }
+    }
+  ],
+  "expected": {
+    "result": {
+      "kind": "outcome",
+      "outcome_id": "user",
+      "outcome_class": "success",
+      "case_id": "user_metadata",
+      "data": {"username": "pg", "karma": 157316},
+      "retry_after_ms": null,
+      "attempts": 1
+    }
+  },
+  "caller_bounds": null,
+  "input_mode_id": null
+}
