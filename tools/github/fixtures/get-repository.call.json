@@ -1,0 +1,53 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "call",
+  "version": "1.0.0",
+  "capability": "get_repository",
+  "input": {"owner": "nodejs", "repository": "node"},
+  "responses": [
+    {
+      "strategy_id": "github_get_repository",
+      "response": {
+        "status": 200,
+        "headers": {"content-type": "application/json"},
+        "media_type": "application/json",
+        "body_kind": "json_object",
+        "body": {
+          "full_name": "nodejs/node",
+          "html_url": "https://github.com/nodejs/node",
+          "owner": {"login": "nodejs"},
+          "fork": false,
+          "stargazers_count": 118533,
+          "forks_count": 36205,
+          "open_issues_count": 1861,
+          "default_branch": "main",
+          "archived": false
+        },
+        "target_requests": 1
+      }
+    }
+  ],
+  "expected": {
+    "result": {
+      "kind": "outcome",
+      "outcome_id": "repository",
+      "outcome_class": "success",
+      "case_id": "repository_metadata",
+      "data": {
+        "full_name": "nodejs/node",
+        "html_url": "https://github.com/nodejs/node",
+        "owner_login": "nodejs",
+        "is_fork": false,
+        "stars": 118533,
+        "forks": 36205,
+        "open_issues": 1861,
+        "default_branch": "main",
+        "archived": false
+      },
+      "retry_after_ms": null,
+      "attempts": 1
+    }
+  },
+  "caller_bounds": null,
+  "input_mode_id": null
+}

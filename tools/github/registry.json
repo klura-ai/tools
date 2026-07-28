@@ -1,7 +1,7 @@
 {
   "registry_catalog_schema_version": 1,
   "display_name": "GitHub",
-  "description": "Search public GitHub repositories locally.",
+  "description": "Search and inspect public GitHub repositories locally.",
   "domains": ["github.com"],
   "tags": ["code", "developer-tools", "repositories"],
   "stable_version": "1.0.0",

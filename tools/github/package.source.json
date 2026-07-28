@@ -6,6 +6,251 @@
     "version": "1.0.0",
     "authentication_contracts": {},
     "capabilities": {
+      "get_repository": {
+        "description": "Get verified public metadata for one GitHub repository.",
+        "visibility": "public",
+        "effect": "read",
+        "authentication": {
+          "mode": "none"
+        },
+        "request_origins": ["https://api.github.com"],
+        "navigation_origins": [],
+        "origin_traffic_policies": [
+          {
+            "origin": "https://api.github.com",
+            "max_concurrency": 1,
+            "requests_per_second": 1,
+            "burst": 1,
+            "min_delay_ms": 1000,
+            "max_redirect_hops": 0,
+            "circuit_breaker": {
+              "transient_failure_threshold": 2,
+              "transient_window_ms": 30000,
+              "cooldown_ms": 60000
+            }
+          }
+        ],
+        "browser_resources": null,
+        "max_target_requests_per_call": 1,
+        "max_encoded_outcome_bytes": 4096,
+        "call_timeouts": {
+          "per_request_timeout_ms": 15000,
+          "total_timeout_ms": 20000
+        },
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "owner": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            },
+            "repository": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            }
+          },
+          "required": ["owner", "repository"],
+          "additionalProperties": false
+        },
+        "call_retry_policy": {
+          "max_retries": 0,
+          "on": [],
+          "base_delay_ms": 100,
+          "max_delay_ms": 100,
+          "jitter_ratio": 0,
+          "honor_structural_retry_after": false
+        },
+        "strategies": [
+          {
+            "kind": "http_request",
+            "context": "node",
+            "request": {
+              "strategy_id": "github_get_repository",
+              "method": "GET",
+              "base_url": "https://api.github.com",
+              "endpoint": {
+                "op": "concat",
+                "values": [
+                  {"op": "literal", "value": "/repos/"},
+                  {
+                    "op": "url_encode",
+                    "value": {"op": "input", "pointer": "/owner"}
+                  },
+                  {"op": "literal", "value": "/"},
+                  {
+                    "op": "url_encode",
+                    "value": {"op": "input", "pointer": "/repository"}
+                  }
+                ]
+              },
+              "headers": {
+                "accept": {
+                  "op": "literal",
+                  "value": "application/vnd.github+json"
+                },
+                "x-github-api-version": {
+                  "op": "literal",
+                  "value": "2026-03-10"
+                }
+              },
+              "query": {},
+              "body": null,
+              "response_body_limit_bytes": 524288
+            },
+            "projection": {
+              "kind": "json"
+            },
+            "prerequisites": [],
+            "replay": "safe_read"
+          }
+        ],
+        "outcomes": [
+          {
+            "outcome_id": "repository",
+            "class": "success",
+            "output_schema": {
+              "type": "object",
+              "properties": {
+                "full_name": {"type": "string", "minLength": 1, "maxLength": 256},
+                "html_url": {"type": "string", "minLength": 1, "maxLength": 2048},
+                "owner_login": {"type": "string", "minLength": 1, "maxLength": 256},
+                "is_fork": {"type": "boolean"},
+                "stars": {"type": "integer", "minimum": 0},
+                "forks": {"type": "integer", "minimum": 0},
+                "open_issues": {"type": "integer", "minimum": 0},
+                "default_branch": {"type": "string", "minLength": 1, "maxLength": 256},
+                "archived": {"type": "boolean"}
+              },
+              "required": [
+                "full_name",
+                "html_url",
+                "owner_login",
+                "is_fork",
+                "stars",
+                "forks",
+                "open_issues",
+                "default_branch",
+                "archived"
+              ],
+              "additionalProperties": false
+            },
+            "cases": [
+              {
+                "case_id": "repository_metadata",
+                "strategy_ids": ["github_get_repository"],
+                "matcher": {
+                  "op": "all",
+                  "items": [
+                    {"op": "status_in", "values": [200]},
+                    {"op": "body_kind", "value": "json_object"},
+                    {
+                      "op": "json_pointer",
+                      "pointer": "/full_name",
+                      "test": "type",
+                      "value": null,
+                      "expected_type": "string"
+                    },
+                    {
+                      "op": "json_pointer",
+                      "pointer": "/owner/login",
+                      "test": "type",
+                      "value": null,
+                      "expected_type": "string"
+                    },
+                    {
+                      "op": "json_pointer",
+                      "pointer": "/default_branch",
+                      "test": "type",
+                      "value": null,
+                      "expected_type": "string"
+                    }
+                  ]
+                },
+                "projection": {
+                  "kind": "json_object",
+                  "entries": {
+                    "full_name": {"kind": "json_pointer", "pointer": "/full_name"},
+                    "html_url": {"kind": "json_pointer", "pointer": "/html_url"},
+                    "owner_login": {"kind": "json_pointer", "pointer": "/owner/login"},
+                    "is_fork": {"kind": "json_pointer", "pointer": "/fork"},
+                    "stars": {"kind": "json_pointer", "pointer": "/stargazers_count"},
+                    "forks": {"kind": "json_pointer", "pointer": "/forks_count"},
+                    "open_issues": {"kind": "json_pointer", "pointer": "/open_issues_count"},
+                    "default_branch": {"kind": "json_pointer", "pointer": "/default_branch"},
+                    "archived": {"kind": "json_pointer", "pointer": "/archived"}
+                  }
+                },
+                "assertions": [],
+                "retry_after": null
+              }
+            ]
+          },
+          {
+            "outcome_id": "repository_not_found",
+            "class": "domain_error",
+            "output_schema": null,
+            "cases": [
+              {
+                "case_id": "repository_not_found",
+                "strategy_ids": ["github_get_repository"],
+                "matcher": {"op": "status_in", "values": [404]},
+                "projection": {"kind": "none"},
+                "assertions": [],
+                "retry_after": null
+              }
+            ]
+          },
+          {
+            "outcome_id": "repository_moved",
+            "class": "domain_error",
+            "output_schema": null,
+            "cases": [
+              {
+                "case_id": "repository_redirect",
+                "strategy_ids": ["github_get_repository"],
+                "matcher": {"op": "status_in", "values": [301]},
+                "projection": {"kind": "none"},
+                "assertions": [],
+                "retry_after": null
+              }
+            ]
+          },
+          {
+            "outcome_id": "rate_limited",
+            "class": "rate_limited",
+            "output_schema": null,
+            "cases": [
+              {
+                "case_id": "github_rate_limit",
+                "strategy_ids": ["github_get_repository"],
+                "matcher": {"op": "status_in", "values": [403, 429]},
+                "projection": {"kind": "none"},
+                "assertions": [],
+                "retry_after": null
+              }
+            ]
+          },
+          {
+            "outcome_id": "upstream_unavailable",
+            "class": "upstream_unavailable",
+            "output_schema": null,
+            "cases": [
+              {
+                "case_id": "github_server_error",
+                "strategy_ids": ["github_get_repository"],
+                "matcher": {"op": "status_in", "values": [500, 502, 503, 504]},
+                "projection": {"kind": "none"},
+                "assertions": [],
+                "retry_after": null
+              }
+            ]
+          }
+        ],
+        "control": null,
+        "collection": null
+      },
       "search_repositories": {
         "description": "Search public GitHub repositories by query. Run it to collect up to five result pages.",
         "visibility": "public",
