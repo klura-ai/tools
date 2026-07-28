@@ -1,0 +1,11 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "call",
+  "version": "1.0.0",
+  "capability": "list_releases",
+  "input": {"owner": "nodejs", "repository": "node"},
+  "responses": [{"strategy_id": "github_list_releases_first_page", "response": {"status": 200, "headers": {"content-type": "application/json"}, "media_type": "application/json", "body_kind": "json_array", "body": [{"id": 1, "tag_name": "v24.0.0", "html_url": "https://github.com/nodejs/node/releases/tag/v24.0.0", "draft": false, "prerelease": false}], "target_requests": 1}}],
+  "expected": {"result": {"kind": "outcome", "outcome_id": "releases", "outcome_class": "success", "case_id": "releases_page", "data": [{"id": 1, "tag_name": "v24.0.0", "html_url": "https://github.com/nodejs/node/releases/tag/v24.0.0", "is_draft": false, "is_prerelease": false}], "retry_after_ms": null, "attempts": 1}},
+  "caller_bounds": null,
+  "input_mode_id": null
+}
