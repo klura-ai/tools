@@ -22,7 +22,7 @@ klura run github.search_repositories --input '{"query":"web scraping"}' --output
 | Site | Capability | What it returns | Bounded run |
 | --- | --- | --- | --- |
 | IKEA Sweden | `ikea.search_products` | Product search results | Yes |
-| GitHub | `github.search_repositories`, `github.get_repository` | Public repository search and verified metadata | Search only |
+| GitHub | `github.search_repositories`, `github.get_repository`, `github.get_latest_release` | Public repository search, metadata, and latest release | Search only |
 | Hacker News | `hackernews.search_stories`, `hackernews.get_story` | Recent matching stories and verified story metadata | Search only |
 | npm | `npm.search_packages`, `npm.get_weekly_downloads` | Public package search and weekly downloads | Search only |
 | Stack Overflow | `stackoverflow.search_questions`, `stackoverflow.get_question` | Public question search and verified question metadata | Search only |
