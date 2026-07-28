@@ -7,7 +7,7 @@
     "authentication_contracts": {},
     "capabilities": {
       "search_repositories": {
-        "description": "Search one public GitHub repository-results page by query and page number. Run it to collect up to five pages from that starting page.",
+        "description": "Search public GitHub repositories by query. Run it to collect up to five result pages.",
         "visibility": "public",
         "effect": "read",
         "authentication": {
@@ -44,14 +44,9 @@
               "type": "string",
               "minLength": 1,
               "maxLength": 256
-            },
-            "page": {
-              "type": "integer",
-              "minimum": 1,
-              "maximum": 50
             }
           },
-          "required": ["query", "page"],
+          "required": ["query"],
           "additionalProperties": false
         },
         "call_retry_policy": {
@@ -67,7 +62,7 @@
             "kind": "http_request",
             "context": "node",
             "request": {
-              "strategy_id": "github_search_repositories_page",
+              "strategy_id": "github_search_repositories_first_page",
               "method": "GET",
               "base_url": "https://api.github.com",
               "endpoint": {
@@ -90,8 +85,8 @@
                   "pointer": "/query"
                 },
                 "page": {
-                  "op": "input",
-                  "pointer": "/page"
+                  "op": "literal",
+                  "value": "1"
                 },
                 "per_page": {
                   "op": "literal",
@@ -149,7 +144,7 @@
             "cases": [
               {
                 "case_id": "repositories_page",
-                "strategy_ids": ["github_search_repositories_page"],
+                "strategy_ids": ["github_search_repositories_first_page"],
                 "matcher": {
                   "op": "all",
                   "items": [
@@ -223,7 +218,7 @@
             "cases": [
               {
                 "case_id": "empty_repositories_page",
-                "strategy_ids": ["github_search_repositories_page"],
+                "strategy_ids": ["github_search_repositories_first_page"],
                 "matcher": {
                   "op": "all",
                   "items": [
@@ -265,7 +260,7 @@
             "cases": [
               {
                 "case_id": "unprocessable_query",
-                "strategy_ids": ["github_search_repositories_page"],
+                "strategy_ids": ["github_search_repositories_first_page"],
                 "matcher": {
                   "op": "status_in",
                   "values": [422]
@@ -285,7 +280,7 @@
             "cases": [
               {
                 "case_id": "github_rate_limit",
-                "strategy_ids": ["github_search_repositories_page"],
+                "strategy_ids": ["github_search_repositories_first_page"],
                 "matcher": {
                   "op": "status_in",
                   "values": [403, 429]
@@ -305,7 +300,7 @@
             "cases": [
               {
                 "case_id": "github_server_error",
-                "strategy_ids": ["github_search_repositories_page"],
+                "strategy_ids": ["github_search_repositories_first_page"],
                 "matcher": {
                   "op": "status_in",
                   "values": [500, 502, 503, 504]
@@ -347,9 +342,8 @@
                           "pointer": "/query"
                         },
                         "page": {
-                          "op": "get",
-                          "from": "args",
-                          "pointer": "/page"
+                          "op": "literal",
+                          "value": 1
                         }
                       },
                       "start_url": null
@@ -419,7 +413,7 @@
           "task_kinds": [
             {
               "id": "repository_page",
-              "capability": "search_repositories",
+              "capability": "search_repositories_page",
               "task_role": "page",
               "page_outcome_ids": ["repositories"],
               "terminal_outcome_ids": ["no_repositories"],
@@ -503,7 +497,7 @@
       },
       "search_repositories_page": {
         "description": "Fetch one numbered page of public GitHub repository search results.",
-        "visibility": "public",
+        "visibility": "internal",
         "effect": "read",
         "authentication": {
           "mode": "none"

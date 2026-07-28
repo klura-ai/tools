@@ -3,10 +3,10 @@
   "kind": "call",
   "version": "1.0.0",
   "capability": "search_repositories",
-  "input": {"query": "topic:typescript", "page": 1},
+  "input": {"query": "topic:typescript"},
   "responses": [
     {
-      "strategy_id": "github_search_repositories_page",
+      "strategy_id": "github_search_repositories_first_page",
       "response": {
         "status": 200,
         "headers": {"content-type": "application/json"},
