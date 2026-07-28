@@ -4,8 +4,13 @@ const { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync 
 const os = require('node:os');
 const path = require('node:path');
 const test = require('node:test');
+const runtime = require('@klura/runtime/consumer');
 const { parseArguments, releaseSourceVersion } = require('./build-static-registry');
-const { callFixture, packageSource } = require('./test-public-package');
+const {
+  collectionCallFixture,
+  collectionPackageSource,
+  runFixture,
+} = require('./test-public-package');
 
 test('release source paths bind immutable release filenames to their package version', () => {
   assert.equal(releaseSourceVersion('package.source.json'), null);
@@ -32,7 +37,7 @@ test('baseline builds can explicitly allow an empty source root', () => {
 test('builder executes release fixtures before emitting a registry and exposes the resulting review projection', () => {
   const root = mkdtempSync(path.join(os.tmpdir(), 'klura-static-registry-'));
   const sourceRoot = path.join(root, 'tools');
-  const packageDirectory = path.join(sourceRoot, 'demo');
+  const packageDirectory = path.join(sourceRoot, 'collection-demo');
   const output = path.join(root, 'output');
   const review = path.join(root, 'review.json');
   try {
@@ -55,8 +60,15 @@ test('builder executes release fixtures before emitting a registry and exposes t
         ],
       }),
     );
-    writeFileSync(path.join(packageDirectory, 'package.source.json'), JSON.stringify(packageSource()));
-    writeFileSync(path.join(packageDirectory, 'fixtures', 'lookup.json'), JSON.stringify(callFixture()));
+    writeFileSync(
+      path.join(packageDirectory, 'package.source.json'),
+      JSON.stringify(collectionPackageSource()),
+    );
+    writeFileSync(
+      path.join(packageDirectory, 'fixtures', 'lookup.json'),
+      JSON.stringify(collectionCallFixture()),
+    );
+    writeFileSync(path.join(packageDirectory, 'fixtures', 'run.json'), JSON.stringify(runFixture()));
 
     execFileSync(
       process.execPath,
@@ -73,7 +85,22 @@ test('builder executes release fixtures before emitting a registry and exposes t
       { stdio: 'pipe' },
     );
     const index = JSON.parse(readFileSync(path.join(output, 'v1', 'index.signed.json'), 'utf8'));
-    assert.equal(index.payload.packages.demo.stable_version, '1.0.0');
+    assert.equal(index.payload.packages['collection-demo'].stable_version, '1.0.0');
+    const registryVersion = index.payload.packages['collection-demo'].versions['1.0.0'];
+    const packageBytes = readFileSync(
+      path.join(output, 'v1', 'packages', `${registryVersion.package_digest}.json`),
+    );
+    const store = new runtime.PackageStoreV1(path.join(root, 'consumer-home'));
+    assert.doesNotThrow(() =>
+      store.putVerifiedPackage({
+        package_id: 'collection-demo',
+        version: '1.0.0',
+        package_digest: registryVersion.package_digest,
+        manifest_digest: registryVersion.manifest_digest,
+        package_bytes: registryVersion.package_bytes,
+        bytes: packageBytes,
+      }),
+    );
 
     execFileSync(
       process.execPath,
@@ -82,11 +109,11 @@ test('builder executes release fixtures before emitting a registry and exposes t
     );
     const snapshot = JSON.parse(readFileSync(review, 'utf8'));
     assert.deepEqual(
-      snapshot.packages.demo.versions['1.0.0'].capabilities.lookup.request_origins,
+      snapshot.packages['collection-demo'].versions['1.0.0'].capabilities.list_items.request_origins,
       ['https://api.example.test'],
     );
 
-    const invalid = callFixture();
+    const invalid = collectionCallFixture();
     invalid.expected.result.attempts = 2;
     writeFileSync(path.join(packageDirectory, 'fixtures', 'lookup.json'), JSON.stringify(invalid));
     assert.throws(

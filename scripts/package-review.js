@@ -148,7 +148,12 @@ function readDeployment(deployment, runtime) {
       throw new Error(`${registryPackage.package_id}@${registryVersion.version} package digest differs`);
     }
     const toolPackage = runtime.parsePublicToolPackage(
-      runtime.parseStrictJson(bytes, `${registryPackage.package_id}@${registryVersion.version}`, PACKAGE_MAXIMUM_BYTES, 12),
+      runtime.parseStrictJson(
+        bytes,
+        `${registryPackage.package_id}@${registryVersion.version}`,
+        PACKAGE_MAXIMUM_BYTES,
+        runtime.PUBLIC_CONTRACT_LIMITS.maxPackageDepth,
+      ),
     );
     if (
       toolPackage.package_id !== registryPackage.package_id ||

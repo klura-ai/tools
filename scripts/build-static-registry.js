@@ -64,10 +64,10 @@ function parseExactRecord(value, field, keys) {
   return record;
 }
 
-function readStrictJson(file, field, parseStrictJson) {
+function readStrictJson(file, field, parseStrictJson, maximumDepth = 12) {
   const stats = fs.lstatSync(file);
   if (!stats.isFile() || stats.isSymbolicLink()) throw new Error(`${field} must be a regular file`);
-  return parseStrictJson(fs.readFileSync(file), field, 8 * 1024 * 1024, 12);
+  return parseStrictJson(fs.readFileSync(file), field, 8 * 1024 * 1024, maximumDepth);
 }
 
 function sourceFile(packageDirectory, relativePath) {
@@ -138,6 +138,7 @@ async function readReleaseInputs(runtime, compileRegistryReleaseEntry) {
           sourceFile(packageDirectory, releaseRecord.source),
           `tools/${entry.name}/${releaseRecord.source}`,
           runtime.parseStrictJson,
+          runtime.PUBLIC_CONTRACT_LIMITS.maxPackageDepth,
         ),
         catalog: {
           display_name: manifest.display_name,

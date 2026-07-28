@@ -140,8 +140,141 @@ function packageSource() {
   };
 }
 
-function compiledEntry(runtime) {
+function collectionPackageSource() {
   const source = packageSource();
+  const capability = source.package.capabilities.lookup;
+  delete source.package.capabilities.lookup;
+  source.package.package_id = 'collection-demo';
+  capability.strategies[0].request.strategy_id = 'list_items_request';
+  capability.outcomes[0].output_schema = {
+    type: 'object',
+    properties: {
+      item: {
+        type: 'object',
+        properties: { id: { type: 'string' } },
+        required: ['id'],
+        additionalProperties: false,
+      },
+    },
+    required: ['item'],
+    additionalProperties: false,
+  };
+  capability.outcomes[0].cases[0].strategy_ids = ['list_items_request'];
+  capability.collection = {
+    collection_schema_version: 1,
+    input_modes: {
+      ordered_mode_ids: ['by_id'],
+      conflict_policy: 'reject',
+      modes: [
+        {
+          id: 'by_id',
+          populated_when: { op: 'exists', ref: { from: 'args', pointer: '/id' } },
+          roots: [
+            {
+              task_kind: 'list_page',
+              seed: {
+                kind: 'once',
+                input: { id: { op: 'get', from: 'args', pointer: '/id' } },
+                start_url: null,
+              },
+            },
+          ],
+        },
+      ],
+    },
+    start_url_templates: [],
+    item_schema: {
+      type: 'object',
+      properties: { id: { type: 'string' } },
+      required: ['id'],
+      additionalProperties: false,
+    },
+    item_identity: { pointers: ['/id'] },
+    inline_output_bound: null,
+    semantic_stops: [],
+    csv_columns: null,
+    task_kinds: [
+      {
+        id: 'list_page',
+        capability: 'list_items',
+        task_role: 'page',
+        page_outcome_ids: ['success'],
+        terminal_outcome_ids: [],
+        emit: {
+          items_pointer: '/item',
+          cardinality: 'one',
+          projection: { op: 'get', from: 'raw_item', pointer: '' },
+          limit: null,
+        },
+        pagination: null,
+        fanout: [],
+        on_failure: 'stop_run',
+      },
+    ],
+    max_fanout_depth: 0,
+    run_policy: {
+      max_concurrency: 1,
+      per_request_timeout_ms: 1_000,
+      total_timeout_ms: 5_000,
+      max_requests: 5,
+      max_tasks: 5,
+      max_pages: 5,
+      max_items: 5,
+      max_encoded_item_bytes: 512,
+      max_output_bytes: 10_000,
+      retry: {
+        max_retries: 0,
+        on: [],
+        base_delay_ms: 100,
+        max_delay_ms: 100,
+        jitter_ratio: 0,
+        honor_structural_retry_after: false,
+      },
+      durable: {
+        max_frontier_bytes: 1_000,
+        max_data_spool_bytes: 10_000,
+        max_journal_bytes: 393_432,
+        max_journal_frames: 100,
+        max_reorder_buffer_bytes: 1_000,
+        max_local_state_bytes: 100_000,
+      },
+    },
+  };
+  source.package.capabilities.list_items = capability;
+  return source;
+}
+
+function collectionCallFixture() {
+  const fixture = callFixture();
+  fixture.capability = 'list_items';
+  fixture.responses[0].strategy_id = 'list_items_request';
+  fixture.responses[0].response.body = { item: { id: '42' } };
+  fixture.expected.result.data = { item: { id: '42' } };
+  return fixture;
+}
+
+function runFixture() {
+  const fixture = collectionCallFixture();
+  fixture.kind = 'run';
+  fixture.caller_bounds = {};
+  fixture.input_mode_id = 'by_id';
+  fixture.expected = {
+    result: {
+      kind: 'scrape_outcome',
+      summary: {
+        items_emitted: 1,
+        items_duplicate: 0,
+        tasks_completed: 1,
+        tasks_failed: 0,
+        target_requests: 1,
+      },
+    },
+    items: [{ id: '42' }],
+  };
+  return fixture;
+}
+
+function compiledEntry(runtime, source = packageSource()) {
   const rawPackage = { ...source.package, manifest_digest: '0'.repeat(64) };
   rawPackage.manifest_digest = runtime.calculatePublicToolPackageManifestDigest(rawPackage);
   const toolPackage = runtime.parsePublicToolPackage(rawPackage);
@@ -156,4 +289,11 @@ function compiledEntry(runtime) {
   };
 }
 
-module.exports = { callFixture, compiledEntry, packageSource };
+module.exports = {
+  callFixture,
+  collectionCallFixture,
+  collectionPackageSource,
+  compiledEntry,
+  packageSource,
+  runFixture,
+};

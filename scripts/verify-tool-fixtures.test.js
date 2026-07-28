@@ -5,7 +5,13 @@ const path = require('node:path');
 const test = require('node:test');
 const runtime = require('@klura/runtime/consumer');
 const { executeFixture, parseFixture, verifyToolFixtures } = require('./verify-tool-fixtures');
-const { callFixture, compiledEntry } = require('./test-public-package');
+const {
+  callFixture,
+  collectionCallFixture,
+  collectionPackageSource,
+  compiledEntry,
+  runFixture,
+} = require('./test-public-package');
 
 test('call fixtures use the public caller and compare exact typed outcomes', async () => {
   await executeFixture(parseFixture(callFixture(), 'fixture', runtime), compiledEntry(runtime), runtime);
@@ -20,6 +26,14 @@ test('fixture parser rejects a call fixture that carries run-only values', () =>
   );
 });
 
+test('run fixtures execute one collection through the durable scraper and compare committed items', async () => {
+  await executeFixture(
+    parseFixture(runFixture(), 'fixture', runtime),
+    compiledEntry(runtime, collectionPackageSource()),
+    runtime,
+  );
+});
+
 test('every released capability needs a call fixture', async () => {
   const directory = mkdtempSync(path.join(os.tmpdir(), 'klura-tool-fixtures-'));
   try {
@@ -28,6 +42,26 @@ test('every released capability needs a call fixture', async () => {
     require('node:fs').mkdirSync(fixtures);
     writeFileSync(path.join(fixtures, 'lookup.json'), JSON.stringify(callFixture()));
     await verifyToolFixtures({ packageDirectory: directory, entries: [compiledEntry(runtime)], runtime });
+  } finally {
+    rmSync(directory, { recursive: true, force: true });
+  }
+});
+
+test('a collection capability needs both its scalar and run fixtures', async () => {
+  const directory = mkdtempSync(path.join(os.tmpdir(), 'klura-tool-fixtures-'));
+  try {
+    const fixtures = path.join(directory, 'fixtures');
+    require('node:fs').mkdirSync(fixtures);
+    writeFileSync(path.join(fixtures, 'lookup.json'), JSON.stringify(collectionCallFixture()));
+    await assert.rejects(
+      () =>
+        verifyToolFixtures({
+          packageDirectory: directory,
+          entries: [compiledEntry(runtime, collectionPackageSource())],
+          runtime,
+        }),
+      /has no run fixture/,
+    );
   } finally {
     rmSync(directory, { recursive: true, force: true });
   }
