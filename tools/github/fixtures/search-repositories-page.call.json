@@ -1,0 +1,41 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "call",
+  "version": "1.0.0",
+  "capability": "search_repositories_page",
+  "input": {"query": "topic:typescript", "page": 2},
+  "responses": [
+    {
+      "strategy_id": "github_search_repositories_page",
+      "response": {
+        "status": 200,
+        "headers": {"content-type": "application/json"},
+        "media_type": "application/json",
+        "body_kind": "json_object",
+        "body": {
+          "total_count": 1,
+          "incomplete_results": false,
+          "items": [
+            {"full_name": "sample/next-page", "html_url": "https://github.com/sample/next-page", "owner": {"login": "sample"}, "fork": false, "stargazers_count": 3}
+          ]
+        },
+        "target_requests": 1
+      }
+    }
+  ],
+  "expected": {
+    "result": {
+      "kind": "outcome",
+      "outcome_id": "repositories",
+      "outcome_class": "success",
+      "case_id": "repositories_page",
+      "data": [
+        {"full_name": "sample/next-page", "html_url": "https://github.com/sample/next-page", "owner_login": "sample", "is_fork": false, "stars": 3}
+      ],
+      "retry_after_ms": null,
+      "attempts": 1
+    }
+  },
+  "caller_bounds": null,
+  "input_mode_id": null
+}

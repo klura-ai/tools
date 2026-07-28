@@ -1,0 +1,96 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "run",
+  "version": "1.0.0",
+  "capability": "search_repositories",
+  "input": {"query": "topic:typescript", "page": 1},
+  "responses": [
+    {
+      "strategy_id": "github_search_repositories_page",
+      "response": {
+        "status": 200,
+        "headers": {"content-type": "application/json"},
+        "media_type": "application/json",
+        "body_kind": "json_object",
+        "body": {
+          "total_count": 22,
+          "incomplete_results": false,
+          "items": [
+            {"full_name": "sample/repo-01", "html_url": "https://github.com/sample/repo-01", "owner": {"login": "sample"}, "fork": false, "stargazers_count": 1},
+            {"full_name": "sample/repo-02", "html_url": "https://github.com/sample/repo-02", "owner": {"login": "sample"}, "fork": false, "stargazers_count": 2},
+            {"full_name": "sample/repo-03", "html_url": "https://github.com/sample/repo-03", "owner": {"login": "sample"}, "fork": false, "stargazers_count": 3},
+            {"full_name": "sample/repo-04", "html_url": "https://github.com/sample/repo-04", "owner": {"login": "sample"}, "fork": false, "stargazers_count": 4},
+            {"full_name": "sample/repo-05", "html_url": "https://github.com/sample/repo-05", "owner": {"login": "sample"}, "fork": false, "stargazers_count": 5},
+            {"full_name": "sample/repo-06", "html_url": "https://github.com/sample/repo-06", "owner": {"login": "sample"}, "fork": false, "stargazers_count": 6},
+            {"full_name": "sample/repo-07", "html_url": "https://github.com/sample/repo-07", "owner": {"login": "sample"}, "fork": false, "stargazers_count": 7},
+            {"full_name": "sample/repo-08", "html_url": "https://github.com/sample/repo-08", "owner": {"login": "sample"}, "fork": false, "stargazers_count": 8},
+            {"full_name": "sample/repo-09", "html_url": "https://github.com/sample/repo-09", "owner": {"login": "sample"}, "fork": false, "stargazers_count": 9},
+            {"full_name": "sample/repo-10", "html_url": "https://github.com/sample/repo-10", "owner": {"login": "sample"}, "fork": false, "stargazers_count": 10},
+            {"full_name": "sample/repo-11", "html_url": "https://github.com/sample/repo-11", "owner": {"login": "sample"}, "fork": false, "stargazers_count": 11},
+            {"full_name": "sample/repo-12", "html_url": "https://github.com/sample/repo-12", "owner": {"login": "sample"}, "fork": false, "stargazers_count": 12},
+            {"full_name": "sample/repo-13", "html_url": "https://github.com/sample/repo-13", "owner": {"login": "sample"}, "fork": false, "stargazers_count": 13},
+            {"full_name": "sample/repo-14", "html_url": "https://github.com/sample/repo-14", "owner": {"login": "sample"}, "fork": false, "stargazers_count": 14},
+            {"full_name": "sample/repo-15", "html_url": "https://github.com/sample/repo-15", "owner": {"login": "sample"}, "fork": false, "stargazers_count": 15},
+            {"full_name": "sample/repo-16", "html_url": "https://github.com/sample/repo-16", "owner": {"login": "sample"}, "fork": false, "stargazers_count": 16},
+            {"full_name": "sample/repo-17", "html_url": "https://github.com/sample/repo-17", "owner": {"login": "sample"}, "fork": false, "stargazers_count": 17},
+            {"full_name": "sample/repo-18", "html_url": "https://github.com/sample/repo-18", "owner": {"login": "sample"}, "fork": false, "stargazers_count": 18},
+            {"full_name": "sample/repo-19", "html_url": "https://github.com/sample/repo-19", "owner": {"login": "sample"}, "fork": false, "stargazers_count": 19},
+            {"full_name": "sample/repo-20", "html_url": "https://github.com/sample/repo-20", "owner": {"login": "sample"}, "fork": false, "stargazers_count": 20}
+          ]
+        },
+        "target_requests": 1
+      }
+    },
+    {
+      "strategy_id": "github_search_repositories_page",
+      "response": {
+        "status": 200,
+        "headers": {"content-type": "application/json"},
+        "media_type": "application/json",
+        "body_kind": "json_object",
+        "body": {
+          "total_count": 22,
+          "incomplete_results": false,
+          "items": [
+            {"full_name": "sample/repo-21", "html_url": "https://github.com/sample/repo-21", "owner": {"login": "sample"}, "fork": true, "stargazers_count": 21},
+            {"full_name": "sample/repo-22", "html_url": "https://github.com/sample/repo-22", "owner": {"login": "sample"}, "fork": false, "stargazers_count": 22}
+          ]
+        },
+        "target_requests": 1
+      }
+    }
+  ],
+  "expected": {
+    "result": {
+      "kind": "scrape_outcome",
+      "stop": {"kind": "source_exhausted"},
+      "summary": {"items_emitted": 22, "items_duplicate": 0, "tasks_completed": 2, "tasks_failed": 0, "target_requests": 2}
+    },
+    "items": [
+      {"full_name": "sample/repo-01", "html_url": "https://github.com/sample/repo-01", "owner_login": "sample", "is_fork": false, "stars": 1},
+      {"full_name": "sample/repo-02", "html_url": "https://github.com/sample/repo-02", "owner_login": "sample", "is_fork": false, "stars": 2},
+      {"full_name": "sample/repo-03", "html_url": "https://github.com/sample/repo-03", "owner_login": "sample", "is_fork": false, "stars": 3},
+      {"full_name": "sample/repo-04", "html_url": "https://github.com/sample/repo-04", "owner_login": "sample", "is_fork": false, "stars": 4},
+      {"full_name": "sample/repo-05", "html_url": "https://github.com/sample/repo-05", "owner_login": "sample", "is_fork": false, "stars": 5},
+      {"full_name": "sample/repo-06", "html_url": "https://github.com/sample/repo-06", "owner_login": "sample", "is_fork": false, "stars": 6},
+      {"full_name": "sample/repo-07", "html_url": "https://github.com/sample/repo-07", "owner_login": "sample", "is_fork": false, "stars": 7},
+      {"full_name": "sample/repo-08", "html_url": "https://github.com/sample/repo-08", "owner_login": "sample", "is_fork": false, "stars": 8},
+      {"full_name": "sample/repo-09", "html_url": "https://github.com/sample/repo-09", "owner_login": "sample", "is_fork": false, "stars": 9},
+      {"full_name": "sample/repo-10", "html_url": "https://github.com/sample/repo-10", "owner_login": "sample", "is_fork": false, "stars": 10},
+      {"full_name": "sample/repo-11", "html_url": "https://github.com/sample/repo-11", "owner_login": "sample", "is_fork": false, "stars": 11},
+      {"full_name": "sample/repo-12", "html_url": "https://github.com/sample/repo-12", "owner_login": "sample", "is_fork": false, "stars": 12},
+      {"full_name": "sample/repo-13", "html_url": "https://github.com/sample/repo-13", "owner_login": "sample", "is_fork": false, "stars": 13},
+      {"full_name": "sample/repo-14", "html_url": "https://github.com/sample/repo-14", "owner_login": "sample", "is_fork": false, "stars": 14},
+      {"full_name": "sample/repo-15", "html_url": "https://github.com/sample/repo-15", "owner_login": "sample", "is_fork": false, "stars": 15},
+      {"full_name": "sample/repo-16", "html_url": "https://github.com/sample/repo-16", "owner_login": "sample", "is_fork": false, "stars": 16},
+      {"full_name": "sample/repo-17", "html_url": "https://github.com/sample/repo-17", "owner_login": "sample", "is_fork": false, "stars": 17},
+      {"full_name": "sample/repo-18", "html_url": "https://github.com/sample/repo-18", "owner_login": "sample", "is_fork": false, "stars": 18},
+      {"full_name": "sample/repo-19", "html_url": "https://github.com/sample/repo-19", "owner_login": "sample", "is_fork": false, "stars": 19},
+      {"full_name": "sample/repo-20", "html_url": "https://github.com/sample/repo-20", "owner_login": "sample", "is_fork": false, "stars": 20},
+      {"full_name": "sample/repo-21", "html_url": "https://github.com/sample/repo-21", "owner_login": "sample", "is_fork": true, "stars": 21},
+      {"full_name": "sample/repo-22", "html_url": "https://github.com/sample/repo-22", "owner_login": "sample", "is_fork": false, "stars": 22}
+    ]
+  },
+  "caller_bounds": {},
+  "input_mode_id": "query"
+}

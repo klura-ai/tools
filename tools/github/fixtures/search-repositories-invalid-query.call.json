@@ -1,0 +1,33 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "call",
+  "version": "1.0.0",
+  "capability": "search_repositories",
+  "input": {"query": "not a valid qualifier:", "page": 1},
+  "responses": [
+    {
+      "strategy_id": "github_search_repositories_page",
+      "response": {
+        "status": 422,
+        "headers": {"content-type": "application/json"},
+        "media_type": "application/json",
+        "body_kind": "json_object",
+        "body": {"message": "Validation Failed", "errors": []},
+        "target_requests": 1
+      }
+    }
+  ],
+  "expected": {
+    "result": {
+      "kind": "outcome",
+      "outcome_id": "invalid_query",
+      "outcome_class": "caller_error",
+      "case_id": "unprocessable_query",
+      "data": null,
+      "retry_after_ms": null,
+      "attempts": 1
+    }
+  },
+  "caller_bounds": null,
+  "input_mode_id": null
+}

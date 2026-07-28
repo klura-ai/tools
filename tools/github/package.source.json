@@ -1,0 +1,822 @@
+{
+  "package_source_schema_version": 1,
+  "package": {
+    "package_schema_version": 1,
+    "package_id": "github",
+    "version": "1.0.0",
+    "authentication_contracts": {},
+    "capabilities": {
+      "search_repositories": {
+        "description": "Search one public GitHub repository-results page by query and page number. Run it to collect up to five pages from that starting page.",
+        "visibility": "public",
+        "effect": "read",
+        "authentication": {
+          "mode": "none"
+        },
+        "request_origins": ["https://api.github.com"],
+        "navigation_origins": [],
+        "origin_traffic_policies": [
+          {
+            "origin": "https://api.github.com",
+            "max_concurrency": 1,
+            "requests_per_second": 1,
+            "burst": 1,
+            "min_delay_ms": 1000,
+            "max_redirect_hops": 0,
+            "circuit_breaker": {
+              "transient_failure_threshold": 2,
+              "transient_window_ms": 30000,
+              "cooldown_ms": 60000
+            }
+          }
+        ],
+        "browser_resources": null,
+        "max_target_requests_per_call": 1,
+        "max_encoded_outcome_bytes": 16384,
+        "call_timeouts": {
+          "per_request_timeout_ms": 15000,
+          "total_timeout_ms": 20000
+        },
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "query": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256
+            },
+            "page": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 50
+            }
+          },
+          "required": ["query", "page"],
+          "additionalProperties": false
+        },
+        "call_retry_policy": {
+          "max_retries": 0,
+          "on": [],
+          "base_delay_ms": 100,
+          "max_delay_ms": 100,
+          "jitter_ratio": 0,
+          "honor_structural_retry_after": false
+        },
+        "strategies": [
+          {
+            "kind": "http_request",
+            "context": "node",
+            "request": {
+              "strategy_id": "github_search_repositories_page",
+              "method": "GET",
+              "base_url": "https://api.github.com",
+              "endpoint": {
+                "op": "literal",
+                "value": "/search/repositories"
+              },
+              "headers": {
+                "accept": {
+                  "op": "literal",
+                  "value": "application/vnd.github+json"
+                },
+                "x-github-api-version": {
+                  "op": "literal",
+                  "value": "2026-03-10"
+                }
+              },
+              "query": {
+                "q": {
+                  "op": "input",
+                  "pointer": "/query"
+                },
+                "page": {
+                  "op": "input",
+                  "pointer": "/page"
+                },
+                "per_page": {
+                  "op": "literal",
+                  "value": "20"
+                }
+              },
+              "body": null,
+              "response_body_limit_bytes": 524288
+            },
+            "projection": {
+              "kind": "json"
+            },
+            "prerequisites": [],
+            "replay": "safe_read"
+          }
+        ],
+        "outcomes": [
+          {
+            "outcome_id": "repositories",
+            "class": "success",
+            "output_schema": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 20,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "full_name": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 256
+                  },
+                  "html_url": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 2048
+                  },
+                  "owner_login": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 256
+                  },
+                  "is_fork": {
+                    "type": "boolean"
+                  },
+                  "stars": {
+                    "type": "integer",
+                    "minimum": 0
+                  }
+                },
+                "required": ["full_name", "html_url", "owner_login", "is_fork", "stars"],
+                "additionalProperties": false
+              }
+            },
+            "cases": [
+              {
+                "case_id": "repositories_page",
+                "strategy_ids": ["github_search_repositories_page"],
+                "matcher": {
+                  "op": "all",
+                  "items": [
+                    {
+                      "op": "status_in",
+                      "values": [200]
+                    },
+                    {
+                      "op": "body_kind",
+                      "value": "json_object"
+                    },
+                    {
+                      "op": "json_pointer",
+                      "pointer": "/items",
+                      "test": "type",
+                      "value": null,
+                      "expected_type": "array"
+                    },
+                    {
+                      "op": "array_length",
+                      "pointer": "/items",
+                      "compare": "gte",
+                      "value": 1
+                    }
+                  ]
+                },
+                "projection": {
+                  "kind": "json_array_map",
+                  "items_pointer": "/items",
+                  "include_when": null,
+                  "projection": {
+                    "op": "object",
+                    "entries": {
+                      "full_name": {
+                        "op": "get",
+                        "from": "raw_item",
+                        "pointer": "/full_name"
+                      },
+                      "html_url": {
+                        "op": "get",
+                        "from": "raw_item",
+                        "pointer": "/html_url"
+                      },
+                      "owner_login": {
+                        "op": "get",
+                        "from": "raw_item",
+                        "pointer": "/owner/login"
+                      },
+                      "is_fork": {
+                        "op": "get",
+                        "from": "raw_item",
+                        "pointer": "/fork"
+                      },
+                      "stars": {
+                        "op": "get",
+                        "from": "raw_item",
+                        "pointer": "/stargazers_count"
+                      }
+                    }
+                  }
+                },
+                "assertions": [],
+                "retry_after": null
+              }
+            ]
+          },
+          {
+            "outcome_id": "no_repositories",
+            "class": "domain_error",
+            "output_schema": null,
+            "cases": [
+              {
+                "case_id": "empty_repositories_page",
+                "strategy_ids": ["github_search_repositories_page"],
+                "matcher": {
+                  "op": "all",
+                  "items": [
+                    {
+                      "op": "status_in",
+                      "values": [200]
+                    },
+                    {
+                      "op": "body_kind",
+                      "value": "json_object"
+                    },
+                    {
+                      "op": "json_pointer",
+                      "pointer": "/items",
+                      "test": "type",
+                      "value": null,
+                      "expected_type": "array"
+                    },
+                    {
+                      "op": "array_length",
+                      "pointer": "/items",
+                      "compare": "eq",
+                      "value": 0
+                    }
+                  ]
+                },
+                "projection": {
+                  "kind": "none"
+                },
+                "assertions": [],
+                "retry_after": null
+              }
+            ]
+          },
+          {
+            "outcome_id": "invalid_query",
+            "class": "caller_error",
+            "output_schema": null,
+            "cases": [
+              {
+                "case_id": "unprocessable_query",
+                "strategy_ids": ["github_search_repositories_page"],
+                "matcher": {
+                  "op": "status_in",
+                  "values": [422]
+                },
+                "projection": {
+                  "kind": "none"
+                },
+                "assertions": [],
+                "retry_after": null
+              }
+            ]
+          },
+          {
+            "outcome_id": "rate_limited",
+            "class": "rate_limited",
+            "output_schema": null,
+            "cases": [
+              {
+                "case_id": "github_rate_limit",
+                "strategy_ids": ["github_search_repositories_page"],
+                "matcher": {
+                  "op": "status_in",
+                  "values": [403, 429]
+                },
+                "projection": {
+                  "kind": "none"
+                },
+                "assertions": [],
+                "retry_after": null
+              }
+            ]
+          },
+          {
+            "outcome_id": "upstream_unavailable",
+            "class": "upstream_unavailable",
+            "output_schema": null,
+            "cases": [
+              {
+                "case_id": "github_server_error",
+                "strategy_ids": ["github_search_repositories_page"],
+                "matcher": {
+                  "op": "status_in",
+                  "values": [500, 502, 503, 504]
+                },
+                "projection": {
+                  "kind": "none"
+                },
+                "assertions": [],
+                "retry_after": null
+              }
+            ]
+          }
+        ],
+        "control": null,
+        "collection": {
+          "collection_schema_version": 1,
+          "input_modes": {
+            "ordered_mode_ids": ["query"],
+            "conflict_policy": "reject",
+            "modes": [
+              {
+                "id": "query",
+                "populated_when": {
+                  "op": "exists",
+                  "ref": {
+                    "from": "args",
+                    "pointer": "/query"
+                  }
+                },
+                "roots": [
+                  {
+                    "task_kind": "repository_page",
+                    "seed": {
+                      "kind": "once",
+                      "input": {
+                        "query": {
+                          "op": "get",
+                          "from": "args",
+                          "pointer": "/query"
+                        },
+                        "page": {
+                          "op": "get",
+                          "from": "args",
+                          "pointer": "/page"
+                        }
+                      },
+                      "start_url": null
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "start_url_templates": [],
+          "item_schema": {
+            "type": "object",
+            "properties": {
+              "full_name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              },
+              "html_url": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 2048
+              },
+              "owner_login": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              },
+              "is_fork": {
+                "type": "boolean"
+              },
+              "stars": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "required": ["full_name", "html_url", "owner_login", "is_fork", "stars"],
+            "additionalProperties": false
+          },
+          "item_identity": {
+            "pointers": ["/full_name"]
+          },
+          "inline_output_bound": null,
+          "semantic_stops": [],
+          "csv_columns": [
+            {
+              "name": "full_name",
+              "pointer": "/full_name"
+            },
+            {
+              "name": "owner_login",
+              "pointer": "/owner_login"
+            },
+            {
+              "name": "stars",
+              "pointer": "/stars"
+            },
+            {
+              "name": "is_fork",
+              "pointer": "/is_fork"
+            },
+            {
+              "name": "html_url",
+              "pointer": "/html_url"
+            }
+          ],
+          "task_kinds": [
+            {
+              "id": "repository_page",
+              "capability": "search_repositories",
+              "task_role": "page",
+              "page_outcome_ids": ["repositories"],
+              "terminal_outcome_ids": ["no_repositories"],
+              "emit": {
+                "items_pointer": "",
+                "cardinality": "array",
+                "projection": {
+                  "op": "get",
+                  "from": "raw_item",
+                  "pointer": ""
+                },
+                "limit": null
+              },
+              "pagination": {
+                "contract": {
+                  "kind": "counter",
+                  "continue_when": {
+                    "op": "array_length",
+                    "ref": {
+                      "from": "task_data",
+                      "pointer": ""
+                    },
+                    "relation": "eq",
+                    "value": 20
+                  },
+                  "exhausted_when": {
+                    "op": "not",
+                    "predicate": {
+                      "op": "array_length",
+                      "ref": {
+                        "from": "task_data",
+                        "pointer": ""
+                      },
+                      "relation": "eq",
+                      "value": 20
+                    }
+                  },
+                  "bind_input": "page",
+                  "step": 1
+                },
+                "max_pages_per_chain": {
+                  "id": "repository_search_pages",
+                  "kind": "caller",
+                  "default": 5,
+                  "maximum": 5
+                }
+              },
+              "fanout": [],
+              "on_failure": "stop_run"
+            }
+          ],
+          "max_fanout_depth": 0,
+          "run_policy": {
+            "max_concurrency": 1,
+            "per_request_timeout_ms": 15000,
+            "total_timeout_ms": 90000,
+            "max_requests": 5,
+            "max_tasks": 5,
+            "max_pages": 5,
+            "max_items": 100,
+            "max_encoded_item_bytes": 1024,
+            "max_output_bytes": 131072,
+            "retry": {
+              "max_retries": 0,
+              "on": [],
+              "base_delay_ms": 100,
+              "max_delay_ms": 100,
+              "jitter_ratio": 0,
+              "honor_structural_retry_after": false
+            },
+            "durable": {
+              "max_frontier_bytes": 8192,
+              "max_data_spool_bytes": 262144,
+              "max_journal_bytes": 393432,
+              "max_journal_frames": 128,
+              "max_reorder_buffer_bytes": 32768,
+              "max_local_state_bytes": 262144
+            }
+          }
+        }
+      },
+      "search_repositories_page": {
+        "description": "Fetch one numbered page of public GitHub repository search results.",
+        "visibility": "public",
+        "effect": "read",
+        "authentication": {
+          "mode": "none"
+        },
+        "request_origins": ["https://api.github.com"],
+        "navigation_origins": [],
+        "origin_traffic_policies": [
+          {
+            "origin": "https://api.github.com",
+            "max_concurrency": 1,
+            "requests_per_second": 1,
+            "burst": 1,
+            "min_delay_ms": 1000,
+            "max_redirect_hops": 0,
+            "circuit_breaker": {
+              "transient_failure_threshold": 2,
+              "transient_window_ms": 30000,
+              "cooldown_ms": 60000
+            }
+          }
+        ],
+        "browser_resources": null,
+        "max_target_requests_per_call": 1,
+        "max_encoded_outcome_bytes": 16384,
+        "call_timeouts": {
+          "per_request_timeout_ms": 15000,
+          "total_timeout_ms": 20000
+        },
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "query": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256
+            },
+            "page": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 50
+            }
+          },
+          "required": ["query", "page"],
+          "additionalProperties": false
+        },
+        "call_retry_policy": {
+          "max_retries": 0,
+          "on": [],
+          "base_delay_ms": 100,
+          "max_delay_ms": 100,
+          "jitter_ratio": 0,
+          "honor_structural_retry_after": false
+        },
+        "strategies": [
+          {
+            "kind": "http_request",
+            "context": "node",
+            "request": {
+              "strategy_id": "github_search_repositories_page",
+              "method": "GET",
+              "base_url": "https://api.github.com",
+              "endpoint": {
+                "op": "literal",
+                "value": "/search/repositories"
+              },
+              "headers": {
+                "accept": {
+                  "op": "literal",
+                  "value": "application/vnd.github+json"
+                },
+                "x-github-api-version": {
+                  "op": "literal",
+                  "value": "2026-03-10"
+                }
+              },
+              "query": {
+                "q": {
+                  "op": "input",
+                  "pointer": "/query"
+                },
+                "page": {
+                  "op": "input",
+                  "pointer": "/page"
+                },
+                "per_page": {
+                  "op": "literal",
+                  "value": "20"
+                }
+              },
+              "body": null,
+              "response_body_limit_bytes": 524288
+            },
+            "projection": {
+              "kind": "json"
+            },
+            "prerequisites": [],
+            "replay": "safe_read"
+          }
+        ],
+        "outcomes": [
+          {
+            "outcome_id": "repositories",
+            "class": "success",
+            "output_schema": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 20,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "full_name": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 256
+                  },
+                  "html_url": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 2048
+                  },
+                  "owner_login": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 256
+                  },
+                  "is_fork": {
+                    "type": "boolean"
+                  },
+                  "stars": {
+                    "type": "integer",
+                    "minimum": 0
+                  }
+                },
+                "required": ["full_name", "html_url", "owner_login", "is_fork", "stars"],
+                "additionalProperties": false
+              }
+            },
+            "cases": [
+              {
+                "case_id": "repositories_page",
+                "strategy_ids": ["github_search_repositories_page"],
+                "matcher": {
+                  "op": "all",
+                  "items": [
+                    {
+                      "op": "status_in",
+                      "values": [200]
+                    },
+                    {
+                      "op": "body_kind",
+                      "value": "json_object"
+                    },
+                    {
+                      "op": "json_pointer",
+                      "pointer": "/items",
+                      "test": "type",
+                      "value": null,
+                      "expected_type": "array"
+                    },
+                    {
+                      "op": "array_length",
+                      "pointer": "/items",
+                      "compare": "gte",
+                      "value": 1
+                    }
+                  ]
+                },
+                "projection": {
+                  "kind": "json_array_map",
+                  "items_pointer": "/items",
+                  "include_when": null,
+                  "projection": {
+                    "op": "object",
+                    "entries": {
+                      "full_name": {
+                        "op": "get",
+                        "from": "raw_item",
+                        "pointer": "/full_name"
+                      },
+                      "html_url": {
+                        "op": "get",
+                        "from": "raw_item",
+                        "pointer": "/html_url"
+                      },
+                      "owner_login": {
+                        "op": "get",
+                        "from": "raw_item",
+                        "pointer": "/owner/login"
+                      },
+                      "is_fork": {
+                        "op": "get",
+                        "from": "raw_item",
+                        "pointer": "/fork"
+                      },
+                      "stars": {
+                        "op": "get",
+                        "from": "raw_item",
+                        "pointer": "/stargazers_count"
+                      }
+                    }
+                  }
+                },
+                "assertions": [],
+                "retry_after": null
+              }
+            ]
+          },
+          {
+            "outcome_id": "no_repositories",
+            "class": "domain_error",
+            "output_schema": null,
+            "cases": [
+              {
+                "case_id": "empty_repositories_page",
+                "strategy_ids": ["github_search_repositories_page"],
+                "matcher": {
+                  "op": "all",
+                  "items": [
+                    {
+                      "op": "status_in",
+                      "values": [200]
+                    },
+                    {
+                      "op": "body_kind",
+                      "value": "json_object"
+                    },
+                    {
+                      "op": "json_pointer",
+                      "pointer": "/items",
+                      "test": "type",
+                      "value": null,
+                      "expected_type": "array"
+                    },
+                    {
+                      "op": "array_length",
+                      "pointer": "/items",
+                      "compare": "eq",
+                      "value": 0
+                    }
+                  ]
+                },
+                "projection": {
+                  "kind": "none"
+                },
+                "assertions": [],
+                "retry_after": null
+              }
+            ]
+          },
+          {
+            "outcome_id": "invalid_query",
+            "class": "caller_error",
+            "output_schema": null,
+            "cases": [
+              {
+                "case_id": "unprocessable_query",
+                "strategy_ids": ["github_search_repositories_page"],
+                "matcher": {
+                  "op": "status_in",
+                  "values": [422]
+                },
+                "projection": {
+                  "kind": "none"
+                },
+                "assertions": [],
+                "retry_after": null
+              }
+            ]
+          },
+          {
+            "outcome_id": "rate_limited",
+            "class": "rate_limited",
+            "output_schema": null,
+            "cases": [
+              {
+                "case_id": "github_rate_limit",
+                "strategy_ids": ["github_search_repositories_page"],
+                "matcher": {
+                  "op": "status_in",
+                  "values": [403, 429]
+                },
+                "projection": {
+                  "kind": "none"
+                },
+                "assertions": [],
+                "retry_after": null
+              }
+            ]
+          },
+          {
+            "outcome_id": "upstream_unavailable",
+            "class": "upstream_unavailable",
+            "output_schema": null,
+            "cases": [
+              {
+                "case_id": "github_server_error",
+                "strategy_ids": ["github_search_repositories_page"],
+                "matcher": {
+                  "op": "status_in",
+                  "values": [500, 502, 503, 504]
+                },
+                "projection": {
+                  "kind": "none"
+                },
+                "assertions": [],
+                "retry_after": null
+              }
+            ]
+          }
+        ],
+        "control": null,
+        "collection": null
+      }
+    }
+  }
+}

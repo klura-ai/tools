@@ -1,0 +1,43 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "call",
+  "version": "1.0.0",
+  "capability": "search_repositories",
+  "input": {"query": "topic:typescript", "page": 1},
+  "responses": [
+    {
+      "strategy_id": "github_search_repositories_page",
+      "response": {
+        "status": 200,
+        "headers": {"content-type": "application/json"},
+        "media_type": "application/json",
+        "body_kind": "json_object",
+        "body": {
+          "total_count": 2,
+          "incomplete_results": false,
+          "items": [
+            {"full_name": "acme/widget", "html_url": "https://github.com/acme/widget", "owner": {"login": "acme"}, "fork": false, "stargazers_count": 42},
+            {"full_name": "octo/example", "html_url": "https://github.com/octo/example", "owner": {"login": "octo"}, "fork": true, "stargazers_count": 7}
+          ]
+        },
+        "target_requests": 1
+      }
+    }
+  ],
+  "expected": {
+    "result": {
+      "kind": "outcome",
+      "outcome_id": "repositories",
+      "outcome_class": "success",
+      "case_id": "repositories_page",
+      "data": [
+        {"full_name": "acme/widget", "html_url": "https://github.com/acme/widget", "owner_login": "acme", "is_fork": false, "stars": 42},
+        {"full_name": "octo/example", "html_url": "https://github.com/octo/example", "owner_login": "octo", "is_fork": true, "stars": 7}
+      ],
+      "retry_after_ms": null,
+      "attempts": 1
+    }
+  },
+  "caller_bounds": null,
+  "input_mode_id": null
+}
