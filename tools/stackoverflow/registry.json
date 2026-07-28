@@ -1,7 +1,7 @@
 {
   "registry_catalog_schema_version": 1,
   "display_name": "Stack Overflow",
-  "description": "Search public Stack Overflow questions locally.",
+  "description": "Search and inspect public Stack Overflow questions locally.",
   "domains": [
     "stackoverflow.com"
   ],
