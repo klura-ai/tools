@@ -1,0 +1,66 @@
+name: Request a tool
+description: Request a maintained local read tool for a public site.
+title: "[Tool request]: "
+labels: ["tool-request"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Request a local, read-only tool. Do not include credentials, cookies, personal data, or private URLs.
+  - type: input
+    id: site_url
+    attributes:
+      label: Site and public URL
+      description: Name the site and give one public URL that demonstrates the request.
+      placeholder: "Example Site — https://example.com/search"
+    validations:
+      required: true
+  - type: textarea
+    id: operation
+    attributes:
+      label: Desired data or operation
+      description: Describe the read you need in concrete terms.
+      placeholder: "Search public listings by location and return title, price, and URL."
+    validations:
+      required: true
+  - type: textarea
+    id: example_input
+    attributes:
+      label: One example input
+      description: Provide a safe, representative input.
+      placeholder: '{"query":"office chair"}'
+    validations:
+      required: true
+  - type: textarea
+    id: output_fields
+    attributes:
+      label: Desired output fields
+      description: List the fields that make the tool useful.
+      placeholder: "title, price, currency, location, url"
+    validations:
+      required: true
+  - type: dropdown
+    id: login
+    attributes:
+      label: Is login expected?
+      options:
+        - "No"
+        - "Yes"
+        - "Not sure"
+    validations:
+      required: true
+  - type: textarea
+    id: legitimate_use
+    attributes:
+      label: Intended legitimate use
+      description: Explain the workflow this tool would support.
+    validations:
+      required: true
+  - type: textarea
+    id: volume
+    attributes:
+      label: Frequency and volume
+      description: State how often you would run it and roughly how many results you need.
+      placeholder: "Once per day, usually fewer than 200 results."
+    validations:
+      required: true

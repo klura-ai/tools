@@ -1,0 +1,64 @@
+name: Report a broken tool
+description: Report a reproducible typed failure or incorrect verified result.
+title: "[Broken tool]: "
+labels: ["broken-tool", "needs-reproduction"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Share only the smallest redacted reproduction. Never attach cookies, credentials, browser profiles, unrestricted logs, private URLs, or personal result data.
+  - type: input
+    id: capability
+    attributes:
+      label: Package and capability
+      placeholder: "github.search_repositories"
+    validations:
+      required: true
+  - type: input
+    id: installed_version
+    attributes:
+      label: Installed tool version
+      placeholder: "github@1.0.0"
+    validations:
+      required: true
+  - type: input
+    id: runtime_version
+    attributes:
+      label: klura runtime version
+      placeholder: "@klura/runtime 0.6.3"
+    validations:
+      required: true
+  - type: textarea
+    id: typed_outcome
+    attributes:
+      label: Typed outcome
+      description: Paste the outcome kind and reason/code only, with any sensitive values removed.
+      placeholder: '{"kind":"outcome","outcome_id":"upstream_unavailable"}'
+    validations:
+      required: true
+  - type: textarea
+    id: input
+    attributes:
+      label: Minimal redacted input
+      description: Provide only enough safe input to reproduce the failure.
+      placeholder: '{"query":"public example"}'
+    validations:
+      required: true
+  - type: dropdown
+    id: reproduces
+    attributes:
+      label: Does it reproduce?
+      options:
+        - "Yes, every time"
+        - "Yes, intermittently"
+        - "No longer"
+        - "Not sure"
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Operating system and Node version
+      placeholder: "macOS 15.5, Node 22.16.0"
+    validations:
+      required: true

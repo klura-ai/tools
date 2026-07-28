@@ -1,0 +1,43 @@
+name: Suggest a capability
+description: Suggest a read or field for an existing package.
+title: "[Capability request]: "
+labels: ["capability-request"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Suggest a bounded, read-only capability. Do not include private URLs, credentials, cookies, or personal data.
+  - type: input
+    id: package
+    attributes:
+      label: Existing package
+      placeholder: "github"
+    validations:
+      required: true
+  - type: textarea
+    id: missing_read
+    attributes:
+      label: Missing read operation or output field
+      description: State the operation and the concrete output you need.
+      placeholder: "Add get_release(owner, repository) returning tag, title, published time, and URL."
+    validations:
+      required: true
+  - type: input
+    id: public_page
+    attributes:
+      label: Example public page
+      description: Give one public page that demonstrates the requested data.
+      placeholder: "https://github.com/owner/repository/releases"
+    validations:
+      required: true
+  - type: dropdown
+    id: execution_shape
+    attributes:
+      label: Should it support a one-off call, a bounded run, or both?
+      options:
+        - "Call"
+        - "Run"
+        - "Both"
+        - "Not sure"
+    validations:
+      required: true

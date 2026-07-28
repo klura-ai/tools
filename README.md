@@ -116,6 +116,7 @@ This repository's workflows are not a substitute for GitHub repository policy. C
 6. Generate the Ed25519 signing key on a trusted machine. Store only its private material as the `KLURA_REGISTRY_SIGNING_KEY` secret on the protected `github-pages` environment. Compile the matching public key into the runtime before publishing that runtime version.
 7. Publish the runtime release that contains `@klura/runtime/factory-compiler`, then deliberately update this repository's locked runtime dependency to that released version. The bootstrap lock references the prior public runtime and cannot build a first registry package until this step has happened.
 8. Open the first source-only `tools/<package-id>/` PR. The merge is the sole ordinary maintainer action that publishes a package; release and signature work happen after that merge in the protected environment.
+9. Create the labels referenced by the issue forms: `tool-request`, `broken-tool`, `capability-request`, `needs-reproduction`, `accepted`, `building`, `released`, `declined-policy`, and `declined-scope`.
 
 If a policy/workflow change is genuinely needed later, make it a separate maintainer-reviewed administration change. Its source-only check should fail by design; do not bundle it with a tool release or temporarily expose the signing secret to a pull-request workflow.
 
