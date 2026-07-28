@@ -1,0 +1,24 @@
+{
+  "registry_catalog_schema_version": 1,
+  "display_name": "npm Registry",
+  "description": "Search public npm packages locally.",
+  "domains": [
+    "npmjs.com"
+  ],
+  "tags": [
+    "developer-tools",
+    "javascript",
+    "packages"
+  ],
+  "stable_version": "1.0.0",
+  "releases": [
+    {
+      "source": "package.source.json",
+      "state": "installable",
+      "runtime_range": {
+        "minimum_inclusive": "0.6.3",
+        "maximum_exclusive": "0.7.0"
+      }
+    }
+  ]
+}

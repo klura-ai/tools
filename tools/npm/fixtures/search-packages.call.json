@@ -1,0 +1,70 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "call",
+  "version": "1.0.0",
+  "capability": "search_packages",
+  "input": {
+    "query": "typescript"
+  },
+  "responses": [
+    {
+      "strategy_id": "npm_search_packages_first_page",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "media_type": "application/json",
+        "body_kind": "json_object",
+        "body": {
+          "total": 22,
+          "objects": [
+            {
+              "package": {
+                "name": "example-package-01",
+                "version": "1.0.1",
+                "links": {
+                  "npm": "https://www.npmjs.com/package/example-package-01"
+                }
+              }
+            },
+            {
+              "package": {
+                "name": "example-package-02",
+                "version": "1.0.2",
+                "links": {
+                  "npm": "https://www.npmjs.com/package/example-package-02"
+                }
+              }
+            }
+          ]
+        },
+        "target_requests": 1
+      }
+    }
+  ],
+  "expected": {
+    "result": {
+      "kind": "outcome",
+      "outcome_id": "packages",
+      "outcome_class": "success",
+      "case_id": "packages_page",
+      "data": [
+        {
+          "name": "example-package-01",
+          "version": "1.0.1",
+          "npm_url": "https://www.npmjs.com/package/example-package-01"
+        },
+        {
+          "name": "example-package-02",
+          "version": "1.0.2",
+          "npm_url": "https://www.npmjs.com/package/example-package-02"
+        }
+      ],
+      "retry_after_ms": null,
+      "attempts": 1
+    }
+  },
+  "caller_bounds": null,
+  "input_mode_id": null
+}

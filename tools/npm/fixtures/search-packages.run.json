@@ -1,0 +1,372 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "run",
+  "version": "1.0.0",
+  "capability": "search_packages",
+  "input": {
+    "query": "typescript"
+  },
+  "responses": [
+    {
+      "strategy_id": "npm_search_packages_page",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "media_type": "application/json",
+        "body_kind": "json_object",
+        "body": {
+          "total": 22,
+          "objects": [
+            {
+              "package": {
+                "name": "example-package-01",
+                "version": "1.0.1",
+                "links": {
+                  "npm": "https://www.npmjs.com/package/example-package-01"
+                }
+              }
+            },
+            {
+              "package": {
+                "name": "example-package-02",
+                "version": "1.0.2",
+                "links": {
+                  "npm": "https://www.npmjs.com/package/example-package-02"
+                }
+              }
+            },
+            {
+              "package": {
+                "name": "example-package-03",
+                "version": "1.0.3",
+                "links": {
+                  "npm": "https://www.npmjs.com/package/example-package-03"
+                }
+              }
+            },
+            {
+              "package": {
+                "name": "example-package-04",
+                "version": "1.0.4",
+                "links": {
+                  "npm": "https://www.npmjs.com/package/example-package-04"
+                }
+              }
+            },
+            {
+              "package": {
+                "name": "example-package-05",
+                "version": "1.0.5",
+                "links": {
+                  "npm": "https://www.npmjs.com/package/example-package-05"
+                }
+              }
+            },
+            {
+              "package": {
+                "name": "example-package-06",
+                "version": "1.0.6",
+                "links": {
+                  "npm": "https://www.npmjs.com/package/example-package-06"
+                }
+              }
+            },
+            {
+              "package": {
+                "name": "example-package-07",
+                "version": "1.0.7",
+                "links": {
+                  "npm": "https://www.npmjs.com/package/example-package-07"
+                }
+              }
+            },
+            {
+              "package": {
+                "name": "example-package-08",
+                "version": "1.0.8",
+                "links": {
+                  "npm": "https://www.npmjs.com/package/example-package-08"
+                }
+              }
+            },
+            {
+              "package": {
+                "name": "example-package-09",
+                "version": "1.0.9",
+                "links": {
+                  "npm": "https://www.npmjs.com/package/example-package-09"
+                }
+              }
+            },
+            {
+              "package": {
+                "name": "example-package-10",
+                "version": "1.0.10",
+                "links": {
+                  "npm": "https://www.npmjs.com/package/example-package-10"
+                }
+              }
+            },
+            {
+              "package": {
+                "name": "example-package-11",
+                "version": "1.0.11",
+                "links": {
+                  "npm": "https://www.npmjs.com/package/example-package-11"
+                }
+              }
+            },
+            {
+              "package": {
+                "name": "example-package-12",
+                "version": "1.0.12",
+                "links": {
+                  "npm": "https://www.npmjs.com/package/example-package-12"
+                }
+              }
+            },
+            {
+              "package": {
+                "name": "example-package-13",
+                "version": "1.0.13",
+                "links": {
+                  "npm": "https://www.npmjs.com/package/example-package-13"
+                }
+              }
+            },
+            {
+              "package": {
+                "name": "example-package-14",
+                "version": "1.0.14",
+                "links": {
+                  "npm": "https://www.npmjs.com/package/example-package-14"
+                }
+              }
+            },
+            {
+              "package": {
+                "name": "example-package-15",
+                "version": "1.0.15",
+                "links": {
+                  "npm": "https://www.npmjs.com/package/example-package-15"
+                }
+              }
+            },
+            {
+              "package": {
+                "name": "example-package-16",
+                "version": "1.0.16",
+                "links": {
+                  "npm": "https://www.npmjs.com/package/example-package-16"
+                }
+              }
+            },
+            {
+              "package": {
+                "name": "example-package-17",
+                "version": "1.0.17",
+                "links": {
+                  "npm": "https://www.npmjs.com/package/example-package-17"
+                }
+              }
+            },
+            {
+              "package": {
+                "name": "example-package-18",
+                "version": "1.0.18",
+                "links": {
+                  "npm": "https://www.npmjs.com/package/example-package-18"
+                }
+              }
+            },
+            {
+              "package": {
+                "name": "example-package-19",
+                "version": "1.0.19",
+                "links": {
+                  "npm": "https://www.npmjs.com/package/example-package-19"
+                }
+              }
+            },
+            {
+              "package": {
+                "name": "example-package-20",
+                "version": "1.0.20",
+                "links": {
+                  "npm": "https://www.npmjs.com/package/example-package-20"
+                }
+              }
+            }
+          ]
+        },
+        "target_requests": 1
+      }
+    },
+    {
+      "strategy_id": "npm_search_packages_page",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "media_type": "application/json",
+        "body_kind": "json_object",
+        "body": {
+          "total": 22,
+          "objects": [
+            {
+              "package": {
+                "name": "example-package-21",
+                "version": "1.0.21",
+                "links": {
+                  "npm": "https://www.npmjs.com/package/example-package-21"
+                }
+              }
+            },
+            {
+              "package": {
+                "name": "example-package-22",
+                "version": "1.0.22",
+                "links": {
+                  "npm": "https://www.npmjs.com/package/example-package-22"
+                }
+              }
+            }
+          ]
+        },
+        "target_requests": 1
+      }
+    }
+  ],
+  "expected": {
+    "result": {
+      "kind": "scrape_outcome",
+      "stop": {
+        "kind": "source_exhausted"
+      },
+      "summary": {
+        "items_emitted": 22,
+        "items_duplicate": 0,
+        "tasks_completed": 2,
+        "tasks_failed": 0,
+        "target_requests": 2
+      }
+    },
+    "items": [
+      {
+        "name": "example-package-01",
+        "version": "1.0.1",
+        "npm_url": "https://www.npmjs.com/package/example-package-01"
+      },
+      {
+        "name": "example-package-02",
+        "version": "1.0.2",
+        "npm_url": "https://www.npmjs.com/package/example-package-02"
+      },
+      {
+        "name": "example-package-03",
+        "version": "1.0.3",
+        "npm_url": "https://www.npmjs.com/package/example-package-03"
+      },
+      {
+        "name": "example-package-04",
+        "version": "1.0.4",
+        "npm_url": "https://www.npmjs.com/package/example-package-04"
+      },
+      {
+        "name": "example-package-05",
+        "version": "1.0.5",
+        "npm_url": "https://www.npmjs.com/package/example-package-05"
+      },
+      {
+        "name": "example-package-06",
+        "version": "1.0.6",
+        "npm_url": "https://www.npmjs.com/package/example-package-06"
+      },
+      {
+        "name": "example-package-07",
+        "version": "1.0.7",
+        "npm_url": "https://www.npmjs.com/package/example-package-07"
+      },
+      {
+        "name": "example-package-08",
+        "version": "1.0.8",
+        "npm_url": "https://www.npmjs.com/package/example-package-08"
+      },
+      {
+        "name": "example-package-09",
+        "version": "1.0.9",
+        "npm_url": "https://www.npmjs.com/package/example-package-09"
+      },
+      {
+        "name": "example-package-10",
+        "version": "1.0.10",
+        "npm_url": "https://www.npmjs.com/package/example-package-10"
+      },
+      {
+        "name": "example-package-11",
+        "version": "1.0.11",
+        "npm_url": "https://www.npmjs.com/package/example-package-11"
+      },
+      {
+        "name": "example-package-12",
+        "version": "1.0.12",
+        "npm_url": "https://www.npmjs.com/package/example-package-12"
+      },
+      {
+        "name": "example-package-13",
+        "version": "1.0.13",
+        "npm_url": "https://www.npmjs.com/package/example-package-13"
+      },
+      {
+        "name": "example-package-14",
+        "version": "1.0.14",
+        "npm_url": "https://www.npmjs.com/package/example-package-14"
+      },
+      {
+        "name": "example-package-15",
+        "version": "1.0.15",
+        "npm_url": "https://www.npmjs.com/package/example-package-15"
+      },
+      {
+        "name": "example-package-16",
+        "version": "1.0.16",
+        "npm_url": "https://www.npmjs.com/package/example-package-16"
+      },
+      {
+        "name": "example-package-17",
+        "version": "1.0.17",
+        "npm_url": "https://www.npmjs.com/package/example-package-17"
+      },
+      {
+        "name": "example-package-18",
+        "version": "1.0.18",
+        "npm_url": "https://www.npmjs.com/package/example-package-18"
+      },
+      {
+        "name": "example-package-19",
+        "version": "1.0.19",
+        "npm_url": "https://www.npmjs.com/package/example-package-19"
+      },
+      {
+        "name": "example-package-20",
+        "version": "1.0.20",
+        "npm_url": "https://www.npmjs.com/package/example-package-20"
+      },
+      {
+        "name": "example-package-21",
+        "version": "1.0.21",
+        "npm_url": "https://www.npmjs.com/package/example-package-21"
+      },
+      {
+        "name": "example-package-22",
+        "version": "1.0.22",
+        "npm_url": "https://www.npmjs.com/package/example-package-22"
+      }
+    ]
+  },
+  "caller_bounds": {},
+  "input_mode_id": "query"
+}

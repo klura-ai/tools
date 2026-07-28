@@ -1,0 +1,57 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "call",
+  "version": "1.0.0",
+  "capability": "search_packages_page",
+  "input": {
+    "query": "typescript",
+    "from": 20
+  },
+  "responses": [
+    {
+      "strategy_id": "npm_search_packages_page",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "media_type": "application/json",
+        "body_kind": "json_object",
+        "body": {
+          "total": 22,
+          "objects": [
+            {
+              "package": {
+                "name": "example-package-21",
+                "version": "1.0.21",
+                "links": {
+                  "npm": "https://www.npmjs.com/package/example-package-21"
+                }
+              }
+            }
+          ]
+        },
+        "target_requests": 1
+      }
+    }
+  ],
+  "expected": {
+    "result": {
+      "kind": "outcome",
+      "outcome_id": "packages",
+      "outcome_class": "success",
+      "case_id": "packages_page",
+      "data": [
+        {
+          "name": "example-package-21",
+          "version": "1.0.21",
+          "npm_url": "https://www.npmjs.com/package/example-package-21"
+        }
+      ],
+      "retry_after_ms": null,
+      "attempts": 1
+    }
+  },
+  "caller_bounds": null,
+  "input_mode_id": null
+}
