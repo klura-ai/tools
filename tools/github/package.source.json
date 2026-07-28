@@ -1239,6 +1239,188 @@
         ],
         "control": null,
         "collection": null
+      },
+      "get_user": {
+        "description": "Get verified public metadata for one GitHub user or organization.",
+        "visibility": "public",
+        "effect": "read",
+        "authentication": {"mode": "none"},
+        "request_origins": ["https://api.github.com"],
+        "navigation_origins": [],
+        "origin_traffic_policies": [
+          {
+            "origin": "https://api.github.com",
+            "max_concurrency": 1,
+            "requests_per_second": 1,
+            "burst": 1,
+            "min_delay_ms": 1000,
+            "max_redirect_hops": 0,
+            "circuit_breaker": {
+              "transient_failure_threshold": 2,
+              "transient_window_ms": 30000,
+              "cooldown_ms": 60000
+            }
+          }
+        ],
+        "browser_resources": null,
+        "max_target_requests_per_call": 1,
+        "max_encoded_outcome_bytes": 2048,
+        "call_timeouts": {
+          "per_request_timeout_ms": 15000,
+          "total_timeout_ms": 20000
+        },
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "username": {"type": "string", "minLength": 1, "maxLength": 128}
+          },
+          "required": ["username"],
+          "additionalProperties": false
+        },
+        "call_retry_policy": {
+          "max_retries": 0,
+          "on": [],
+          "base_delay_ms": 100,
+          "max_delay_ms": 100,
+          "jitter_ratio": 0,
+          "honor_structural_retry_after": false
+        },
+        "strategies": [
+          {
+            "kind": "http_request",
+            "context": "node",
+            "request": {
+              "strategy_id": "github_get_user",
+              "method": "GET",
+              "base_url": "https://api.github.com",
+              "endpoint": {
+                "op": "concat",
+                "values": [
+                  {"op": "literal", "value": "/users/"},
+                  {
+                    "op": "url_encode",
+                    "value": {"op": "input", "pointer": "/username"}
+                  }
+                ]
+              },
+              "headers": {
+                "accept": {"op": "literal", "value": "application/vnd.github+json"},
+                "x-github-api-version": {"op": "literal", "value": "2026-03-10"}
+              },
+              "query": {},
+              "body": null,
+              "response_body_limit_bytes": 131072
+            },
+            "projection": {"kind": "json"},
+            "prerequisites": [],
+            "replay": "safe_read"
+          }
+        ],
+        "outcomes": [
+          {
+            "outcome_id": "user",
+            "class": "success",
+            "output_schema": {
+              "type": "object",
+              "properties": {
+                "login": {"type": "string", "minLength": 1, "maxLength": 128},
+                "html_url": {"type": "string", "minLength": 1, "maxLength": 2048},
+                "type": {"type": "string", "minLength": 1, "maxLength": 64},
+                "public_repos": {"type": "integer", "minimum": 0},
+                "followers": {"type": "integer", "minimum": 0},
+                "following": {"type": "integer", "minimum": 0}
+              },
+              "required": ["login", "html_url", "type", "public_repos", "followers", "following"],
+              "additionalProperties": false
+            },
+            "cases": [
+              {
+                "case_id": "user_metadata",
+                "strategy_ids": ["github_get_user"],
+                "matcher": {
+                  "op": "all",
+                  "items": [
+                    {"op": "status_in", "values": [200]},
+                    {"op": "body_kind", "value": "json_object"},
+                    {"op": "json_pointer", "pointer": "/login", "test": "type", "value": null, "expected_type": "string"},
+                    {"op": "json_pointer", "pointer": "/html_url", "test": "type", "value": null, "expected_type": "string"},
+                    {"op": "json_pointer", "pointer": "/type", "test": "type", "value": null, "expected_type": "string"},
+                    {"op": "json_pointer", "pointer": "/public_repos", "test": "type", "value": null, "expected_type": "number"},
+                    {"op": "json_pointer", "pointer": "/followers", "test": "type", "value": null, "expected_type": "number"},
+                    {"op": "json_pointer", "pointer": "/following", "test": "type", "value": null, "expected_type": "number"}
+                  ]
+                },
+                "projection": {
+                  "kind": "json_object",
+                  "entries": {
+                    "login": {"kind": "json_pointer", "pointer": "/login"},
+                    "html_url": {"kind": "json_pointer", "pointer": "/html_url"},
+                    "type": {"kind": "json_pointer", "pointer": "/type"},
+                    "public_repos": {"kind": "json_pointer", "pointer": "/public_repos"},
+                    "followers": {"kind": "json_pointer", "pointer": "/followers"},
+                    "following": {"kind": "json_pointer", "pointer": "/following"}
+                  }
+                },
+                "assertions": [
+                  {
+                    "assertion_id": "returned_login_matches_input",
+                    "kind": "input_output_equal",
+                    "input_pointer": "/username",
+                    "output_pointer": "/login"
+                  }
+                ],
+                "retry_after": null
+              }
+            ]
+          },
+          {
+            "outcome_id": "user_not_found",
+            "class": "domain_error",
+            "output_schema": null,
+            "cases": [
+              {
+                "case_id": "user_not_found",
+                "strategy_ids": ["github_get_user"],
+                "matcher": {"op": "status_in", "values": [404]},
+                "projection": {"kind": "none"},
+                "assertions": [],
+                "retry_after": null
+              }
+            ]
+          },
+          {
+            "outcome_id": "rate_limited",
+            "class": "rate_limited",
+            "output_schema": null,
+            "cases": [
+              {
+                "case_id": "user_rate_limit",
+                "strategy_ids": ["github_get_user"],
+                "matcher": {"op": "status_in", "values": [403, 429]},
+                "projection": {"kind": "none"},
+                "assertions": [],
+                "retry_after": null
+              }
+            ]
+          },
+          {
+            "outcome_id": "upstream_unavailable",
+            "class": "upstream_unavailable",
+            "output_schema": null,
+            "cases": [
+              {
+                "case_id": "user_server_error",
+                "strategy_ids": ["github_get_user"],
+                "matcher": {"op": "status_in", "values": [500, 502, 503, 504]},
+                "projection": {"kind": "none"},
+                "assertions": [],
+                "retry_after": null
+              }
+            ]
+          }
+        ],
+        "control": null,
+        "collection": null
       }
     }
   }

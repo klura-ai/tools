@@ -1,0 +1,47 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "call",
+  "version": "1.0.0",
+  "capability": "get_user",
+  "input": {"username": "nodejs"},
+  "responses": [
+    {
+      "strategy_id": "github_get_user",
+      "response": {
+        "status": 200,
+        "headers": {"content-type": "application/json"},
+        "media_type": "application/json",
+        "body_kind": "json_object",
+        "body": {
+          "login": "nodejs",
+          "html_url": "https://github.com/nodejs",
+          "type": "Organization",
+          "public_repos": 231,
+          "followers": 16238,
+          "following": 0
+        },
+        "target_requests": 1
+      }
+    }
+  ],
+  "expected": {
+    "result": {
+      "kind": "outcome",
+      "outcome_id": "user",
+      "outcome_class": "success",
+      "case_id": "user_metadata",
+      "data": {
+        "login": "nodejs",
+        "html_url": "https://github.com/nodejs",
+        "type": "Organization",
+        "public_repos": 231,
+        "followers": 16238,
+        "following": 0
+      },
+      "retry_after_ms": null,
+      "attempts": 1
+    }
+  },
+  "caller_bounds": null,
+  "input_mode_id": null
+}
