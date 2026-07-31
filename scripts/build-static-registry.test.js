@@ -34,6 +34,67 @@ test('baseline builds can explicitly allow an empty source root', () => {
   assert.equal(options.sourceRoot, '/tmp/source');
 });
 
+test('a release range that excludes the building runtime fails the build before deployment', () => {
+  const root = mkdtempSync(path.join(os.tmpdir(), 'klura-static-registry-range-'));
+  const sourceRoot = path.join(root, 'tools');
+  const packageDirectory = path.join(sourceRoot, 'collection-demo');
+  const output = path.join(root, 'output');
+  try {
+    mkdirSync(path.join(packageDirectory, 'fixtures'), { recursive: true });
+    writeFileSync(
+      path.join(packageDirectory, 'registry.json'),
+      JSON.stringify({
+        registry_catalog_schema_version: 1,
+        display_name: 'Demo',
+        description: 'A fixture package.',
+        domains: ['example.test'],
+        tags: ['fixture'],
+        stable_version: '1.0.0',
+        releases: [
+          {
+            source: 'package.source.json',
+            state: 'installable',
+            runtime_range: { minimum_inclusive: '99.0.0', maximum_exclusive: '100.0.0' },
+          },
+        ],
+      }),
+    );
+    writeFileSync(
+      path.join(packageDirectory, 'package.source.json'),
+      JSON.stringify(collectionPackageSource()),
+    );
+    writeFileSync(
+      path.join(packageDirectory, 'fixtures', 'list-items.call.json'),
+      JSON.stringify(collectionCallFixture()),
+    );
+    writeFileSync(
+      path.join(packageDirectory, 'fixtures', 'list-items.run.json'),
+      JSON.stringify(runFixture()),
+    );
+    assert.throws(
+      () =>
+        execFileSync(
+          process.execPath,
+          [
+            path.join(__dirname, 'build-static-registry.js'),
+            '--registry-origin',
+            'https://registry.example.test',
+            '--source-root',
+            sourceRoot,
+            '--output',
+            output,
+            '--unsigned',
+          ],
+          { stdio: 'pipe' },
+        ),
+      /runtime_range promises \[99\.0\.0, 100\.0\.0\) but the building runtime is/,
+    );
+    assert.equal(existsSync(output), false);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
 test('builder executes release fixtures before emitting a registry and exposes the resulting review projection', () => {
   const root = mkdtempSync(path.join(os.tmpdir(), 'klura-static-registry-'));
   const sourceRoot = path.join(root, 'tools');
@@ -65,10 +126,13 @@ test('builder executes release fixtures before emitting a registry and exposes t
       JSON.stringify(collectionPackageSource()),
     );
     writeFileSync(
-      path.join(packageDirectory, 'fixtures', 'lookup.json'),
+      path.join(packageDirectory, 'fixtures', 'list-items.call.json'),
       JSON.stringify(collectionCallFixture()),
     );
-    writeFileSync(path.join(packageDirectory, 'fixtures', 'run.json'), JSON.stringify(runFixture()));
+    writeFileSync(
+      path.join(packageDirectory, 'fixtures', 'list-items.run.json'),
+      JSON.stringify(runFixture()),
+    );
 
     execFileSync(
       process.execPath,
@@ -115,7 +179,10 @@ test('builder executes release fixtures before emitting a registry and exposes t
 
     const invalid = collectionCallFixture();
     invalid.expected.result.attempts = 2;
-    writeFileSync(path.join(packageDirectory, 'fixtures', 'lookup.json'), JSON.stringify(invalid));
+    writeFileSync(
+      path.join(packageDirectory, 'fixtures', 'list-items.call.json'),
+      JSON.stringify(invalid),
+    );
     assert.throws(
       () =>
         execFileSync(

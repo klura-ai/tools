@@ -4,15 +4,7 @@
 const { execFileSync } = require('node:child_process');
 
 function isAllowedToolPath(file) {
-  const segments = file.split('/');
-  if (segments.length < 3 || segments[0] !== 'tools') return false;
-  const source = segments.slice(2).join('/');
-  return (
-    source === 'registry.json' ||
-    source === 'package.source.json' ||
-    /^fixtures\/[^/]+\.json$/.test(source) ||
-    /^releases\/[^/]+\/package\.source\.json$/.test(source)
-  );
+  return require('@klura/runtime/factory-compiler').isAllowedToolsRepositoryPath(file);
 }
 
 function assertAllowedToolPaths(changed) {

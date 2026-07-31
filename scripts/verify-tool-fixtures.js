@@ -5,150 +5,14 @@ const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
 
-const FIXTURE_SCHEMA_VERSION = 1;
-const FIXTURE_MAXIMUM_BYTES = 512 * 1024;
-const FIXTURE_MAXIMUM_RESPONSES = 128;
 const FIXTURE_RUN_ID = 'run_v1_00000000000000000000000000000000';
 const FIXTURE_OPERATION_ID = 'op_v1_00000000000000000000000000000000';
 
-function parseExactRecord(value, field, keys) {
-  if (!value || typeof value !== 'object' || Array.isArray(value)) {
-    throw new Error(`${field} must be an object`);
-  }
-  const record = value;
-  for (const key of Object.keys(record)) {
-    if (!keys.includes(key)) throw new Error(`${field}.${key} is not allowed`);
-  }
-  for (const key of keys) {
-    if (!Object.hasOwn(record, key)) throw new Error(`${field}.${key} is required`);
-  }
-  return record;
-}
-
 function parseFixture(value, field, runtime) {
-  const header = parseExactRecord(value, field, [
-    'fixture_schema_version',
-    'kind',
-    'version',
-    'capability',
-    'input',
-    'responses',
-    'expected',
-    'caller_bounds',
-    'input_mode_id',
-  ]);
-  if (header.fixture_schema_version !== FIXTURE_SCHEMA_VERSION) {
-    throw new Error(`${field}.fixture_schema_version must be ${FIXTURE_SCHEMA_VERSION}`);
-  }
-  if (header.kind !== 'call' && header.kind !== 'run') {
-    throw new Error(`${field}.kind must be call or run`);
-  }
-  if (typeof header.version !== 'string' || header.version.length === 0) {
-    throw new Error(`${field}.version must be a non-empty string`);
-  }
-  if (typeof header.capability !== 'string' || header.capability.length === 0) {
-    throw new Error(`${field}.capability must be a non-empty string`);
-  }
-  runtime.assertJsonValue(header.input, `${field}.input`);
-  if (!Array.isArray(header.responses) || header.responses.length === 0) {
-    throw new Error(`${field}.responses must contain at least one response`);
-  }
-  if (header.responses.length > FIXTURE_MAXIMUM_RESPONSES) {
-    throw new Error(`${field}.responses exceeds ${FIXTURE_MAXIMUM_RESPONSES}`);
-  }
-  const responses = header.responses.map((entry, index) =>
-    parseFixtureResponse(entry, `${field}.responses[${index}]`, runtime),
-  );
-  if (header.kind === 'call') {
-    if (header.caller_bounds !== null || header.input_mode_id !== null) {
-      throw new Error(`${field} call fixtures must set caller_bounds and input_mode_id to null`);
-    }
-    const expected = parseExactRecord(header.expected, `${field}.expected`, ['result']);
-    runtime.assertJsonValue(expected.result, `${field}.expected.result`);
-    return {
-      kind: 'call',
-      version: header.version,
-      capability: header.capability,
-      input: header.input,
-      responses,
-      expected: { result: expected.result },
-    };
-  }
-  runtime.assertJsonValue(header.caller_bounds, `${field}.caller_bounds`);
-  if (header.input_mode_id !== null && typeof header.input_mode_id !== 'string') {
-    throw new Error(`${field}.input_mode_id must be a string or null`);
-  }
-  const expected = parseExactRecord(header.expected, `${field}.expected`, ['result', 'items']);
-  runtime.assertJsonValue(expected.result, `${field}.expected.result`);
-  if (!Array.isArray(expected.items)) throw new Error(`${field}.expected.items must be an array`);
-  runtime.assertJsonValue(expected.items, `${field}.expected.items`);
-  return {
-    kind: 'run',
-    version: header.version,
-    capability: header.capability,
-    input: header.input,
-    responses,
-    caller_bounds: header.caller_bounds,
-    input_mode_id: header.input_mode_id,
-    expected: { result: expected.result, items: expected.items },
-  };
+  return runtime.parsePublicPackageFixture(value, field);
 }
 
-function parseFixtureResponse(value, field, runtime) {
-  const record = parseExactRecord(value, field, ['strategy_id', 'response']);
-  if (record.strategy_id !== null && typeof record.strategy_id !== 'string') {
-    throw new Error(`${field}.strategy_id must be a string or null`);
-  }
-  const response = parseExactRecord(record.response, `${field}.response`, [
-    'status',
-    'headers',
-    'media_type',
-    'body_kind',
-    'body',
-    'target_requests',
-  ]);
-  if (!Number.isSafeInteger(response.status) || response.status < 100 || response.status > 599) {
-    throw new Error(`${field}.response.status must be an HTTP status`);
-  }
-  if (!response.headers || typeof response.headers !== 'object' || Array.isArray(response.headers)) {
-    throw new Error(`${field}.response.headers must be an object`);
-  }
-  for (const [name, header] of Object.entries(response.headers)) {
-    if (name !== name.toLowerCase() || typeof header !== 'string') {
-      throw new Error(`${field}.response.headers must use lowercase string header values`);
-    }
-  }
-  if (response.media_type !== null && typeof response.media_type !== 'string') {
-    throw new Error(`${field}.response.media_type must be a string or null`);
-  }
-  if (response.body_kind !== 'json_object' && response.body_kind !== 'json_array') {
-    throw new Error(`${field}.response.body_kind must be json_object or json_array`);
-  }
-  if (
-    (response.body_kind === 'json_object' &&
-      (!response.body || typeof response.body !== 'object' || Array.isArray(response.body))) ||
-    (response.body_kind === 'json_array' && !Array.isArray(response.body))
-  ) {
-    throw new Error(`${field}.response.body does not match body_kind`);
-  }
-  runtime.assertJsonValue(response.body, `${field}.response.body`);
-  if (!Number.isSafeInteger(response.target_requests) || response.target_requests < 1) {
-    throw new Error(`${field}.response.target_requests must be a positive integer`);
-  }
-  return {
-    strategy_id: record.strategy_id,
-    response: {
-      status: response.status,
-      headers: response.headers,
-      media_type: response.media_type,
-      body_kind: response.body_kind,
-      body: response.body,
-      target_requests: response.target_requests,
-    },
-  };
-}
-
-function fixtureFiles(packageDirectory) {
+function fixtureFiles(packageDirectory, runtime) {
   const directory = path.join(packageDirectory, 'fixtures');
   let entries;
   try {
@@ -166,17 +30,20 @@ function fixtureFiles(packageDirectory) {
       if (!entry.isFile() || entry.isSymbolicLink() || !entry.name.endsWith('.json')) {
         throw new Error(`${path.basename(packageDirectory)}/fixtures may contain only regular .json files`);
       }
-      return path.join(directory, entry.name);
+      const parsedName = runtime.parsePackageFixtureFileName(
+        entry.name,
+        `${path.basename(packageDirectory)}/fixtures/${entry.name}`,
+      );
+      return { file: path.join(directory, entry.name), fileKind: parsedName.kind };
     });
 }
 
 function readFixture(file, runtime) {
   const stats = fs.lstatSync(file);
   if (!stats.isFile() || stats.isSymbolicLink()) throw new Error(`${file} must be a regular file`);
-  return parseFixture(
-    runtime.parseStrictJson(fs.readFileSync(file), `fixture ${path.basename(file)}`, FIXTURE_MAXIMUM_BYTES, 12),
+  return runtime.parsePublicPackageFixtureBytes(
+    fs.readFileSync(file),
     `fixture ${path.basename(file)}`,
-    runtime,
   );
 }
 
@@ -258,10 +125,20 @@ function createResponseQueue(fixture, runtime) {
     if (next.strategy_id !== null && next.strategy_id !== strategyId) {
       throw new Error(`fixture response ${index} expected strategy ${next.strategy_id}, got ${strategyId}`);
     }
-    return next.response;
+    // Recorded selector evidence rehydrates the live-page callback so
+    // html_selector_exists outcome matchers replay without a browser.
+    const { selector_matches: selectorMatches, ...response } = next.response;
+    if (selectorMatches === undefined) return response;
+    return {
+      ...response,
+      html_selector_exists: (selector) => selectorMatches[selector] === true,
+    };
   };
+  // Every PublicCallerV1 executor slot — node HTTP, browser navigation,
+  // browser HTTP, and browser page-script — replays from the recorded
+  // response queue; replay must never reach a live browser or network.
   return {
-    caller: new runtime.PublicCallerV1(execute, () => 0, execute, execute),
+    caller: new runtime.PublicCallerV1(execute, () => 0, execute, execute, execute),
     assertExhausted: () => {
       if (index !== fixture.responses.length) {
         throw new Error(`fixture declared ${fixture.responses.length} responses but consumed ${index}`);
@@ -279,26 +156,40 @@ function assertCanonicalEqual(actual, expected, label, runtime) {
 async function verifyToolFixtures({ packageDirectory, entries, runtime }) {
   const packageId = path.basename(packageDirectory);
   const byVersion = new Map(entries.map((entry) => [entry.package.package.version, entry]));
-  const fixtures = fixtureFiles(packageDirectory).map((file) => ({ file, fixture: readFixture(file, runtime) }));
-  const coverage = new Set();
-  for (const { file, fixture } of fixtures) {
+  const fixtures = fixtureFiles(packageDirectory, runtime).map(({ file, fileKind }) => ({
+    file,
+    fileKind,
+    fixture: readFixture(file, runtime),
+  }));
+  const coveredByVersion = new Map();
+  for (const { file, fileKind, fixture } of fixtures) {
+    if (fixture.kind !== fileKind) {
+      throw new Error(`${path.basename(file)} declares kind ${fixture.kind}, which does not match its file name`);
+    }
     const entry = byVersion.get(fixture.version);
     if (entry === undefined) {
       throw new Error(`${path.basename(file)} targets an unreleased version ${fixture.version}`);
     }
     await executeFixture(fixture, entry, runtime);
-    coverage.add(`${fixture.version}\u0000${fixture.capability}\u0000${fixture.kind}`);
+    const covered = coveredByVersion.get(fixture.version) || [];
+    covered.push({ capability: fixture.capability, kind: fixture.kind });
+    coveredByVersion.set(fixture.version, covered);
   }
+  const problems = [];
   for (const entry of entries) {
-    for (const [capabilityId, capability] of Object.entries(entry.package.package.capabilities)) {
-      const prefix = `${entry.package.package.version}\u0000${capabilityId}\u0000`;
-      if (!coverage.has(`${prefix}call`)) {
-        throw new Error(`${packageId}@${entry.package.package.version}.${capabilityId} has no call fixture`);
-      }
-      if (capability.collection !== null && !coverage.has(`${prefix}run`)) {
-        throw new Error(`${packageId}@${entry.package.package.version}.${capabilityId} has no run fixture`);
-      }
+    const version = entry.package.package.version;
+    const issues = runtime.assessPackageFixtureCoverage(
+      runtime.planPackageFixtureCoverage(entry.package.package.capabilities),
+      coveredByVersion.get(version) || [],
+    );
+    for (const issue of issues) {
+      problems.push(`${packageId}@${version}.${issue.capability} ${issue.message}`);
     }
+  }
+  if (problems.length > 0) {
+    throw new Error(
+      `${problems.length} fixture coverage issues — fix all before retrying:\n${problems.join('\n')}`,
+    );
   }
 }
 

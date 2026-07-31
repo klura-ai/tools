@@ -31,6 +31,7 @@ function parseArguments(argv) {
 }
 
 function parseReviewSnapshot(value, field) {
+  const currentVersion = require('@klura/runtime/consumer').REVIEW_PROJECTION_SCHEMA_VERSION;
   if (!value || typeof value !== 'object' || Array.isArray(value)) {
     throw new Error(`${field} must be an object`);
   }
@@ -38,7 +39,10 @@ function parseReviewSnapshot(value, field) {
   if (keys.length !== 2 || keys[0] !== 'packages' || keys[1] !== 'review_schema_version') {
     throw new Error(`${field} must contain only review_schema_version and packages`);
   }
-  if (value.review_schema_version !== 1) throw new Error(`${field}.review_schema_version must be 1`);
+  const version = value.review_schema_version;
+  if (!Number.isSafeInteger(version) || version < 1 || version > currentVersion) {
+    throw new Error(`${field}.review_schema_version must be an integer from 1 to ${currentVersion}`);
+  }
   if (!value.packages || typeof value.packages !== 'object' || Array.isArray(value.packages)) {
     throw new Error(`${field}.packages must be an object`);
   }
@@ -85,24 +89,74 @@ function renderValue(value, canonicalJson) {
   return `\`${text.replaceAll('`', '\\`').replaceAll('|', '\\|')}\``;
 }
 
+function isMultilineString(value) {
+  return typeof value === 'string' && value.includes('\n');
+}
+
+function fencedBlock(value) {
+  if (value === undefined) return '_absent_';
+  const text = typeof value === 'string' ? value : JSON.stringify(value);
+  const longestFence = [...text.matchAll(/`+/g)].reduce(
+    (longest, match) => Math.max(longest, match[0].length),
+    0,
+  );
+  const fence = '`'.repeat(Math.max(3, longestFence + 1));
+  return [fence, text, fence].join('\n');
+}
+
+function renderMultilineDifference(difference) {
+  return [
+    `### \`${difference.pointer}\``,
+    '',
+    'Base:',
+    '',
+    fencedBlock(difference.base),
+    '',
+    'Proposed:',
+    '',
+    fencedBlock(difference.head),
+  ].join('\n');
+}
+
 function renderReviewDiff(base, head, canonicalJson = JSON.stringify) {
   const differences = diffValues(base, head);
+  const schemaNote =
+    base.review_schema_version === head.review_schema_version
+      ? []
+      : [
+          `The review projection schema changed from v${base.review_schema_version} to ` +
+            `v${head.review_schema_version}; rows reflect the reprojection as well as any real contract change.`,
+          '',
+        ];
   if (differences.length === 0) {
     return '## Tool permission review\n\nNo permission, origin, or request-budget change.\n';
   }
-  const rows = differences.map(
+  // Multi-line string leaves (page-script program source) render as fenced
+  // blocks so reviewers read the code itself, not one escaped table cell.
+  const scalarDifferences = differences.filter(
+    (difference) => !isMultilineString(difference.base) && !isMultilineString(difference.head),
+  );
+  const multilineDifferences = differences.filter(
+    (difference) => isMultilineString(difference.base) || isMultilineString(difference.head),
+  );
+  const rows = scalarDifferences.map(
     (difference) =>
       `| \`${difference.pointer}\` | ${renderValue(difference.base, canonicalJson)} | ${renderValue(difference.head, canonicalJson)} |`,
   );
+  const table =
+    rows.length === 0 ? [] : ['| Field | Base | Proposed |', '| --- | --- | --- |', ...rows, ''];
+  const blocks = multilineDifferences.flatMap((difference) => [
+    renderMultilineDifference(difference),
+    '',
+  ]);
   return [
     '## Tool permission review',
     '',
-    'Every row is a machine-derived leaf change in the reviewed permission/origin/request-budget projection.',
+    ...schemaNote,
+    'Every entry is a machine-derived leaf change in the reviewed permission/origin/request-budget projection.',
     '',
-    '| Field | Base | Proposed |',
-    '| --- | --- | --- |',
-    ...rows,
-    '',
+    ...table,
+    ...blocks,
   ].join('\n');
 }
 

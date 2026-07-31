@@ -50,55 +50,35 @@ function parseArguments(argv) {
   };
 }
 
-function parseExactRecord(value, field, keys) {
-  if (!value || typeof value !== 'object' || Array.isArray(value)) {
-    throw new Error(`${field} must be an object`);
-  }
-  const record = value;
-  for (const key of Object.keys(record)) {
-    if (!keys.includes(key)) throw new Error(`${field}.${key} is not allowed`);
-  }
-  for (const key of keys) {
-    if (!Object.hasOwn(record, key)) throw new Error(`${field}.${key} is required`);
-  }
-  return record;
+function readRegularFileBytes(file, field) {
+  const stats = fs.lstatSync(file);
+  if (!stats.isFile() || stats.isSymbolicLink()) throw new Error(`${field} must be a regular file`);
+  return fs.readFileSync(file);
 }
 
 function readStrictJson(file, field, parseStrictJson, maximumDepth = 12) {
-  const stats = fs.lstatSync(file);
-  if (!stats.isFile() || stats.isSymbolicLink()) throw new Error(`${field} must be a regular file`);
-  return parseStrictJson(fs.readFileSync(file), field, 8 * 1024 * 1024, maximumDepth);
-}
-
-function sourceFile(packageDirectory, relativePath) {
-  if (
-    typeof relativePath !== 'string' ||
-    relativePath.length === 0 ||
-    path.isAbsolute(relativePath) ||
-    relativePath.includes('\\')
-  ) {
-    throw new Error('release source must be a non-empty relative POSIX path');
-  }
-  const resolved = path.resolve(packageDirectory, relativePath);
-  const relative = path.relative(packageDirectory, resolved);
-  if (relative.length === 0 || relative.startsWith(`..${path.sep}`) || path.isAbsolute(relative)) {
-    throw new Error('release source must remain inside its package directory');
-  }
-  return resolved;
+  return parseStrictJson(readRegularFileBytes(file, field), field, 8 * 1024 * 1024, maximumDepth);
 }
 
 function releaseSourceVersion(relativePath) {
-  if (relativePath === 'package.source.json') return null;
-  const match = /^releases\/([^/]+)\/package\.source\.json$/.exec(relativePath);
-  if (!match) {
-    throw new Error(
-      'release source must be package.source.json or releases/<version>/package.source.json',
-    );
-  }
-  return match[1];
+  const runtime = require('@klura/runtime/consumer');
+  const parsed = runtime.parseRegistryReleaseSourcePath(relativePath, 'release source');
+  return parsed.kind === 'release' ? parsed.version : null;
 }
 
-async function readReleaseInputs(runtime, compileRegistryReleaseEntry) {
+function assertReleaseVerifiableByBuildingRuntime(runtime, manifestLabel, release, index) {
+  if (release.state !== 'installable') return;
+  const buildingVersion = runtime.readConsumerRuntimeVersion();
+  if (runtime.runtimeSupportsVersion(release.runtime_range, buildingVersion)) return;
+  throw new Error(
+    `${manifestLabel}.releases[${index}].runtime_range promises ` +
+      `[${release.runtime_range.minimum_inclusive}, ${release.runtime_range.maximum_exclusive}) ` +
+      `but the building runtime is ${buildingVersion}; the registry publishes only compatibility ` +
+      'promises verified under a runtime inside the promised window',
+  );
+}
+
+async function readReleaseInputs(runtime, factoryCompiler) {
   let packageDirectories;
   try {
     packageDirectories = fs.readdirSync(currentOptions.sourceRoot, { withFileTypes: true });
@@ -106,60 +86,49 @@ async function readReleaseInputs(runtime, compileRegistryReleaseEntry) {
     if (error && error.code === 'ENOENT') return [];
     throw error;
   }
+  const layout = factoryCompiler.TOOLS_PACKAGE_LAYOUT_V1;
   const packages = [];
   for (const entry of packageDirectories.sort((left, right) => left.name.localeCompare(right.name))) {
     if (!entry.isDirectory() || entry.isSymbolicLink()) continue;
     const packageDirectory = path.join(currentOptions.sourceRoot, entry.name);
-    const manifest = parseExactRecord(
-      readStrictJson(
-        path.join(packageDirectory, 'registry.json'),
-        `tools/${entry.name}/registry.json`,
-        runtime.parseStrictJson,
+    const manifestLabel = `tools/${entry.name}/${layout.registryManifestFileName}`;
+    const manifest = runtime.parseRegistryCatalogManifestBytes(
+      readRegularFileBytes(
+        path.join(packageDirectory, layout.registryManifestFileName),
+        manifestLabel,
       ),
-      `tools/${entry.name}/registry.json`,
-      ['registry_catalog_schema_version', 'display_name', 'description', 'domains', 'tags', 'stable_version', 'releases'],
+      manifestLabel,
     );
-    if (manifest.registry_catalog_schema_version !== 1) {
-      throw new Error(`tools/${entry.name}/registry.json.registry_catalog_schema_version must be 1`);
-    }
-    if (!Array.isArray(manifest.releases) || manifest.releases.length === 0) {
-      throw new Error(`tools/${entry.name}/registry.json.releases must contain at least one release`);
-    }
     const compiledEntries = manifest.releases.map((release, index) => {
-      const releaseRecord = parseExactRecord(
-        release,
-        `tools/${entry.name}/registry.json.releases[${index}]`,
-        ['source', 'state', 'runtime_range'],
+      assertReleaseVerifiableByBuildingRuntime(runtime, manifestLabel, release, index);
+      const sourcePath = runtime.parseRegistryReleaseSourcePath(
+        release.source,
+        `${manifestLabel}.releases[${index}].source`,
       );
-      const pathVersion = releaseSourceVersion(releaseRecord.source);
-      const compiled = compileRegistryReleaseEntry({
+      const compiled = factoryCompiler.compileRegistryReleaseEntry({
         registry_origin: currentOptions.registryOrigin,
         package_source: readStrictJson(
-          sourceFile(packageDirectory, releaseRecord.source),
-          `tools/${entry.name}/${releaseRecord.source}`,
+          path.join(packageDirectory, release.source),
+          `tools/${entry.name}/${release.source}`,
           runtime.parseStrictJson,
           runtime.PUBLIC_CONTRACT_LIMITS.maxPackageDepth,
         ),
-        catalog: {
-          display_name: manifest.display_name,
-          description: manifest.description,
-          domains: manifest.domains,
-          tags: manifest.tags,
-          state: releaseRecord.state,
-          runtime_range: releaseRecord.runtime_range,
-        },
+        catalog: runtime.projectRegistryReleaseCatalog(manifest, release),
       });
-      if (pathVersion !== null && pathVersion !== compiled.package.package.version) {
+      if (
+        sourcePath.kind === 'release' &&
+        sourcePath.version !== compiled.package.package.version
+      ) {
         throw new Error(
-          `tools/${entry.name}/${releaseRecord.source} must contain version ${pathVersion}`,
+          `tools/${entry.name}/${release.source} must contain version ${sourcePath.version}`,
         );
       }
       if (
-        releaseRecord.source === 'package.source.json' &&
+        sourcePath.kind === 'stable' &&
         compiled.package.package.version !== manifest.stable_version
       ) {
         throw new Error(
-          `tools/${entry.name}/package.source.json must contain stable_version ${manifest.stable_version}`,
+          `tools/${entry.name}/${layout.packageSourceFileName} must contain stable_version ${manifest.stable_version}`,
         );
       }
       return compiled;
@@ -209,10 +178,7 @@ async function main() {
   if (registryOrigin.protocol !== 'https:' || registryOrigin.pathname !== '/' || registryOrigin.search) {
     throw new Error('--registry-origin must be a canonical HTTPS origin');
   }
-  const packages = await readReleaseInputs(
-    runtime,
-    require('@klura/runtime/factory-compiler').compileRegistryReleaseEntry,
-  );
+  const packages = await readReleaseInputs(runtime, require('@klura/runtime/factory-compiler'));
   if (packages.length === 0 && !currentOptions.allowEmpty) {
     throw new Error('tools/ must contain at least one package directory');
   }
