@@ -10,8 +10,8 @@
       "source": "package.source.json",
       "state": "installable",
       "runtime_range": {
-        "minimum_inclusive": "0.6.3",
-        "maximum_exclusive": "0.7.0"
+        "minimum_inclusive": "0.7.0",
+        "maximum_exclusive": "0.8.0"
       }
     }
   ]

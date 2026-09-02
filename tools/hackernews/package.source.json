@@ -1461,12 +1461,15 @@
               "route": {"path": {"kind": "exact", "value": "/news"}, "query": {"kind": "none"}},
               "resource_types": ["document"],
               "max_requests": 1,
+              "max_encoded_request_body_bytes": 0,
               "max_encoded_response_bytes": 262144
             }
           ],
           "max_requests_per_browser_task": 1,
+          "max_encoded_request_body_bytes_per_browser_task": 0,
           "max_encoded_response_bytes_per_browser_task": 262144,
           "max_proxy_wire_bytes_per_browser_task": 524288,
+          "max_single_request_body_bytes": 0,
           "max_single_response_bytes": 262144,
           "service_workers": "block",
           "downloads": "block",
