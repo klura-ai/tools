@@ -1,0 +1,8 @@
+# Administration surfaces require the release maintainer's review.
+# Tool packages under tools/ are reviewed through the pull-request checks.
+
+/.github/          @rundfunk47
+/scripts/          @rundfunk47
+/package.json      @rundfunk47
+/package-lock.json @rundfunk47
+/README.md         @rundfunk47
