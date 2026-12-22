@@ -6,6 +6,10 @@
 // with placeholders, the same way in the recorded response and the expected
 // result. A field that is meant to name people, such as a paper's authors,
 // is listed in fixture-people.json with the reason.
+//
+// A package can also say it itself: a field its output schema marks
+// `privacy: "personal"` must hold a placeholder in every fixture of that
+// version, and one marked `privacy: "withheld"` must not appear at all.
 
 const fs = require('node:fs');
 const path = require('node:path');
@@ -62,6 +66,50 @@ function peopleIn(expected, capability) {
   return found;
 }
 
+/** The success schemas of one package source, by capability. */
+function outputSchemas(sourceFile) {
+  if (!fs.existsSync(sourceFile)) return null;
+  const source = JSON.parse(fs.readFileSync(sourceFile, 'utf8')).package;
+  const schemas = {};
+  for (const [capability, definition] of Object.entries(source.capabilities)) {
+    schemas[capability] = definition.outcomes
+      .filter((outcome) => outcome.class === 'success' && outcome.output_schema)
+      .map((outcome) => outcome.output_schema);
+  }
+  return { version: source.version, schemas };
+}
+
+/** Values a schema marks personal that are not placeholders, and withheld values that are there. */
+function markedIn(value, schema, field, found = []) {
+  if (value === null || value === undefined || !schema) return found;
+  if (schema.privacy === 'withheld') {
+    found.push({ field, kind: 'value the schema marks withheld' });
+    return found;
+  }
+  if (schema.privacy === 'personal') {
+    const leaves = [];
+    const collect = (item) => {
+      if (Array.isArray(item)) item.forEach(collect);
+      else if (item && typeof item === 'object') Object.values(item).forEach(collect);
+      else if (typeof item === 'string' || typeof item === 'number') leaves.push(item);
+    };
+    collect(value);
+    if (leaves.some((leaf) => !isPlaceholder(leaf))) {
+      found.push({ field, kind: 'value the schema marks personal' });
+    }
+    return found;
+  }
+  if (schema.type === 'array' && Array.isArray(value)) {
+    for (const item of value) markedIn(item, schema.items, field, found);
+  } else if (schema.type === 'object' && typeof value === 'object' && !Array.isArray(value)) {
+    for (const [key, item] of Object.entries(value)) {
+      const declared = schema.properties?.[key] ?? (schema.additionalProperties || null);
+      markedIn(item, declared, `${field}.${key}`, found);
+    }
+  }
+  return found;
+}
+
 /** Fields with people in them that fixture-people.json does not allow. */
 function unexpectedPeople(toolsDirectory, allowed) {
   const problems = new Map();
@@ -69,11 +117,20 @@ function unexpectedPeople(toolsDirectory, allowed) {
     const fixtures = path.join(toolsDirectory, packageId, 'fixtures');
     if (!fs.existsSync(fixtures)) continue;
     const allowedFields = new Set(Object.keys(allowed[packageId] ?? {}));
+    const current = outputSchemas(path.join(toolsDirectory, packageId, 'package.source.json'));
     for (const file of fs.readdirSync(fixtures).sort()) {
       const fixture = JSON.parse(fs.readFileSync(path.join(fixtures, file), 'utf8'));
       for (const { field, kind } of peopleIn(fixture.expected, fixture.capability)) {
         if (allowedFields.has(field)) continue;
         problems.set(`${packageId} ${field}`, { packageId, field, kind, file });
+      }
+      // What the package says about its own fields cannot be excused by the list.
+      if (current === null || fixture.version !== current.version) continue;
+      const data = fixture.expected?.result?.data;
+      for (const schema of current.schemas[fixture.capability] ?? []) {
+        for (const { field, kind } of markedIn(data, schema, fixture.capability)) {
+          problems.set(`${packageId} ${field} ${kind}`, { packageId, field, kind, file });
+        }
       }
     }
   }
@@ -100,4 +157,4 @@ function main() {
 
 if (require.main === module) main();
 
-module.exports = { isPlaceholder, peopleIn, unexpectedPeople };
+module.exports = { isPlaceholder, markedIn, peopleIn, unexpectedPeople };
