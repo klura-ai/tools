@@ -1,0 +1,279 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "call",
+  "version": "0.1.5",
+  "capability": "list_region_destinations",
+  "input": {
+    "region": "Sicily"
+  },
+  "responses": [
+    {
+      "strategy_id": "list_region_destinations_v1",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "media_type": "application/json",
+        "body_kind": "json_array",
+        "body": [
+          {
+            "title": "Palermo",
+            "display_name": "Palermo",
+            "wikidata_id": "Q2656",
+            "latitude": 38.116667,
+            "longitude": 13.366667,
+            "description": "Sicily’s vibrant capital, known for its historic markets, palaces, and mix of Arab-Norman architecture."
+          },
+          {
+            "title": "Agrigento",
+            "display_name": "Agrigento",
+            "wikidata_id": "Q13678",
+            "latitude": 37.3111,
+            "longitude": 13.5767,
+            "description": "Hilltop city on the southern coast, home to the UNESCO-listed Valley of the Temples."
+          },
+          {
+            "title": "Catania",
+            "display_name": "Catania",
+            "wikidata_id": "Q1903",
+            "latitude": 37.5079,
+            "longitude": 15.083,
+            "description": "Bustling Baroque city at the foot of Mount Etna, with lively markets and black-lava architecture."
+          },
+          {
+            "title": "Messina",
+            "display_name": "Messina",
+            "wikidata_id": "Q13666",
+            "latitude": 38.1936,
+            "longitude": 15.5542,
+            "description": "The gateway to Sicily from the mainland, with a famous astronomical clock and busy ferry port."
+          },
+          {
+            "title": "Ragusa",
+            "display_name": "Ragusa",
+            "wikidata_id": "Q13674",
+            "latitude": 36.9167,
+            "longitude": 14.7333,
+            "description": "Hilltop baroque city famed for its dual centres, Ragusa Ibla and Ragusa Superiore, and UNESCO-listed architecture."
+          },
+          {
+            "title": "Syracuse (Italy)",
+            "display_name": "Syracuse",
+            "wikidata_id": "Q13670",
+            "latitude": 37.0755,
+            "longitude": 15.2866,
+            "description": "Ancient city on the southeast coast known for Greek ruins, Baroque architecture, and the island of Ortigia."
+          },
+          {
+            "title": "Taormina",
+            "display_name": "Taormina",
+            "wikidata_id": "Q199952",
+            "latitude": 37.8522,
+            "longitude": 15.2875,
+            "description": "Cliffside town with views of Mount Etna, ancient Greek theatre, and boutique-lined streets."
+          },
+          {
+            "title": "Trapani",
+            "display_name": "Trapani",
+            "wikidata_id": "Q13664",
+            "latitude": 38.014,
+            "longitude": 12.51,
+            "description": "Coastal city famous for its historic centre, salt pans, windmills, and ferries to the Egadi Islands."
+          },
+          {
+            "title": "Madonie Regional Natural Park",
+            "display_name": "Madonie Regional Natural Park",
+            "wikidata_id": "Q3895556",
+            "latitude": 37.846,
+            "longitude": 14.057,
+            "description": "Mountainous reserve east of Palermo with charming villages, hiking trails, and biodiversity."
+          },
+          {
+            "title": "Mount Etna",
+            "display_name": "Mount Etna",
+            "wikidata_id": "Q16990",
+            "latitude": 37.751,
+            "longitude": 14.9934,
+            "description": "Europe’s highest active volcano, with craters, lava flows, and cable cars near Catania."
+          },
+          {
+            "title": "Mozia",
+            "display_name": "Mozia",
+            "wikidata_id": "Q962184",
+            "latitude": 37.8682,
+            "longitude": 12.4686,
+            "description": "Ancient Phoenician settlement on an island in the Stagnone Lagoon near Marsala."
+          },
+          {
+            "title": "Pantelleria",
+            "display_name": "Pantelleria",
+            "wikidata_id": "Q481758",
+            "latitude": 36.8333,
+            "longitude": 11.95,
+            "description": "Volcanic island closer to Tunisia than Sicily, known for thermal springs, dammusi houses, and capers."
+          },
+          {
+            "title": "Pantalica",
+            "display_name": "Pantalica",
+            "wikidata_id": "Q60162183",
+            "latitude": 37.1444,
+            "longitude": 14.9217,
+            "description": "Vast necropolis with thousands of rock-cut tombs, set in a scenic gorge near Syracuse."
+          },
+          {
+            "title": "Segesta",
+            "display_name": "Segesta",
+            "wikidata_id": "Q692847",
+            "latitude": 37.9492,
+            "longitude": 12.8387,
+            "description": "Well-preserved Doric temple and theatre in a bucolic setting."
+          },
+          {
+            "title": "Valley of the Temples",
+            "display_name": "Valley of the Temples",
+            "wikidata_id": "Q636774",
+            "latitude": 37.2908,
+            "longitude": 13.5993,
+            "description": "Iconic archaeological park of ancient Akragas, featuring remarkably preserved Greek temples; a UNESCO World Heritage Site."
+          }
+        ],
+        "target_requests": 2
+      }
+    }
+  ],
+  "expected": {
+    "result": {
+      "kind": "outcome",
+      "outcome_id": "list_region_destinations_result",
+      "outcome_class": "success",
+      "case_id": "list_region_destinations_ok",
+      "data": [
+        {
+          "title": "Palermo",
+          "display_name": "Palermo",
+          "wikidata_id": "Q2656",
+          "latitude": 38.116667,
+          "longitude": 13.366667,
+          "description": "Sicily’s vibrant capital, known for its historic markets, palaces, and mix of Arab-Norman architecture."
+        },
+        {
+          "title": "Agrigento",
+          "display_name": "Agrigento",
+          "wikidata_id": "Q13678",
+          "latitude": 37.3111,
+          "longitude": 13.5767,
+          "description": "Hilltop city on the southern coast, home to the UNESCO-listed Valley of the Temples."
+        },
+        {
+          "title": "Catania",
+          "display_name": "Catania",
+          "wikidata_id": "Q1903",
+          "latitude": 37.5079,
+          "longitude": 15.083,
+          "description": "Bustling Baroque city at the foot of Mount Etna, with lively markets and black-lava architecture."
+        },
+        {
+          "title": "Messina",
+          "display_name": "Messina",
+          "wikidata_id": "Q13666",
+          "latitude": 38.1936,
+          "longitude": 15.5542,
+          "description": "The gateway to Sicily from the mainland, with a famous astronomical clock and busy ferry port."
+        },
+        {
+          "title": "Ragusa",
+          "display_name": "Ragusa",
+          "wikidata_id": "Q13674",
+          "latitude": 36.9167,
+          "longitude": 14.7333,
+          "description": "Hilltop baroque city famed for its dual centres, Ragusa Ibla and Ragusa Superiore, and UNESCO-listed architecture."
+        },
+        {
+          "title": "Syracuse (Italy)",
+          "display_name": "Syracuse",
+          "wikidata_id": "Q13670",
+          "latitude": 37.0755,
+          "longitude": 15.2866,
+          "description": "Ancient city on the southeast coast known for Greek ruins, Baroque architecture, and the island of Ortigia."
+        },
+        {
+          "title": "Taormina",
+          "display_name": "Taormina",
+          "wikidata_id": "Q199952",
+          "latitude": 37.8522,
+          "longitude": 15.2875,
+          "description": "Cliffside town with views of Mount Etna, ancient Greek theatre, and boutique-lined streets."
+        },
+        {
+          "title": "Trapani",
+          "display_name": "Trapani",
+          "wikidata_id": "Q13664",
+          "latitude": 38.014,
+          "longitude": 12.51,
+          "description": "Coastal city famous for its historic centre, salt pans, windmills, and ferries to the Egadi Islands."
+        },
+        {
+          "title": "Madonie Regional Natural Park",
+          "display_name": "Madonie Regional Natural Park",
+          "wikidata_id": "Q3895556",
+          "latitude": 37.846,
+          "longitude": 14.057,
+          "description": "Mountainous reserve east of Palermo with charming villages, hiking trails, and biodiversity."
+        },
+        {
+          "title": "Mount Etna",
+          "display_name": "Mount Etna",
+          "wikidata_id": "Q16990",
+          "latitude": 37.751,
+          "longitude": 14.9934,
+          "description": "Europe’s highest active volcano, with craters, lava flows, and cable cars near Catania."
+        },
+        {
+          "title": "Mozia",
+          "display_name": "Mozia",
+          "wikidata_id": "Q962184",
+          "latitude": 37.8682,
+          "longitude": 12.4686,
+          "description": "Ancient Phoenician settlement on an island in the Stagnone Lagoon near Marsala."
+        },
+        {
+          "title": "Pantelleria",
+          "display_name": "Pantelleria",
+          "wikidata_id": "Q481758",
+          "latitude": 36.8333,
+          "longitude": 11.95,
+          "description": "Volcanic island closer to Tunisia than Sicily, known for thermal springs, dammusi houses, and capers."
+        },
+        {
+          "title": "Pantalica",
+          "display_name": "Pantalica",
+          "wikidata_id": "Q60162183",
+          "latitude": 37.1444,
+          "longitude": 14.9217,
+          "description": "Vast necropolis with thousands of rock-cut tombs, set in a scenic gorge near Syracuse."
+        },
+        {
+          "title": "Segesta",
+          "display_name": "Segesta",
+          "wikidata_id": "Q692847",
+          "latitude": 37.9492,
+          "longitude": 12.8387,
+          "description": "Well-preserved Doric temple and theatre in a bucolic setting."
+        },
+        {
+          "title": "Valley of the Temples",
+          "display_name": "Valley of the Temples",
+          "wikidata_id": "Q636774",
+          "latitude": 37.2908,
+          "longitude": 13.5993,
+          "description": "Iconic archaeological park of ancient Akragas, featuring remarkably preserved Greek temples; a UNESCO World Heritage Site."
+        }
+      ],
+      "retry_after_ms": null,
+      "attempts": 2
+    }
+  },
+  "caller_bounds": null,
+  "input_mode_id": null
+}

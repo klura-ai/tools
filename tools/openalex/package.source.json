@@ -1,0 +1,885 @@
+{
+  "package_source_schema_version": 1,
+  "package": {
+    "package_schema_version": 1,
+    "package_id": "openalex",
+    "version": "0.1.3",
+    "authentication_contracts": {},
+    "capabilities": {
+      "get_work_details": {
+        "description": "One work with title, authors, venue, concepts and open-access status.",
+        "visibility": "public",
+        "effect": "read",
+        "authentication": {
+          "mode": "none"
+        },
+        "request_origins": [],
+        "navigation_origins": [
+          "https://api.openalex.org"
+        ],
+        "origin_traffic_policies": [
+          {
+            "origin": "https://api.openalex.org",
+            "max_concurrency": 1,
+            "requests_per_second": 1,
+            "burst": 1,
+            "min_delay_ms": 1000,
+            "max_redirect_hops": 2,
+            "circuit_breaker": {
+              "transient_failure_threshold": 2,
+              "transient_window_ms": 30000,
+              "cooldown_ms": 60000
+            }
+          }
+        ],
+        "browser_resources": {
+          "egress_rules": [
+            {
+              "rule_id": "navigation_works_work_id",
+              "phase": "navigation",
+              "origin": "https://api.openalex.org",
+              "methods": [
+                "GET"
+              ],
+              "route": {
+                "path": {
+                  "kind": "prefix",
+                  "value": "/works/"
+                },
+                "query": {
+                  "kind": "keys",
+                  "required": [
+                    "mailto",
+                    "select"
+                  ],
+                  "allowed": [
+                    "mailto",
+                    "select"
+                  ]
+                }
+              },
+              "resource_types": [
+                "document"
+              ],
+              "max_requests": 4,
+              "max_encoded_request_body_bytes": 0,
+              "max_encoded_response_bytes": 8388608
+            }
+          ],
+          "max_requests_per_browser_task": 4,
+          "max_encoded_request_body_bytes_per_browser_task": 0,
+          "max_encoded_response_bytes_per_browser_task": 16777216,
+          "max_proxy_wire_bytes_per_browser_task": 33554432,
+          "max_single_request_body_bytes": 0,
+          "max_single_response_bytes": 8388608,
+          "service_workers": "block",
+          "downloads": "block",
+          "popups": "block",
+          "websockets": "block",
+          "webtransport": "block",
+          "webrtc_direct_egress": "block",
+          "browser_cache": "block"
+        },
+        "max_target_requests_per_call": 4,
+        "max_encoded_outcome_bytes": 8192,
+        "call_timeouts": {
+          "per_request_timeout_ms": 30000,
+          "total_timeout_ms": 90000
+        },
+        "call_retry_policy": {
+          "max_retries": 0,
+          "on": [],
+          "base_delay_ms": 100,
+          "max_delay_ms": 100,
+          "jitter_ratio": 0,
+          "honor_structural_retry_after": false
+        },
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "work_id": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "work_id"
+          ],
+          "additionalProperties": false
+        },
+        "outcomes": [
+          {
+            "outcome_id": "get_work_details_result",
+            "class": "success",
+            "output_schema": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "doi": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "title": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "publication_year": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "publication_date": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "venue": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "display_name": {
+                      "type": "string",
+                      "nullable": true
+                    }
+                  },
+                  "required": [],
+                  "additionalProperties": false
+                },
+                "authors": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "display_name": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "position": {
+                        "type": "string",
+                        "nullable": true
+                      }
+                    },
+                    "required": [],
+                    "additionalProperties": false
+                  }
+                },
+                "concepts": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "display_name": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "score": {
+                        "type": "number",
+                        "nullable": true
+                      }
+                    },
+                    "required": [],
+                    "additionalProperties": false
+                  }
+                },
+                "open_access": {
+                  "type": "object",
+                  "properties": {
+                    "is_oa": {
+                      "type": "boolean",
+                      "nullable": true
+                    },
+                    "oa_status": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "oa_url": {
+                      "type": "string",
+                      "nullable": true
+                    }
+                  },
+                  "required": [],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "id",
+                "venue",
+                "authors",
+                "concepts",
+                "open_access"
+              ],
+              "additionalProperties": false
+            },
+            "cases": [
+              {
+                "case_id": "get_work_details_ok",
+                "strategy_ids": [
+                  "get_work_details_v1"
+                ],
+                "matcher": {
+                  "op": "all",
+                  "items": [
+                    {
+                      "op": "status_in",
+                      "values": [
+                        200
+                      ]
+                    },
+                    {
+                      "op": "body_kind",
+                      "value": "json_object"
+                    }
+                  ]
+                },
+                "projection": {
+                  "kind": "body"
+                },
+                "assertions": [],
+                "retry_after": null
+              }
+            ]
+          }
+        ],
+        "control": null,
+        "collection": null,
+        "strategies": [
+          {
+            "kind": "browser_page_script",
+            "strategy_id": "get_work_details_v1",
+            "url": {
+              "op": "concat",
+              "values": [
+                {
+                  "op": "literal",
+                  "value": "https://api.openalex.org/works/"
+                },
+                {
+                  "op": "to_string",
+                  "value": {
+                    "op": "input",
+                    "pointer": "/work_id"
+                  }
+                },
+                {
+                  "op": "literal",
+                  "value": "?select=id,doi,display_name,publication_year,publication_date,primary_location,authorships,concepts,open_access&mailto=ui@openalex.org"
+                }
+              ]
+            },
+            "wait": {
+              "kind": "dom_content_loaded"
+            },
+            "interaction": null,
+            "program": {
+              "source": "async (args) => await ((() => { const data = JSON.parse(document.body.innerText); if (data.error) { throw new Error(data.message || data.error); } const authors = (data.authorships || []).map(a => ({ id: a.author && a.author.id, display_name: a.author && a.author.display_name, position: a.author_position })); const concepts = (data.concepts || []).map(c => ({ id: c.id, display_name: c.display_name, score: c.score })); const venue = (data.primary_location && data.primary_location.source) ? { id: data.primary_location.source.id, display_name: data.primary_location.source.display_name } : null; const oa = data.open_access || {}; return { id: data.id, doi: data.doi || null, title: data.display_name, publication_year: data.publication_year, publication_date: data.publication_date, venue: venue, authors: authors, concepts: concepts, open_access: { is_oa: oa.is_oa, oa_status: oa.oa_status, oa_url: oa.oa_url || null } }; })())",
+              "source_digest": null,
+              "arguments": {
+                "op": "object",
+                "fields": {}
+              },
+              "result_shape": {
+                "kind": "object",
+                "required_keys": [
+                  "authors",
+                  "concepts",
+                  "id",
+                  "open_access"
+                ]
+              },
+              "expect": {
+                "wait": null,
+                "egress_rule_ids": [],
+                "minimum_matching_requests": 0,
+                "maximum_matching_requests": 0
+              },
+              "request_body_limits": {
+                "max_encoded_request_body_bytes_per_script": 0,
+                "max_single_request_body_bytes": 0,
+                "max_encoded_request_body_bytes_by_rule": {}
+              }
+            },
+            "prerequisites": [],
+            "replay": "safe_read"
+          }
+        ]
+      },
+      "search_works": {
+        "description": "Keyword search returning scholarly works with title, authors, year and citation count.",
+        "visibility": "public",
+        "effect": "read",
+        "authentication": {
+          "mode": "none"
+        },
+        "request_origins": [],
+        "navigation_origins": [
+          "https://api.openalex.org"
+        ],
+        "origin_traffic_policies": [
+          {
+            "origin": "https://api.openalex.org",
+            "max_concurrency": 1,
+            "requests_per_second": 1,
+            "burst": 1,
+            "min_delay_ms": 1000,
+            "max_redirect_hops": 2,
+            "circuit_breaker": {
+              "transient_failure_threshold": 2,
+              "transient_window_ms": 30000,
+              "cooldown_ms": 60000
+            }
+          }
+        ],
+        "browser_resources": {
+          "egress_rules": [
+            {
+              "rule_id": "navigation_works",
+              "phase": "navigation",
+              "origin": "https://api.openalex.org",
+              "methods": [
+                "GET"
+              ],
+              "route": {
+                "path": {
+                  "kind": "exact",
+                  "value": "/works"
+                },
+                "query": {
+                  "kind": "keys",
+                  "required": [
+                    "per_page"
+                  ],
+                  "allowed": [
+                    "per_page"
+                  ]
+                }
+              },
+              "resource_types": [
+                "document"
+              ],
+              "max_requests": 4,
+              "max_encoded_request_body_bytes": 0,
+              "max_encoded_response_bytes": 8388608
+            },
+            {
+              "rule_id": "page_script_works",
+              "phase": "page_script",
+              "origin": "https://api.openalex.org",
+              "methods": [
+                "GET"
+              ],
+              "route": {
+                "path": {
+                  "kind": "exact",
+                  "value": "/works"
+                },
+                "query": {
+                  "kind": "keys",
+                  "required": [],
+                  "allowed": [
+                    "page",
+                    "per_page",
+                    "search.title_abstract_keywords",
+                    "select"
+                  ]
+                }
+              },
+              "resource_types": [
+                "fetch",
+                "xhr"
+              ],
+              "max_requests": 6,
+              "max_encoded_request_body_bytes": 0,
+              "max_encoded_response_bytes": 8388608
+            }
+          ],
+          "max_requests_per_browser_task": 10,
+          "max_encoded_request_body_bytes_per_browser_task": 0,
+          "max_encoded_response_bytes_per_browser_task": 33554432,
+          "max_proxy_wire_bytes_per_browser_task": 67108864,
+          "max_single_request_body_bytes": 0,
+          "max_single_response_bytes": 8388608,
+          "service_workers": "block",
+          "downloads": "block",
+          "popups": "block",
+          "websockets": "block",
+          "webtransport": "block",
+          "webrtc_direct_egress": "block",
+          "browser_cache": "block"
+        },
+        "max_target_requests_per_call": 10,
+        "max_encoded_outcome_bytes": 4096,
+        "call_timeouts": {
+          "per_request_timeout_ms": 30000,
+          "total_timeout_ms": 90000
+        },
+        "call_retry_policy": {
+          "max_retries": 0,
+          "on": [],
+          "base_delay_ms": 100,
+          "max_delay_ms": 100,
+          "jitter_ratio": 0,
+          "honor_structural_retry_after": false
+        },
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "query": {
+              "type": "string"
+            },
+            "page": {
+              "type": "number"
+            },
+            "page_size": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "query",
+            "page",
+            "page_size"
+          ],
+          "additionalProperties": false
+        },
+        "outcomes": [
+          {
+            "outcome_id": "search_works_result",
+            "class": "success",
+            "output_schema": {
+              "type": "object",
+              "properties": {
+                "page": {
+                  "type": "number"
+                },
+                "page_size": {
+                  "type": "number"
+                },
+                "works": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "title": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "year": {
+                        "type": "number",
+                        "nullable": true
+                      },
+                      "citation_count": {
+                        "type": "number",
+                        "nullable": true
+                      },
+                      "authors": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "nullable": true
+                            },
+                            "name": {
+                              "type": "string",
+                              "nullable": true
+                            }
+                          },
+                          "required": [],
+                          "additionalProperties": false
+                        }
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "authors"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "page",
+                "page_size",
+                "works"
+              ],
+              "additionalProperties": false
+            },
+            "cases": [
+              {
+                "case_id": "search_works_ok",
+                "strategy_ids": [
+                  "search_works_v1"
+                ],
+                "matcher": {
+                  "op": "all",
+                  "items": [
+                    {
+                      "op": "status_in",
+                      "values": [
+                        200
+                      ]
+                    },
+                    {
+                      "op": "body_kind",
+                      "value": "json_object"
+                    }
+                  ]
+                },
+                "projection": {
+                  "kind": "body"
+                },
+                "assertions": [],
+                "retry_after": null
+              }
+            ]
+          }
+        ],
+        "control": null,
+        "collection": null,
+        "strategies": [
+          {
+            "kind": "browser_page_script",
+            "strategy_id": "search_works_v1",
+            "url": {
+              "op": "literal",
+              "value": "https://api.openalex.org/works?per_page=1"
+            },
+            "wait": {
+              "kind": "dom_content_loaded"
+            },
+            "interaction": null,
+            "program": {
+              "source": "async (args) => await ((async()=>{const p=new URLSearchParams({page:String(Number(args.page)),per_page:String(Number(args.page_size)),\"search.title_abstract_keywords\":args.query,select:\"id,title,publication_year,cited_by_count,authorships\"});const d=await fetch(\"/works?\"+p).then(r=>{if(!r.ok)throw new Error(\"OpenAlex HTTP \"+r.status);return r.json()});return {page:d.meta.page,page_size:d.meta.per_page,works:d.results.map(w=>({id:w.id,title:w.title,year:w.publication_year,citation_count:w.cited_by_count,authors:w.authorships.map(x=>({id:x.author.id,name:x.author.display_name}))}))}})())",
+              "source_digest": null,
+              "arguments": {
+                "op": "object",
+                "fields": {
+                  "query": {
+                    "op": "to_string",
+                    "value": {
+                      "op": "input",
+                      "pointer": "/query"
+                    }
+                  },
+                  "page": {
+                    "op": "input",
+                    "pointer": "/page"
+                  },
+                  "page_size": {
+                    "op": "input",
+                    "pointer": "/page_size"
+                  }
+                }
+              },
+              "result_shape": {
+                "kind": "object",
+                "required_keys": [
+                  "page",
+                  "page_size",
+                  "works"
+                ]
+              },
+              "expect": {
+                "wait": null,
+                "egress_rule_ids": [
+                  "page_script_works"
+                ],
+                "minimum_matching_requests": 0,
+                "maximum_matching_requests": 6
+              },
+              "request_body_limits": {
+                "max_encoded_request_body_bytes_per_script": 0,
+                "max_single_request_body_bytes": 0,
+                "max_encoded_request_body_bytes_by_rule": {
+                  "page_script_works": 0
+                }
+              }
+            },
+            "prerequisites": [],
+            "replay": "safe_read"
+          }
+        ]
+      },
+      "list_author_works": {
+        "description": "Works by one author with title, year and citations.",
+        "visibility": "public",
+        "effect": "read",
+        "authentication": {
+          "mode": "none"
+        },
+        "request_origins": [],
+        "navigation_origins": [
+          "https://api.openalex.org"
+        ],
+        "origin_traffic_policies": [
+          {
+            "origin": "https://api.openalex.org",
+            "max_concurrency": 1,
+            "requests_per_second": 1,
+            "burst": 1,
+            "min_delay_ms": 1000,
+            "max_redirect_hops": 2,
+            "circuit_breaker": {
+              "transient_failure_threshold": 2,
+              "transient_window_ms": 30000,
+              "cooldown_ms": 60000
+            }
+          }
+        ],
+        "browser_resources": {
+          "egress_rules": [
+            {
+              "rule_id": "navigation_works",
+              "phase": "navigation",
+              "origin": "https://api.openalex.org",
+              "methods": [
+                "GET"
+              ],
+              "route": {
+                "path": {
+                  "kind": "exact",
+                  "value": "/works"
+                },
+                "query": {
+                  "kind": "none"
+                }
+              },
+              "resource_types": [
+                "document"
+              ],
+              "max_requests": 4,
+              "max_encoded_request_body_bytes": 0,
+              "max_encoded_response_bytes": 8388608
+            },
+            {
+              "rule_id": "page_script_works",
+              "phase": "page_script",
+              "origin": "https://api.openalex.org",
+              "methods": [
+                "GET"
+              ],
+              "route": {
+                "path": {
+                  "kind": "exact",
+                  "value": "/works"
+                },
+                "query": {
+                  "kind": "keys",
+                  "required": [],
+                  "allowed": [
+                    "filter",
+                    "mailto",
+                    "page",
+                    "per-page",
+                    "select",
+                    "sort"
+                  ]
+                }
+              },
+              "resource_types": [
+                "fetch",
+                "xhr"
+              ],
+              "max_requests": 6,
+              "max_encoded_request_body_bytes": 0,
+              "max_encoded_response_bytes": 8388608
+            }
+          ],
+          "max_requests_per_browser_task": 10,
+          "max_encoded_request_body_bytes_per_browser_task": 0,
+          "max_encoded_response_bytes_per_browser_task": 33554432,
+          "max_proxy_wire_bytes_per_browser_task": 67108864,
+          "max_single_request_body_bytes": 0,
+          "max_single_response_bytes": 8388608,
+          "service_workers": "block",
+          "downloads": "block",
+          "popups": "block",
+          "websockets": "block",
+          "webtransport": "block",
+          "webrtc_direct_egress": "block",
+          "browser_cache": "block"
+        },
+        "max_target_requests_per_call": 10,
+        "max_encoded_outcome_bytes": 4096,
+        "call_timeouts": {
+          "per_request_timeout_ms": 30000,
+          "total_timeout_ms": 90000
+        },
+        "call_retry_policy": {
+          "max_retries": 0,
+          "on": [],
+          "base_delay_ms": 100,
+          "max_delay_ms": 100,
+          "jitter_ratio": 0,
+          "honor_structural_retry_after": false
+        },
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "author_id": {
+              "type": "string"
+            },
+            "page": {
+              "type": "number"
+            },
+            "page_size": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "author_id",
+            "page",
+            "page_size"
+          ],
+          "additionalProperties": false
+        },
+        "outcomes": [
+          {
+            "outcome_id": "list_author_works_result",
+            "class": "success",
+            "output_schema": {
+              "type": "object",
+              "properties": {
+                "works": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "title": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "year": {
+                        "type": "number",
+                        "nullable": true
+                      },
+                      "citations": {
+                        "type": "number",
+                        "nullable": true
+                      }
+                    },
+                    "required": [
+                      "id"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "works"
+              ],
+              "additionalProperties": false
+            },
+            "cases": [
+              {
+                "case_id": "list_author_works_ok",
+                "strategy_ids": [
+                  "list_author_works_v1"
+                ],
+                "matcher": {
+                  "op": "all",
+                  "items": [
+                    {
+                      "op": "status_in",
+                      "values": [
+                        200
+                      ]
+                    },
+                    {
+                      "op": "body_kind",
+                      "value": "json_object"
+                    }
+                  ]
+                },
+                "projection": {
+                  "kind": "body"
+                },
+                "assertions": [],
+                "retry_after": null
+              }
+            ]
+          }
+        ],
+        "control": null,
+        "collection": null,
+        "strategies": [
+          {
+            "kind": "browser_page_script",
+            "strategy_id": "list_author_works_v1",
+            "url": {
+              "op": "literal",
+              "value": "https://api.openalex.org/works"
+            },
+            "wait": {
+              "kind": "dom_content_loaded"
+            },
+            "interaction": null,
+            "program": {
+              "source": "async (args) => { const q=new URLSearchParams({filter:'authorships.author.id:'+args.author_id,sort:'cited_by_count:desc','per-page':String(args.page_size),page:String(args.page),select:'id,display_name,publication_year,cited_by_count',mailto:'ui@openalex.org'}); const r=await fetch('/works?'+q.toString()); if(!r.ok) throw new Error('OpenAlex HTTP '+r.status); const j=await r.json(); return {works:j.results.map(w=>({id:w.id,title:w.display_name,year:w.publication_year,citations:w.cited_by_count}))}; }",
+              "source_digest": null,
+              "arguments": {
+                "op": "object",
+                "fields": {
+                  "author_id": {
+                    "op": "to_string",
+                    "value": {
+                      "op": "input",
+                      "pointer": "/author_id"
+                    }
+                  },
+                  "page": {
+                    "op": "input",
+                    "pointer": "/page"
+                  },
+                  "page_size": {
+                    "op": "input",
+                    "pointer": "/page_size"
+                  }
+                }
+              },
+              "result_shape": {
+                "kind": "object",
+                "required_keys": [
+                  "works"
+                ]
+              },
+              "expect": {
+                "wait": null,
+                "egress_rule_ids": [
+                  "page_script_works"
+                ],
+                "minimum_matching_requests": 0,
+                "maximum_matching_requests": 6
+              },
+              "request_body_limits": {
+                "max_encoded_request_body_bytes_per_script": 0,
+                "max_single_request_body_bytes": 0,
+                "max_encoded_request_body_bytes_by_rule": {
+                  "page_script_works": 0
+                }
+              }
+            },
+            "prerequisites": [],
+            "replay": "safe_read"
+          }
+        ]
+      }
+    }
+  }
+}

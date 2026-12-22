@@ -1,0 +1,24 @@
+{
+  "registry_catalog_schema_version": 1,
+  "display_name": "Figshare",
+  "description": "Search research outputs on Figshare, list a category and read one item locally.",
+  "domains": [
+    "figshare.com"
+  ],
+  "tags": [
+    "research",
+    "datasets",
+    "open-data"
+  ],
+  "stable_version": "0.1.5",
+  "releases": [
+    {
+      "source": "package.source.json",
+      "state": "installable",
+      "runtime_range": {
+        "minimum_inclusive": "0.7.10",
+        "maximum_exclusive": "0.8.0"
+      }
+    }
+  ]
+}

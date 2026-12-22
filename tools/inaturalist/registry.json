@@ -1,0 +1,24 @@
+{
+  "registry_catalog_schema_version": 1,
+  "display_name": "iNaturalist",
+  "description": "Search taxa, read a taxon's details and list its observations from iNaturalist locally.",
+  "domains": [
+    "api.inaturalist.org"
+  ],
+  "tags": [
+    "biodiversity",
+    "science",
+    "open-data"
+  ],
+  "stable_version": "0.1.2",
+  "releases": [
+    {
+      "source": "package.source.json",
+      "state": "installable",
+      "runtime_range": {
+        "minimum_inclusive": "0.7.10",
+        "maximum_exclusive": "0.8.0"
+      }
+    }
+  ]
+}

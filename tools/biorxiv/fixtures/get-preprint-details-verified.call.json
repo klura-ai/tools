@@ -1,0 +1,89 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "call",
+  "version": "0.1.4",
+  "capability": "get_preprint_details",
+  "input": {
+    "doi": "10.64898/2026.09.15.751878"
+  },
+  "responses": [
+    {
+      "strategy_id": "get_preprint_details_v1",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "media_type": "application/json",
+        "body_kind": "json_object",
+        "body": {
+          "title": "A brain locus for viable gestation",
+          "doi": "10.64898/2026.09.15.751878",
+          "abstract": "<h3>ABSTRACT</h3>\n<p>The expectant mother’s body is systemically remodeled by her hormones to weather the physiological vicissitudes of pregnancy. In contrast to other reproductive organs, how the expectant mother’s brain promotes these system-wide changes is largely unexplored<sup>1,2</sup>. Here we show that pregnancy induces profound changes in gene expression and identity of hormone-sensitive neurons and report a previously unknown class of such cells that is required for viable pregnancy. We performed RNA sequencing from late mid-gestation mice of four estrogen receptor alpha-expressing populations from hypothalamus and amygdala that regulate reproductive behaviors altered during gestation. Each of these populations undergoes such large, specific transcriptional shifts during pregnancy that these changes even exceed their transcriptional differences between the sexes<sup>3</sup>. The gene expression changes during pregnancy also imbue particular transcriptomically-defined neuronal types within these four populations with new molecular identities. Targeted ablation of one such neuronal type, POA<sup>Npy2r</sup> cells, precludes implantation and abrogates viable pregnancy. Taken together, we have uncovered an essential role of hormone-sensitive neurons in the brain in sustaining pregnancy. The etiology of spontaneous gestational loss, which afflicts ∼15% of human pregnancies<sup>4–6</sup>, remains idiopathic in many cases, and our findings suggest a brain-based mechanism that contributes to such events. More broadly, we provide a molecular and cellular foundation to study gestational processes in health and disease from the perspective of the pregnant brain-body axis.</p>",
+          "authors": [
+            "Sakura Tanaka",
+            "Joseph R. Knoedler",
+            "Vinicius Miessler de Andrade Carvalho",
+            "Maricruz Alvarado",
+            "Yichao Wei",
+            "Renzhi Yang",
+            "Adarsh Tantry",
+            "Sheruni A. E. Pilapitiya",
+            "Bibudha Parasar",
+            "Miao Wang",
+            "Chung-ha O. Davis",
+            "Lele Cui",
+            "Mariko H. Foecke",
+            "Diana J. Laird",
+            "Longzhi Tan",
+            "Nirao M. Shah"
+          ],
+          "subject_area": "Neuroscience",
+          "subject_area_collection_path": "/collection/neuroscience",
+          "article_id": "2026.09.15.751878v1",
+          "highwire_mjid": "biorxiv;2026.09.15.751878v1"
+        },
+        "target_requests": 1
+      }
+    }
+  ],
+  "expected": {
+    "result": {
+      "kind": "outcome",
+      "outcome_id": "get_preprint_details_result",
+      "outcome_class": "success",
+      "case_id": "get_preprint_details_ok",
+      "data": {
+        "title": "A brain locus for viable gestation",
+        "doi": "10.64898/2026.09.15.751878",
+        "abstract": "<h3>ABSTRACT</h3>\n<p>The expectant mother’s body is systemically remodeled by her hormones to weather the physiological vicissitudes of pregnancy. In contrast to other reproductive organs, how the expectant mother’s brain promotes these system-wide changes is largely unexplored<sup>1,2</sup>. Here we show that pregnancy induces profound changes in gene expression and identity of hormone-sensitive neurons and report a previously unknown class of such cells that is required for viable pregnancy. We performed RNA sequencing from late mid-gestation mice of four estrogen receptor alpha-expressing populations from hypothalamus and amygdala that regulate reproductive behaviors altered during gestation. Each of these populations undergoes such large, specific transcriptional shifts during pregnancy that these changes even exceed their transcriptional differences between the sexes<sup>3</sup>. The gene expression changes during pregnancy also imbue particular transcriptomically-defined neuronal types within these four populations with new molecular identities. Targeted ablation of one such neuronal type, POA<sup>Npy2r</sup> cells, precludes implantation and abrogates viable pregnancy. Taken together, we have uncovered an essential role of hormone-sensitive neurons in the brain in sustaining pregnancy. The etiology of spontaneous gestational loss, which afflicts ∼15% of human pregnancies<sup>4–6</sup>, remains idiopathic in many cases, and our findings suggest a brain-based mechanism that contributes to such events. More broadly, we provide a molecular and cellular foundation to study gestational processes in health and disease from the perspective of the pregnant brain-body axis.</p>",
+        "authors": [
+          "Sakura Tanaka",
+          "Joseph R. Knoedler",
+          "Vinicius Miessler de Andrade Carvalho",
+          "Maricruz Alvarado",
+          "Yichao Wei",
+          "Renzhi Yang",
+          "Adarsh Tantry",
+          "Sheruni A. E. Pilapitiya",
+          "Bibudha Parasar",
+          "Miao Wang",
+          "Chung-ha O. Davis",
+          "Lele Cui",
+          "Mariko H. Foecke",
+          "Diana J. Laird",
+          "Longzhi Tan",
+          "Nirao M. Shah"
+        ],
+        "subject_area": "Neuroscience",
+        "subject_area_collection_path": "/collection/neuroscience",
+        "article_id": "2026.09.15.751878v1",
+        "highwire_mjid": "biorxiv;2026.09.15.751878v1"
+      },
+      "retry_after_ms": null,
+      "attempts": 1
+    }
+  },
+  "caller_bounds": null,
+  "input_mode_id": null
+}

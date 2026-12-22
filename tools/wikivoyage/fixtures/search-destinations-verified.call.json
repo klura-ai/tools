@@ -1,0 +1,123 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "call",
+  "version": "0.1.5",
+  "capability": "search_destinations",
+  "input": {
+    "keyword": "Stockholm"
+  },
+  "responses": [
+    {
+      "strategy_id": "search_destinations_v1",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json; charset=utf-8"
+        },
+        "media_type": "application/json",
+        "body_kind": "json_object",
+        "body": {
+          "batchcomplete": true,
+          "continue": {
+            "sroffset": 5,
+            "continue": "-||"
+          },
+          "query": {
+            "searchinfo": {
+              "totalhits": 527
+            },
+            "search": [
+              {
+                "ns": 0,
+                "title": "Stockholm",
+                "pageid": 34294,
+                "snippet": "For other places with the same name, see <span class=\"searchmatch\">Stockholm</span> (disambiguation). <span class=\"searchmatch\">Stockholm</span> is a huge city with several district articles that contain information"
+              },
+              {
+                "ns": 0,
+                "title": "Stockholm Arlanda Airport",
+                "pageid": 140354,
+                "snippet": "<span class=\"searchmatch\">Stockholm</span> Arlanda Airport (ARN  IATA), commonly known as Arlanda, is an international airport in the <span class=\"searchmatch\">Stockholm</span> County region of Sweden, some 35 km (22 mi)"
+              },
+              {
+                "ns": 0,
+                "title": "Stockholm County",
+                "pageid": 135437,
+                "snippet": "<span class=\"searchmatch\">Stockholm</span> County (<span class=\"searchmatch\">Stockholms</span> län) in Sweden comprises the country&#039;s capital city, <span class=\"searchmatch\">Stockholm</span>, and its surrounding municipalities. With 2.3 million inhabitants"
+              },
+              {
+                "ns": 0,
+                "title": "Stockholm/Söderort",
+                "pageid": 34310,
+                "snippet": "Söderort [ˈsøːdərˈuʈ] refers to the part of <span class=\"searchmatch\">Stockholm</span> municipality that lies south of Södermalm (which covers the Globe Arena, Hammarby Sjöstad, and Liljeholmen)"
+              },
+              {
+                "ns": 0,
+                "title": "Stockholm/Östermalm",
+                "pageid": 34297,
+                "snippet": "[østərˈmalm] is a borough in north-eastern <span class=\"searchmatch\">Stockholm</span>, bordering Norrmalm and Vasastan at Birger Jarlsgatan, one of <span class=\"searchmatch\">Stockholm&#039;s</span> longest streets. The core of Östermalm"
+              }
+            ]
+          }
+        },
+        "target_requests": 1
+      }
+    }
+  ],
+  "expected": {
+    "result": {
+      "kind": "outcome",
+      "outcome_id": "search_destinations_result",
+      "outcome_class": "success",
+      "case_id": "search_destinations_ok",
+      "data": {
+        "batchcomplete": true,
+        "continue": {
+          "sroffset": 5,
+          "continue": "-||"
+        },
+        "query": {
+          "searchinfo": {
+            "totalhits": 527
+          },
+          "search": [
+            {
+              "ns": 0,
+              "title": "Stockholm",
+              "pageid": 34294,
+              "snippet": "For other places with the same name, see <span class=\"searchmatch\">Stockholm</span> (disambiguation). <span class=\"searchmatch\">Stockholm</span> is a huge city with several district articles that contain information"
+            },
+            {
+              "ns": 0,
+              "title": "Stockholm Arlanda Airport",
+              "pageid": 140354,
+              "snippet": "<span class=\"searchmatch\">Stockholm</span> Arlanda Airport (ARN  IATA), commonly known as Arlanda, is an international airport in the <span class=\"searchmatch\">Stockholm</span> County region of Sweden, some 35 km (22 mi)"
+            },
+            {
+              "ns": 0,
+              "title": "Stockholm County",
+              "pageid": 135437,
+              "snippet": "<span class=\"searchmatch\">Stockholm</span> County (<span class=\"searchmatch\">Stockholms</span> län) in Sweden comprises the country&#039;s capital city, <span class=\"searchmatch\">Stockholm</span>, and its surrounding municipalities. With 2.3 million inhabitants"
+            },
+            {
+              "ns": 0,
+              "title": "Stockholm/Söderort",
+              "pageid": 34310,
+              "snippet": "Söderort [ˈsøːdərˈuʈ] refers to the part of <span class=\"searchmatch\">Stockholm</span> municipality that lies south of Södermalm (which covers the Globe Arena, Hammarby Sjöstad, and Liljeholmen)"
+            },
+            {
+              "ns": 0,
+              "title": "Stockholm/Östermalm",
+              "pageid": 34297,
+              "snippet": "[østərˈmalm] is a borough in north-eastern <span class=\"searchmatch\">Stockholm</span>, bordering Norrmalm and Vasastan at Birger Jarlsgatan, one of <span class=\"searchmatch\">Stockholm&#039;s</span> longest streets. The core of Östermalm"
+            }
+          ]
+        }
+      },
+      "retry_after_ms": null,
+      "attempts": 1
+    }
+  },
+  "caller_bounds": null,
+  "input_mode_id": null
+}

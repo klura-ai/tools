@@ -1,0 +1,80 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "call",
+  "version": "0.1.6",
+  "capability": "get_repository_details",
+  "input": {
+    "owner": "forgejo",
+    "repo": "forgejo"
+  },
+  "responses": [
+    {
+      "strategy_id": "get_repository_details_v1",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "media_type": "application/json",
+        "body_kind": "json_object",
+        "body": {
+          "id": 73144,
+          "full_name": "forgejo/forgejo",
+          "owner_id": 70422,
+          "owner_login": "forgejo",
+          "description": "Beyond coding. We forge.",
+          "topics": [
+            "forge",
+            "forgejo",
+            "git",
+            "self-hosted"
+          ],
+          "default_branch": "forgejo",
+          "html_url": "https://codeberg.org/forgejo/forgejo",
+          "license": {
+            "name": "LICENSE",
+            "path": "LICENSE",
+            "sha": "f288702d2fa16d3cdf0035b15a9fcbc552cd88e7",
+            "size": 35149,
+            "download_url": "https://codeberg.org/forgejo/forgejo/raw/branch/forgejo/LICENSE"
+          }
+        },
+        "target_requests": 1
+      }
+    }
+  ],
+  "expected": {
+    "result": {
+      "kind": "outcome",
+      "outcome_id": "get_repository_details_result",
+      "outcome_class": "success",
+      "case_id": "get_repository_details_ok",
+      "data": {
+        "id": 73144,
+        "full_name": "forgejo/forgejo",
+        "owner_id": 70422,
+        "owner_login": "forgejo",
+        "description": "Beyond coding. We forge.",
+        "topics": [
+          "forge",
+          "forgejo",
+          "git",
+          "self-hosted"
+        ],
+        "default_branch": "forgejo",
+        "html_url": "https://codeberg.org/forgejo/forgejo",
+        "license": {
+          "name": "LICENSE",
+          "path": "LICENSE",
+          "sha": "f288702d2fa16d3cdf0035b15a9fcbc552cd88e7",
+          "size": 35149,
+          "download_url": "https://codeberg.org/forgejo/forgejo/raw/branch/forgejo/LICENSE"
+        }
+      },
+      "retry_after_ms": null,
+      "attempts": 1
+    }
+  },
+  "caller_bounds": null,
+  "input_mode_id": null
+}

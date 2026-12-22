@@ -1,0 +1,1174 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "call",
+  "version": "0.1.1",
+  "capability": "list_journal_articles",
+  "input": {
+    "issn": "2050-084X"
+  },
+  "responses": [
+    {
+      "strategy_id": "list_journal_articles_v1",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "media_type": "application/json",
+        "body_kind": "json_object",
+        "body": {
+          "total": 19717,
+          "page": 1,
+          "pageSize": 10,
+          "timestamp": "2026-11-23T14:11:02.380753Z",
+          "query": "issn:2050-084X",
+          "results": [
+            {
+              "last_updated": "2025-08-19T21:29:13Z",
+              "bibjson": {
+                "identifier": [
+                  {
+                    "id": "10.7554/eLife.05503",
+                    "type": "doi"
+                  },
+                  {
+                    "id": "2050-084X",
+                    "type": "eissn"
+                  }
+                ],
+                "journal": {
+                  "volume": "4",
+                  "country": "GB",
+                  "issns": [
+                    "2050-084X"
+                  ],
+                  "publisher": "eLife Sciences Publications Ltd",
+                  "language": [
+                    "EN"
+                  ],
+                  "title": "eLife"
+                },
+                "month": "3",
+                "keywords": [
+                  "Platyhelminthe",
+                  "phylogeny",
+                  "RNA-seq",
+                  "parasitism"
+                ],
+                "year": "2015",
+                "subject": [
+                  {
+                    "code": "R",
+                    "scheme": "LCC",
+                    "term": "Medicine"
+                  },
+                  {
+                    "code": "Q",
+                    "scheme": "LCC",
+                    "term": "Science"
+                  },
+                  {
+                    "code": "QH301-705.5",
+                    "scheme": "LCC",
+                    "term": "Biology (General)"
+                  }
+                ],
+                "author": [
+                  {
+                    "orcid_id": "https://orcid.org/0000-0001-8097-8516",
+                    "affiliation": "Museum of Comparative Zoology, Department of Organismic and Evolutionary Biology, Harvard University, Cambridge, United States",
+                    "name": "Christopher E Laumer"
+                  },
+                  {
+                    "orcid_id": "https://orcid.org/0000-0003-2196-8507",
+                    "affiliation": "Sars International Centre for Marine Molecular Biology, University of Bergen, Bergen, Norway",
+                    "name": "Andreas Hejnol"
+                  },
+                  {
+                    "affiliation": "Museum of Comparative Zoology, Department of Organismic and Evolutionary Biology, Harvard University, Cambridge, United States",
+                    "name": "Gonzalo Giribet"
+                  }
+                ],
+                "link": [
+                  {
+                    "content_type": "text/html",
+                    "type": "fulltext",
+                    "url": "https://elifesciences.org/articles/05503"
+                  }
+                ],
+                "abstract": "Flatworms number among the most diverse invertebrate phyla and represent the most biomedically significant branch of the major bilaterian clade Spiralia, but to date, deep evolutionary relationships within this group have been studied using only a single locus (the rRNA operon), leaving the origins of many key clades unclear. In this study, using a survey of genomes and transcriptomes representing all free-living flatworm orders, we provide resolution of platyhelminth interrelationships based on hundreds of nuclear protein-coding genes, exploring phylogenetic signal through concatenation as well as recently developed consensus approaches. These analyses robustly support a modern hypothesis of flatworm phylogeny, one which emphasizes the primacy of the often-overlooked ‘microturbellarian’ groups in understanding the major evolutionary transitions within Platyhelminthes: perhaps most notably, we propose a novel scenario for the interrelationships between free-living and vertebrate-parasitic flatworms, providing new opportunities to shed light on the origins and biological consequences of parasitism in these iconic invertebrates.",
+                "title": "Nuclear genomic signals of the ‘microturbellarian’ roots of platyhelminth evolutionary innovation"
+              },
+              "id": "00029940e18a4488b2290b1f258dd953",
+              "created_date": "2021-05-05T00:41:50Z"
+            },
+            {
+              "last_updated": "2025-08-19T23:43:10Z",
+              "bibjson": {
+                "identifier": [
+                  {
+                    "id": "10.7554/eLife.95708",
+                    "type": "doi"
+                  },
+                  {
+                    "id": "2050-084X",
+                    "type": "eissn"
+                  }
+                ],
+                "journal": {
+                  "volume": "13",
+                  "country": "GB",
+                  "issns": [
+                    "2050-084X"
+                  ],
+                  "publisher": "eLife Sciences Publications Ltd",
+                  "language": [
+                    "EN"
+                  ],
+                  "title": "eLife"
+                },
+                "month": "6",
+                "keywords": [
+                  "SARS-CoV-2",
+                  "COVID-19",
+                  "glycosylation",
+                  "variants",
+                  "spike",
+                  "RBD"
+                ],
+                "year": "2024",
+                "subject": [
+                  {
+                    "code": "R",
+                    "scheme": "LCC",
+                    "term": "Medicine"
+                  },
+                  {
+                    "code": "Q",
+                    "scheme": "LCC",
+                    "term": "Science"
+                  },
+                  {
+                    "code": "QH301-705.5",
+                    "scheme": "LCC",
+                    "term": "Biology (General)"
+                  }
+                ],
+                "author": [
+                  {
+                    "affiliation": "Department of Chemistry, Maynooth University, Maynooth, Ireland",
+                    "name": "Callum M Ives"
+                  },
+                  {
+                    "affiliation": "Department of Chemistry, University of Alberta, Edmonton, Canada",
+                    "name": "Linh Nguyen"
+                  },
+                  {
+                    "affiliation": "Department of Chemistry, Maynooth University, Maynooth, Ireland",
+                    "name": "Carl A Fogarty"
+                  },
+                  {
+                    "affiliation": "Department of Chemistry, Maynooth University, Maynooth, Ireland",
+                    "name": "Aoife M Harbison"
+                  },
+                  {
+                    "affiliation": "Human Health Therapeutics Research Centre, Life Sciences Division, National Research Council Canada, Québec, Canada; Département de Biochimie et Médecine Moléculaire, Université de Montréal, Québec, Canada",
+                    "name": "Yves Durocher"
+                  },
+                  {
+                    "orcid_id": "https://orcid.org/0000-0002-3389-7112",
+                    "affiliation": "Department of Chemistry, University of Alberta, Edmonton, Canada",
+                    "name": "John Klassen"
+                  },
+                  {
+                    "orcid_id": "https://orcid.org/0000-0002-2898-7770",
+                    "affiliation": "School of Biological Sciences, University of Southampton, Southampton, United Kingdom",
+                    "name": "Elisa Fadda"
+                  }
+                ],
+                "link": [
+                  {
+                    "content_type": "text/html",
+                    "type": "fulltext",
+                    "url": "https://elifesciences.org/articles/95708"
+                  }
+                ],
+                "abstract": "Glycosylation of the SARS-CoV-2 spike (S) protein represents a key target for viral evolution because it affects both viral evasion and fitness. Successful variations in the glycan shield are difficult to achieve though, as protein glycosylation is also critical to folding and structural stability. Within this framework, the identification of glycosylation sites that are structurally dispensable can provide insight into the evolutionary mechanisms of the shield and inform immune surveillance. In this work, we show through over 45 μs of cumulative sampling from conventional and enhanced molecular dynamics (MD) simulations, how the structure of the immunodominant S receptor binding domain (RBD) is regulated by N-glycosylation at N343 and how this glycan’s structural role changes from WHu-1, alpha (B.1.1.7), and beta (B.1.351), to the delta (B.1.617.2), and omicron (BA.1 and BA.2.86) variants. More specifically, we find that the amphipathic nature of the N-glycan is instrumental to preserve the structural integrity of the RBD hydrophobic core and that loss of glycosylation at N343 triggers a specific and consistent conformational change. We show how this change allosterically regulates the conformation of the receptor binding motif (RBM) in the WHu-1, alpha, and beta RBDs, but not in the delta and omicron variants, due to mutations that reinforce the RBD architecture. In support of these findings, we show that the binding of the RBD to monosialylated ganglioside co-receptors is highly dependent on N343 glycosylation in the WHu-1, but not in the delta RBD, and that affinity changes significantly across VoCs. Ultimately, the molecular and functional insight we provide in this work reinforces our understanding of the role of glycosylation in protein structure and function and it also allows us to identify the structural constraints within which the glycosylation site at N343 can become a hotspot for mutations in the SARS-CoV-2 S glycan shield.",
+                "title": "Role of N343 glycosylation on the SARS-CoV-2 S RBD structure and co-receptor binding across variants of concern"
+              },
+              "id": "0002cdb6517c4b4284c739104f9833f0",
+              "created_date": "2024-06-12T11:18:39Z"
+            },
+            {
+              "last_updated": "2025-08-19T16:04:49Z",
+              "bibjson": {
+                "identifier": [
+                  {
+                    "id": "10.7554/eLife.45391",
+                    "type": "doi"
+                  },
+                  {
+                    "id": "2050-084X",
+                    "type": "eissn"
+                  }
+                ],
+                "journal": {
+                  "volume": "8",
+                  "country": "GB",
+                  "issns": [
+                    "2050-084X"
+                  ],
+                  "publisher": "eLife Sciences Publications Ltd",
+                  "language": [
+                    "EN"
+                  ],
+                  "title": "eLife"
+                },
+                "month": "7",
+                "keywords": [
+                  "epigenetic",
+                  "transgenerational behavior",
+                  "ethanol",
+                  "NPF",
+                  "parasitoid wasp"
+                ],
+                "year": "2019",
+                "subject": [
+                  {
+                    "code": "R",
+                    "scheme": "LCC",
+                    "term": "Medicine"
+                  },
+                  {
+                    "code": "Q",
+                    "scheme": "LCC",
+                    "term": "Science"
+                  },
+                  {
+                    "code": "QH301-705.5",
+                    "scheme": "LCC",
+                    "term": "Biology (General)"
+                  }
+                ],
+                "author": [
+                  {
+                    "orcid_id": "https://orcid.org/0000-0002-6275-3409",
+                    "affiliation": "Department of Molecular and Systems Biology, Geisel School of Medicine at Dartmouth, Hanover, United States",
+                    "name": "Julianna Bozler"
+                  },
+                  {
+                    "orcid_id": "https://orcid.org/0000-0001-9171-0611",
+                    "affiliation": "Department of Molecular and Systems Biology, Geisel School of Medicine at Dartmouth, Hanover, United States",
+                    "name": "Balint Z Kacsoh"
+                  },
+                  {
+                    "orcid_id": "https://orcid.org/0000-0002-8889-9895",
+                    "affiliation": "Department of Molecular and Systems Biology, Geisel School of Medicine at Dartmouth, Hanover, United States",
+                    "name": "Giovanni Bosco"
+                  }
+                ],
+                "link": [
+                  {
+                    "content_type": "text/html",
+                    "type": "fulltext",
+                    "url": "https://elifesciences.org/articles/45391"
+                  }
+                ],
+                "abstract": "Rapid or even anticipatory adaptation to environmental conditions can provide a decisive fitness advantage to an organism. The memory of recurring conditions could also benefit future generations; however, neuronally-encoded behavior isn’t thought to be inherited across generations. We tested the possibility that environmentally triggered modifications could allow ‘memory’ of parental experiences to be inherited. In Drosophila melanogaster, exposure to predatory wasps leads to inheritance of a predisposition for ethanol-rich food for five generations. Inhibition of Neuropeptide-F (NPF) activates germline caspases required for transgenerational ethanol preference. Further, inheritance of low NPF expression in specific regions of F1 brains is required for the transmission of this food preference: a maternally derived NPF locus is necessary for this phenomenon, implicating a maternal epigenetic mechanism of NPF-repression. Given the conserved signaling functions of NPF and its mammalian NPY homolog in drug and alcohol disorders, these observations raise the intriguing possibility of NPY-related transgenerational effects in humans.",
+                "title": "Transgenerational inheritance of ethanol preference is caused by maternal NPF repression"
+              },
+              "id": "0007346378fd44ae9d7e588982bd7be6",
+              "created_date": "2021-05-05T18:45:22Z"
+            },
+            {
+              "last_updated": "2025-08-20T03:29:31Z",
+              "bibjson": {
+                "identifier": [
+                  {
+                    "id": "10.7554/eLife.101531",
+                    "type": "doi"
+                  },
+                  {
+                    "id": "2050-084X",
+                    "type": "eissn"
+                  }
+                ],
+                "journal": {
+                  "volume": "13",
+                  "country": "GB",
+                  "issns": [
+                    "2050-084X"
+                  ],
+                  "publisher": "eLife Sciences Publications Ltd",
+                  "language": [
+                    "EN"
+                  ],
+                  "title": "eLife"
+                },
+                "month": "6",
+                "keywords": [
+                  "autophagy",
+                  "AlphaFold",
+                  "ULK complex",
+                  "ATG13",
+                  "FIP200"
+                ],
+                "year": "2025",
+                "subject": [
+                  {
+                    "code": "R",
+                    "scheme": "LCC",
+                    "term": "Medicine"
+                  },
+                  {
+                    "code": "Q",
+                    "scheme": "LCC",
+                    "term": "Science"
+                  },
+                  {
+                    "code": "QH301-705.5",
+                    "scheme": "LCC",
+                    "term": "Biology (General)"
+                  }
+                ],
+                "author": [
+                  {
+                    "orcid_id": "https://orcid.org/0000-0002-7190-4547",
+                    "affiliation": "Institute for Genetic Medicine, Hokkaido University, Sapporo, Japan; Institute of Microbial Chemistry, Tokyo, Japan; Department of Biochemistry and Molecular Biology, Graduate School of Medicine, The University of Tokyo, Tokyo, Japan",
+                    "name": "Yutaro Hama"
+                  },
+                  {
+                    "orcid_id": "https://orcid.org/0000-0002-6905-0669",
+                    "affiliation": "Institute for Genetic Medicine, Hokkaido University, Sapporo, Japan",
+                    "name": "Yuko Fujioka"
+                  },
+                  {
+                    "orcid_id": "https://orcid.org/0000-0002-2831-1463",
+                    "affiliation": "Department of Biochemistry and Molecular Biology, Graduate School of Medicine, The University of Tokyo, Tokyo, Japan; Department of Molecular Oncology, Nippon Medical School, Institute for Advanced Medical Sciences, Tokyo, Japan",
+                    "name": "Hayashi Yamamoto"
+                  },
+                  {
+                    "orcid_id": "https://orcid.org/0000-0002-6258-6444",
+                    "affiliation": "Department of Biochemistry and Molecular Biology, Graduate School of Medicine, The University of Tokyo, Tokyo, Japan",
+                    "name": "Noboru Mizushima"
+                  },
+                  {
+                    "orcid_id": "https://orcid.org/0000-0002-6940-8069",
+                    "affiliation": "Institute for Genetic Medicine, Hokkaido University, Sapporo, Japan; Institute of Microbial Chemistry, Tokyo, Japan",
+                    "name": "Nobuo N Noda"
+                  }
+                ],
+                "link": [
+                  {
+                    "content_type": "text/html",
+                    "type": "fulltext",
+                    "url": "https://elifesciences.org/articles/101531"
+                  }
+                ],
+                "abstract": "In mammals, autophagosome formation, a central event in autophagy, is initiated by the ULK complex comprising ULK1/2, FIP200, ATG13, and ATG101. However, the structural basis and mechanism underlying the ULK complex assembly have yet to be fully clarified. Here, we predicted the core interactions organizing the ULK complex using AlphaFold, which proposed that the intrinsically disordered region of ATG13 engages the bases of the two UBL domains in the FIP200 dimer via two phenylalanines and also binds the tandem microtubule-interacting and transport domain of ULK1, thereby yielding the 1:1:2 stoichiometry of the ULK1–ATG13–FIP200 complex. We validated the predicted interactions by point mutations and demonstrated direct triad interactions among ULK1, ATG13, and FIP200 in vitro and in cells, wherein each interaction was additively important for autophagic flux. These results indicate that the ULK1–ATG13–FIP200 triadic interaction is crucial for autophagosome formation and provides a structural basis and insights into the regulation mechanism of autophagy initiation in mammals.",
+                "title": "The triad interaction of ULK1, ATG13, and FIP200 is required for ULK complex formation and autophagy"
+              },
+              "id": "0008896165294e208214362c4ac0b59e",
+              "created_date": "2025-06-24T10:52:52Z"
+            },
+            {
+              "last_updated": "2025-08-19T21:19:50Z",
+              "bibjson": {
+                "identifier": [
+                  {
+                    "id": "10.7554/eLife.77029",
+                    "type": "doi"
+                  },
+                  {
+                    "id": "2050-084X",
+                    "type": "eissn"
+                  }
+                ],
+                "journal": {
+                  "volume": "11",
+                  "country": "GB",
+                  "issns": [
+                    "2050-084X"
+                  ],
+                  "publisher": "eLife Sciences Publications Ltd",
+                  "language": [
+                    "EN"
+                  ],
+                  "title": "eLife"
+                },
+                "month": "10",
+                "keywords": [
+                  "circadian rhythm",
+                  "luminescence",
+                  "distinct circadian clocks",
+                  "neuronal clocks",
+                  "peripheral clocks",
+                  "method"
+                ],
+                "year": "2022",
+                "subject": [
+                  {
+                    "code": "R",
+                    "scheme": "LCC",
+                    "term": "Medicine"
+                  },
+                  {
+                    "code": "Q",
+                    "scheme": "LCC",
+                    "term": "Science"
+                  },
+                  {
+                    "code": "QH301-705.5",
+                    "scheme": "LCC",
+                    "term": "Biology (General)"
+                  }
+                ],
+                "author": [
+                  {
+                    "orcid_id": "https://orcid.org/0000-0002-9421-811X",
+                    "affiliation": "Department of Biochemistry and Molecular Biology, Dalhousie University, Halifax, Canada; Department of Pharmacology, Dalhousie University, Halifax, Canada",
+                    "name": "Peter S Johnstone"
+                  },
+                  {
+                    "affiliation": "Institute of Neuro- and Behavioral Biology, Westfälische Wilhelms University, Münster, Germany",
+                    "name": "Maite Ogueta"
+                  },
+                  {
+                    "affiliation": "Department of Biochemistry and Molecular Biology, Dalhousie University, Halifax, Canada; Department of Pharmacology, Dalhousie University, Halifax, Canada",
+                    "name": "Olga Akay"
+                  },
+                  {
+                    "affiliation": "You.i Labs Inc, Ottawa, Canada",
+                    "name": "Inan Top"
+                  },
+                  {
+                    "affiliation": "Department of Physics, University of Miami, Miami, United States",
+                    "name": "Sheyum Syed"
+                  },
+                  {
+                    "orcid_id": "https://orcid.org/0000-0001-8238-6864",
+                    "affiliation": "Institute of Neuro- and Behavioral Biology, Westfälische Wilhelms University, Münster, Germany",
+                    "name": "Ralf Stanewsky"
+                  },
+                  {
+                    "orcid_id": "https://orcid.org/0000-0002-1042-8460",
+                    "affiliation": "Department of Biochemistry and Molecular Biology, Dalhousie University, Halifax, Canada; Department of Pharmacology, Dalhousie University, Halifax, Canada",
+                    "name": "Deniz Top"
+                  }
+                ],
+                "link": [
+                  {
+                    "content_type": "text/html",
+                    "type": "fulltext",
+                    "url": "https://elifesciences.org/articles/77029"
+                  }
+                ],
+                "abstract": "Circadian clocks are highly conserved transcriptional regulators that control ~24 hr oscillations in gene expression, physiological function, and behavior. Circadian clocks exist in almost every tissue and are thought to control tissue-specific gene expression and function, synchronized by the brain clock. Many disease states are associated with loss of circadian regulation. How and when circadian clocks fail during pathogenesis remains largely unknown because it is currently difficult to monitor tissue-specific clock function in intact organisms. Here, we developed a method to directly measure the transcriptional oscillation of distinct neuronal and peripheral clocks in live, intact Drosophila, which we term Locally Activatable BioLuminescence, or LABL. Using this method, we observed that specific neuronal and peripheral clocks exhibit distinct transcriptional properties. Loss of the receptor for PDF, a circadian neurotransmitter critical for the function of the brain clock, disrupts circadian locomotor activity but not all tissue-specific circadian clocks. We found that, while peripheral clocks in non-neuronal tissues were less stable after the loss of PDF signaling, they continued to oscillate. We also demonstrate that distinct clocks exhibit differences in their loss of oscillatory amplitude or their change in period, depending on their anatomical location, mutation, or fly age. Our results demonstrate that LABL is an effective tool that allows rapid, affordable, and direct real-time monitoring of individual clocks in vivo.",
+                "title": "Real time, in vivo measurement of neuronal and peripheral clocks in Drosophila melanogaster"
+              },
+              "id": "000ad0bdc8d742389d39a5507f30dd14",
+              "created_date": "2022-11-14T14:13:40Z"
+            },
+            {
+              "last_updated": "2025-08-19T16:45:21Z",
+              "bibjson": {
+                "identifier": [
+                  {
+                    "id": "10.7554/eLife.53233",
+                    "type": "doi"
+                  },
+                  {
+                    "id": "2050-084X",
+                    "type": "eissn"
+                  }
+                ],
+                "journal": {
+                  "volume": "8",
+                  "country": "GB",
+                  "issns": [
+                    "2050-084X"
+                  ],
+                  "publisher": "eLife Sciences Publications Ltd",
+                  "language": [
+                    "EN"
+                  ],
+                  "title": "eLife"
+                },
+                "month": "12",
+                "keywords": [
+                  "cysteine-string protein",
+                  "neuronal ceroid lipofuscinosis",
+                  "lysosome",
+                  "neurodegeneration"
+                ],
+                "year": "2019",
+                "subject": [
+                  {
+                    "code": "R",
+                    "scheme": "LCC",
+                    "term": "Medicine"
+                  },
+                  {
+                    "code": "Q",
+                    "scheme": "LCC",
+                    "term": "Science"
+                  },
+                  {
+                    "code": "QH301-705.5",
+                    "scheme": "LCC",
+                    "term": "Biology (General)"
+                  }
+                ],
+                "author": [
+                  {
+                    "affiliation": "Stanley Center for Psychiatric Research, Broad Institute of MIT and Harvard, Cambridge, United States; Department of Stem Cell and Regenerative Biology, Harvard University, Cambridge, United States",
+                    "name": "Martin H Berryer"
+                  },
+                  {
+                    "affiliation": "Stanley Center for Psychiatric Research, Broad Institute of MIT and Harvard, Cambridge, United States; Department of Stem Cell and Regenerative Biology, Harvard University, Cambridge, United States",
+                    "name": "Sara G Kosmaczewski"
+                  },
+                  {
+                    "orcid_id": "https://orcid.org/0000-0002-3229-4774",
+                    "affiliation": "Stanley Center for Psychiatric Research, Broad Institute of MIT and Harvard, Cambridge, United States; Department of Stem Cell and Regenerative Biology, Harvard University, Cambridge, United States",
+                    "name": "Lindy E Barrett"
+                  }
+                ],
+                "link": [
+                  {
+                    "content_type": "text/html",
+                    "type": "fulltext",
+                    "url": "https://elifesciences.org/articles/53233"
+                  }
+                ],
+                "abstract": "Experiments on flies suggest that a gain-of-function mechanism in a protein called CSPɑ contributes to the progressive brain disease CLN4.",
+                "title": "Fly model sheds light on brain disease"
+              },
+              "id": "000ec338053446849a5f46b72bf1ff9c",
+              "created_date": "2021-05-05T19:09:39Z"
+            },
+            {
+              "last_updated": "2025-08-19T16:36:49Z",
+              "bibjson": {
+                "identifier": [
+                  {
+                    "id": "10.7554/eLife.65146",
+                    "type": "doi"
+                  },
+                  {
+                    "id": "2050-084X",
+                    "type": "eissn"
+                  }
+                ],
+                "journal": {
+                  "volume": "10",
+                  "country": "GB",
+                  "issns": [
+                    "2050-084X"
+                  ],
+                  "publisher": "eLife Sciences Publications Ltd",
+                  "language": [
+                    "EN"
+                  ],
+                  "title": "eLife"
+                },
+                "month": "2",
+                "keywords": [
+                  "R-loops",
+                  "enhancers",
+                  "strand-specific",
+                  "genome-wide"
+                ],
+                "year": "2021",
+                "subject": [
+                  {
+                    "code": "R",
+                    "scheme": "LCC",
+                    "term": "Medicine"
+                  },
+                  {
+                    "code": "Q",
+                    "scheme": "LCC",
+                    "term": "Science"
+                  },
+                  {
+                    "code": "QH301-705.5",
+                    "scheme": "LCC",
+                    "term": "Biology (General)"
+                  }
+                ],
+                "author": [
+                  {
+                    "orcid_id": "https://orcid.org/0000-0002-7195-6814",
+                    "affiliation": "Gene Expression and Regulation program, The Wistar Institute, Philadelphia, United States; Epigenetics Institute, University of Pennsylvania, Philadelphia, United States",
+                    "name": "Phillip Wulfridge"
+                  },
+                  {
+                    "orcid_id": "https://orcid.org/0000-0002-3045-210X",
+                    "affiliation": "Gene Expression and Regulation program, The Wistar Institute, Philadelphia, United States; Epigenetics Institute, University of Pennsylvania, Philadelphia, United States",
+                    "name": "Kavitha Sarma"
+                  }
+                ],
+                "link": [
+                  {
+                    "content_type": "text/html",
+                    "type": "fulltext",
+                    "url": "https://elifesciences.org/articles/65146"
+                  }
+                ],
+                "abstract": "R-loops are three-stranded nucleic acid structures with essential roles in many nuclear processes. However, their unchecked accumulation is associated with genome instability and is observed in neurodevelopmental diseases and cancers. Genome-wide profiling of R-loops in normal and diseased cells can help identify locations of pathogenic R-loops and advance efforts to attenuate them. We present an antibody-independent R-loop detection strategy, BisMapR, that combines nuclease-based R-loop isolation with non-denaturing bisulfite chemistry to produce genome-wide profiles that retain strand information. BisMapR achieves greater resolution and is faster than existing strand-specific R-loop profiling strategies. In mouse embryonic stem cells, we apply BisMapR to find that gene promoters form R-loops in both directions and uncover a subset of active enhancers that, despite being bidirectionally transcribed, form R-loops exclusively on one strand. BisMapR reveals a previously unnoticed feature of active enhancers and provides a tool to systematically examine their mechanisms in gene expression.",
+                "title": "A nuclease- and bisulfite-based strategy captures strand-specific R-loops genome-wide"
+              },
+              "id": "0012d3d891c74939b88c86fe2f7bec2e",
+              "created_date": "2021-05-05T23:49:59Z"
+            },
+            {
+              "last_updated": "2025-08-19T16:46:19Z",
+              "bibjson": {
+                "identifier": [
+                  {
+                    "id": "10.7554/eLife.03348",
+                    "type": "doi"
+                  },
+                  {
+                    "id": "2050-084X",
+                    "type": "eissn"
+                  }
+                ],
+                "journal": {
+                  "volume": "3",
+                  "country": "GB",
+                  "issns": [
+                    "2050-084X"
+                  ],
+                  "publisher": "eLife Sciences Publications Ltd",
+                  "language": [
+                    "EN"
+                  ],
+                  "title": "eLife"
+                },
+                "month": "9",
+                "keywords": [
+                  "SNARE",
+                  "optical tweezer",
+                  "protein folding",
+                  "membrane fusion",
+                  "SNARE assembly",
+                  "energy landscape"
+                ],
+                "year": "2014",
+                "subject": [
+                  {
+                    "code": "R",
+                    "scheme": "LCC",
+                    "term": "Medicine"
+                  },
+                  {
+                    "code": "Q",
+                    "scheme": "LCC",
+                    "term": "Science"
+                  },
+                  {
+                    "code": "QH301-705.5",
+                    "scheme": "LCC",
+                    "term": "Biology (General)"
+                  }
+                ],
+                "author": [
+                  {
+                    "affiliation": "Department of Cell Biology, Yale University School of Medicine, New Haven, United States; Nanobiology Institute, Yale University, West Haven, United States",
+                    "name": "Sylvain Zorman"
+                  },
+                  {
+                    "affiliation": "Department of Physics, Yale University, New Haven, United States; Integrated Graduate Program in Physical and Engineering Biology, Yale University, New Haven, United States",
+                    "name": "Aleksander A Rebane"
+                  },
+                  {
+                    "affiliation": "Department of Cell Biology, Yale University School of Medicine, New Haven, United States",
+                    "name": "Lu Ma"
+                  },
+                  {
+                    "affiliation": "Department of Cell Biology, Yale University School of Medicine, New Haven, United States",
+                    "name": "Guangcan Yang"
+                  },
+                  {
+                    "affiliation": "Department of Cell Biology, Yale University School of Medicine, New Haven, United States; Nanobiology Institute, Yale University, West Haven, United States",
+                    "name": "Matthew A Molski"
+                  },
+                  {
+                    "affiliation": "Department of Cell Biology, Yale University School of Medicine, New Haven, United States; Nanobiology Institute, Yale University, West Haven, United States",
+                    "name": "Jeff Coleman"
+                  },
+                  {
+                    "affiliation": "Department of Cell Biology, Yale University School of Medicine, New Haven, United States; Nanobiology Institute, Yale University, West Haven, United States; Laboratoire de Physique Statistique, UMR CNRS 8550 Associée aux Universités Paris 6 et Paris 7, Ecole Normale Supérieure, Paris, France",
+                    "name": "Frederic Pincet"
+                  },
+                  {
+                    "affiliation": "Department of Cell Biology, Yale University School of Medicine, New Haven, United States; Nanobiology Institute, Yale University, West Haven, United States",
+                    "name": "James E Rothman"
+                  },
+                  {
+                    "affiliation": "Department of Cell Biology, Yale University School of Medicine, New Haven, United States; Nanobiology Institute, Yale University, West Haven, United States",
+                    "name": "Yongli Zhang"
+                  }
+                ],
+                "link": [
+                  {
+                    "content_type": "text/html",
+                    "type": "fulltext",
+                    "url": "https://elifesciences.org/articles/03348"
+                  }
+                ],
+                "abstract": "Soluble N-ethylmaleimide-sensitive factor attachment protein receptors (SNAREs) are evolutionarily conserved machines that couple their folding/assembly to membrane fusion. However, it is unclear how these processes are regulated and function. To determine these mechanisms, we characterized the folding energy and kinetics of four representative SNARE complexes at a single-molecule level using high-resolution optical tweezers. We found that all SNARE complexes assemble by the same step-wise zippering mechanism: slow N-terminal domain (NTD) association, a pause in a force-dependent half-zippered intermediate, and fast C-terminal domain (CTD) zippering. The energy release from CTD zippering differs for yeast (13 kBT) and neuronal SNARE complexes (27 kBT), and is concentrated at the C-terminal part of CTD zippering. Thus, SNARE complexes share a conserved zippering pathway and polarized energy release to efficiently drive membrane fusion, but generate different amounts of zippering energy to regulate fusion kinetics.",
+                "title": "Common intermediates and kinetics, but different energetics, in the assembly of SNARE proteins"
+              },
+              "id": "0013692539554ac5ab8cd80a5e10e695",
+              "created_date": "2021-05-05T00:26:14Z"
+            },
+            {
+              "last_updated": "2025-08-19T21:23:28Z",
+              "bibjson": {
+                "identifier": [
+                  {
+                    "id": "10.7554/eLife.57242",
+                    "type": "doi"
+                  },
+                  {
+                    "id": "2050-084X",
+                    "type": "eissn"
+                  }
+                ],
+                "journal": {
+                  "volume": "9",
+                  "country": "GB",
+                  "issns": [
+                    "2050-084X"
+                  ],
+                  "publisher": "eLife Sciences Publications Ltd",
+                  "language": [
+                    "EN"
+                  ],
+                  "title": "eLife"
+                },
+                "month": "4",
+                "keywords": [
+                  "lifespan",
+                  "healthspan",
+                  "aging",
+                  "mutation"
+                ],
+                "year": "2020",
+                "subject": [
+                  {
+                    "code": "R",
+                    "scheme": "LCC",
+                    "term": "Medicine"
+                  },
+                  {
+                    "code": "Q",
+                    "scheme": "LCC",
+                    "term": "Science"
+                  },
+                  {
+                    "code": "QH301-705.5",
+                    "scheme": "LCC",
+                    "term": "Biology (General)"
+                  }
+                ],
+                "author": [
+                  {
+                    "orcid_id": "https://orcid.org/0000-0003-4483-3701",
+                    "affiliation": "Max Planck Institute for Biology of Ageing, Cologne, Germany",
+                    "name": "Joris Deelen"
+                  }
+                ],
+                "link": [
+                  {
+                    "content_type": "text/html",
+                    "type": "fulltext",
+                    "url": "https://elifesciences.org/articles/57242"
+                  }
+                ],
+                "abstract": "A study of over 40,000 individuals suggests that carrying a small number of ultra-rare genetic variants is associated with a longer lifespan.",
+                "title": "Searching for the genetic key to a long and healthy life"
+              },
+              "id": "0018bca2daa949a3809f5bc16833b9b0",
+              "created_date": "2021-05-05T22:02:10Z"
+            },
+            {
+              "last_updated": "2025-08-19T16:46:07Z",
+              "bibjson": {
+                "identifier": [
+                  {
+                    "id": "10.7554/eLife.32155",
+                    "type": "doi"
+                  },
+                  {
+                    "id": "2050-084X",
+                    "type": "eissn"
+                  }
+                ],
+                "journal": {
+                  "volume": "7",
+                  "country": "GB",
+                  "issns": [
+                    "2050-084X"
+                  ],
+                  "publisher": "eLife Sciences Publications Ltd",
+                  "language": [
+                    "EN"
+                  ],
+                  "title": "eLife"
+                },
+                "month": "2",
+                "keywords": [
+                  "fission yeast",
+                  "meiosis",
+                  "RNA degradation",
+                  "RNA localization",
+                  "YTH"
+                ],
+                "year": "2018",
+                "subject": [
+                  {
+                    "code": "R",
+                    "scheme": "LCC",
+                    "term": "Medicine"
+                  },
+                  {
+                    "code": "Q",
+                    "scheme": "LCC",
+                    "term": "Science"
+                  },
+                  {
+                    "code": "QH301-705.5",
+                    "scheme": "LCC",
+                    "term": "Biology (General)"
+                  }
+                ],
+                "author": [
+                  {
+                    "orcid_id": "https://orcid.org/0000-0002-0093-1185",
+                    "affiliation": "Laboratory of Cell Responses, National Institute for Basic Biology, Okazaki, Japan",
+                    "name": "Yuichi Shichino"
+                  },
+                  {
+                    "affiliation": "Laboratory of Cell Responses, National Institute for Basic Biology, Okazaki, Japan",
+                    "name": "Yoko Otsubo"
+                  },
+                  {
+                    "affiliation": "Department of Imaging Science, Center for Novel Science Initiatives, National Institutes of Natural Sciences, Okazaki, Japan; Laboratory of Biological Diversity, National Institute for Basic Biology, Okazaki, Japan; Department of Basic Biology, School of Life Science, SOKENDAI (The Graduate University for Advanced Studies), Okazaki, Japan",
+                    "name": "Yoshitaka Kimori"
+                  },
+                  {
+                    "affiliation": "Laboratory of Cell Responses, National Institute for Basic Biology, Okazaki, Japan; Department of Basic Biology, School of Life Science, SOKENDAI (The Graduate University for Advanced Studies), Okazaki, Japan",
+                    "name": "Masayuki Yamamoto"
+                  },
+                  {
+                    "orcid_id": "https://orcid.org/0000-0002-1805-1434",
+                    "affiliation": "Laboratory of Cell Responses, National Institute for Basic Biology, Okazaki, Japan; Department of Basic Biology, School of Life Science, SOKENDAI (The Graduate University for Advanced Studies), Okazaki, Japan",
+                    "name": "Akira Yamashita"
+                  }
+                ],
+                "link": [
+                  {
+                    "content_type": "text/html",
+                    "type": "fulltext",
+                    "url": "https://elifesciences.org/articles/32155"
+                  }
+                ],
+                "abstract": "Accurate and extensive regulation of meiotic gene expression is crucial to distinguish germ cells from somatic cells. In the fission yeast Schizosaccharomyces pombe, a YTH family RNA-binding protein, Mmi1, directs the nuclear exosome-mediated elimination of meiotic transcripts during vegetative proliferation. Mmi1 also induces the formation of facultative heterochromatin at a subset of its target genes. Here, we show that Mmi1 prevents the mistimed expression of meiotic proteins by tethering their mRNAs to the nuclear foci. Mmi1 interacts with itself with the assistance of a homolog of Enhancer of Rudimentary, Erh1. Mmi1 self-interaction is required for foci formation, target transcript elimination, their nuclear retention, and protein expression inhibition. We propose that nuclear foci formed by Mmi1 are not only the site of RNA degradation, but also of sequestration of meiotic transcripts from the translation machinery.",
+                "title": "YTH-RNA-binding protein prevents deleterious expression of meiotic proteins by tethering their mRNAs to nuclear foci"
+              },
+              "id": "001fdd8283c04f80a3afeff3135335bc",
+              "created_date": "2021-05-05T16:35:46Z"
+            }
+          ],
+          "next": "https://doaj.org/api/v4/search/articles/issn:2050-084X?page=2&pageSize=10",
+          "last": "https://doaj.org/api/v4/search/articles/issn:2050-084X?page=1972&pageSize=10"
+        },
+        "target_requests": 1
+      }
+    }
+  ],
+  "expected": {
+    "result": {
+      "kind": "outcome",
+      "outcome_id": "list_journal_articles_result",
+      "outcome_class": "success",
+      "case_id": "list_journal_articles_ok",
+      "data": {
+        "total": 19717,
+        "page": 1,
+        "pageSize": 10,
+        "timestamp": "2026-11-23T14:11:02.380753Z",
+        "query": "issn:2050-084X",
+        "results": [
+          {
+            "last_updated": "2025-08-19T21:29:13Z",
+            "bibjson": {
+              "identifier": [
+                {
+                  "id": "10.7554/eLife.05503",
+                  "type": "doi"
+                },
+                {
+                  "id": "2050-084X",
+                  "type": "eissn"
+                }
+              ],
+              "journal": {
+                "volume": "4",
+                "country": "GB",
+                "issns": [
+                  "2050-084X"
+                ],
+                "publisher": "eLife Sciences Publications Ltd",
+                "language": [
+                  "EN"
+                ],
+                "title": "eLife"
+              },
+              "month": "3",
+              "keywords": [
+                "Platyhelminthe",
+                "phylogeny",
+                "RNA-seq",
+                "parasitism"
+              ],
+              "year": "2015",
+              "subject": [
+                {
+                  "code": "R",
+                  "scheme": "LCC",
+                  "term": "Medicine"
+                },
+                {
+                  "code": "Q",
+                  "scheme": "LCC",
+                  "term": "Science"
+                },
+                {
+                  "code": "QH301-705.5",
+                  "scheme": "LCC",
+                  "term": "Biology (General)"
+                }
+              ],
+              "author": [
+                {
+                  "orcid_id": "https://orcid.org/0000-0001-8097-8516",
+                  "affiliation": "Museum of Comparative Zoology, Department of Organismic and Evolutionary Biology, Harvard University, Cambridge, United States",
+                  "name": "Christopher E Laumer"
+                },
+                {
+                  "orcid_id": "https://orcid.org/0000-0003-2196-8507",
+                  "affiliation": "Sars International Centre for Marine Molecular Biology, University of Bergen, Bergen, Norway",
+                  "name": "Andreas Hejnol"
+                },
+                {
+                  "affiliation": "Museum of Comparative Zoology, Department of Organismic and Evolutionary Biology, Harvard University, Cambridge, United States",
+                  "name": "Gonzalo Giribet"
+                }
+              ],
+              "link": [
+                {
+                  "content_type": "text/html",
+                  "type": "fulltext",
+                  "url": "https://elifesciences.org/articles/05503"
+                }
+              ],
+              "abstract": "Flatworms number among the most diverse invertebrate phyla and represent the most biomedically significant branch of the major bilaterian clade Spiralia, but to date, deep evolutionary relationships within this group have been studied using only a single locus (the rRNA operon), leaving the origins of many key clades unclear. In this study, using a survey of genomes and transcriptomes representing all free-living flatworm orders, we provide resolution of platyhelminth interrelationships based on hundreds of nuclear protein-coding genes, exploring phylogenetic signal through concatenation as well as recently developed consensus approaches. These analyses robustly support a modern hypothesis of flatworm phylogeny, one which emphasizes the primacy of the often-overlooked ‘microturbellarian’ groups in understanding the major evolutionary transitions within Platyhelminthes: perhaps most notably, we propose a novel scenario for the interrelationships between free-living and vertebrate-parasitic flatworms, providing new opportunities to shed light on the origins and biological consequences of parasitism in these iconic invertebrates.",
+              "title": "Nuclear genomic signals of the ‘microturbellarian’ roots of platyhelminth evolutionary innovation"
+            },
+            "id": "00029940e18a4488b2290b1f258dd953",
+            "created_date": "2021-05-05T00:41:50Z"
+          },
+          {
+            "last_updated": "2025-08-19T23:43:10Z",
+            "bibjson": {
+              "identifier": [
+                {
+                  "id": "10.7554/eLife.95708",
+                  "type": "doi"
+                },
+                {
+                  "id": "2050-084X",
+                  "type": "eissn"
+                }
+              ],
+              "journal": {
+                "volume": "13",
+                "country": "GB",
+                "issns": [
+                  "2050-084X"
+                ],
+                "publisher": "eLife Sciences Publications Ltd",
+                "language": [
+                  "EN"
+                ],
+                "title": "eLife"
+              },
+              "month": "6",
+              "keywords": [
+                "SARS-CoV-2",
+                "COVID-19",
+                "glycosylation",
+                "variants",
+                "spike",
+                "RBD"
+              ],
+              "year": "2024",
+              "subject": [
+                {
+                  "code": "R",
+                  "scheme": "LCC",
+                  "term": "Medicine"
+                },
+                {
+                  "code": "Q",
+                  "scheme": "LCC",
+                  "term": "Science"
+                },
+                {
+                  "code": "QH301-705.5",
+                  "scheme": "LCC",
+                  "term": "Biology (General)"
+                }
+              ],
+              "author": [
+                {
+                  "affiliation": "Department of Chemistry, Maynooth University, Maynooth, Ireland",
+                  "name": "Callum M Ives"
+                },
+                {
+                  "affiliation": "Department of Chemistry, University of Alberta, Edmonton, Canada",
+                  "name": "Linh Nguyen"
+                },
+                {
+                  "affiliation": "Department of Chemistry, Maynooth University, Maynooth, Ireland",
+                  "name": "Carl A Fogarty"
+                },
+                {
+                  "affiliation": "Department of Chemistry, Maynooth University, Maynooth, Ireland",
+                  "name": "Aoife M Harbison"
+                },
+                {
+                  "affiliation": "Human Health Therapeutics Research Centre, Life Sciences Division, National Research Council Canada, Québec, Canada; Département de Biochimie et Médecine Moléculaire, Université de Montréal, Québec, Canada",
+                  "name": "Yves Durocher"
+                },
+                {
+                  "orcid_id": "https://orcid.org/0000-0002-3389-7112",
+                  "affiliation": "Department of Chemistry, University of Alberta, Edmonton, Canada",
+                  "name": "John Klassen"
+                },
+                {
+                  "orcid_id": "https://orcid.org/0000-0002-2898-7770",
+                  "affiliation": "School of Biological Sciences, University of Southampton, Southampton, United Kingdom",
+                  "name": "Elisa Fadda"
+                }
+              ],
+              "link": [
+                {
+                  "content_type": "text/html",
+                  "type": "fulltext",
+                  "url": "https://elifesciences.org/articles/95708"
+                }
+              ],
+              "abstract": "Glycosylation of the SARS-CoV-2 spike (S) protein represents a key target for viral evolution because it affects both viral evasion and fitness. Successful variations in the glycan shield are difficult to achieve though, as protein glycosylation is also critical to folding and structural stability. Within this framework, the identification of glycosylation sites that are structurally dispensable can provide insight into the evolutionary mechanisms of the shield and inform immune surveillance. In this work, we show through over 45 μs of cumulative sampling from conventional and enhanced molecular dynamics (MD) simulations, how the structure of the immunodominant S receptor binding domain (RBD) is regulated by N-glycosylation at N343 and how this glycan’s structural role changes from WHu-1, alpha (B.1.1.7), and beta (B.1.351), to the delta (B.1.617.2), and omicron (BA.1 and BA.2.86) variants. More specifically, we find that the amphipathic nature of the N-glycan is instrumental to preserve the structural integrity of the RBD hydrophobic core and that loss of glycosylation at N343 triggers a specific and consistent conformational change. We show how this change allosterically regulates the conformation of the receptor binding motif (RBM) in the WHu-1, alpha, and beta RBDs, but not in the delta and omicron variants, due to mutations that reinforce the RBD architecture. In support of these findings, we show that the binding of the RBD to monosialylated ganglioside co-receptors is highly dependent on N343 glycosylation in the WHu-1, but not in the delta RBD, and that affinity changes significantly across VoCs. Ultimately, the molecular and functional insight we provide in this work reinforces our understanding of the role of glycosylation in protein structure and function and it also allows us to identify the structural constraints within which the glycosylation site at N343 can become a hotspot for mutations in the SARS-CoV-2 S glycan shield.",
+              "title": "Role of N343 glycosylation on the SARS-CoV-2 S RBD structure and co-receptor binding across variants of concern"
+            },
+            "id": "0002cdb6517c4b4284c739104f9833f0",
+            "created_date": "2024-06-12T11:18:39Z"
+          },
+          {
+            "last_updated": "2025-08-19T16:04:49Z",
+            "bibjson": {
+              "identifier": [
+                {
+                  "id": "10.7554/eLife.45391",
+                  "type": "doi"
+                },
+                {
+                  "id": "2050-084X",
+                  "type": "eissn"
+                }
+              ],
+              "journal": {
+                "volume": "8",
+                "country": "GB",
+                "issns": [
+                  "2050-084X"
+                ],
+                "publisher": "eLife Sciences Publications Ltd",
+                "language": [
+                  "EN"
+                ],
+                "title": "eLife"
+              },
+              "month": "7",
+              "keywords": [
+                "epigenetic",
+                "transgenerational behavior",
+                "ethanol",
+                "NPF",
+                "parasitoid wasp"
+              ],
+              "year": "2019",
+              "subject": [
+                {
+                  "code": "R",
+                  "scheme": "LCC",
+                  "term": "Medicine"
+                },
+                {
+                  "code": "Q",
+                  "scheme": "LCC",
+                  "term": "Science"
+                },
+                {
+                  "code": "QH301-705.5",
+                  "scheme": "LCC",
+                  "term": "Biology (General)"
+                }
+              ],
+              "author": [
+                {
+                  "orcid_id": "https://orcid.org/0000-0002-6275-3409",
+                  "affiliation": "Department of Molecular and Systems Biology, Geisel School of Medicine at Dartmouth, Hanover, United States",
+                  "name": "Julianna Bozler"
+                },
+                {
+                  "orcid_id": "https://orcid.org/0000-0001-9171-0611",
+                  "affiliation": "Department of Molecular and Systems Biology, Geisel School of Medicine at Dartmouth, Hanover, United States",
+                  "name": "Balint Z Kacsoh"
+                },
+                {
+                  "orcid_id": "https://orcid.org/0000-0002-8889-9895",
+                  "affiliation": "Department of Molecular and Systems Biology, Geisel School of Medicine at Dartmouth, Hanover, United States",
+                  "name": "Giovanni Bosco"
+                }
+              ],
+              "link": [
+                {
+                  "content_type": "text/html",
+                  "type": "fulltext",
+                  "url": "https://elifesciences.org/articles/45391"
+                }
+              ],
+              "abstract": "Rapid or even anticipatory adaptation to environmental conditions can provide a decisive fitness advantage to an organism. The memory of recurring conditions could also benefit future generations; however, neuronally-encoded behavior isn’t thought to be inherited across generations. We tested the possibility that environmentally triggered modifications could allow ‘memory’ of parental experiences to be inherited. In Drosophila melanogaster, exposure to predatory wasps leads to inheritance of a predisposition for ethanol-rich food for five generations. Inhibition of Neuropeptide-F (NPF) activates germline caspases required for transgenerational ethanol preference. Further, inheritance of low NPF expression in specific regions of F1 brains is required for the transmission of this food preference: a maternally derived NPF locus is necessary for this phenomenon, implicating a maternal epigenetic mechanism of NPF-repression. Given the conserved signaling functions of NPF and its mammalian NPY homolog in drug and alcohol disorders, these observations raise the intriguing possibility of NPY-related transgenerational effects in humans.",
+              "title": "Transgenerational inheritance of ethanol preference is caused by maternal NPF repression"
+            },
+            "id": "0007346378fd44ae9d7e588982bd7be6",
+            "created_date": "2021-05-05T18:45:22Z"
+          }
+        ],
+        "next": "https://doaj.org/api/v4/search/articles/issn:2050-084X?page=2&pageSize=10",
+        "last": "https://doaj.org/api/v4/search/articles/issn:2050-084X?page=1972&pageSize=10"
+      },
+      "retry_after_ms": null,
+      "attempts": 1
+    }
+  },
+  "caller_bounds": null,
+  "input_mode_id": null
+}

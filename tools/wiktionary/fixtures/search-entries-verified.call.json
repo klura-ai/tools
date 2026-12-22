@@ -1,0 +1,184 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "call",
+  "version": "0.1.3",
+  "capability": "search_entries",
+  "input": {
+    "query": "running",
+    "limit": "10"
+  },
+  "responses": [
+    {
+      "strategy_id": "search_entries_v1",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json; charset=utf-8"
+        },
+        "media_type": "application/json",
+        "body_kind": "json_object",
+        "body": {
+          "batchcomplete": true,
+          "continue": {
+            "sroffset": 10,
+            "continue": "-||"
+          },
+          "query": {
+            "searchinfo": {
+              "totalhits": 8088
+            },
+            "search": [
+              {
+                "ns": 0,
+                "title": "running",
+                "pageid": 74913,
+                "size": 10758,
+                "wordcount": 816,
+                "snippet": "fight <span class=\"searchmatch\">running</span> fire <span class=\"searchmatch\">running</span> flush <span class=\"searchmatch\">running</span> gag <span class=\"searchmatch\">running</span> gear <span class=\"searchmatch\">running</span> hand <span class=\"searchmatch\">running</span> head <span class=\"searchmatch\">running</span> heading <span class=\"searchmatch\">running</span> headline <span class=\"searchmatch\">running</span> in <span class=\"searchmatch\">running</span> iron <span class=\"searchmatch\">running</span> joke",
+                "timestamp": "2026-11-22T06:53:30Z"
+              },
+              {
+                "ns": 0,
+                "title": "Running",
+                "pageid": 6240997,
+                "size": 325,
+                "wordcount": 39,
+                "snippet": "See also: <span class=\"searchmatch\">running</span> <span class=\"searchmatch\">Running</span> (plural <span class=\"searchmatch\">Runnings</span>) A surname. According to the 2010 United States Census, <span class=\"searchmatch\">Running</span> is the 19105th most common surname in the United",
+                "timestamp": "2026-01-06T21:43:49Z"
+              },
+              {
+                "ns": 0,
+                "title": "Running Gag",
+                "pageid": 7846862,
+                "size": 362,
+                "wordcount": 27,
+                "snippet": "English <span class=\"searchmatch\">running</span> gag. IPA(key): /ˌʁanɪŋˈɡɛk/ <span class=\"searchmatch\">Running</span> Gag m (strong, genitive <span class=\"searchmatch\">Running</span> Gags, plural <span class=\"searchmatch\">Running</span> Gags) <span class=\"searchmatch\">running</span> joke, <span class=\"searchmatch\">running</span> gag “<span class=\"searchmatch\">Running</span> Gag” in",
+                "timestamp": "2026-05-11T08:09:38Z"
+              },
+              {
+                "ns": 0,
+                "title": "running track",
+                "pageid": 6116473,
+                "size": 1393,
+                "wordcount": 90,
+                "snippet": "<span class=\"searchmatch\">running</span> track (plural <span class=\"searchmatch\">running</span> tracks) (athletics) a track marked with several lanes, which is used for competitive <span class=\"searchmatch\">running</span> events. Synonym: athletics track",
+                "timestamp": "2026-04-27T03:23:50Z"
+              },
+              {
+                "ns": 0,
+                "title": "running back",
+                "pageid": 92445,
+                "size": 541,
+                "wordcount": 37,
+                "snippet": "See also: runningback <span class=\"searchmatch\">running</span> back (plural <span class=\"searchmatch\">running</span> backs) (American football) An offensive back whose primary role is to be the ballcarrier. Synonym: RB",
+                "timestamp": "2026-05-12T14:57:46Z"
+              },
+              {
+                "ns": 0,
+                "title": "retro running",
+                "pageid": 285856,
+                "size": 378,
+                "wordcount": 43,
+                "snippet": "retro <span class=\"searchmatch\">running</span> (uncountable) <span class=\"searchmatch\">Running</span> backwards as a form of exercise or physical therapy. MSNBC, Some runners look forward to going backward Also called",
+                "timestamp": "2026-09-30T08:20:26Z"
+              },
+              {
+                "ns": 0,
+                "title": "running title",
+                "pageid": 231588,
+                "size": 286,
+                "wordcount": 40,
+                "snippet": "<span class=\"searchmatch\">running</span> title (plural <span class=\"searchmatch\">running</span> titles) The title or short title of a volume printed at the top of left-hand text pages or sometimes of all text pages.",
+                "timestamp": "2022-01-06T13:58:02Z"
+              },
+              {
+                "ns": 0,
+                "title": "running shoes",
+                "pageid": 760143,
+                "size": 101,
+                "wordcount": 10,
+                "snippet": "See also: <span class=\"searchmatch\">running</span>-shoes <span class=\"searchmatch\">running</span> shoes plural of <span class=\"searchmatch\">running</span> shoe",
+                "timestamp": "2025-09-09T11:52:53Z"
+              },
+              {
+                "ns": 0,
+                "title": "in the running",
+                "pageid": 193011,
+                "size": 676,
+                "wordcount": 66,
+                "snippet": "in the <span class=\"searchmatch\">running</span> (idiomatic) Of a candidate: potential or likely; worthy of consideration. Even if I were looking for a boyfriend, I don&#039;t think he would",
+                "timestamp": "2026-11-01T14:40:40Z"
+              },
+              {
+                "ns": 0,
+                "title": "running stitch",
+                "pageid": 484266,
+                "size": 266,
+                "wordcount": 41,
+                "snippet": "English Wikipedia has an article on: <span class=\"searchmatch\">running</span> stitch Wikipedia <span class=\"searchmatch\">running</span> stitch (plural <span class=\"searchmatch\">running</span> stitches) (sewing) A simple embroidery stitch in which the",
+                "timestamp": "2025-10-31T20:19:42Z"
+              }
+            ]
+          }
+        },
+        "target_requests": 1
+      }
+    }
+  ],
+  "expected": {
+    "result": {
+      "kind": "outcome",
+      "outcome_id": "search_entries_result",
+      "outcome_class": "success",
+      "case_id": "search_entries_ok",
+      "data": {
+        "entries": [
+          {
+            "title": "running",
+            "snippet": "fight <span class=\"searchmatch\">running</span> fire <span class=\"searchmatch\">running</span> flush <span class=\"searchmatch\">running</span> gag <span class=\"searchmatch\">running</span> gear <span class=\"searchmatch\">running</span> hand <span class=\"searchmatch\">running</span> head <span class=\"searchmatch\">running</span> heading <span class=\"searchmatch\">running</span> headline <span class=\"searchmatch\">running</span> in <span class=\"searchmatch\">running</span> iron <span class=\"searchmatch\">running</span> joke"
+          },
+          {
+            "title": "Running",
+            "snippet": "See also: <span class=\"searchmatch\">running</span> <span class=\"searchmatch\">Running</span> (plural <span class=\"searchmatch\">Runnings</span>) A surname. According to the 2010 United States Census, <span class=\"searchmatch\">Running</span> is the 19105th most common surname in the United"
+          },
+          {
+            "title": "Running Gag",
+            "snippet": "English <span class=\"searchmatch\">running</span> gag. IPA(key): /ˌʁanɪŋˈɡɛk/ <span class=\"searchmatch\">Running</span> Gag m (strong, genitive <span class=\"searchmatch\">Running</span> Gags, plural <span class=\"searchmatch\">Running</span> Gags) <span class=\"searchmatch\">running</span> joke, <span class=\"searchmatch\">running</span> gag “<span class=\"searchmatch\">Running</span> Gag” in"
+          },
+          {
+            "title": "running track",
+            "snippet": "<span class=\"searchmatch\">running</span> track (plural <span class=\"searchmatch\">running</span> tracks) (athletics) a track marked with several lanes, which is used for competitive <span class=\"searchmatch\">running</span> events. Synonym: athletics track"
+          },
+          {
+            "title": "running back",
+            "snippet": "See also: runningback <span class=\"searchmatch\">running</span> back (plural <span class=\"searchmatch\">running</span> backs) (American football) An offensive back whose primary role is to be the ballcarrier. Synonym: RB"
+          },
+          {
+            "title": "retro running",
+            "snippet": "retro <span class=\"searchmatch\">running</span> (uncountable) <span class=\"searchmatch\">Running</span> backwards as a form of exercise or physical therapy. MSNBC, Some runners look forward to going backward Also called"
+          },
+          {
+            "title": "running title",
+            "snippet": "<span class=\"searchmatch\">running</span> title (plural <span class=\"searchmatch\">running</span> titles) The title or short title of a volume printed at the top of left-hand text pages or sometimes of all text pages."
+          },
+          {
+            "title": "running shoes",
+            "snippet": "See also: <span class=\"searchmatch\">running</span>-shoes <span class=\"searchmatch\">running</span> shoes plural of <span class=\"searchmatch\">running</span> shoe"
+          },
+          {
+            "title": "in the running",
+            "snippet": "in the <span class=\"searchmatch\">running</span> (idiomatic) Of a candidate: potential or likely; worthy of consideration. Even if I were looking for a boyfriend, I don&#039;t think he would"
+          },
+          {
+            "title": "running stitch",
+            "snippet": "English Wikipedia has an article on: <span class=\"searchmatch\">running</span> stitch Wikipedia <span class=\"searchmatch\">running</span> stitch (plural <span class=\"searchmatch\">running</span> stitches) (sewing) A simple embroidery stitch in which the"
+          }
+        ]
+      },
+      "retry_after_ms": null,
+      "attempts": 1
+    }
+  },
+  "caller_bounds": null,
+  "input_mode_id": null
+}

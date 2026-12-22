@@ -1,0 +1,249 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "call",
+  "version": "0.1.1",
+  "capability": "list_package_versions",
+  "input": {
+    "packageId": "Serilog",
+    "page": "0",
+    "pageSize": "20"
+  },
+  "responses": [
+    {
+      "strategy_id": "list_package_versions_v1",
+      "response": {
+        "status": 200,
+        "headers": {},
+        "media_type": "application/json",
+        "body_kind": "json_object",
+        "body": {
+          "totalCount": 601,
+          "page": 0,
+          "pageSize": 20,
+          "versions": [
+            {
+              "version": "4.4.1-dev-02453",
+              "versionUrl": "/packages/Serilog/4.4.1-dev-02453",
+              "publishedAt": "2026-10-23T22:40:11.7600000"
+            },
+            {
+              "version": "4.4.1-dev-02447",
+              "versionUrl": "/packages/Serilog/4.4.1-dev-02447",
+              "publishedAt": "2026-09-13T10:14:33.0600000"
+            },
+            {
+              "version": "4.4.1-dev-02443",
+              "versionUrl": "/packages/Serilog/4.4.1-dev-02443",
+              "publishedAt": "2026-07-31T11:01:26.8830000"
+            },
+            {
+              "version": "4.4.0",
+              "versionUrl": "/packages/Serilog/4.4.0",
+              "publishedAt": "2026-07-10T03:35:24.0470000"
+            },
+            {
+              "version": "4.4.0-dev-02438",
+              "versionUrl": "/packages/Serilog/4.4.0-dev-02438",
+              "publishedAt": "2026-07-10T03:25:50.8200000"
+            },
+            {
+              "version": "4.4.0-dev-02437",
+              "versionUrl": "/packages/Serilog/4.4.0-dev-02437",
+              "publishedAt": "2026-06-15T06:28:13.3200000"
+            },
+            {
+              "version": "4.3.2-dev-02433",
+              "versionUrl": "/packages/Serilog/4.3.2-dev-02433",
+              "publishedAt": "2026-05-11T22:20:04.9000000"
+            },
+            {
+              "version": "4.3.2-dev-02430",
+              "versionUrl": "/packages/Serilog/4.3.2-dev-02430",
+              "publishedAt": "2026-05-02T01:58:37.4230000"
+            },
+            {
+              "version": "4.3.2-dev-02419",
+              "versionUrl": "/packages/Serilog/4.3.2-dev-02419",
+              "publishedAt": "2026-02-26T03:17:22.8000000"
+            },
+            {
+              "version": "4.3.2-dev-02418",
+              "versionUrl": "/packages/Serilog/4.3.2-dev-02418",
+              "publishedAt": "2026-02-15T22:57:33.6600000"
+            },
+            {
+              "version": "4.3.1",
+              "versionUrl": "/packages/Serilog/4.3.1",
+              "publishedAt": "2026-02-10T22:04:05.0270000"
+            },
+            {
+              "version": "4.3.1-dev-02415",
+              "versionUrl": "/packages/Serilog/4.3.1-dev-02415",
+              "publishedAt": "2026-02-10T21:58:12.8770000"
+            },
+            {
+              "version": "4.3.1-dev-02406",
+              "versionUrl": "/packages/Serilog/4.3.1-dev-02406",
+              "publishedAt": "2026-01-28T01:47:23.8970000"
+            },
+            {
+              "version": "4.3.1-dev-02404",
+              "versionUrl": "/packages/Serilog/4.3.1-dev-02404",
+              "publishedAt": "2026-01-20T22:28:50.5900000"
+            },
+            {
+              "version": "4.3.1-dev-02395",
+              "versionUrl": "/packages/Serilog/4.3.1-dev-02395",
+              "publishedAt": "2025-11-12T02:49:51.4370000"
+            },
+            {
+              "version": "4.3.1-dev-02390",
+              "versionUrl": "/packages/Serilog/4.3.1-dev-02390",
+              "publishedAt": "2025-11-02T05:24:31.0300000"
+            },
+            {
+              "version": "4.3.1-dev-02387",
+              "versionUrl": "/packages/Serilog/4.3.1-dev-02387",
+              "publishedAt": "2025-09-26T23:46:13.6170000"
+            },
+            {
+              "version": "4.3.1-dev-02385",
+              "versionUrl": "/packages/Serilog/4.3.1-dev-02385",
+              "publishedAt": "2025-09-05T07:58:21.9570000"
+            },
+            {
+              "version": "4.3.1-dev-02383",
+              "versionUrl": "/packages/Serilog/4.3.1-dev-02383",
+              "publishedAt": "2025-09-04T22:44:23.6500000"
+            },
+            {
+              "version": "4.3.1-dev-02373",
+              "versionUrl": "/packages/Serilog/4.3.1-dev-02373",
+              "publishedAt": "2025-05-20T05:58:22.5530000"
+            }
+          ]
+        },
+        "target_requests": 2
+      }
+    }
+  ],
+  "expected": {
+    "result": {
+      "kind": "outcome",
+      "outcome_id": "list_package_versions_result",
+      "outcome_class": "success",
+      "case_id": "list_package_versions_ok",
+      "data": {
+        "totalCount": 601,
+        "page": 0,
+        "pageSize": 20,
+        "versions": [
+          {
+            "version": "4.4.1-dev-02453",
+            "versionUrl": "/packages/Serilog/4.4.1-dev-02453",
+            "publishedAt": "2026-10-23T22:40:11.7600000"
+          },
+          {
+            "version": "4.4.1-dev-02447",
+            "versionUrl": "/packages/Serilog/4.4.1-dev-02447",
+            "publishedAt": "2026-09-13T10:14:33.0600000"
+          },
+          {
+            "version": "4.4.1-dev-02443",
+            "versionUrl": "/packages/Serilog/4.4.1-dev-02443",
+            "publishedAt": "2026-07-31T11:01:26.8830000"
+          },
+          {
+            "version": "4.4.0",
+            "versionUrl": "/packages/Serilog/4.4.0",
+            "publishedAt": "2026-07-10T03:35:24.0470000"
+          },
+          {
+            "version": "4.4.0-dev-02438",
+            "versionUrl": "/packages/Serilog/4.4.0-dev-02438",
+            "publishedAt": "2026-07-10T03:25:50.8200000"
+          },
+          {
+            "version": "4.4.0-dev-02437",
+            "versionUrl": "/packages/Serilog/4.4.0-dev-02437",
+            "publishedAt": "2026-06-15T06:28:13.3200000"
+          },
+          {
+            "version": "4.3.2-dev-02433",
+            "versionUrl": "/packages/Serilog/4.3.2-dev-02433",
+            "publishedAt": "2026-05-11T22:20:04.9000000"
+          },
+          {
+            "version": "4.3.2-dev-02430",
+            "versionUrl": "/packages/Serilog/4.3.2-dev-02430",
+            "publishedAt": "2026-05-02T01:58:37.4230000"
+          },
+          {
+            "version": "4.3.2-dev-02419",
+            "versionUrl": "/packages/Serilog/4.3.2-dev-02419",
+            "publishedAt": "2026-02-26T03:17:22.8000000"
+          },
+          {
+            "version": "4.3.2-dev-02418",
+            "versionUrl": "/packages/Serilog/4.3.2-dev-02418",
+            "publishedAt": "2026-02-15T22:57:33.6600000"
+          },
+          {
+            "version": "4.3.1",
+            "versionUrl": "/packages/Serilog/4.3.1",
+            "publishedAt": "2026-02-10T22:04:05.0270000"
+          },
+          {
+            "version": "4.3.1-dev-02415",
+            "versionUrl": "/packages/Serilog/4.3.1-dev-02415",
+            "publishedAt": "2026-02-10T21:58:12.8770000"
+          },
+          {
+            "version": "4.3.1-dev-02406",
+            "versionUrl": "/packages/Serilog/4.3.1-dev-02406",
+            "publishedAt": "2026-01-28T01:47:23.8970000"
+          },
+          {
+            "version": "4.3.1-dev-02404",
+            "versionUrl": "/packages/Serilog/4.3.1-dev-02404",
+            "publishedAt": "2026-01-20T22:28:50.5900000"
+          },
+          {
+            "version": "4.3.1-dev-02395",
+            "versionUrl": "/packages/Serilog/4.3.1-dev-02395",
+            "publishedAt": "2025-11-12T02:49:51.4370000"
+          },
+          {
+            "version": "4.3.1-dev-02390",
+            "versionUrl": "/packages/Serilog/4.3.1-dev-02390",
+            "publishedAt": "2025-11-02T05:24:31.0300000"
+          },
+          {
+            "version": "4.3.1-dev-02387",
+            "versionUrl": "/packages/Serilog/4.3.1-dev-02387",
+            "publishedAt": "2025-09-26T23:46:13.6170000"
+          },
+          {
+            "version": "4.3.1-dev-02385",
+            "versionUrl": "/packages/Serilog/4.3.1-dev-02385",
+            "publishedAt": "2025-09-05T07:58:21.9570000"
+          },
+          {
+            "version": "4.3.1-dev-02383",
+            "versionUrl": "/packages/Serilog/4.3.1-dev-02383",
+            "publishedAt": "2025-09-04T22:44:23.6500000"
+          },
+          {
+            "version": "4.3.1-dev-02373",
+            "versionUrl": "/packages/Serilog/4.3.1-dev-02373",
+            "publishedAt": "2025-05-20T05:58:22.5530000"
+          }
+        ]
+      },
+      "retry_after_ms": null,
+      "attempts": 2
+    }
+  },
+  "caller_bounds": null,
+  "input_mode_id": null
+}

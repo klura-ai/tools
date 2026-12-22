@@ -1,0 +1,656 @@
+{
+  "package_source_schema_version": 1,
+  "package": {
+    "package_schema_version": 1,
+    "package_id": "hal-science",
+    "version": "0.1.1",
+    "authentication_contracts": {},
+    "capabilities": {
+      "get_document_details": {
+        "description": "One deposit with title, authors, abstract, domain and document type.",
+        "visibility": "public",
+        "effect": "read",
+        "authentication": {
+          "mode": "none"
+        },
+        "request_origins": [
+          "https://api.archives-ouvertes.fr"
+        ],
+        "navigation_origins": [],
+        "origin_traffic_policies": [
+          {
+            "origin": "https://api.archives-ouvertes.fr",
+            "max_concurrency": 1,
+            "requests_per_second": 1,
+            "burst": 1,
+            "min_delay_ms": 1000,
+            "max_redirect_hops": 2,
+            "circuit_breaker": {
+              "transient_failure_threshold": 2,
+              "transient_window_ms": 30000,
+              "cooldown_ms": 60000
+            }
+          }
+        ],
+        "browser_resources": null,
+        "max_target_requests_per_call": 2,
+        "max_encoded_outcome_bytes": 4096,
+        "call_timeouts": {
+          "per_request_timeout_ms": 15000,
+          "total_timeout_ms": 30000
+        },
+        "call_retry_policy": {
+          "max_retries": 1,
+          "on": [
+            "transport_failure"
+          ],
+          "base_delay_ms": 1000,
+          "max_delay_ms": 5000,
+          "jitter_ratio": 0.2,
+          "honor_structural_retry_after": true
+        },
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "halId": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "halId"
+          ],
+          "additionalProperties": false
+        },
+        "outcomes": [
+          {
+            "outcome_id": "get_document_details_result",
+            "class": "success",
+            "output_schema": {
+              "type": "object",
+              "properties": {
+                "response": {
+                  "type": "object",
+                  "properties": {
+                    "numFound": {
+                      "type": "number",
+                      "nullable": true
+                    },
+                    "start": {
+                      "type": "number",
+                      "nullable": true
+                    },
+                    "maxScore": {
+                      "type": "number",
+                      "nullable": true
+                    },
+                    "numFoundExact": {
+                      "type": "boolean",
+                      "nullable": true
+                    },
+                    "docs": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "docid": {
+                            "type": "string",
+                            "nullable": true
+                          },
+                          "domainAllCode_s": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            },
+                            "nullable": true
+                          },
+                          "domain_s": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            },
+                            "nullable": true
+                          },
+                          "title_s": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            },
+                            "nullable": true
+                          },
+                          "authFullName_s": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            },
+                            "nullable": true
+                          },
+                          "halId_s": {
+                            "type": "string"
+                          },
+                          "uri_s": {
+                            "type": "string",
+                            "nullable": true
+                          },
+                          "docType_s": {
+                            "type": "string",
+                            "nullable": true
+                          }
+                        },
+                        "required": [
+                          "halId_s"
+                        ],
+                        "additionalProperties": false
+                      }
+                    }
+                  },
+                  "required": [
+                    "docs"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "response"
+              ],
+              "additionalProperties": false
+            },
+            "cases": [
+              {
+                "case_id": "get_document_details_ok",
+                "strategy_ids": [
+                  "get_document_details_v1"
+                ],
+                "matcher": {
+                  "op": "all",
+                  "items": [
+                    {
+                      "op": "status_in",
+                      "values": [
+                        200
+                      ]
+                    },
+                    {
+                      "op": "body_kind",
+                      "value": "json_object"
+                    }
+                  ]
+                },
+                "projection": {
+                  "kind": "body"
+                },
+                "assertions": [],
+                "retry_after": null
+              }
+            ]
+          }
+        ],
+        "control": null,
+        "collection": null,
+        "strategies": [
+          {
+            "kind": "http_request",
+            "context": "node",
+            "request": {
+              "strategy_id": "get_document_details_v1",
+              "method": "GET",
+              "base_url": "https://api.archives-ouvertes.fr",
+              "endpoint": {
+                "op": "concat",
+                "values": [
+                  {
+                    "op": "literal",
+                    "value": "/search/?q=halId_s:"
+                  },
+                  {
+                    "op": "to_string",
+                    "value": {
+                      "op": "input",
+                      "pointer": "/halId"
+                    }
+                  },
+                  {
+                    "op": "literal",
+                    "value": "&wt=json&fl=docid,halId_s,title_s,subTitle_s,authFullName_s,abstract_s,domain_s,domainAllCode_s,docType_s,docSubType_s,uri_s"
+                  }
+                ]
+              },
+              "headers": {},
+              "query": {
+                "halId": {
+                  "op": "literal",
+                  "value": "hal-01234567"
+                }
+              },
+              "body": null,
+              "response_body_limit_bytes": 1000000
+            },
+            "projection": {
+              "kind": "json"
+            },
+            "prerequisites": [],
+            "replay": "safe_read"
+          }
+        ]
+      },
+      "search_documents": {
+        "description": "Keyword search returning deposits with title, authors and submission date.",
+        "visibility": "public",
+        "effect": "read",
+        "authentication": {
+          "mode": "none"
+        },
+        "request_origins": [
+          "https://api.archives-ouvertes.fr"
+        ],
+        "navigation_origins": [],
+        "origin_traffic_policies": [
+          {
+            "origin": "https://api.archives-ouvertes.fr",
+            "max_concurrency": 1,
+            "requests_per_second": 1,
+            "burst": 1,
+            "min_delay_ms": 1000,
+            "max_redirect_hops": 2,
+            "circuit_breaker": {
+              "transient_failure_threshold": 2,
+              "transient_window_ms": 30000,
+              "cooldown_ms": 60000
+            }
+          }
+        ],
+        "browser_resources": null,
+        "max_target_requests_per_call": 2,
+        "max_encoded_outcome_bytes": 16384,
+        "call_timeouts": {
+          "per_request_timeout_ms": 15000,
+          "total_timeout_ms": 30000
+        },
+        "call_retry_policy": {
+          "max_retries": 1,
+          "on": [
+            "transport_failure"
+          ],
+          "base_delay_ms": 1000,
+          "max_delay_ms": 5000,
+          "jitter_ratio": 0.2,
+          "honor_structural_retry_after": true
+        },
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "query": {
+              "type": "string"
+            },
+            "rows": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "query",
+            "rows"
+          ],
+          "additionalProperties": false
+        },
+        "outcomes": [
+          {
+            "outcome_id": "search_documents_result",
+            "class": "success",
+            "output_schema": {
+              "type": "object",
+              "properties": {
+                "response": {
+                  "type": "object",
+                  "properties": {
+                    "numFound": {
+                      "type": "number",
+                      "nullable": true
+                    },
+                    "start": {
+                      "type": "number",
+                      "nullable": true
+                    },
+                    "maxScore": {
+                      "type": "number",
+                      "nullable": true
+                    },
+                    "numFoundExact": {
+                      "type": "boolean",
+                      "nullable": true
+                    },
+                    "docs": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "docid": {
+                            "type": "string",
+                            "nullable": true
+                          },
+                          "title_s": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            },
+                            "nullable": true
+                          },
+                          "authFullName_s": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            },
+                            "nullable": true
+                          },
+                          "halId_s": {
+                            "type": "string",
+                            "nullable": true
+                          },
+                          "submittedDate_s": {
+                            "type": "string",
+                            "nullable": true
+                          }
+                        },
+                        "required": [],
+                        "additionalProperties": false
+                      }
+                    }
+                  },
+                  "required": [
+                    "docs"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "response"
+              ],
+              "additionalProperties": false
+            },
+            "cases": [
+              {
+                "case_id": "search_documents_ok",
+                "strategy_ids": [
+                  "search_documents_v1"
+                ],
+                "matcher": {
+                  "op": "all",
+                  "items": [
+                    {
+                      "op": "status_in",
+                      "values": [
+                        200
+                      ]
+                    },
+                    {
+                      "op": "body_kind",
+                      "value": "json_object"
+                    }
+                  ]
+                },
+                "projection": {
+                  "kind": "body"
+                },
+                "assertions": [],
+                "retry_after": null
+              }
+            ]
+          }
+        ],
+        "control": null,
+        "collection": null,
+        "strategies": [
+          {
+            "kind": "http_request",
+            "context": "node",
+            "request": {
+              "strategy_id": "search_documents_v1",
+              "method": "GET",
+              "base_url": "https://api.archives-ouvertes.fr",
+              "endpoint": {
+                "op": "concat",
+                "values": [
+                  {
+                    "op": "literal",
+                    "value": "/search/?q="
+                  },
+                  {
+                    "op": "to_string",
+                    "value": {
+                      "op": "input",
+                      "pointer": "/query"
+                    }
+                  },
+                  {
+                    "op": "literal",
+                    "value": "&wt=json&fl=docid,halId_s,title_s,authFullName_s,submittedDate_s&rows="
+                  },
+                  {
+                    "op": "to_string",
+                    "value": {
+                      "op": "input",
+                      "pointer": "/rows"
+                    }
+                  }
+                ]
+              },
+              "headers": {},
+              "query": {},
+              "body": null,
+              "response_body_limit_bytes": 1000000
+            },
+            "projection": {
+              "kind": "json"
+            },
+            "prerequisites": [],
+            "replay": "safe_read"
+          }
+        ]
+      },
+      "list_lab_documents": {
+        "description": "Deposits from one laboratory with title and year.",
+        "visibility": "public",
+        "effect": "read",
+        "authentication": {
+          "mode": "none"
+        },
+        "request_origins": [
+          "https://api.archives-ouvertes.fr"
+        ],
+        "navigation_origins": [],
+        "origin_traffic_policies": [
+          {
+            "origin": "https://api.archives-ouvertes.fr",
+            "max_concurrency": 1,
+            "requests_per_second": 1,
+            "burst": 1,
+            "min_delay_ms": 1000,
+            "max_redirect_hops": 2,
+            "circuit_breaker": {
+              "transient_failure_threshold": 2,
+              "transient_window_ms": 30000,
+              "cooldown_ms": 60000
+            }
+          }
+        ],
+        "browser_resources": null,
+        "max_target_requests_per_call": 2,
+        "max_encoded_outcome_bytes": 16384,
+        "call_timeouts": {
+          "per_request_timeout_ms": 15000,
+          "total_timeout_ms": 30000
+        },
+        "call_retry_policy": {
+          "max_retries": 1,
+          "on": [
+            "transport_failure"
+          ],
+          "base_delay_ms": 1000,
+          "max_delay_ms": 5000,
+          "jitter_ratio": 0.2,
+          "honor_structural_retry_after": true
+        },
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "laboratory": {
+              "type": "string"
+            },
+            "limit": {
+              "type": "string"
+            },
+            "offset": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "laboratory"
+          ],
+          "additionalProperties": false
+        },
+        "outcomes": [
+          {
+            "outcome_id": "list_lab_documents_result",
+            "class": "success",
+            "output_schema": {
+              "type": "object",
+              "properties": {
+                "response": {
+                  "type": "object",
+                  "properties": {
+                    "numFound": {
+                      "type": "number",
+                      "nullable": true
+                    },
+                    "start": {
+                      "type": "number",
+                      "nullable": true
+                    },
+                    "numFoundExact": {
+                      "type": "boolean",
+                      "nullable": true
+                    },
+                    "docs": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "docid": {
+                            "type": "string",
+                            "nullable": true
+                          },
+                          "title_s": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            },
+                            "nullable": true
+                          },
+                          "halId_s": {
+                            "type": "string",
+                            "nullable": true
+                          },
+                          "producedDateY_i": {
+                            "type": "number",
+                            "nullable": true
+                          }
+                        },
+                        "required": [],
+                        "additionalProperties": false
+                      }
+                    }
+                  },
+                  "required": [
+                    "docs"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "response"
+              ],
+              "additionalProperties": false
+            },
+            "cases": [
+              {
+                "case_id": "list_lab_documents_ok",
+                "strategy_ids": [
+                  "list_lab_documents_v1"
+                ],
+                "matcher": {
+                  "op": "all",
+                  "items": [
+                    {
+                      "op": "status_in",
+                      "values": [
+                        200
+                      ]
+                    },
+                    {
+                      "op": "body_kind",
+                      "value": "json_object"
+                    }
+                  ]
+                },
+                "projection": {
+                  "kind": "body"
+                },
+                "assertions": [],
+                "retry_after": null
+              }
+            ]
+          }
+        ],
+        "control": null,
+        "collection": null,
+        "strategies": [
+          {
+            "kind": "http_request",
+            "context": "node",
+            "request": {
+              "strategy_id": "list_lab_documents_v1",
+              "method": "GET",
+              "base_url": "https://api.archives-ouvertes.fr",
+              "endpoint": {
+                "op": "concat",
+                "values": [
+                  {
+                    "op": "literal",
+                    "value": "/search/?q=*:*&fq=structure_t:%22"
+                  },
+                  {
+                    "op": "to_string",
+                    "value": {
+                      "op": "input",
+                      "pointer": "/laboratory"
+                    }
+                  },
+                  {
+                    "op": "literal",
+                    "value": "%22&fl=docid,halId_s,title_s,producedDateY_i&wt=json&sort=producedDateY_i%20desc"
+                  }
+                ]
+              },
+              "headers": {},
+              "query": {
+                "rows": {
+                  "op": "optional_input",
+                  "pointer": "/limit"
+                },
+                "start": {
+                  "op": "optional_input",
+                  "pointer": "/offset"
+                }
+              },
+              "body": null,
+              "response_body_limit_bytes": 1000000
+            },
+            "projection": {
+              "kind": "json"
+            },
+            "prerequisites": [],
+            "replay": "safe_read"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,131 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "call",
+  "version": "0.1.4",
+  "capability": "list_species_occurrences",
+  "input": {
+    "taxon_key": 5219404,
+    "offset": 0,
+    "page_size": 3
+  },
+  "responses": [
+    {
+      "strategy_id": "list_species_occurrences_v1",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "media_type": "application/json",
+        "body_kind": "json_object",
+        "body": {
+          "count": 20985,
+          "offset": 0,
+          "page_size": 3,
+          "end_of_records": false,
+          "occurrences": [
+            {
+              "id": 5938104699,
+              "occurrence_id": "https://www.inaturalist.org/observations/332986310",
+              "taxon_id": 5219411,
+              "scientific_name": "Panthera leo melanochaita (C.E.H.Smith, 1858)",
+              "country": "South Africa",
+              "country_code": "ZA",
+              "event_date": "2026-01-01T09:15:50",
+              "year": 2026,
+              "month": 1,
+              "day": 1,
+              "dataset_id": "50c9509d-22c7-4a22-a47d-8c48425ef4a7"
+            },
+            {
+              "id": 5938252120,
+              "occurrence_id": "https://www.inaturalist.org/observations/333440640",
+              "taxon_id": 5219411,
+              "scientific_name": "Panthera leo melanochaita (C.E.H.Smith, 1858)",
+              "country": "South Africa",
+              "country_code": "ZA",
+              "event_date": "2026-01-03T09:14",
+              "year": 2026,
+              "month": 1,
+              "day": 3,
+              "dataset_id": "50c9509d-22c7-4a22-a47d-8c48425ef4a7"
+            },
+            {
+              "id": 5938302574,
+              "occurrence_id": "https://www.inaturalist.org/observations/333452345",
+              "taxon_id": 5219411,
+              "scientific_name": "Panthera leo melanochaita (C.E.H.Smith, 1858)",
+              "country": "Tanzania, United Republic of",
+              "country_code": "TZ",
+              "event_date": "2026-01-01T11:51",
+              "year": 2026,
+              "month": 1,
+              "day": 1,
+              "dataset_id": "50c9509d-22c7-4a22-a47d-8c48425ef4a7"
+            }
+          ]
+        },
+        "target_requests": 1
+      }
+    }
+  ],
+  "expected": {
+    "result": {
+      "kind": "outcome",
+      "outcome_id": "list_species_occurrences_result",
+      "outcome_class": "success",
+      "case_id": "list_species_occurrences_ok",
+      "data": {
+        "count": 20985,
+        "offset": 0,
+        "page_size": 3,
+        "end_of_records": false,
+        "occurrences": [
+          {
+            "id": 5938104699,
+            "occurrence_id": "https://www.inaturalist.org/observations/332986310",
+            "taxon_id": 5219411,
+            "scientific_name": "Panthera leo melanochaita (C.E.H.Smith, 1858)",
+            "country": "South Africa",
+            "country_code": "ZA",
+            "event_date": "2026-01-01T09:15:50",
+            "year": 2026,
+            "month": 1,
+            "day": 1,
+            "dataset_id": "50c9509d-22c7-4a22-a47d-8c48425ef4a7"
+          },
+          {
+            "id": 5938252120,
+            "occurrence_id": "https://www.inaturalist.org/observations/333440640",
+            "taxon_id": 5219411,
+            "scientific_name": "Panthera leo melanochaita (C.E.H.Smith, 1858)",
+            "country": "South Africa",
+            "country_code": "ZA",
+            "event_date": "2026-01-03T09:14",
+            "year": 2026,
+            "month": 1,
+            "day": 3,
+            "dataset_id": "50c9509d-22c7-4a22-a47d-8c48425ef4a7"
+          },
+          {
+            "id": 5938302574,
+            "occurrence_id": "https://www.inaturalist.org/observations/333452345",
+            "taxon_id": 5219411,
+            "scientific_name": "Panthera leo melanochaita (C.E.H.Smith, 1858)",
+            "country": "Tanzania, United Republic of",
+            "country_code": "TZ",
+            "event_date": "2026-01-01T11:51",
+            "year": 2026,
+            "month": 1,
+            "day": 1,
+            "dataset_id": "50c9509d-22c7-4a22-a47d-8c48425ef4a7"
+          }
+        ]
+      },
+      "retry_after_ms": null,
+      "attempts": 1
+    }
+  },
+  "caller_bounds": null,
+  "input_mode_id": null
+}

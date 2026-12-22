@@ -1,0 +1,257 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "call",
+  "version": "0.1.2",
+  "capability": "search_packages",
+  "input": {
+    "query": "phoenix"
+  },
+  "responses": [
+    {
+      "strategy_id": "search_packages_v1",
+      "response": {
+        "status": 200,
+        "headers": {},
+        "media_type": "application/json",
+        "body_kind": "json_array",
+        "body": [
+          {
+            "name": "a2ui",
+            "description": "Elixir renderer for the A2UI v0.9 protocol — server-driven UI over Phoenix LiveView",
+            "downloads_all": 47869,
+            "downloads_recent": 991,
+            "downloads_week": 155,
+            "downloads_day": 33,
+            "latest_version": "0.3.1",
+            "repository": "hexpm",
+            "html_url": "https://hex.pm/packages/a2ui"
+          },
+          {
+            "name": "a2ui_phoenix",
+            "description": "Phoenix LiveView renderer for A2UI surfaces: the basic catalog as function components, two-way bindings, actions, and A2UI messages over SSE.",
+            "downloads_all": 450,
+            "downloads_recent": 450,
+            "downloads_week": 48,
+            "downloads_day": 5,
+            "latest_version": "0.1.1",
+            "repository": "hexpm",
+            "html_url": "https://hex.pm/packages/a2ui_phoenix"
+          },
+          {
+            "name": "absinthe_graphiql",
+            "description": "A self-hosted GraphiQL 6 IDE for Absinthe, with subscriptions over Phoenix channels.",
+            "downloads_all": 2070,
+            "downloads_recent": 2070,
+            "downloads_week": 1569,
+            "downloads_day": 310,
+            "latest_version": "0.2.0",
+            "repository": "hexpm",
+            "html_url": "https://hex.pm/packages/absinthe_graphiql"
+          },
+          {
+            "name": "absinthe_initializer",
+            "description": "A Mix task that automates setting up Absinthe GraphQL (with optional authentication) in Phoenix projects.",
+            "downloads_all": 155592,
+            "downloads_recent": 433,
+            "downloads_week": 58,
+            "downloads_day": 9,
+            "latest_version": "0.1.4",
+            "repository": "hexpm",
+            "html_url": "https://hex.pm/packages/absinthe_initializer"
+          },
+          {
+            "name": "absinthe_phoenix",
+            "description": "Subscription support via Phoenix for Absinthe, the GraphQL implementation for Elixir.",
+            "downloads_all": 11779651,
+            "downloads_recent": 524806,
+            "downloads_week": 41383,
+            "downloads_day": 7675,
+            "latest_version": "2.1.0",
+            "repository": "hexpm",
+            "html_url": "https://hex.pm/packages/absinthe_phoenix"
+          },
+          {
+            "name": "absinthe_websocket",
+            "description": "Communicate with a Absinthe+Phoenix Endpoint over WebSockets",
+            "downloads_all": 102674,
+            "downloads_recent": 1986,
+            "downloads_week": 90,
+            "downloads_day": 11,
+            "latest_version": "0.2.2",
+            "repository": "hexpm",
+            "html_url": "https://hex.pm/packages/absinthe_websocket"
+          },
+          {
+            "name": "absinthe_websocket_hr",
+            "description": "Communicate with a Absinthe+Phoenix Endpoint over WebSockets",
+            "downloads_all": 20431,
+            "downloads_recent": 166,
+            "downloads_week": 21,
+            "downloads_day": 2,
+            "latest_version": "0.2.3",
+            "repository": "hexpm",
+            "html_url": "https://hex.pm/packages/absinthe_websocket_hr"
+          },
+          {
+            "name": "ace_component",
+            "description": "A phoenix component for the Ace code editor",
+            "downloads_all": 17733,
+            "downloads_recent": 146,
+            "downloads_week": 16,
+            "downloads_day": 1,
+            "latest_version": "0.1.0",
+            "repository": "hexpm",
+            "html_url": "https://hex.pm/packages/ace_component"
+          },
+          {
+            "name": "ace_phoenix",
+            "description": "A phoenix component for the Ace code editor",
+            "downloads_all": 34921,
+            "downloads_recent": 219,
+            "downloads_week": 30,
+            "downloads_day": 2,
+            "latest_version": "0.1.1",
+            "repository": "hexpm",
+            "html_url": "https://hex.pm/packages/ace_phoenix"
+          },
+          {
+            "name": "addict",
+            "description": "Addict allows you to manage users on your Phoenix app easily. Register, login,\nlogout, recover password and password updating is available off-the-shelf.",
+            "downloads_all": 247476,
+            "downloads_recent": 776,
+            "downloads_week": 52,
+            "downloads_day": 2,
+            "latest_version": "0.3.0",
+            "repository": "hexpm",
+            "html_url": "https://hex.pm/packages/addict"
+          }
+        ],
+        "target_requests": 2
+      }
+    }
+  ],
+  "expected": {
+    "result": {
+      "kind": "outcome",
+      "outcome_id": "search_packages_result",
+      "outcome_class": "success",
+      "case_id": "search_packages_ok",
+      "data": [
+        {
+          "name": "a2ui",
+          "description": "Elixir renderer for the A2UI v0.9 protocol — server-driven UI over Phoenix LiveView",
+          "downloads_all": 47869,
+          "downloads_recent": 991,
+          "downloads_week": 155,
+          "downloads_day": 33,
+          "latest_version": "0.3.1",
+          "repository": "hexpm",
+          "html_url": "https://hex.pm/packages/a2ui"
+        },
+        {
+          "name": "a2ui_phoenix",
+          "description": "Phoenix LiveView renderer for A2UI surfaces: the basic catalog as function components, two-way bindings, actions, and A2UI messages over SSE.",
+          "downloads_all": 450,
+          "downloads_recent": 450,
+          "downloads_week": 48,
+          "downloads_day": 5,
+          "latest_version": "0.1.1",
+          "repository": "hexpm",
+          "html_url": "https://hex.pm/packages/a2ui_phoenix"
+        },
+        {
+          "name": "absinthe_graphiql",
+          "description": "A self-hosted GraphiQL 6 IDE for Absinthe, with subscriptions over Phoenix channels.",
+          "downloads_all": 2070,
+          "downloads_recent": 2070,
+          "downloads_week": 1569,
+          "downloads_day": 310,
+          "latest_version": "0.2.0",
+          "repository": "hexpm",
+          "html_url": "https://hex.pm/packages/absinthe_graphiql"
+        },
+        {
+          "name": "absinthe_initializer",
+          "description": "A Mix task that automates setting up Absinthe GraphQL (with optional authentication) in Phoenix projects.",
+          "downloads_all": 155592,
+          "downloads_recent": 433,
+          "downloads_week": 58,
+          "downloads_day": 9,
+          "latest_version": "0.1.4",
+          "repository": "hexpm",
+          "html_url": "https://hex.pm/packages/absinthe_initializer"
+        },
+        {
+          "name": "absinthe_phoenix",
+          "description": "Subscription support via Phoenix for Absinthe, the GraphQL implementation for Elixir.",
+          "downloads_all": 11779651,
+          "downloads_recent": 524806,
+          "downloads_week": 41383,
+          "downloads_day": 7675,
+          "latest_version": "2.1.0",
+          "repository": "hexpm",
+          "html_url": "https://hex.pm/packages/absinthe_phoenix"
+        },
+        {
+          "name": "absinthe_websocket",
+          "description": "Communicate with a Absinthe+Phoenix Endpoint over WebSockets",
+          "downloads_all": 102674,
+          "downloads_recent": 1986,
+          "downloads_week": 90,
+          "downloads_day": 11,
+          "latest_version": "0.2.2",
+          "repository": "hexpm",
+          "html_url": "https://hex.pm/packages/absinthe_websocket"
+        },
+        {
+          "name": "absinthe_websocket_hr",
+          "description": "Communicate with a Absinthe+Phoenix Endpoint over WebSockets",
+          "downloads_all": 20431,
+          "downloads_recent": 166,
+          "downloads_week": 21,
+          "downloads_day": 2,
+          "latest_version": "0.2.3",
+          "repository": "hexpm",
+          "html_url": "https://hex.pm/packages/absinthe_websocket_hr"
+        },
+        {
+          "name": "ace_component",
+          "description": "A phoenix component for the Ace code editor",
+          "downloads_all": 17733,
+          "downloads_recent": 146,
+          "downloads_week": 16,
+          "downloads_day": 1,
+          "latest_version": "0.1.0",
+          "repository": "hexpm",
+          "html_url": "https://hex.pm/packages/ace_component"
+        },
+        {
+          "name": "ace_phoenix",
+          "description": "A phoenix component for the Ace code editor",
+          "downloads_all": 34921,
+          "downloads_recent": 219,
+          "downloads_week": 30,
+          "downloads_day": 2,
+          "latest_version": "0.1.1",
+          "repository": "hexpm",
+          "html_url": "https://hex.pm/packages/ace_phoenix"
+        },
+        {
+          "name": "addict",
+          "description": "Addict allows you to manage users on your Phoenix app easily. Register, login,\nlogout, recover password and password updating is available off-the-shelf.",
+          "downloads_all": 247476,
+          "downloads_recent": 776,
+          "downloads_week": 52,
+          "downloads_day": 2,
+          "latest_version": "0.3.0",
+          "repository": "hexpm",
+          "html_url": "https://hex.pm/packages/addict"
+        }
+      ],
+      "retry_after_ms": null,
+      "attempts": 2
+    }
+  },
+  "caller_bounds": null,
+  "input_mode_id": null
+}

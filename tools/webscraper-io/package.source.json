@@ -1,0 +1,1025 @@
+{
+  "package_source_schema_version": 1,
+  "package": {
+    "package_schema_version": 1,
+    "package_id": "webscraper-io",
+    "version": "0.1.1",
+    "authentication_contracts": {},
+    "capabilities": {
+      "list_products": {
+        "description": "Paginate the catalog and return one summary per product.",
+        "visibility": "public",
+        "effect": "read",
+        "authentication": {
+          "mode": "none"
+        },
+        "request_origins": [],
+        "navigation_origins": [
+          "https://webscraper.io"
+        ],
+        "origin_traffic_policies": [
+          {
+            "origin": "https://webscraper.io",
+            "max_concurrency": 1,
+            "requests_per_second": 1,
+            "burst": 1,
+            "min_delay_ms": 1000,
+            "max_redirect_hops": 2,
+            "circuit_breaker": {
+              "transient_failure_threshold": 2,
+              "transient_window_ms": 30000,
+              "cooldown_ms": 60000
+            }
+          }
+        ],
+        "browser_resources": {
+          "egress_rules": [
+            {
+              "rule_id": "navigation_test_sites_e_commerce_allinone",
+              "phase": "navigation",
+              "origin": "https://webscraper.io",
+              "methods": [
+                "GET"
+              ],
+              "route": {
+                "path": {
+                  "kind": "exact",
+                  "value": "/test-sites/e-commerce/allinone"
+                },
+                "query": {
+                  "kind": "none"
+                }
+              },
+              "resource_types": [
+                "document"
+              ],
+              "max_requests": 4,
+              "max_encoded_request_body_bytes": 0,
+              "max_encoded_response_bytes": 8388608
+            },
+            {
+              "rule_id": "page_script_test_sites_e_commerce_allinone",
+              "phase": "page_script",
+              "origin": "https://webscraper.io",
+              "methods": [
+                "GET"
+              ],
+              "route": {
+                "path": {
+                  "kind": "prefix",
+                  "value": "/test-sites/e-commerce/allinone/"
+                },
+                "query": {
+                  "kind": "none"
+                }
+              },
+              "resource_types": [
+                "fetch",
+                "xhr"
+              ],
+              "max_requests": 6,
+              "max_encoded_request_body_bytes": 0,
+              "max_encoded_response_bytes": 8388608
+            }
+          ],
+          "max_requests_per_browser_task": 10,
+          "max_encoded_request_body_bytes_per_browser_task": 0,
+          "max_encoded_response_bytes_per_browser_task": 33554432,
+          "max_proxy_wire_bytes_per_browser_task": 67108864,
+          "max_single_request_body_bytes": 0,
+          "max_single_response_bytes": 8388608,
+          "service_workers": "block",
+          "downloads": "block",
+          "popups": "block",
+          "websockets": "block",
+          "webtransport": "block",
+          "webrtc_direct_egress": "block",
+          "browser_cache": "block"
+        },
+        "max_target_requests_per_call": 10,
+        "max_encoded_outcome_bytes": 16384,
+        "call_timeouts": {
+          "per_request_timeout_ms": 30000,
+          "total_timeout_ms": 90000
+        },
+        "call_retry_policy": {
+          "max_retries": 0,
+          "on": [],
+          "base_delay_ms": 100,
+          "max_delay_ms": 100,
+          "jitter_ratio": 0,
+          "honor_structural_retry_after": false
+        },
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "category": {
+              "type": "string"
+            },
+            "subcategory": {
+              "type": "string"
+            },
+            "page": {
+              "type": "number"
+            },
+            "page_size": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "category",
+            "subcategory"
+          ],
+          "additionalProperties": false
+        },
+        "outcomes": [
+          {
+            "outcome_id": "list_products_result",
+            "class": "success",
+            "output_schema": {
+              "type": "object",
+              "properties": {
+                "category": {
+                  "type": "string"
+                },
+                "subcategory": {
+                  "type": "string"
+                },
+                "page": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "page_size": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "total_items": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "total_pages": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "has_more": {
+                  "type": "boolean",
+                  "nullable": true
+                },
+                "items": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "url": {
+                        "type": "string"
+                      },
+                      "price": {
+                        "type": "number",
+                        "nullable": true
+                      },
+                      "currency": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "reviewCount": {
+                        "type": "number",
+                        "nullable": true
+                      },
+                      "rating": {
+                        "type": "number",
+                        "nullable": true
+                      },
+                      "description": {
+                        "type": "string",
+                        "nullable": true
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "url"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "category",
+                "subcategory",
+                "items"
+              ],
+              "additionalProperties": false
+            },
+            "cases": [
+              {
+                "case_id": "list_products_ok",
+                "strategy_ids": [
+                  "list_products_v1"
+                ],
+                "matcher": {
+                  "op": "all",
+                  "items": [
+                    {
+                      "op": "status_in",
+                      "values": [
+                        200
+                      ]
+                    },
+                    {
+                      "op": "body_kind",
+                      "value": "json_object"
+                    }
+                  ]
+                },
+                "projection": {
+                  "kind": "body"
+                },
+                "assertions": [],
+                "retry_after": null
+              }
+            ]
+          }
+        ],
+        "control": null,
+        "collection": null,
+        "strategies": [
+          {
+            "kind": "browser_page_script",
+            "strategy_id": "list_products_v1",
+            "url": {
+              "op": "literal",
+              "value": "https://webscraper.io/test-sites/e-commerce/allinone"
+            },
+            "wait": {
+              "kind": "dom_content_loaded"
+            },
+            "interaction": null,
+            "program": {
+              "source": "async (args) => { for (const k of [\"page\",\"page_size\"]) { if (args[k] === '' || args[k] === null) delete args[k]; } return (async (args) => JSON.parse(await (async (args) => { const category = args.category;\nconst subcategory = args.subcategory;\nconst page = Number(args.page) || 1;\nconst pageSize = Number(args.page_size) || 20;\nconst resp = await fetch('https://webscraper.io/test-sites/e-commerce/allinone/' + category + '/' + subcategory, {credentials: 'include'});\nconst html = await resp.text();\nconst doc = new DOMParser().parseFromString(html, 'text/html');\nconst cards = Array.from(doc.querySelectorAll('.thumbnail'));\nconst items = cards.map(function(el) {\n  const link = el.querySelector('a.title');\n  const href = link ? link.getAttribute('href') : '';\n  const idMatch = href.match(/\\/product\\/(\\d+)/);\n  const priceEl = el.querySelector('[itemprop=\"price\"]');\n  const reviewEl = el.querySelector('[itemprop=\"reviewCount\"]');\n  const ratingEl = el.querySelector('[data-rating]');\n  const descEl = el.querySelector('.description');\n  return {\n    id: idMatch ? idMatch[1] : null,\n    name: link ? link.getAttribute('title') : null,\n    url: href ? new URL(href, 'https://webscraper.io').href : null,\n    price: priceEl ? parseFloat(priceEl.textContent.replace(/[^0-9.]/g, '')) : null,\n    currency: 'USD',\n    reviewCount: reviewEl ? parseInt(reviewEl.textContent, 10) : null,\n    rating: ratingEl ? parseInt(ratingEl.getAttribute('data-rating'), 10) : null,\n    description: descEl ? descEl.textContent.trim() : null\n  };\n});\nconst totalItems = items.length;\nconst totalPages = Math.max(1, Math.ceil(totalItems / pageSize));\nconst start = (page - 1) * pageSize;\nconst pageItems = items.slice(start, start + pageSize);\nreturn JSON.stringify({\n  category: category,\n  subcategory: subcategory,\n  page: page,\n  page_size: pageSize,\n  total_items: totalItems,\n  total_pages: totalPages,\n  has_more: (start + pageSize) < totalItems,\n  items: pageItems\n}); })(args)))(args); }",
+              "source_digest": null,
+              "arguments": {
+                "op": "input",
+                "pointer": ""
+              },
+              "result_shape": {
+                "kind": "object",
+                "required_keys": []
+              },
+              "expect": {
+                "wait": null,
+                "egress_rule_ids": [
+                  "page_script_test_sites_e_commerce_allinone"
+                ],
+                "minimum_matching_requests": 0,
+                "maximum_matching_requests": 6
+              },
+              "request_body_limits": {
+                "max_encoded_request_body_bytes_per_script": 0,
+                "max_single_request_body_bytes": 0,
+                "max_encoded_request_body_bytes_by_rule": {
+                  "page_script_test_sites_e_commerce_allinone": 0
+                }
+              }
+            },
+            "prerequisites": [],
+            "replay": "safe_read"
+          }
+        ]
+      },
+      "list_categories": {
+        "description": "Category taxonomy used to filter the catalog.",
+        "visibility": "public",
+        "effect": "read",
+        "authentication": {
+          "mode": "none"
+        },
+        "request_origins": [],
+        "navigation_origins": [
+          "https://webscraper.io"
+        ],
+        "origin_traffic_policies": [
+          {
+            "origin": "https://webscraper.io",
+            "max_concurrency": 1,
+            "requests_per_second": 1,
+            "burst": 1,
+            "min_delay_ms": 1000,
+            "max_redirect_hops": 2,
+            "circuit_breaker": {
+              "transient_failure_threshold": 2,
+              "transient_window_ms": 30000,
+              "cooldown_ms": 60000
+            }
+          }
+        ],
+        "browser_resources": {
+          "egress_rules": [
+            {
+              "rule_id": "navigation_test_sites_e_commerce_allinone",
+              "phase": "navigation",
+              "origin": "https://webscraper.io",
+              "methods": [
+                "GET"
+              ],
+              "route": {
+                "path": {
+                  "kind": "exact",
+                  "value": "/test-sites/e-commerce/allinone"
+                },
+                "query": {
+                  "kind": "none"
+                }
+              },
+              "resource_types": [
+                "document"
+              ],
+              "max_requests": 3,
+              "max_encoded_request_body_bytes": 0,
+              "max_encoded_response_bytes": 8388608
+            },
+            {
+              "rule_id": "page_script_test_sites_e_commerce_allinone",
+              "phase": "page_script",
+              "origin": "https://webscraper.io",
+              "methods": [
+                "GET"
+              ],
+              "route": {
+                "path": {
+                  "kind": "exact",
+                  "value": "/test-sites/e-commerce/allinone"
+                },
+                "query": {
+                  "kind": "none"
+                }
+              },
+              "resource_types": [
+                "fetch",
+                "xhr"
+              ],
+              "max_requests": 6,
+              "max_encoded_request_body_bytes": 0,
+              "max_encoded_response_bytes": 8388608
+            },
+            {
+              "rule_id": "page_script_test_sites_e_commerce_allinone_computers",
+              "phase": "page_script",
+              "origin": "https://webscraper.io",
+              "methods": [
+                "GET"
+              ],
+              "route": {
+                "path": {
+                  "kind": "exact",
+                  "value": "/test-sites/e-commerce/allinone/computers"
+                },
+                "query": {
+                  "kind": "none"
+                }
+              },
+              "resource_types": [
+                "fetch",
+                "xhr"
+              ],
+              "max_requests": 6,
+              "max_encoded_request_body_bytes": 0,
+              "max_encoded_response_bytes": 8388608
+            },
+            {
+              "rule_id": "page_script_test_sites_e_commerce_allinone_phones",
+              "phase": "page_script",
+              "origin": "https://webscraper.io",
+              "methods": [
+                "GET"
+              ],
+              "route": {
+                "path": {
+                  "kind": "exact",
+                  "value": "/test-sites/e-commerce/allinone/phones"
+                },
+                "query": {
+                  "kind": "none"
+                }
+              },
+              "resource_types": [
+                "fetch",
+                "xhr"
+              ],
+              "max_requests": 6,
+              "max_encoded_request_body_bytes": 0,
+              "max_encoded_response_bytes": 8388608
+            }
+          ],
+          "max_requests_per_browser_task": 21,
+          "max_encoded_request_body_bytes_per_browser_task": 0,
+          "max_encoded_response_bytes_per_browser_task": 33554432,
+          "max_proxy_wire_bytes_per_browser_task": 67108864,
+          "max_single_request_body_bytes": 0,
+          "max_single_response_bytes": 8388608,
+          "service_workers": "block",
+          "downloads": "block",
+          "popups": "block",
+          "websockets": "block",
+          "webtransport": "block",
+          "webrtc_direct_egress": "block",
+          "browser_cache": "block"
+        },
+        "max_target_requests_per_call": 21,
+        "max_encoded_outcome_bytes": 4096,
+        "call_timeouts": {
+          "per_request_timeout_ms": 30000,
+          "total_timeout_ms": 90000
+        },
+        "call_retry_policy": {
+          "max_retries": 0,
+          "on": [],
+          "base_delay_ms": 100,
+          "max_delay_ms": 100,
+          "jitter_ratio": 0,
+          "honor_structural_retry_after": false
+        },
+        "input_schema": {
+          "type": "object",
+          "properties": {},
+          "required": [],
+          "additionalProperties": false
+        },
+        "outcomes": [
+          {
+            "outcome_id": "list_categories_result",
+            "class": "success",
+            "output_schema": {
+              "type": "object",
+              "properties": {
+                "categories": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "url": {
+                        "type": "string"
+                      },
+                      "parent_id": {
+                        "type": "string",
+                        "nullable": true
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "url"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "categories"
+              ],
+              "additionalProperties": false
+            },
+            "cases": [
+              {
+                "case_id": "list_categories_ok",
+                "strategy_ids": [
+                  "list_categories_v1"
+                ],
+                "matcher": {
+                  "op": "all",
+                  "items": [
+                    {
+                      "op": "status_in",
+                      "values": [
+                        200
+                      ]
+                    },
+                    {
+                      "op": "body_kind",
+                      "value": "json_object"
+                    }
+                  ]
+                },
+                "projection": {
+                  "kind": "body"
+                },
+                "assertions": [],
+                "retry_after": null
+              }
+            ]
+          }
+        ],
+        "control": null,
+        "collection": null,
+        "strategies": [
+          {
+            "kind": "browser_page_script",
+            "strategy_id": "list_categories_v1",
+            "url": {
+              "op": "literal",
+              "value": "https://webscraper.io/test-sites/e-commerce/allinone"
+            },
+            "wait": {
+              "kind": "dom_content_loaded"
+            },
+            "interaction": null,
+            "program": {
+              "source": "async (args) => JSON.parse(await (async (args) => { const base = 'https://webscraper.io/test-sites/e-commerce/allinone';\nasync function fetchDoc(url) {\n  const resp = await fetch(url, {credentials: 'include'});\n  const html = await resp.text();\n  return new DOMParser().parseFromString(html, 'text/html');\n}\nconst homeDoc = await fetchDoc(base);\nconst menu = homeDoc.querySelector('#side-menu');\nconst topLinks = Array.from(menu.querySelectorAll('li.nav-item > a.category-link'));\nconst categories = [];\nfor (const link of topLinks) {\n  const href = link.getAttribute('href');\n  const url = new URL(href, base).href;\n  const slugMatch = href.match(/\\/allinone\\/([a-z0-9-]+)$/i);\n  const id = slugMatch ? slugMatch[1] : href;\n  const nameEl = link.querySelector('[itemprop=\"name\"]');\n  const name = nameEl ? nameEl.textContent.trim() : link.textContent.trim();\n  categories.push({id: id, name: name, url: url, parent_id: null});\n  const catDoc = await fetchDoc(url);\n  const catMenu = catDoc.querySelector('#side-menu');\n  const subLinks = Array.from(catMenu.querySelectorAll('a.subcategory-link'));\n  for (const subLink of subLinks) {\n    const subHref = subLink.getAttribute('href');\n    const subUrl = new URL(subHref, base).href;\n    const subSlugMatch = subHref.match(/\\/allinone\\/[a-z0-9-]+\\/([a-z0-9-]+)$/i);\n    const subId = subSlugMatch ? subSlugMatch[1] : subHref;\n    const subNameEl = subLink.querySelector('[itemprop=\"name\"]');\n    const subName = subNameEl ? subNameEl.textContent.trim() : subLink.textContent.trim();\n    categories.push({id: subId, name: subName, url: subUrl, parent_id: id});\n  }\n}\nreturn JSON.stringify({categories: categories}); })(args))",
+              "source_digest": null,
+              "arguments": {
+                "op": "object",
+                "fields": {}
+              },
+              "result_shape": {
+                "kind": "object",
+                "required_keys": []
+              },
+              "expect": {
+                "wait": null,
+                "egress_rule_ids": [
+                  "page_script_test_sites_e_commerce_allinone",
+                  "page_script_test_sites_e_commerce_allinone_computers",
+                  "page_script_test_sites_e_commerce_allinone_phones"
+                ],
+                "minimum_matching_requests": 0,
+                "maximum_matching_requests": 18
+              },
+              "request_body_limits": {
+                "max_encoded_request_body_bytes_per_script": 0,
+                "max_single_request_body_bytes": 0,
+                "max_encoded_request_body_bytes_by_rule": {
+                  "page_script_test_sites_e_commerce_allinone": 0,
+                  "page_script_test_sites_e_commerce_allinone_computers": 0,
+                  "page_script_test_sites_e_commerce_allinone_phones": 0
+                }
+              }
+            },
+            "prerequisites": [],
+            "replay": "safe_read"
+          }
+        ]
+      },
+      "get_product": {
+        "description": "One product with name, price, description and rating.",
+        "visibility": "public",
+        "effect": "read",
+        "authentication": {
+          "mode": "none"
+        },
+        "request_origins": [
+          "https://webscraper.io"
+        ],
+        "navigation_origins": [],
+        "origin_traffic_policies": [
+          {
+            "origin": "https://webscraper.io",
+            "max_concurrency": 1,
+            "requests_per_second": 1,
+            "burst": 1,
+            "min_delay_ms": 1000,
+            "max_redirect_hops": 2,
+            "circuit_breaker": {
+              "transient_failure_threshold": 2,
+              "transient_window_ms": 30000,
+              "cooldown_ms": 60000
+            }
+          }
+        ],
+        "browser_resources": null,
+        "max_target_requests_per_call": 2,
+        "max_encoded_outcome_bytes": 4096,
+        "call_timeouts": {
+          "per_request_timeout_ms": 15000,
+          "total_timeout_ms": 30000
+        },
+        "call_retry_policy": {
+          "max_retries": 1,
+          "on": [
+            "transport_failure"
+          ],
+          "base_delay_ms": 1000,
+          "max_delay_ms": 5000,
+          "jitter_ratio": 0.2,
+          "honor_structural_retry_after": true
+        },
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "category": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "category"
+          ],
+          "additionalProperties": false
+        },
+        "outcomes": [
+          {
+            "outcome_id": "get_product_result",
+            "class": "success",
+            "output_schema": {
+              "type": "object",
+              "properties": {
+                "product_name": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "product_url": {
+                  "type": "string"
+                },
+                "price": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "currency": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "description": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "rating": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "review_count": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "canonical_url": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "product_url",
+                "canonical_url"
+              ],
+              "additionalProperties": false
+            },
+            "cases": [
+              {
+                "case_id": "get_product_ok",
+                "strategy_ids": [
+                  "get_product_v1"
+                ],
+                "matcher": {
+                  "op": "all",
+                  "items": [
+                    {
+                      "op": "status_in",
+                      "values": [
+                        200
+                      ]
+                    },
+                    {
+                      "op": "body_kind",
+                      "value": "json_object"
+                    }
+                  ]
+                },
+                "projection": {
+                  "kind": "body"
+                },
+                "assertions": [],
+                "retry_after": null
+              }
+            ]
+          }
+        ],
+        "control": null,
+        "collection": null,
+        "strategies": [
+          {
+            "kind": "http_request",
+            "context": "node",
+            "request": {
+              "strategy_id": "get_product_v1",
+              "method": "GET",
+              "base_url": "https://webscraper.io",
+              "endpoint": {
+                "op": "concat",
+                "values": [
+                  {
+                    "op": "literal",
+                    "value": "/test-sites/e-commerce/allinone/"
+                  },
+                  {
+                    "op": "to_string",
+                    "value": {
+                      "op": "input",
+                      "pointer": "/category"
+                    }
+                  }
+                ]
+              },
+              "headers": {},
+              "query": {},
+              "body": null,
+              "response_body_limit_bytes": 1000000
+            },
+            "projection": {
+              "kind": "html",
+              "extract": {
+                "product_name": {
+                  "selector": ".row > .col-md-4:first-child [itemprop=\"name\"]",
+                  "attr": null,
+                  "multiple": false,
+                  "fields": null
+                },
+                "product_url": {
+                  "selector": ".row > .col-md-4:first-child [itemprop=\"name\"]",
+                  "attr": "href",
+                  "multiple": false,
+                  "fields": null
+                },
+                "price": {
+                  "selector": ".row > .col-md-4:first-child [itemprop=\"price\"]",
+                  "attr": null,
+                  "multiple": false,
+                  "fields": null
+                },
+                "currency": {
+                  "selector": ".row > .col-md-4:first-child [itemprop=\"priceCurrency\"]",
+                  "attr": "content",
+                  "multiple": false,
+                  "fields": null
+                },
+                "description": {
+                  "selector": ".row > .col-md-4:first-child [itemprop=\"description\"]",
+                  "attr": null,
+                  "multiple": false,
+                  "fields": null
+                },
+                "rating": {
+                  "selector": ".row > .col-md-4:first-child [data-rating]",
+                  "attr": "data-rating",
+                  "multiple": false,
+                  "fields": null
+                },
+                "review_count": {
+                  "selector": ".row > .col-md-4:first-child [itemprop=\"reviewCount\"]",
+                  "attr": null,
+                  "multiple": false,
+                  "fields": null
+                },
+                "canonical_url": {
+                  "selector": "link[rel=\"canonical\"]",
+                  "attr": "href",
+                  "multiple": false,
+                  "fields": null
+                }
+              }
+            },
+            "prerequisites": [],
+            "replay": "safe_read"
+          }
+        ]
+      },
+      "list_product_reviews": {
+        "description": "Reviews rendered on one product page.",
+        "visibility": "public",
+        "effect": "read",
+        "authentication": {
+          "mode": "none"
+        },
+        "request_origins": [],
+        "navigation_origins": [
+          "https://webscraper.io"
+        ],
+        "origin_traffic_policies": [
+          {
+            "origin": "https://webscraper.io",
+            "max_concurrency": 1,
+            "requests_per_second": 1,
+            "burst": 1,
+            "min_delay_ms": 1000,
+            "max_redirect_hops": 2,
+            "circuit_breaker": {
+              "transient_failure_threshold": 2,
+              "transient_window_ms": 30000,
+              "cooldown_ms": 60000
+            }
+          }
+        ],
+        "browser_resources": {
+          "egress_rules": [
+            {
+              "rule_id": "navigation_test_sites_e_commerce_allinone",
+              "phase": "navigation",
+              "origin": "https://webscraper.io",
+              "methods": [
+                "GET"
+              ],
+              "route": {
+                "path": {
+                  "kind": "exact",
+                  "value": "/test-sites/e-commerce/allinone"
+                },
+                "query": {
+                  "kind": "none"
+                }
+              },
+              "resource_types": [
+                "document"
+              ],
+              "max_requests": 4,
+              "max_encoded_request_body_bytes": 0,
+              "max_encoded_response_bytes": 8388608
+            },
+            {
+              "rule_id": "page_script_test_sites_e_commerce_allinone",
+              "phase": "page_script",
+              "origin": "https://webscraper.io",
+              "methods": [
+                "GET"
+              ],
+              "route": {
+                "path": {
+                  "kind": "prefix",
+                  "value": "/test-sites/e-commerce/allinone/"
+                },
+                "query": {
+                  "kind": "none"
+                }
+              },
+              "resource_types": [
+                "fetch",
+                "xhr"
+              ],
+              "max_requests": 6,
+              "max_encoded_request_body_bytes": 0,
+              "max_encoded_response_bytes": 8388608
+            }
+          ],
+          "max_requests_per_browser_task": 10,
+          "max_encoded_request_body_bytes_per_browser_task": 0,
+          "max_encoded_response_bytes_per_browser_task": 33554432,
+          "max_proxy_wire_bytes_per_browser_task": 67108864,
+          "max_single_request_body_bytes": 0,
+          "max_single_response_bytes": 8388608,
+          "service_workers": "block",
+          "downloads": "block",
+          "popups": "block",
+          "websockets": "block",
+          "webtransport": "block",
+          "webrtc_direct_egress": "block",
+          "browser_cache": "block"
+        },
+        "max_target_requests_per_call": 10,
+        "max_encoded_outcome_bytes": 4096,
+        "call_timeouts": {
+          "per_request_timeout_ms": 30000,
+          "total_timeout_ms": 90000
+        },
+        "call_retry_policy": {
+          "max_retries": 0,
+          "on": [],
+          "base_delay_ms": 100,
+          "max_delay_ms": 100,
+          "jitter_ratio": 0,
+          "honor_structural_retry_after": false
+        },
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "category": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "category"
+          ],
+          "additionalProperties": false
+        },
+        "outcomes": [
+          {
+            "outcome_id": "list_product_reviews_result",
+            "class": "success",
+            "output_schema": {
+              "type": "object",
+              "properties": {
+                "product_id": {
+                  "type": "string"
+                },
+                "product_title": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "review_count": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "rating_stars": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "canonical_url": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "product_id",
+                "canonical_url"
+              ],
+              "additionalProperties": false
+            },
+            "cases": [
+              {
+                "case_id": "list_product_reviews_ok",
+                "strategy_ids": [
+                  "list_product_reviews_v1"
+                ],
+                "matcher": {
+                  "op": "all",
+                  "items": [
+                    {
+                      "op": "status_in",
+                      "values": [
+                        200
+                      ]
+                    },
+                    {
+                      "op": "body_kind",
+                      "value": "json_object"
+                    }
+                  ]
+                },
+                "projection": {
+                  "kind": "body"
+                },
+                "assertions": [],
+                "retry_after": null
+              }
+            ]
+          }
+        ],
+        "control": null,
+        "collection": null,
+        "strategies": [
+          {
+            "kind": "browser_page_script",
+            "strategy_id": "list_product_reviews_v1",
+            "url": {
+              "op": "literal",
+              "value": "https://webscraper.io/test-sites/e-commerce/allinone"
+            },
+            "wait": {
+              "kind": "dom_content_loaded"
+            },
+            "interaction": null,
+            "program": {
+              "source": "async (args) => JSON.parse(await (async (args) => { const category = args.category; const listingUrl = `/test-sites/e-commerce/allinone/${category}`; const listingRes = await fetch(listingUrl); const listingHtml = await listingRes.text(); const m = listingHtml.match(/\\/test-sites\\/e-commerce\\/allinone\\/product\\/(\\d+)/); if (!m) throw new Error('no product found for category ' + category); const productPath = `/test-sites/e-commerce/allinone/product/${m[1]}`; const prodRes = await fetch(productPath); const html = await prodRes.text(); const doc = new DOMParser().parseFromString(html, 'text/html'); const title = doc.querySelector('h4.title[itemprop=name]')?.textContent?.trim() ?? null; const reviewCountEl = doc.querySelector('[itemprop=reviewCount]'); const reviewCount = reviewCountEl ? parseInt(reviewCountEl.textContent, 10) : null; const ratingStars = doc.querySelectorAll('.ratings .ws-icon-star').length; const canonical = doc.querySelector('link[rel=canonical]')?.getAttribute('href') ?? null; return JSON.stringify({product_id: m[1], product_title: title, review_count: reviewCount, rating_stars: ratingStars, canonical_url: canonical}); })(args))",
+              "source_digest": null,
+              "arguments": {
+                "op": "object",
+                "fields": {
+                  "category": {
+                    "op": "to_string",
+                    "value": {
+                      "op": "input",
+                      "pointer": "/category"
+                    }
+                  }
+                }
+              },
+              "result_shape": {
+                "kind": "object",
+                "required_keys": []
+              },
+              "expect": {
+                "wait": null,
+                "egress_rule_ids": [
+                  "page_script_test_sites_e_commerce_allinone"
+                ],
+                "minimum_matching_requests": 0,
+                "maximum_matching_requests": 6
+              },
+              "request_body_limits": {
+                "max_encoded_request_body_bytes_per_script": 0,
+                "max_single_request_body_bytes": 0,
+                "max_encoded_request_body_bytes_by_rule": {
+                  "page_script_test_sites_e_commerce_allinone": 0
+                }
+              }
+            },
+            "prerequisites": [],
+            "replay": "safe_read"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,651 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "call",
+  "version": "0.1.3",
+  "capability": "list_entry_translations",
+  "input": {
+    "term": "blue"
+  },
+  "responses": [
+    {
+      "strategy_id": "list_entry_translations_v1",
+      "response": {
+        "status": 200,
+        "headers": {},
+        "media_type": "application/json",
+        "body_kind": "json_object",
+        "body": {
+          "term": "blue",
+          "pageid": 3646,
+          "page": 1,
+          "page_size": 50,
+          "total": 690,
+          "rows": [
+            {
+              "language": "Abkhaz",
+              "lang_code": "ab",
+              "term": "аиаҵәа",
+              "sense": "blue-coloured"
+            },
+            {
+              "language": "Acehnese",
+              "lang_code": "ace",
+              "term": "belau",
+              "sense": "blue-coloured"
+            },
+            {
+              "language": "Afrikaans",
+              "lang_code": "af",
+              "term": "blou",
+              "sense": "blue-coloured"
+            },
+            {
+              "language": "Akan",
+              "lang_code": "ak",
+              "term": "bibir",
+              "sense": "blue-coloured"
+            },
+            {
+              "language": "Akan",
+              "lang_code": "ak",
+              "term": "bruu",
+              "sense": "blue-coloured"
+            },
+            {
+              "language": "Albanian",
+              "lang_code": "sq",
+              "term": "kaltër",
+              "sense": "blue-coloured"
+            },
+            {
+              "language": "Albanian",
+              "lang_code": "sq",
+              "term": "blu",
+              "sense": "blue-coloured"
+            },
+            {
+              "language": "Altai",
+              "lang_code": "alt",
+              "term": "кӧк",
+              "sense": "blue-coloured"
+            },
+            {
+              "language": "Amharic",
+              "lang_code": "am",
+              "term": "ሰማያዊ",
+              "sense": "blue-coloured"
+            },
+            {
+              "language": "Antillean Creole",
+              "lang_code": "gcf",
+              "term": "blé",
+              "sense": "blue-coloured"
+            },
+            {
+              "language": "Apache",
+              "lang_code": "apw",
+              "term": "dotłʼizhihíí",
+              "sense": "blue-coloured"
+            },
+            {
+              "language": "Arabic",
+              "lang_code": "ar",
+              "term": "أَزْرَق",
+              "sense": "blue-coloured"
+            },
+            {
+              "language": "Arabic",
+              "lang_code": "arz",
+              "term": "أزرق",
+              "sense": "blue-coloured"
+            },
+            {
+              "language": "Arabic",
+              "lang_code": "arz",
+              "term": "زرقا",
+              "sense": "blue-coloured"
+            },
+            {
+              "language": "Arabic",
+              "lang_code": "afb",
+              "term": "أزرگ",
+              "sense": "blue-coloured"
+            },
+            {
+              "language": "Arabic",
+              "lang_code": "afb",
+              "term": "زَرْگَا",
+              "sense": "blue-coloured"
+            },
+            {
+              "language": "Arabic",
+              "lang_code": "acw",
+              "term": "أزرق",
+              "sense": "blue-coloured"
+            },
+            {
+              "language": "Arabic",
+              "lang_code": "acw",
+              "term": "زرقا",
+              "sense": "blue-coloured"
+            },
+            {
+              "language": "Arabic",
+              "lang_code": "ary",
+              "term": "زرق",
+              "sense": "blue-coloured"
+            },
+            {
+              "language": "Arabic",
+              "lang_code": "ary",
+              "term": "زرقا",
+              "sense": "blue-coloured"
+            },
+            {
+              "language": "Aragonese",
+              "lang_code": "an",
+              "term": "azul",
+              "sense": "blue-coloured"
+            },
+            {
+              "language": "Aramaic",
+              "lang_code": "aii",
+              "term": "ܙܪܘܿܩܵܐ",
+              "sense": "blue-coloured"
+            },
+            {
+              "language": "Aramaic",
+              "lang_code": "aii",
+              "term": "ܙܪܘܿܩܬܵܐ",
+              "sense": "blue-coloured"
+            },
+            {
+              "language": "Aramaic",
+              "lang_code": "aii",
+              "term": "ܡܝܼܠܵܐ",
+              "sense": "blue-coloured"
+            },
+            {
+              "language": "Armenian",
+              "lang_code": "hy",
+              "term": "կապույտ",
+              "sense": "blue-coloured"
+            },
+            {
+              "language": "Aromanian",
+              "lang_code": "rup",
+              "term": "njirlu",
+              "sense": "blue-coloured"
+            },
+            {
+              "language": "Aromanian",
+              "lang_code": "rup",
+              "term": "yalan",
+              "sense": "blue-coloured"
+            },
+            {
+              "language": "Aromanian",
+              "lang_code": "rup",
+              "term": "albastru",
+              "sense": "blue-coloured"
+            },
+            {
+              "language": "Aromanian",
+              "lang_code": "rup",
+              "term": "cucav",
+              "sense": "blue-coloured"
+            },
+            {
+              "language": "Assamese",
+              "lang_code": "as",
+              "term": "নীলা",
+              "sense": "blue-coloured"
+            },
+            {
+              "language": "Asturian",
+              "lang_code": "ast",
+              "term": "azul",
+              "sense": "blue-coloured"
+            },
+            {
+              "language": "Aymara",
+              "lang_code": "ay",
+              "term": "larama",
+              "sense": "blue-coloured"
+            },
+            {
+              "language": "Azerbaijani",
+              "lang_code": "az",
+              "term": "göy",
+              "sense": "blue-coloured"
+            },
+            {
+              "language": "Azerbaijani",
+              "lang_code": "az",
+              "term": "mavi",
+              "sense": "blue-coloured"
+            },
+            {
+              "language": "Bashkir",
+              "lang_code": "ba",
+              "term": "күк",
+              "sense": "blue-coloured"
+            },
+            {
+              "language": "Basque",
+              "lang_code": "eu",
+              "term": "urdin",
+              "sense": "blue-coloured"
+            },
+            {
+              "language": "Belarusian",
+              "lang_code": "be",
+              "term": "сі́ні",
+              "sense": "blue-coloured"
+            },
+            {
+              "language": "Belarusian",
+              "lang_code": "be",
+              "term": "блакі́тны",
+              "sense": "blue-coloured"
+            },
+            {
+              "language": "Belarusian",
+              "lang_code": "be",
+              "term": "лазу́рны",
+              "sense": "blue-coloured"
+            },
+            {
+              "language": "Bengali",
+              "lang_code": "bn",
+              "term": "নীল",
+              "sense": "blue-coloured"
+            },
+            {
+              "language": "Bislama",
+              "lang_code": "bi",
+              "term": "blu",
+              "sense": "blue-coloured"
+            },
+            {
+              "language": "Breton",
+              "lang_code": "br",
+              "term": "glas",
+              "sense": "blue-coloured"
+            },
+            {
+              "language": "Bulgarian",
+              "lang_code": "bg",
+              "term": "син",
+              "sense": "blue-coloured"
+            },
+            {
+              "language": "Bulgarian",
+              "lang_code": "bg",
+              "term": "лазу́рен",
+              "sense": "blue-coloured"
+            },
+            {
+              "language": "Burmese",
+              "lang_code": "my",
+              "term": "အပြာ",
+              "sense": "blue-coloured"
+            },
+            {
+              "language": "Burmese",
+              "lang_code": "my",
+              "term": "ပြာ",
+              "sense": "blue-coloured"
+            },
+            {
+              "language": "Buryat",
+              "lang_code": "bua",
+              "term": "хүхэ",
+              "sense": "blue-coloured"
+            },
+            {
+              "language": "Catalan",
+              "lang_code": "ca",
+              "term": "blau",
+              "sense": "blue-coloured"
+            },
+            {
+              "language": "Cebuano",
+              "lang_code": "ceb",
+              "term": "bughaw",
+              "sense": "blue-coloured"
+            },
+            {
+              "language": "Cebuano",
+              "lang_code": "ceb",
+              "term": "asul",
+              "sense": "blue-coloured"
+            }
+          ]
+        },
+        "target_requests": 5
+      }
+    }
+  ],
+  "expected": {
+    "result": {
+      "kind": "outcome",
+      "outcome_id": "list_entry_translations_result",
+      "outcome_class": "success",
+      "case_id": "list_entry_translations_ok",
+      "data": {
+        "term": "blue",
+        "pageid": 3646,
+        "page": 1,
+        "page_size": 50,
+        "total": 690,
+        "rows": [
+          {
+            "language": "Abkhaz",
+            "lang_code": "ab",
+            "term": "аиаҵәа",
+            "sense": "blue-coloured"
+          },
+          {
+            "language": "Acehnese",
+            "lang_code": "ace",
+            "term": "belau",
+            "sense": "blue-coloured"
+          },
+          {
+            "language": "Afrikaans",
+            "lang_code": "af",
+            "term": "blou",
+            "sense": "blue-coloured"
+          },
+          {
+            "language": "Akan",
+            "lang_code": "ak",
+            "term": "bibir",
+            "sense": "blue-coloured"
+          },
+          {
+            "language": "Akan",
+            "lang_code": "ak",
+            "term": "bruu",
+            "sense": "blue-coloured"
+          },
+          {
+            "language": "Albanian",
+            "lang_code": "sq",
+            "term": "kaltër",
+            "sense": "blue-coloured"
+          },
+          {
+            "language": "Albanian",
+            "lang_code": "sq",
+            "term": "blu",
+            "sense": "blue-coloured"
+          },
+          {
+            "language": "Altai",
+            "lang_code": "alt",
+            "term": "кӧк",
+            "sense": "blue-coloured"
+          },
+          {
+            "language": "Amharic",
+            "lang_code": "am",
+            "term": "ሰማያዊ",
+            "sense": "blue-coloured"
+          },
+          {
+            "language": "Antillean Creole",
+            "lang_code": "gcf",
+            "term": "blé",
+            "sense": "blue-coloured"
+          },
+          {
+            "language": "Apache",
+            "lang_code": "apw",
+            "term": "dotłʼizhihíí",
+            "sense": "blue-coloured"
+          },
+          {
+            "language": "Arabic",
+            "lang_code": "ar",
+            "term": "أَزْرَق",
+            "sense": "blue-coloured"
+          },
+          {
+            "language": "Arabic",
+            "lang_code": "arz",
+            "term": "أزرق",
+            "sense": "blue-coloured"
+          },
+          {
+            "language": "Arabic",
+            "lang_code": "arz",
+            "term": "زرقا",
+            "sense": "blue-coloured"
+          },
+          {
+            "language": "Arabic",
+            "lang_code": "afb",
+            "term": "أزرگ",
+            "sense": "blue-coloured"
+          },
+          {
+            "language": "Arabic",
+            "lang_code": "afb",
+            "term": "زَرْگَا",
+            "sense": "blue-coloured"
+          },
+          {
+            "language": "Arabic",
+            "lang_code": "acw",
+            "term": "أزرق",
+            "sense": "blue-coloured"
+          },
+          {
+            "language": "Arabic",
+            "lang_code": "acw",
+            "term": "زرقا",
+            "sense": "blue-coloured"
+          },
+          {
+            "language": "Arabic",
+            "lang_code": "ary",
+            "term": "زرق",
+            "sense": "blue-coloured"
+          },
+          {
+            "language": "Arabic",
+            "lang_code": "ary",
+            "term": "زرقا",
+            "sense": "blue-coloured"
+          },
+          {
+            "language": "Aragonese",
+            "lang_code": "an",
+            "term": "azul",
+            "sense": "blue-coloured"
+          },
+          {
+            "language": "Aramaic",
+            "lang_code": "aii",
+            "term": "ܙܪܘܿܩܵܐ",
+            "sense": "blue-coloured"
+          },
+          {
+            "language": "Aramaic",
+            "lang_code": "aii",
+            "term": "ܙܪܘܿܩܬܵܐ",
+            "sense": "blue-coloured"
+          },
+          {
+            "language": "Aramaic",
+            "lang_code": "aii",
+            "term": "ܡܝܼܠܵܐ",
+            "sense": "blue-coloured"
+          },
+          {
+            "language": "Armenian",
+            "lang_code": "hy",
+            "term": "կապույտ",
+            "sense": "blue-coloured"
+          },
+          {
+            "language": "Aromanian",
+            "lang_code": "rup",
+            "term": "njirlu",
+            "sense": "blue-coloured"
+          },
+          {
+            "language": "Aromanian",
+            "lang_code": "rup",
+            "term": "yalan",
+            "sense": "blue-coloured"
+          },
+          {
+            "language": "Aromanian",
+            "lang_code": "rup",
+            "term": "albastru",
+            "sense": "blue-coloured"
+          },
+          {
+            "language": "Aromanian",
+            "lang_code": "rup",
+            "term": "cucav",
+            "sense": "blue-coloured"
+          },
+          {
+            "language": "Assamese",
+            "lang_code": "as",
+            "term": "নীলা",
+            "sense": "blue-coloured"
+          },
+          {
+            "language": "Asturian",
+            "lang_code": "ast",
+            "term": "azul",
+            "sense": "blue-coloured"
+          },
+          {
+            "language": "Aymara",
+            "lang_code": "ay",
+            "term": "larama",
+            "sense": "blue-coloured"
+          },
+          {
+            "language": "Azerbaijani",
+            "lang_code": "az",
+            "term": "göy",
+            "sense": "blue-coloured"
+          },
+          {
+            "language": "Azerbaijani",
+            "lang_code": "az",
+            "term": "mavi",
+            "sense": "blue-coloured"
+          },
+          {
+            "language": "Bashkir",
+            "lang_code": "ba",
+            "term": "күк",
+            "sense": "blue-coloured"
+          },
+          {
+            "language": "Basque",
+            "lang_code": "eu",
+            "term": "urdin",
+            "sense": "blue-coloured"
+          },
+          {
+            "language": "Belarusian",
+            "lang_code": "be",
+            "term": "сі́ні",
+            "sense": "blue-coloured"
+          },
+          {
+            "language": "Belarusian",
+            "lang_code": "be",
+            "term": "блакі́тны",
+            "sense": "blue-coloured"
+          },
+          {
+            "language": "Belarusian",
+            "lang_code": "be",
+            "term": "лазу́рны",
+            "sense": "blue-coloured"
+          },
+          {
+            "language": "Bengali",
+            "lang_code": "bn",
+            "term": "নীল",
+            "sense": "blue-coloured"
+          },
+          {
+            "language": "Bislama",
+            "lang_code": "bi",
+            "term": "blu",
+            "sense": "blue-coloured"
+          },
+          {
+            "language": "Breton",
+            "lang_code": "br",
+            "term": "glas",
+            "sense": "blue-coloured"
+          },
+          {
+            "language": "Bulgarian",
+            "lang_code": "bg",
+            "term": "син",
+            "sense": "blue-coloured"
+          },
+          {
+            "language": "Bulgarian",
+            "lang_code": "bg",
+            "term": "лазу́рен",
+            "sense": "blue-coloured"
+          },
+          {
+            "language": "Burmese",
+            "lang_code": "my",
+            "term": "အပြာ",
+            "sense": "blue-coloured"
+          },
+          {
+            "language": "Burmese",
+            "lang_code": "my",
+            "term": "ပြာ",
+            "sense": "blue-coloured"
+          },
+          {
+            "language": "Buryat",
+            "lang_code": "bua",
+            "term": "хүхэ",
+            "sense": "blue-coloured"
+          },
+          {
+            "language": "Catalan",
+            "lang_code": "ca",
+            "term": "blau",
+            "sense": "blue-coloured"
+          },
+          {
+            "language": "Cebuano",
+            "lang_code": "ceb",
+            "term": "bughaw",
+            "sense": "blue-coloured"
+          },
+          {
+            "language": "Cebuano",
+            "lang_code": "ceb",
+            "term": "asul",
+            "sense": "blue-coloured"
+          }
+        ]
+      },
+      "retry_after_ms": null,
+      "attempts": 5
+    }
+  },
+  "caller_bounds": null,
+  "input_mode_id": null
+}

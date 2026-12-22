@@ -1,0 +1,798 @@
+{
+  "package_source_schema_version": 1,
+  "package": {
+    "package_schema_version": 1,
+    "package_id": "wiktionary",
+    "version": "0.1.3",
+    "authentication_contracts": {},
+    "capabilities": {
+      "search_entries": {
+        "description": "Keyword search returning dictionary entries with title and snippet.",
+        "visibility": "public",
+        "effect": "read",
+        "authentication": {
+          "mode": "none"
+        },
+        "request_origins": [
+          "https://en.wiktionary.org"
+        ],
+        "navigation_origins": [],
+        "origin_traffic_policies": [
+          {
+            "origin": "https://en.wiktionary.org",
+            "max_concurrency": 1,
+            "requests_per_second": 1,
+            "burst": 1,
+            "min_delay_ms": 1000,
+            "max_redirect_hops": 2,
+            "circuit_breaker": {
+              "transient_failure_threshold": 2,
+              "transient_window_ms": 30000,
+              "cooldown_ms": 60000
+            }
+          }
+        ],
+        "browser_resources": null,
+        "max_target_requests_per_call": 2,
+        "max_encoded_outcome_bytes": 8192,
+        "call_timeouts": {
+          "per_request_timeout_ms": 15000,
+          "total_timeout_ms": 30000
+        },
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "query": {
+              "type": "string"
+            },
+            "limit": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "query"
+          ],
+          "additionalProperties": false
+        },
+        "call_retry_policy": {
+          "max_retries": 1,
+          "on": [
+            "transport_failure"
+          ],
+          "base_delay_ms": 1000,
+          "max_delay_ms": 5000,
+          "jitter_ratio": 0.2,
+          "honor_structural_retry_after": true
+        },
+        "outcomes": [
+          {
+            "outcome_id": "search_entries_result",
+            "class": "success",
+            "output_schema": {
+              "type": "object",
+              "properties": {
+                "entries": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "title": {
+                        "type": "string"
+                      },
+                      "snippet": {
+                        "type": "string",
+                        "nullable": true
+                      }
+                    },
+                    "required": [
+                      "title"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "entries"
+              ],
+              "additionalProperties": false
+            },
+            "cases": [
+              {
+                "case_id": "search_entries_ok",
+                "strategy_ids": [
+                  "search_entries_v1"
+                ],
+                "matcher": {
+                  "op": "all",
+                  "items": [
+                    {
+                      "op": "status_in",
+                      "values": [
+                        200
+                      ]
+                    },
+                    {
+                      "op": "body_kind",
+                      "value": "json_object"
+                    },
+                    {
+                      "op": "json_pointer",
+                      "pointer": "/query/search",
+                      "test": "type",
+                      "value": null,
+                      "expected_type": "array"
+                    }
+                  ]
+                },
+                "projection": {
+                  "kind": "json_object",
+                  "entries": {
+                    "entries": {
+                      "kind": "json_array_map",
+                      "items_pointer": "/query/search",
+                      "include_when": null,
+                      "limit": null,
+                      "projection": {
+                        "op": "object",
+                        "entries": {
+                          "title": {
+                            "op": "get",
+                            "from": "raw_item",
+                            "pointer": "/title"
+                          },
+                          "snippet": {
+                            "op": "get",
+                            "from": "raw_item",
+                            "pointer": "/snippet"
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "assertions": [],
+                "retry_after": null
+              }
+            ]
+          }
+        ],
+        "control": null,
+        "collection": null,
+        "strategies": [
+          {
+            "kind": "http_request",
+            "context": "node",
+            "request": {
+              "strategy_id": "search_entries_v1",
+              "method": "GET",
+              "base_url": "https://en.wiktionary.org",
+              "endpoint": {
+                "op": "concat",
+                "values": [
+                  {
+                    "op": "literal",
+                    "value": "/w/api.php?action=query&list=search&format=json&formatversion=2&srsearch="
+                  },
+                  {
+                    "op": "to_string",
+                    "value": {
+                      "op": "input",
+                      "pointer": "/query"
+                    }
+                  }
+                ]
+              },
+              "headers": {},
+              "query": {
+                "srlimit": {
+                  "op": "optional_input",
+                  "pointer": "/limit"
+                }
+              },
+              "body": null,
+              "response_body_limit_bytes": 1000000
+            },
+            "projection": {
+              "kind": "json"
+            },
+            "prerequisites": [],
+            "replay": "safe_read"
+          }
+        ]
+      },
+      "list_entry_translations": {
+        "description": "Translations listed on one entry with language and term.",
+        "visibility": "public",
+        "effect": "read",
+        "authentication": {
+          "mode": "none"
+        },
+        "request_origins": [],
+        "navigation_origins": [
+          "https://en.wiktionary.org"
+        ],
+        "origin_traffic_policies": [
+          {
+            "origin": "https://en.wiktionary.org",
+            "max_concurrency": 1,
+            "requests_per_second": 1,
+            "burst": 1,
+            "min_delay_ms": 1000,
+            "max_redirect_hops": 2,
+            "circuit_breaker": {
+              "transient_failure_threshold": 2,
+              "transient_window_ms": 30000,
+              "cooldown_ms": 60000
+            }
+          }
+        ],
+        "browser_resources": {
+          "egress_rules": [
+            {
+              "rule_id": "navigation_wiki_dog",
+              "phase": "navigation",
+              "origin": "https://en.wiktionary.org",
+              "methods": [
+                "GET"
+              ],
+              "route": {
+                "path": {
+                  "kind": "exact",
+                  "value": "/wiki/dog"
+                },
+                "query": {
+                  "kind": "none"
+                }
+              },
+              "resource_types": [
+                "document"
+              ],
+              "max_requests": 4,
+              "max_encoded_request_body_bytes": 0,
+              "max_encoded_response_bytes": 8388608
+            },
+            {
+              "rule_id": "page_script_w_api_php",
+              "phase": "page_script",
+              "origin": "https://en.wiktionary.org",
+              "methods": [
+                "GET"
+              ],
+              "route": {
+                "path": {
+                  "kind": "exact",
+                  "value": "/w/api.php"
+                },
+                "query": {
+                  "kind": "keys",
+                  "required": [],
+                  "allowed": [
+                    "action",
+                    "format",
+                    "origin",
+                    "page",
+                    "prop",
+                    "section"
+                  ]
+                }
+              },
+              "resource_types": [
+                "fetch",
+                "xhr"
+              ],
+              "max_requests": 6,
+              "max_encoded_request_body_bytes": 0,
+              "max_encoded_response_bytes": 8388608
+            }
+          ],
+          "max_requests_per_browser_task": 10,
+          "max_encoded_request_body_bytes_per_browser_task": 0,
+          "max_encoded_response_bytes_per_browser_task": 33554432,
+          "max_proxy_wire_bytes_per_browser_task": 67108864,
+          "max_single_request_body_bytes": 0,
+          "max_single_response_bytes": 8388608,
+          "service_workers": "block",
+          "downloads": "block",
+          "popups": "block",
+          "websockets": "block",
+          "webtransport": "block",
+          "webrtc_direct_egress": "block",
+          "browser_cache": "block"
+        },
+        "max_target_requests_per_call": 10,
+        "max_encoded_outcome_bytes": 16384,
+        "call_timeouts": {
+          "per_request_timeout_ms": 30000,
+          "total_timeout_ms": 90000
+        },
+        "call_retry_policy": {
+          "max_retries": 0,
+          "on": [],
+          "base_delay_ms": 100,
+          "max_delay_ms": 100,
+          "jitter_ratio": 0,
+          "honor_structural_retry_after": false
+        },
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "term": {
+              "type": "string"
+            },
+            "page": {
+              "type": "number"
+            },
+            "page_size": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "term"
+          ],
+          "additionalProperties": false
+        },
+        "outcomes": [
+          {
+            "outcome_id": "list_entry_translations_result",
+            "class": "success",
+            "output_schema": {
+              "type": "object",
+              "properties": {
+                "term": {
+                  "type": "string"
+                },
+                "pageid": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "page": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "page_size": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "total": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "rows": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "language": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "lang_code": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "term": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "sense": {
+                        "type": "string",
+                        "nullable": true
+                      }
+                    },
+                    "required": [],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "term",
+                "rows"
+              ],
+              "additionalProperties": false
+            },
+            "cases": [
+              {
+                "case_id": "list_entry_translations_ok",
+                "strategy_ids": [
+                  "list_entry_translations_v1"
+                ],
+                "matcher": {
+                  "op": "all",
+                  "items": [
+                    {
+                      "op": "status_in",
+                      "values": [
+                        200
+                      ]
+                    },
+                    {
+                      "op": "body_kind",
+                      "value": "json_object"
+                    }
+                  ]
+                },
+                "projection": {
+                  "kind": "body"
+                },
+                "assertions": [],
+                "retry_after": null
+              }
+            ]
+          }
+        ],
+        "control": null,
+        "collection": null,
+        "strategies": [
+          {
+            "kind": "browser_page_script",
+            "strategy_id": "list_entry_translations_v1",
+            "url": {
+              "op": "literal",
+              "value": "https://en.wiktionary.org/wiki/dog"
+            },
+            "wait": {
+              "kind": "dom_content_loaded"
+            },
+            "interaction": null,
+            "program": {
+              "source": "async (args) => { for (const k of [\"page\",\"page_size\"]) { if (args[k] === '' || args[k] === null) delete args[k]; } return (async (args) => { const term = args.term; const pageNum = Math.max(1, Number(args.page) || 1); const pageSize = Math.min(Math.max(1, Number(args.page_size) || 50), 100); const api = async (p) => { const u = '/w/api.php?' + new URLSearchParams({ action: 'parse', format: 'json', origin: '*', ...p }); const r = await fetch(u); return r.json(); }; const rows = []; const seen = new Set(); const fetchedSub = new Set(); function extract(html, senseOverride) { const doc = new DOMParser().parseFromString(html, 'text/html'); doc.querySelectorAll('table.translations').forEach((t) => { const gloss = t.getAttribute('data-gloss') || senseOverride || null; t.querySelectorAll('li').forEach((li) => { const full = li.textContent || ''; const idx = full.indexOf(':'); if (idx === -1) return; const language = full.slice(0, idx).trim(); li.querySelectorAll('span[lang]').forEach((sp) => { const lc = sp.getAttribute('lang'); if (!lc || /-Latn$/.test(lc)) return; const term2 = (sp.textContent || '').trim(); if (!term2) return; const key = lc + '|' + term2 + '|' + gloss; if (seen.has(key)) return; seen.add(key); rows.push({ language, lang_code: lc, term: term2, sense: gloss }); }); }); }); } const sres = await api({ page: term, prop: 'sections' }); if (sres.error) { return { term, pageid: null, page: pageNum, page_size: pageSize, total: 0, rows: [], error: sres.error.code }; } const pageid = sres.parse.pageid; const canonicalTitle = sres.parse.title; const secs = sres.parse.sections || []; const transSecs = secs.filter((s) => s.line === 'Translations'); for (const sec of transSecs) { const tres = await api({ page: term, prop: 'text', section: sec.index }); const html = tres.parse && tres.parse.text && tres.parse.text['*']; if (!html) continue; const m = html.match(/\\/wiki\\/([\\w%\\-.]+\\/translations)(?:#([\\w%\\-.]+))?/); if (m && html.includes('NavHead')) { const subTitle = decodeURIComponent(m[1]); if (!fetchedSub.has(subTitle)) { fetchedSub.add(subTitle); const subRes = await api({ page: subTitle, prop: 'text' }); const subHtml = subRes.parse && subRes.parse.text && subRes.parse.text['*']; if (subHtml) extract(subHtml, null); } } else { extract(html, null); } } const total = rows.length; const start = (pageNum - 1) * pageSize; const pageRows = rows.slice(start, start + pageSize); return { term: canonicalTitle, pageid, page: pageNum, page_size: pageSize, total, rows: pageRows }; })(args); }",
+              "source_digest": null,
+              "arguments": {
+                "op": "input",
+                "pointer": ""
+              },
+              "result_shape": {
+                "kind": "object",
+                "required_keys": [
+                  "rows",
+                  "term"
+                ]
+              },
+              "expect": {
+                "wait": null,
+                "egress_rule_ids": [
+                  "page_script_w_api_php"
+                ],
+                "minimum_matching_requests": 0,
+                "maximum_matching_requests": 6
+              },
+              "request_body_limits": {
+                "max_encoded_request_body_bytes_per_script": 0,
+                "max_single_request_body_bytes": 0,
+                "max_encoded_request_body_bytes_by_rule": {
+                  "page_script_w_api_php": 0
+                }
+              }
+            },
+            "prerequisites": [],
+            "replay": "safe_read"
+          }
+        ]
+      },
+      "get_entry_details": {
+        "description": "One entry with language sections, part of speech, definitions and etymology.",
+        "visibility": "public",
+        "effect": "read",
+        "authentication": {
+          "mode": "none"
+        },
+        "request_origins": [],
+        "navigation_origins": [
+          "https://en.wiktionary.org"
+        ],
+        "origin_traffic_policies": [
+          {
+            "origin": "https://en.wiktionary.org",
+            "max_concurrency": 4,
+            "requests_per_second": 5,
+            "burst": 4,
+            "min_delay_ms": 0,
+            "max_redirect_hops": 2,
+            "circuit_breaker": {
+              "transient_failure_threshold": 2,
+              "transient_window_ms": 30000,
+              "cooldown_ms": 60000
+            }
+          }
+        ],
+        "browser_resources": {
+          "egress_rules": [
+            {
+              "rule_id": "navigation_wiki_term",
+              "phase": "navigation",
+              "origin": "https://en.wiktionary.org",
+              "methods": [
+                "GET"
+              ],
+              "route": {
+                "path": {
+                  "kind": "prefix",
+                  "value": "/wiki/"
+                },
+                "query": {
+                  "kind": "none"
+                }
+              },
+              "resource_types": [
+                "document"
+              ],
+              "max_requests": 4,
+              "max_encoded_request_body_bytes": 0,
+              "max_encoded_response_bytes": 8388608
+            },
+            {
+              "rule_id": "resource_code_en_wiktionary_org",
+              "phase": "resource",
+              "origin": "https://en.wiktionary.org",
+              "methods": [
+                "GET"
+              ],
+              "route": {
+                "path": {
+                  "kind": "prefix",
+                  "value": "/"
+                },
+                "query": {
+                  "kind": "keys",
+                  "required": [],
+                  "allowed": [
+                    "lang",
+                    "modules",
+                    "only",
+                    "raw",
+                    "skin"
+                  ]
+                }
+              },
+              "resource_types": [
+                "script",
+                "stylesheet"
+              ],
+              "max_requests": 64,
+              "max_encoded_request_body_bytes": 0,
+              "max_encoded_response_bytes": 8388608
+            }
+          ],
+          "max_requests_per_browser_task": 68,
+          "max_encoded_request_body_bytes_per_browser_task": 0,
+          "max_encoded_response_bytes_per_browser_task": 33554432,
+          "max_proxy_wire_bytes_per_browser_task": 67108864,
+          "max_single_request_body_bytes": 0,
+          "max_single_response_bytes": 8388608,
+          "service_workers": "block",
+          "downloads": "block",
+          "popups": "block",
+          "websockets": "block",
+          "webtransport": "block",
+          "webrtc_direct_egress": "block",
+          "browser_cache": "block"
+        },
+        "max_target_requests_per_call": 68,
+        "max_encoded_outcome_bytes": 16384,
+        "call_timeouts": {
+          "per_request_timeout_ms": 30000,
+          "total_timeout_ms": 90000
+        },
+        "call_retry_policy": {
+          "max_retries": 0,
+          "on": [],
+          "base_delay_ms": 100,
+          "max_delay_ms": 100,
+          "jitter_ratio": 0,
+          "honor_structural_retry_after": false
+        },
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "term": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "term"
+          ],
+          "additionalProperties": false
+        },
+        "outcomes": [
+          {
+            "outcome_id": "get_entry_details_result",
+            "class": "success",
+            "output_schema": {
+              "type": "object",
+              "properties": {
+                "entry": {
+                  "type": "object",
+                  "properties": {
+                    "page_id": {
+                      "type": "number"
+                    },
+                    "revision_id": {
+                      "type": "number"
+                    },
+                    "canonical_title": {
+                      "type": "string"
+                    },
+                    "term": {
+                      "type": "string"
+                    },
+                    "languages": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "section_id": {
+                            "type": "string",
+                            "nullable": true
+                          },
+                          "language": {
+                            "type": "string",
+                            "nullable": true
+                          },
+                          "etymology": {
+                            "type": "string",
+                            "nullable": true
+                          },
+                          "parts_of_speech": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "section_id": {
+                                  "type": "string",
+                                  "nullable": true
+                                },
+                                "name": {
+                                  "type": "string",
+                                  "nullable": true
+                                },
+                                "definitions": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "object",
+                                    "properties": {
+                                      "sense_id": {
+                                        "type": "string",
+                                        "nullable": true
+                                      },
+                                      "order": {
+                                        "type": "number",
+                                        "nullable": true
+                                      },
+                                      "text": {
+                                        "type": "string",
+                                        "nullable": true
+                                      }
+                                    },
+                                    "required": [],
+                                    "additionalProperties": false
+                                  }
+                                }
+                              },
+                              "required": [
+                                "definitions"
+                              ],
+                              "additionalProperties": false
+                            }
+                          }
+                        },
+                        "required": [
+                          "parts_of_speech"
+                        ],
+                        "additionalProperties": false
+                      }
+                    }
+                  },
+                  "required": [
+                    "page_id",
+                    "revision_id",
+                    "canonical_title",
+                    "term",
+                    "languages"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "entry"
+              ],
+              "additionalProperties": false
+            },
+            "cases": [
+              {
+                "case_id": "get_entry_details_ok",
+                "strategy_ids": [
+                  "get_entry_details_v1"
+                ],
+                "matcher": {
+                  "op": "all",
+                  "items": [
+                    {
+                      "op": "status_in",
+                      "values": [
+                        200
+                      ]
+                    },
+                    {
+                      "op": "body_kind",
+                      "value": "json_object"
+                    }
+                  ]
+                },
+                "projection": {
+                  "kind": "body"
+                },
+                "assertions": [],
+                "retry_after": null
+              }
+            ]
+          }
+        ],
+        "control": null,
+        "collection": null,
+        "strategies": [
+          {
+            "kind": "browser_page_script",
+            "strategy_id": "get_entry_details_v1",
+            "url": {
+              "op": "concat",
+              "values": [
+                {
+                  "op": "literal",
+                  "value": "https://en.wiktionary.org/wiki/"
+                },
+                {
+                  "op": "to_string",
+                  "value": {
+                    "op": "input",
+                    "pointer": "/term"
+                  }
+                }
+              ]
+            },
+            "wait": {
+              "kind": "network_quiet",
+              "quiet_ms": 500,
+              "maximum_in_flight": 0
+            },
+            "interaction": null,
+            "program": {
+              "source": "async (args) => await ((() => {\n  const clean = s => (s || '').replace(/\\s+/g, ' ').trim();\n  const headingLevel = el => { const h = el.matches?.('h2,h3,h4,h5,h6') ? el : el.querySelector?.('h2,h3,h4,h5,h6'); return h ? Number(h.tagName.slice(1)) : 0; };\n  const heading = el => el.matches?.('h2,h3,h4,h5,h6') ? el : el.querySelector?.('h2,h3,h4,h5,h6');\n  const root = document.querySelector('#mw-content-text .mw-parser-output');\n  const children = [...root.children];\n  const languageStarts = children.map((el,i)=>({el,i,h:heading(el)})).filter(x=>x.h?.tagName==='H2');\n  const posNames = new Set(['Noun','Verb','Adjective','Adverb','Pronoun','Proper noun','Preposition','Conjunction','Interjection','Determiner','Article','Numeral','Participle','Prefix','Suffix','Phrase','Proverb','Symbol','Letter','Abbreviation','Initialism','Contraction']);\n  const languages = languageStarts.slice(0,8).map((start,li) => {\n    const end = languageStarts[li+1]?.i ?? children.length; const block = children.slice(start.i+1,end); let etymology = ''; const parts_of_speech = [];\n    for (let i=0;i<block.length;i++) { const h=heading(block[i]); if(!h) continue; const label=clean(h.textContent.replace(/edit$/i,'')); const level=Number(h.tagName.slice(1));\n      if (/^Etymology(?: \\d+)?$/.test(label)) { const texts=[]; for(let j=i+1;j<block.length;j++){const nl=headingLevel(block[j]); if(nl&&nl<=level)break; if(block[j].matches('p'))texts.push(clean(block[j].textContent));} etymology=clean(texts.join(' ')).slice(0,3000);\n      } else if(posNames.has(label)){let ol=null; for(let j=i+1;j<block.length;j++){const nl=headingLevel(block[j]);if(nl&&nl<=level)break;if(block[j].matches('ol')){ol=block[j];break;}} const definitions=ol?[...ol.children].filter(x=>x.tagName==='LI').slice(0,20).map((node,index)=>{const c=node.cloneNode(true);c.querySelectorAll('ol,ul,dl,.HQToggle,.nyms-toggle').forEach(x=>x.remove());return{sense_id:node.id||null,order:index+1,text:clean(c.textContent)};}).filter(x=>x.text):[];parts_of_speech.push({section_id:h.id||label.replace(/ /g,'_'),name:label,definitions});}\n    }\n    return {section_id:start.h.id,language:clean(start.h.textContent.replace(/edit$/i,'')),etymology,parts_of_speech:parts_of_speech.slice(0,12)};\n  });\n  return {entry:{page_id:mw.config.get('wgArticleId'),revision_id:mw.config.get('wgRevisionId'),canonical_title:mw.config.get('wgPageName'),term:document.querySelector('#firstHeading')?.textContent?.trim()||mw.config.get('wgTitle'),languages}};\n})())",
+              "source_digest": null,
+              "arguments": {
+                "op": "object",
+                "fields": {
+                  "term": {
+                    "op": "to_string",
+                    "value": {
+                      "op": "input",
+                      "pointer": "/term"
+                    }
+                  }
+                }
+              },
+              "result_shape": {
+                "kind": "object",
+                "required_keys": [
+                  "entry"
+                ]
+              },
+              "expect": {
+                "wait": null,
+                "egress_rule_ids": [],
+                "minimum_matching_requests": 0,
+                "maximum_matching_requests": 0
+              },
+              "request_body_limits": {
+                "max_encoded_request_body_bytes_per_script": 0,
+                "max_single_request_body_bytes": 0,
+                "max_encoded_request_body_bytes_by_rule": {}
+              }
+            },
+            "prerequisites": [],
+            "replay": "safe_read"
+          }
+        ]
+      }
+    }
+  }
+}

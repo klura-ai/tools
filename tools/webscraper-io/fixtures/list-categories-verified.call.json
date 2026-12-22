@@ -1,0 +1,99 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "call",
+  "version": "0.1.1",
+  "capability": "list_categories",
+  "input": {},
+  "responses": [
+    {
+      "strategy_id": "list_categories_v1",
+      "response": {
+        "status": 200,
+        "headers": {},
+        "media_type": "application/json",
+        "body_kind": "json_object",
+        "body": {
+          "categories": [
+            {
+              "id": "computers",
+              "name": "Computers",
+              "url": "https://webscraper.io/test-sites/e-commerce/allinone/computers",
+              "parent_id": null
+            },
+            {
+              "id": "laptops",
+              "name": "Laptops",
+              "url": "https://webscraper.io/test-sites/e-commerce/allinone/computers/laptops",
+              "parent_id": "computers"
+            },
+            {
+              "id": "tablets",
+              "name": "Tablets",
+              "url": "https://webscraper.io/test-sites/e-commerce/allinone/computers/tablets",
+              "parent_id": "computers"
+            },
+            {
+              "id": "phones",
+              "name": "Phones",
+              "url": "https://webscraper.io/test-sites/e-commerce/allinone/phones",
+              "parent_id": null
+            },
+            {
+              "id": "touch",
+              "name": "Touch",
+              "url": "https://webscraper.io/test-sites/e-commerce/allinone/phones/touch",
+              "parent_id": "phones"
+            }
+          ]
+        },
+        "target_requests": 4
+      }
+    }
+  ],
+  "expected": {
+    "result": {
+      "kind": "outcome",
+      "outcome_id": "list_categories_result",
+      "outcome_class": "success",
+      "case_id": "list_categories_ok",
+      "data": {
+        "categories": [
+          {
+            "id": "computers",
+            "name": "Computers",
+            "url": "https://webscraper.io/test-sites/e-commerce/allinone/computers",
+            "parent_id": null
+          },
+          {
+            "id": "laptops",
+            "name": "Laptops",
+            "url": "https://webscraper.io/test-sites/e-commerce/allinone/computers/laptops",
+            "parent_id": "computers"
+          },
+          {
+            "id": "tablets",
+            "name": "Tablets",
+            "url": "https://webscraper.io/test-sites/e-commerce/allinone/computers/tablets",
+            "parent_id": "computers"
+          },
+          {
+            "id": "phones",
+            "name": "Phones",
+            "url": "https://webscraper.io/test-sites/e-commerce/allinone/phones",
+            "parent_id": null
+          },
+          {
+            "id": "touch",
+            "name": "Touch",
+            "url": "https://webscraper.io/test-sites/e-commerce/allinone/phones/touch",
+            "parent_id": "phones"
+          }
+        ]
+      },
+      "retry_after_ms": null,
+      "attempts": 4
+    }
+  },
+  "caller_bounds": null,
+  "input_mode_id": null
+}

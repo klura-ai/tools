@@ -1,0 +1,900 @@
+{
+  "package_source_schema_version": 1,
+  "package": {
+    "package_schema_version": 1,
+    "package_id": "inaturalist",
+    "version": "0.1.2",
+    "authentication_contracts": {},
+    "capabilities": {
+      "search_taxa": {
+        "description": "Name search returning taxa with scientific name, common name and rank.",
+        "visibility": "public",
+        "effect": "read",
+        "authentication": {
+          "mode": "none"
+        },
+        "request_origins": [],
+        "navigation_origins": [
+          "https://api.inaturalist.org"
+        ],
+        "origin_traffic_policies": [
+          {
+            "origin": "https://api.inaturalist.org",
+            "max_concurrency": 1,
+            "requests_per_second": 1,
+            "burst": 1,
+            "min_delay_ms": 1000,
+            "max_redirect_hops": 2,
+            "circuit_breaker": {
+              "transient_failure_threshold": 2,
+              "transient_window_ms": 30000,
+              "cooldown_ms": 60000
+            }
+          }
+        ],
+        "browser_resources": {
+          "egress_rules": [
+            {
+              "rule_id": "navigation_v1_taxa",
+              "phase": "navigation",
+              "origin": "https://api.inaturalist.org",
+              "methods": [
+                "GET"
+              ],
+              "route": {
+                "path": {
+                  "kind": "exact",
+                  "value": "/v1/taxa"
+                },
+                "query": {
+                  "kind": "keys",
+                  "required": [
+                    "q"
+                  ],
+                  "allowed": [
+                    "locale",
+                    "page",
+                    "per_page",
+                    "q",
+                    "rank"
+                  ]
+                }
+              },
+              "resource_types": [
+                "document"
+              ],
+              "max_requests": 4,
+              "max_encoded_request_body_bytes": 0,
+              "max_encoded_response_bytes": 8388608
+            }
+          ],
+          "max_requests_per_browser_task": 4,
+          "max_encoded_request_body_bytes_per_browser_task": 0,
+          "max_encoded_response_bytes_per_browser_task": 16777216,
+          "max_proxy_wire_bytes_per_browser_task": 33554432,
+          "max_single_request_body_bytes": 0,
+          "max_single_response_bytes": 8388608,
+          "service_workers": "block",
+          "downloads": "block",
+          "popups": "block",
+          "websockets": "block",
+          "webtransport": "block",
+          "webrtc_direct_egress": "block",
+          "browser_cache": "block"
+        },
+        "max_target_requests_per_call": 4,
+        "max_encoded_outcome_bytes": 16384,
+        "call_timeouts": {
+          "per_request_timeout_ms": 30000,
+          "total_timeout_ms": 90000
+        },
+        "call_retry_policy": {
+          "max_retries": 0,
+          "on": [],
+          "base_delay_ms": 100,
+          "max_delay_ms": 100,
+          "jitter_ratio": 0,
+          "honor_structural_retry_after": false
+        },
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "query": {
+              "type": "string"
+            },
+            "rank": {
+              "type": "string"
+            },
+            "per_page": {
+              "type": "string"
+            },
+            "page": {
+              "type": "string"
+            },
+            "locale": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "query"
+          ],
+          "additionalProperties": false
+        },
+        "outcomes": [
+          {
+            "outcome_id": "search_taxa_result",
+            "class": "success",
+            "output_schema": {
+              "type": "object",
+              "properties": {
+                "total_results": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "page": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "per_page": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "results": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "number"
+                      },
+                      "name": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "preferred_common_name": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "rank": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "rank_level": {
+                        "type": "number",
+                        "nullable": true
+                      },
+                      "iconic_taxon_id": {
+                        "type": "number"
+                      },
+                      "observations_count": {
+                        "type": "number",
+                        "nullable": true
+                      },
+                      "is_active": {
+                        "type": "boolean",
+                        "nullable": true
+                      },
+                      "extinct": {
+                        "type": "boolean",
+                        "nullable": true
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "iconic_taxon_id"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "results"
+              ],
+              "additionalProperties": false
+            },
+            "cases": [
+              {
+                "case_id": "search_taxa_ok",
+                "strategy_ids": [
+                  "search_taxa_v1"
+                ],
+                "matcher": {
+                  "op": "all",
+                  "items": [
+                    {
+                      "op": "status_in",
+                      "values": [
+                        200
+                      ]
+                    },
+                    {
+                      "op": "body_kind",
+                      "value": "json_object"
+                    }
+                  ]
+                },
+                "projection": {
+                  "kind": "body"
+                },
+                "assertions": [],
+                "retry_after": null
+              }
+            ]
+          }
+        ],
+        "control": null,
+        "collection": null,
+        "strategies": [
+          {
+            "kind": "browser_page_script",
+            "strategy_id": "search_taxa_v1",
+            "url": {
+              "op": "literal",
+              "value": "https://api.inaturalist.org/v1/taxa"
+            },
+            "query_segments": [
+              {
+                "value": {
+                  "op": "concat",
+                  "values": [
+                    {
+                      "op": "literal",
+                      "value": "q="
+                    },
+                    {
+                      "op": "url_encode",
+                      "value": {
+                        "op": "to_string",
+                        "value": {
+                          "op": "input",
+                          "pointer": "/query"
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "key": "rank",
+                "optional_input": "rank"
+              },
+              {
+                "key": "per_page",
+                "optional_input": "per_page"
+              },
+              {
+                "key": "page",
+                "optional_input": "page"
+              },
+              {
+                "key": "locale",
+                "optional_input": "locale"
+              }
+            ],
+            "wait": {
+              "kind": "dom_content_loaded"
+            },
+            "interaction": null,
+            "program": {
+              "source": "async (args) => await ((() => { const data = JSON.parse(document.body.textContent); return { total_results: data.total_results, page: data.page, per_page: data.per_page, results: (data.results||[]).map(t => ({ id: t.id, name: t.name, preferred_common_name: t.preferred_common_name ?? null, rank: t.rank, rank_level: t.rank_level, iconic_taxon_id: t.iconic_taxon_id, observations_count: t.observations_count, is_active: t.is_active, extinct: t.extinct })) }; })())",
+              "source_digest": null,
+              "arguments": {
+                "op": "object",
+                "fields": {}
+              },
+              "result_shape": {
+                "kind": "object",
+                "required_keys": [
+                  "results"
+                ]
+              },
+              "expect": {
+                "wait": null,
+                "egress_rule_ids": [],
+                "minimum_matching_requests": 0,
+                "maximum_matching_requests": 0
+              },
+              "request_body_limits": {
+                "max_encoded_request_body_bytes_per_script": 0,
+                "max_single_request_body_bytes": 0,
+                "max_encoded_request_body_bytes_by_rule": {}
+              }
+            },
+            "prerequisites": [],
+            "replay": "safe_read"
+          }
+        ]
+      },
+      "get_taxon_details": {
+        "description": "One taxon with classification, description and observation count.",
+        "visibility": "public",
+        "effect": "read",
+        "authentication": {
+          "mode": "none"
+        },
+        "request_origins": [],
+        "navigation_origins": [
+          "https://api.inaturalist.org"
+        ],
+        "origin_traffic_policies": [
+          {
+            "origin": "https://api.inaturalist.org",
+            "max_concurrency": 1,
+            "requests_per_second": 1,
+            "burst": 1,
+            "min_delay_ms": 1000,
+            "max_redirect_hops": 2,
+            "circuit_breaker": {
+              "transient_failure_threshold": 2,
+              "transient_window_ms": 30000,
+              "cooldown_ms": 60000
+            }
+          }
+        ],
+        "browser_resources": {
+          "egress_rules": [
+            {
+              "rule_id": "navigation_v1_taxa_taxon_id",
+              "phase": "navigation",
+              "origin": "https://api.inaturalist.org",
+              "methods": [
+                "GET"
+              ],
+              "route": {
+                "path": {
+                  "kind": "prefix",
+                  "value": "/v1/taxa/"
+                },
+                "query": {
+                  "kind": "none"
+                }
+              },
+              "resource_types": [
+                "document"
+              ],
+              "max_requests": 4,
+              "max_encoded_request_body_bytes": 0,
+              "max_encoded_response_bytes": 8388608
+            }
+          ],
+          "max_requests_per_browser_task": 4,
+          "max_encoded_request_body_bytes_per_browser_task": 0,
+          "max_encoded_response_bytes_per_browser_task": 16777216,
+          "max_proxy_wire_bytes_per_browser_task": 33554432,
+          "max_single_request_body_bytes": 0,
+          "max_single_response_bytes": 8388608,
+          "service_workers": "block",
+          "downloads": "block",
+          "popups": "block",
+          "websockets": "block",
+          "webtransport": "block",
+          "webrtc_direct_egress": "block",
+          "browser_cache": "block"
+        },
+        "max_target_requests_per_call": 4,
+        "max_encoded_outcome_bytes": 8192,
+        "call_timeouts": {
+          "per_request_timeout_ms": 30000,
+          "total_timeout_ms": 90000
+        },
+        "call_retry_policy": {
+          "max_retries": 0,
+          "on": [],
+          "base_delay_ms": 100,
+          "max_delay_ms": 100,
+          "jitter_ratio": 0,
+          "honor_structural_retry_after": false
+        },
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "taxon_id": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "taxon_id"
+          ],
+          "additionalProperties": false
+        },
+        "outcomes": [
+          {
+            "outcome_id": "get_taxon_details_result",
+            "class": "success",
+            "output_schema": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "number"
+                },
+                "name": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "preferred_common_name": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "rank": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "rank_level": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "observations_count": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "wikipedia_url": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "ancestor_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  },
+                  "nullable": true
+                },
+                "ancestors": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "number",
+                        "nullable": true
+                      },
+                      "name": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "rank": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "rank_level": {
+                        "type": "number",
+                        "nullable": true
+                      },
+                      "preferred_common_name": {
+                        "type": "string",
+                        "nullable": true
+                      }
+                    },
+                    "required": [],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "id",
+                "wikipedia_url",
+                "ancestors"
+              ],
+              "additionalProperties": false
+            },
+            "cases": [
+              {
+                "case_id": "get_taxon_details_ok",
+                "strategy_ids": [
+                  "get_taxon_details_v1"
+                ],
+                "matcher": {
+                  "op": "all",
+                  "items": [
+                    {
+                      "op": "status_in",
+                      "values": [
+                        200
+                      ]
+                    },
+                    {
+                      "op": "body_kind",
+                      "value": "json_object"
+                    }
+                  ]
+                },
+                "projection": {
+                  "kind": "body"
+                },
+                "assertions": [],
+                "retry_after": null
+              }
+            ]
+          }
+        ],
+        "control": null,
+        "collection": null,
+        "strategies": [
+          {
+            "kind": "browser_page_script",
+            "strategy_id": "get_taxon_details_v1",
+            "url": {
+              "op": "concat",
+              "values": [
+                {
+                  "op": "literal",
+                  "value": "https://api.inaturalist.org/v1/taxa/"
+                },
+                {
+                  "op": "to_string",
+                  "value": {
+                    "op": "input",
+                    "pointer": "/taxon_id"
+                  }
+                }
+              ]
+            },
+            "wait": {
+              "kind": "dom_content_loaded"
+            },
+            "interaction": null,
+            "program": {
+              "source": "async (args) => JSON.parse(await (async (args) => { const raw = document.body.innerText || document.body.textContent || ''; const json = JSON.parse(raw); const t = (json.results && json.results[0]) || null; if (!t) return JSON.stringify(null); const ancestors = (t.ancestors || []).map(a => ({id: a.id, name: a.name, rank: a.rank, rank_level: a.rank_level, preferred_common_name: a.preferred_common_name || null})); return JSON.stringify({id: t.id, name: t.name, preferred_common_name: t.preferred_common_name || null, rank: t.rank, rank_level: t.rank_level, observations_count: t.observations_count, wikipedia_url: t.wikipedia_url || null, description: t.wikipedia_summary || null, ancestor_ids: t.ancestor_ids || [], ancestors: ancestors}); })(args))",
+              "source_digest": null,
+              "arguments": {
+                "op": "object",
+                "fields": {}
+              },
+              "result_shape": {
+                "kind": "object",
+                "required_keys": []
+              },
+              "expect": {
+                "wait": null,
+                "egress_rule_ids": [],
+                "minimum_matching_requests": 0,
+                "maximum_matching_requests": 0
+              },
+              "request_body_limits": {
+                "max_encoded_request_body_bytes_per_script": 0,
+                "max_single_request_body_bytes": 0,
+                "max_encoded_request_body_bytes_by_rule": {}
+              }
+            },
+            "prerequisites": [],
+            "replay": "safe_read"
+          }
+        ]
+      },
+      "list_taxon_observations": {
+        "description": "Observations of one taxon with place, date and quality grade.",
+        "visibility": "public",
+        "effect": "read",
+        "authentication": {
+          "mode": "none"
+        },
+        "request_origins": [],
+        "navigation_origins": [
+          "https://api.inaturalist.org"
+        ],
+        "origin_traffic_policies": [
+          {
+            "origin": "https://api.inaturalist.org",
+            "max_concurrency": 1,
+            "requests_per_second": 1,
+            "burst": 1,
+            "min_delay_ms": 1000,
+            "max_redirect_hops": 2,
+            "circuit_breaker": {
+              "transient_failure_threshold": 2,
+              "transient_window_ms": 30000,
+              "cooldown_ms": 60000
+            }
+          }
+        ],
+        "browser_resources": {
+          "egress_rules": [
+            {
+              "rule_id": "navigation_v1_observations",
+              "phase": "navigation",
+              "origin": "https://api.inaturalist.org",
+              "methods": [
+                "GET"
+              ],
+              "route": {
+                "path": {
+                  "kind": "exact",
+                  "value": "/v1/observations"
+                },
+                "query": {
+                  "kind": "keys",
+                  "required": [
+                    "taxon_id"
+                  ],
+                  "allowed": [
+                    "d1",
+                    "d2",
+                    "order",
+                    "order_by",
+                    "page",
+                    "per_page",
+                    "place_id",
+                    "quality_grade",
+                    "taxon_id"
+                  ]
+                }
+              },
+              "resource_types": [
+                "document"
+              ],
+              "max_requests": 4,
+              "max_encoded_request_body_bytes": 0,
+              "max_encoded_response_bytes": 8388608
+            }
+          ],
+          "max_requests_per_browser_task": 4,
+          "max_encoded_request_body_bytes_per_browser_task": 0,
+          "max_encoded_response_bytes_per_browser_task": 16777216,
+          "max_proxy_wire_bytes_per_browser_task": 33554432,
+          "max_single_request_body_bytes": 0,
+          "max_single_response_bytes": 8388608,
+          "service_workers": "block",
+          "downloads": "block",
+          "popups": "block",
+          "websockets": "block",
+          "webtransport": "block",
+          "webrtc_direct_egress": "block",
+          "browser_cache": "block"
+        },
+        "max_target_requests_per_call": 4,
+        "max_encoded_outcome_bytes": 16384,
+        "call_timeouts": {
+          "per_request_timeout_ms": 30000,
+          "total_timeout_ms": 90000
+        },
+        "call_retry_policy": {
+          "max_retries": 0,
+          "on": [],
+          "base_delay_ms": 100,
+          "max_delay_ms": 100,
+          "jitter_ratio": 0,
+          "honor_structural_retry_after": false
+        },
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "taxon_id": {
+              "type": "string"
+            },
+            "place_id": {
+              "type": "string"
+            },
+            "quality_grade": {
+              "type": "string"
+            },
+            "d1": {
+              "type": "string"
+            },
+            "d2": {
+              "type": "string"
+            },
+            "per_page": {
+              "type": "string"
+            },
+            "page": {
+              "type": "string"
+            },
+            "order": {
+              "type": "string"
+            },
+            "order_by": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "taxon_id"
+          ],
+          "additionalProperties": false
+        },
+        "outcomes": [
+          {
+            "outcome_id": "list_taxon_observations_result",
+            "class": "success",
+            "output_schema": {
+              "type": "object",
+              "properties": {
+                "total_results": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "page": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "per_page": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "results": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "number"
+                      },
+                      "uuid": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "observed_on": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "quality_grade": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "place_ids": {
+                        "type": "array",
+                        "items": {
+                          "type": "number"
+                        },
+                        "nullable": true
+                      },
+                      "place_guess": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "location": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "taxon_id": {
+                        "type": "number"
+                      },
+                      "taxon_name": {
+                        "type": "string",
+                        "nullable": true
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "taxon_id"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "results"
+              ],
+              "additionalProperties": false
+            },
+            "cases": [
+              {
+                "case_id": "list_taxon_observations_ok",
+                "strategy_ids": [
+                  "list_taxon_observations_v1"
+                ],
+                "matcher": {
+                  "op": "all",
+                  "items": [
+                    {
+                      "op": "status_in",
+                      "values": [
+                        200
+                      ]
+                    },
+                    {
+                      "op": "body_kind",
+                      "value": "json_object"
+                    }
+                  ]
+                },
+                "projection": {
+                  "kind": "body"
+                },
+                "assertions": [],
+                "retry_after": null
+              }
+            ]
+          }
+        ],
+        "control": null,
+        "collection": null,
+        "strategies": [
+          {
+            "kind": "browser_page_script",
+            "strategy_id": "list_taxon_observations_v1",
+            "url": {
+              "op": "literal",
+              "value": "https://api.inaturalist.org/v1/observations"
+            },
+            "query_segments": [
+              {
+                "value": {
+                  "op": "concat",
+                  "values": [
+                    {
+                      "op": "literal",
+                      "value": "taxon_id="
+                    },
+                    {
+                      "op": "url_encode",
+                      "value": {
+                        "op": "to_string",
+                        "value": {
+                          "op": "input",
+                          "pointer": "/taxon_id"
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "key": "place_id",
+                "optional_input": "place_id"
+              },
+              {
+                "key": "quality_grade",
+                "optional_input": "quality_grade"
+              },
+              {
+                "key": "d1",
+                "optional_input": "d1"
+              },
+              {
+                "key": "d2",
+                "optional_input": "d2"
+              },
+              {
+                "key": "per_page",
+                "optional_input": "per_page"
+              },
+              {
+                "key": "page",
+                "optional_input": "page"
+              },
+              {
+                "key": "order",
+                "optional_input": "order"
+              },
+              {
+                "key": "order_by",
+                "optional_input": "order_by"
+              }
+            ],
+            "wait": {
+              "kind": "dom_content_loaded"
+            },
+            "interaction": null,
+            "program": {
+              "source": "async (args) => JSON.parse(await (async (args) => { const raw = document.body.innerText || document.body.textContent || ''; const json = JSON.parse(raw); const results = (json.results || []).map(r => ({id: r.id, uuid: r.uuid, observed_on: r.observed_on || null, quality_grade: r.quality_grade || null, place_ids: r.place_ids || [], place_guess: r.place_guess || null, location: r.location || null, taxon_id: (r.taxon && r.taxon.id) || null, taxon_name: (r.taxon && r.taxon.name) || null})); return JSON.stringify({total_results: json.total_results, page: json.page, per_page: json.per_page, results: results}); })(args))",
+              "source_digest": null,
+              "arguments": {
+                "op": "object",
+                "fields": {}
+              },
+              "result_shape": {
+                "kind": "object",
+                "required_keys": []
+              },
+              "expect": {
+                "wait": null,
+                "egress_rule_ids": [],
+                "minimum_matching_requests": 0,
+                "maximum_matching_requests": 0
+              },
+              "request_body_limits": {
+                "max_encoded_request_body_bytes_per_script": 0,
+                "max_single_request_body_bytes": 0,
+                "max_encoded_request_body_bytes_by_rule": {}
+              }
+            },
+            "prerequisites": [],
+            "replay": "safe_read"
+          }
+        ]
+      }
+    }
+  }
+}

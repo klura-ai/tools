@@ -1,0 +1,289 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "call",
+  "version": "0.1.2",
+  "capability": "search_packages",
+  "input": {
+    "query": "monolog",
+    "page": "1"
+  },
+  "responses": [
+    {
+      "strategy_id": "search_packages_v1",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "media_type": "application/json",
+        "body_kind": "json_object",
+        "body": {
+          "results": [
+            {
+              "name": "monolog/monolog",
+              "description": "Sends your logs to files, sockets, inboxes, databases and various web services",
+              "url": "https://packagist.org/packages/monolog/monolog",
+              "repository": "https://github.com/Seldaek/monolog",
+              "downloads": 1079732921,
+              "favers": 22270
+            },
+            {
+              "name": "symfony/monolog-bundle",
+              "description": "Symfony MonologBundle",
+              "url": "https://packagist.org/packages/symfony/monolog-bundle",
+              "repository": "https://github.com/symfony/monolog-bundle",
+              "downloads": 279963004,
+              "favers": 2928
+            },
+            {
+              "name": "symfony/monolog-bridge",
+              "description": "Provides integration for Monolog with various Symfony components",
+              "url": "https://packagist.org/packages/symfony/monolog-bridge",
+              "repository": "https://github.com/symfony/monolog-bridge",
+              "downloads": 221680671,
+              "favers": 2586
+            },
+            {
+              "name": "symfony/debug-bundle",
+              "description": "Provides a tight integration of the Symfony VarDumper component and the ServerLogCommand from MonologBridge into the Symfony full-stack framework",
+              "url": "https://packagist.org/packages/symfony/debug-bundle",
+              "repository": "https://github.com/symfony/debug-bundle",
+              "downloads": 135524015,
+              "favers": 2362
+            },
+            {
+              "name": "maxbanton/cwh",
+              "description": "AWS CloudWatch Handler for Monolog library",
+              "url": "https://packagist.org/packages/maxbanton/cwh",
+              "repository": "https://github.com/maxbanton/cwh",
+              "downloads": 16853771,
+              "favers": 425
+            },
+            {
+              "name": "easycorp/easy-log-handler",
+              "description": "A handler for Monolog that optimizes log messages to be processed by humans instead of software. Improve your productivity with logs that are easy to understand.",
+              "url": "https://packagist.org/packages/easycorp/easy-log-handler",
+              "repository": "https://github.com/EasyCorp/easy-log-handler",
+              "downloads": 11109375,
+              "favers": 2083,
+              "abandoned": true
+            },
+            {
+              "name": "logtail/monolog-logtail",
+              "description": "Logtail handler for Monolog",
+              "url": "https://packagist.org/packages/logtail/monolog-logtail",
+              "repository": "https://github.com/logtail/monolog-logtail",
+              "downloads": 4268737,
+              "favers": 24
+            },
+            {
+              "name": "itspire/monolog-loki",
+              "description": "Monolog handler for Grafana Loki",
+              "url": "https://packagist.org/packages/itspire/monolog-loki",
+              "repository": "https://github.com/itspire/monolog-loki",
+              "downloads": 997555,
+              "favers": 78
+            },
+            {
+              "name": "bramus/monolog-colored-line-formatter",
+              "description": "Colored Line Formatter for Monolog",
+              "url": "https://packagist.org/packages/bramus/monolog-colored-line-formatter",
+              "repository": "https://github.com/bramus/monolog-colored-line-formatter",
+              "downloads": 7601602,
+              "favers": 144
+            },
+            {
+              "name": "staabm/phpstan-psr3",
+              "description": "",
+              "url": "https://packagist.org/packages/staabm/phpstan-psr3",
+              "repository": "https://github.com/staabm/phpstan-psr3",
+              "downloads": 1511713,
+              "favers": 23
+            },
+            {
+              "name": "phpnexus/cwh",
+              "description": "AWS CloudWatch Handler for Monolog library",
+              "url": "https://packagist.org/packages/phpnexus/cwh",
+              "repository": "https://github.com/phpnexus/cwh",
+              "downloads": 4397022,
+              "favers": 40
+            },
+            {
+              "name": "amphp/log",
+              "description": "Non-blocking logging for PHP based on Amp, Revolt, and Monolog.",
+              "url": "https://packagist.org/packages/amphp/log",
+              "repository": "https://github.com/amphp/log",
+              "downloads": 3135135,
+              "favers": 40
+            },
+            {
+              "name": "wazaari/monolog-mysql",
+              "description": "A handler for Monolog that sends messages to MySQL",
+              "url": "https://packagist.org/packages/wazaari/monolog-mysql",
+              "repository": "https://github.com/waza-ari/monolog-mysql",
+              "downloads": 924578,
+              "favers": 145
+            },
+            {
+              "name": "symfony/ai-monolog-mate-extension",
+              "description": "Monolog bridge for AI Mate - provides log search and analysis tools",
+              "url": "https://packagist.org/packages/symfony/ai-monolog-mate-extension",
+              "repository": "https://github.com/symfony/ai-monolog-mate-extension",
+              "downloads": 397432,
+              "favers": 3
+            },
+            {
+              "name": "open-telemetry/opentelemetry-logger-monolog",
+              "description": "OpenTelemetry Monolog handler.",
+              "url": "https://packagist.org/packages/open-telemetry/opentelemetry-logger-monolog",
+              "repository": "https://github.com/opentelemetry-php/contrib-logger-monolog",
+              "downloads": 3018502,
+              "favers": 10
+            }
+          ],
+          "total": 1152,
+          "next": "https://packagist.org/search.json?q=monolog&page=2"
+        },
+        "target_requests": 1
+      }
+    }
+  ],
+  "expected": {
+    "result": {
+      "kind": "outcome",
+      "outcome_id": "search_packages_result",
+      "outcome_class": "success",
+      "case_id": "search_packages_ok",
+      "data": {
+        "results": [
+          {
+            "name": "monolog/monolog",
+            "description": "Sends your logs to files, sockets, inboxes, databases and various web services",
+            "url": "https://packagist.org/packages/monolog/monolog",
+            "repository": "https://github.com/Seldaek/monolog",
+            "downloads": 1079732921,
+            "favers": 22270
+          },
+          {
+            "name": "symfony/monolog-bundle",
+            "description": "Symfony MonologBundle",
+            "url": "https://packagist.org/packages/symfony/monolog-bundle",
+            "repository": "https://github.com/symfony/monolog-bundle",
+            "downloads": 279963004,
+            "favers": 2928
+          },
+          {
+            "name": "symfony/monolog-bridge",
+            "description": "Provides integration for Monolog with various Symfony components",
+            "url": "https://packagist.org/packages/symfony/monolog-bridge",
+            "repository": "https://github.com/symfony/monolog-bridge",
+            "downloads": 221680671,
+            "favers": 2586
+          },
+          {
+            "name": "symfony/debug-bundle",
+            "description": "Provides a tight integration of the Symfony VarDumper component and the ServerLogCommand from MonologBridge into the Symfony full-stack framework",
+            "url": "https://packagist.org/packages/symfony/debug-bundle",
+            "repository": "https://github.com/symfony/debug-bundle",
+            "downloads": 135524015,
+            "favers": 2362
+          },
+          {
+            "name": "maxbanton/cwh",
+            "description": "AWS CloudWatch Handler for Monolog library",
+            "url": "https://packagist.org/packages/maxbanton/cwh",
+            "repository": "https://github.com/maxbanton/cwh",
+            "downloads": 16853771,
+            "favers": 425
+          },
+          {
+            "name": "easycorp/easy-log-handler",
+            "description": "A handler for Monolog that optimizes log messages to be processed by humans instead of software. Improve your productivity with logs that are easy to understand.",
+            "url": "https://packagist.org/packages/easycorp/easy-log-handler",
+            "repository": "https://github.com/EasyCorp/easy-log-handler",
+            "downloads": 11109375,
+            "favers": 2083
+          },
+          {
+            "name": "logtail/monolog-logtail",
+            "description": "Logtail handler for Monolog",
+            "url": "https://packagist.org/packages/logtail/monolog-logtail",
+            "repository": "https://github.com/logtail/monolog-logtail",
+            "downloads": 4268737,
+            "favers": 24
+          },
+          {
+            "name": "itspire/monolog-loki",
+            "description": "Monolog handler for Grafana Loki",
+            "url": "https://packagist.org/packages/itspire/monolog-loki",
+            "repository": "https://github.com/itspire/monolog-loki",
+            "downloads": 997555,
+            "favers": 78
+          },
+          {
+            "name": "bramus/monolog-colored-line-formatter",
+            "description": "Colored Line Formatter for Monolog",
+            "url": "https://packagist.org/packages/bramus/monolog-colored-line-formatter",
+            "repository": "https://github.com/bramus/monolog-colored-line-formatter",
+            "downloads": 7601602,
+            "favers": 144
+          },
+          {
+            "name": "staabm/phpstan-psr3",
+            "description": "",
+            "url": "https://packagist.org/packages/staabm/phpstan-psr3",
+            "repository": "https://github.com/staabm/phpstan-psr3",
+            "downloads": 1511713,
+            "favers": 23
+          },
+          {
+            "name": "phpnexus/cwh",
+            "description": "AWS CloudWatch Handler for Monolog library",
+            "url": "https://packagist.org/packages/phpnexus/cwh",
+            "repository": "https://github.com/phpnexus/cwh",
+            "downloads": 4397022,
+            "favers": 40
+          },
+          {
+            "name": "amphp/log",
+            "description": "Non-blocking logging for PHP based on Amp, Revolt, and Monolog.",
+            "url": "https://packagist.org/packages/amphp/log",
+            "repository": "https://github.com/amphp/log",
+            "downloads": 3135135,
+            "favers": 40
+          },
+          {
+            "name": "wazaari/monolog-mysql",
+            "description": "A handler for Monolog that sends messages to MySQL",
+            "url": "https://packagist.org/packages/wazaari/monolog-mysql",
+            "repository": "https://github.com/waza-ari/monolog-mysql",
+            "downloads": 924578,
+            "favers": 145
+          },
+          {
+            "name": "symfony/ai-monolog-mate-extension",
+            "description": "Monolog bridge for AI Mate - provides log search and analysis tools",
+            "url": "https://packagist.org/packages/symfony/ai-monolog-mate-extension",
+            "repository": "https://github.com/symfony/ai-monolog-mate-extension",
+            "downloads": 397432,
+            "favers": 3
+          },
+          {
+            "name": "open-telemetry/opentelemetry-logger-monolog",
+            "description": "OpenTelemetry Monolog handler.",
+            "url": "https://packagist.org/packages/open-telemetry/opentelemetry-logger-monolog",
+            "repository": "https://github.com/opentelemetry-php/contrib-logger-monolog",
+            "downloads": 3018502,
+            "favers": 10
+          }
+        ],
+        "total": 1152,
+        "next": "https://packagist.org/search.json?q=monolog&page=2"
+      },
+      "retry_after_ms": null,
+      "attempts": 1
+    }
+  },
+  "caller_bounds": null,
+  "input_mode_id": null
+}

@@ -1,0 +1,709 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "call",
+  "version": "0.1.2",
+  "capability": "search_taxa",
+  "input": {
+    "query": "red fox"
+  },
+  "responses": [
+    {
+      "strategy_id": "search_taxa_v1",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "media_type": "application/json",
+        "body_kind": "json_object",
+        "body": {
+          "total_results": 49,
+          "page": 1,
+          "per_page": 30,
+          "results": [
+            {
+              "id": 42069,
+              "name": "Vulpes vulpes",
+              "preferred_common_name": "Red Fox",
+              "rank": "species",
+              "rank_level": 10,
+              "iconic_taxon_id": 40151,
+              "observations_count": 163550,
+              "is_active": true,
+              "extinct": false
+            },
+            {
+              "id": 9156,
+              "name": "Passerella iliaca",
+              "preferred_common_name": "Fox Sparrow",
+              "rank": "species",
+              "rank_level": 10,
+              "iconic_taxon_id": 3,
+              "observations_count": 31236,
+              "is_active": true,
+              "extinct": false
+            },
+            {
+              "id": 1081616,
+              "name": "Vulpes vulpes crucigera",
+              "preferred_common_name": "European Red Fox",
+              "rank": "subspecies",
+              "rank_level": 5,
+              "iconic_taxon_id": 40151,
+              "observations_count": 3642,
+              "is_active": true,
+              "extinct": false
+            },
+            {
+              "id": 126770,
+              "name": "Vulpes vulpes fulva",
+              "preferred_common_name": "Eastern American Red Fox",
+              "rank": "subspecies",
+              "rank_level": 5,
+              "iconic_taxon_id": 40151,
+              "observations_count": 3107,
+              "is_active": true,
+              "extinct": false
+            },
+            {
+              "id": 338454,
+              "name": "Vulpes vulpes silacea",
+              "preferred_common_name": "Iberian Red Fox",
+              "rank": "subspecies",
+              "rank_level": 5,
+              "iconic_taxon_id": 40151,
+              "observations_count": 1695,
+              "is_active": true,
+              "extinct": false
+            },
+            {
+              "id": 40908,
+              "name": "Pteropus scapulatus",
+              "preferred_common_name": "Little Red Flying-fox",
+              "rank": "species",
+              "rank_level": 10,
+              "iconic_taxon_id": 40151,
+              "observations_count": 1292,
+              "is_active": true,
+              "extinct": false
+            },
+            {
+              "id": 343340,
+              "name": "Passerella iliaca iliaca",
+              "preferred_common_name": "Eastern Red Fox Sparrow",
+              "rank": "subspecies",
+              "rank_level": 5,
+              "iconic_taxon_id": 3,
+              "observations_count": 1090,
+              "is_active": true,
+              "extinct": false
+            },
+            {
+              "id": 490714,
+              "name": "Vulpes vulpes schrencki",
+              "preferred_common_name": "Ezo Red Fox",
+              "rank": "subspecies",
+              "rank_level": 5,
+              "iconic_taxon_id": 40151,
+              "observations_count": 818,
+              "is_active": true,
+              "extinct": false
+            },
+            {
+              "id": 361708,
+              "name": "Vulpes vulpes japonica",
+              "preferred_common_name": "Japanese Red Fox",
+              "rank": "subspecies",
+              "rank_level": 5,
+              "iconic_taxon_id": 40151,
+              "observations_count": 603,
+              "is_active": true,
+              "extinct": false
+            },
+            {
+              "id": 1080674,
+              "name": "Vulpes vulpes barbara",
+              "preferred_common_name": "Maghreb Red Fox",
+              "rank": "subspecies",
+              "rank_level": 5,
+              "iconic_taxon_id": 40151,
+              "observations_count": 576,
+              "is_active": true,
+              "extinct": false
+            },
+            {
+              "id": 715426,
+              "name": "Vulpes vulpes vulpes",
+              "preferred_common_name": "Scandinavian Red Fox",
+              "rank": "subspecies",
+              "rank_level": 5,
+              "iconic_taxon_id": 40151,
+              "observations_count": 492,
+              "is_active": true,
+              "extinct": false
+            },
+            {
+              "id": 484247,
+              "name": "Vulpes vulpes arabica",
+              "preferred_common_name": "Arabian Red Fox",
+              "rank": "subspecies",
+              "rank_level": 5,
+              "iconic_taxon_id": 40151,
+              "observations_count": 471,
+              "is_active": true,
+              "extinct": false
+            },
+            {
+              "id": 1158931,
+              "name": "Vulpes vulpes deletrix",
+              "preferred_common_name": "Insular Newfoundland Red Fox",
+              "rank": "subspecies",
+              "rank_level": 5,
+              "iconic_taxon_id": 40151,
+              "observations_count": 455,
+              "is_active": true,
+              "extinct": false
+            },
+            {
+              "id": 560469,
+              "name": "Vulpes vulpes pusilla",
+              "preferred_common_name": "White-footed Fox",
+              "rank": "subspecies",
+              "rank_level": 5,
+              "iconic_taxon_id": 40151,
+              "observations_count": 240,
+              "is_active": true,
+              "extinct": false
+            },
+            {
+              "id": 239011,
+              "name": "Vulpes vulpes cascadensis",
+              "preferred_common_name": "Cascade Red Fox",
+              "rank": "subspecies",
+              "rank_level": 5,
+              "iconic_taxon_id": 40151,
+              "observations_count": 178,
+              "is_active": true,
+              "extinct": false
+            },
+            {
+              "id": 1081617,
+              "name": "Vulpes vulpes ichnusae",
+              "preferred_common_name": "Sardinian Red Fox",
+              "rank": "subspecies",
+              "rank_level": 5,
+              "iconic_taxon_id": 40151,
+              "observations_count": 169,
+              "is_active": true,
+              "extinct": false
+            },
+            {
+              "id": 143561,
+              "name": "Vulpes vulpes necator",
+              "preferred_common_name": "Sierra Nevada Red Fox",
+              "rank": "subspecies",
+              "rank_level": 5,
+              "iconic_taxon_id": 40151,
+              "observations_count": 160,
+              "is_active": true,
+              "extinct": false
+            },
+            {
+              "id": 1308322,
+              "name": "Vulpes vulpes montana",
+              "preferred_common_name": "Himalayan Red Fox",
+              "rank": "subspecies",
+              "rank_level": 5,
+              "iconic_taxon_id": 40151,
+              "observations_count": 112,
+              "is_active": true,
+              "extinct": false
+            },
+            {
+              "id": 1081666,
+              "name": "Vulpes vulpes flavescens",
+              "preferred_common_name": "Turkmenian Red Fox",
+              "rank": "subspecies",
+              "rank_level": 5,
+              "iconic_taxon_id": 40151,
+              "observations_count": 111,
+              "is_active": true,
+              "extinct": false
+            },
+            {
+              "id": 876893,
+              "name": "Vulpes vulpes beringiana",
+              "preferred_common_name": "Anadyr Red Fox",
+              "rank": "subspecies",
+              "rank_level": 5,
+              "iconic_taxon_id": 40151,
+              "observations_count": 107,
+              "is_active": true,
+              "extinct": false
+            },
+            {
+              "id": 804406,
+              "name": "Vulpes vulpes palaestina",
+              "preferred_common_name": "Palestinian Red Fox",
+              "rank": "subspecies",
+              "rank_level": 5,
+              "iconic_taxon_id": 40151,
+              "observations_count": 105,
+              "is_active": true,
+              "extinct": false
+            },
+            {
+              "id": 1248804,
+              "name": "Vulpes vulpes harrimani",
+              "preferred_common_name": "Kodiak Red Fox",
+              "rank": "subspecies",
+              "rank_level": 5,
+              "iconic_taxon_id": 40151,
+              "observations_count": 96,
+              "is_active": true,
+              "extinct": false
+            },
+            {
+              "id": 461862,
+              "name": "Vulpes vulpes macroura",
+              "preferred_common_name": "Rocky Mountain Red Fox",
+              "rank": "subspecies",
+              "rank_level": 5,
+              "iconic_taxon_id": 40151,
+              "observations_count": 87,
+              "is_active": true,
+              "extinct": false
+            },
+            {
+              "id": 1293259,
+              "name": "Vulpes vulpes niloticus",
+              "preferred_common_name": "Egyptian Red Fox",
+              "rank": "subspecies",
+              "rank_level": 5,
+              "iconic_taxon_id": 40151,
+              "observations_count": 84,
+              "is_active": true,
+              "extinct": false
+            },
+            {
+              "id": 638290,
+              "name": "Passerella iliaca zaboria",
+              "preferred_common_name": "Western Red Fox Sparrow",
+              "rank": "subspecies",
+              "rank_level": 5,
+              "iconic_taxon_id": 3,
+              "observations_count": 58,
+              "is_active": true,
+              "extinct": false
+            },
+            {
+              "id": 1158932,
+              "name": "Vulpes vulpes rubricosa",
+              "preferred_common_name": "Nova Scotia Red Fox",
+              "rank": "subspecies",
+              "rank_level": 5,
+              "iconic_taxon_id": 40151,
+              "observations_count": 46,
+              "is_active": true,
+              "extinct": false
+            },
+            {
+              "id": 1081664,
+              "name": "Vulpes vulpes anatolica",
+              "preferred_common_name": "Anatolian Red Fox",
+              "rank": "subspecies",
+              "rank_level": 5,
+              "iconic_taxon_id": 40151,
+              "observations_count": 43,
+              "is_active": true,
+              "extinct": false
+            },
+            {
+              "id": 1020168,
+              "name": "Vatricania guentheri",
+              "preferred_common_name": "red foxtail cactus",
+              "rank": "species",
+              "rank_level": 10,
+              "iconic_taxon_id": 47126,
+              "observations_count": 36,
+              "is_active": true,
+              "extinct": false
+            },
+            {
+              "id": 1081648,
+              "name": "Vulpes vulpes indutus",
+              "preferred_common_name": "Cyprus Red Fox",
+              "rank": "subspecies",
+              "rank_level": 5,
+              "iconic_taxon_id": 40151,
+              "observations_count": 30,
+              "is_active": true,
+              "extinct": false
+            },
+            {
+              "id": 147365,
+              "name": "Urocyon cinereoargenteus townsendi",
+              "preferred_common_name": "Townsend's Gray Fox",
+              "rank": "subspecies",
+              "rank_level": 5,
+              "iconic_taxon_id": 40151,
+              "observations_count": 28,
+              "is_active": true,
+              "extinct": false
+            }
+          ]
+        },
+        "target_requests": 1
+      }
+    }
+  ],
+  "expected": {
+    "result": {
+      "kind": "outcome",
+      "outcome_id": "search_taxa_result",
+      "outcome_class": "success",
+      "case_id": "search_taxa_ok",
+      "data": {
+        "total_results": 49,
+        "page": 1,
+        "per_page": 30,
+        "results": [
+          {
+            "id": 42069,
+            "name": "Vulpes vulpes",
+            "preferred_common_name": "Red Fox",
+            "rank": "species",
+            "rank_level": 10,
+            "iconic_taxon_id": 40151,
+            "observations_count": 163550,
+            "is_active": true,
+            "extinct": false
+          },
+          {
+            "id": 9156,
+            "name": "Passerella iliaca",
+            "preferred_common_name": "Fox Sparrow",
+            "rank": "species",
+            "rank_level": 10,
+            "iconic_taxon_id": 3,
+            "observations_count": 31236,
+            "is_active": true,
+            "extinct": false
+          },
+          {
+            "id": 1081616,
+            "name": "Vulpes vulpes crucigera",
+            "preferred_common_name": "European Red Fox",
+            "rank": "subspecies",
+            "rank_level": 5,
+            "iconic_taxon_id": 40151,
+            "observations_count": 3642,
+            "is_active": true,
+            "extinct": false
+          },
+          {
+            "id": 126770,
+            "name": "Vulpes vulpes fulva",
+            "preferred_common_name": "Eastern American Red Fox",
+            "rank": "subspecies",
+            "rank_level": 5,
+            "iconic_taxon_id": 40151,
+            "observations_count": 3107,
+            "is_active": true,
+            "extinct": false
+          },
+          {
+            "id": 338454,
+            "name": "Vulpes vulpes silacea",
+            "preferred_common_name": "Iberian Red Fox",
+            "rank": "subspecies",
+            "rank_level": 5,
+            "iconic_taxon_id": 40151,
+            "observations_count": 1695,
+            "is_active": true,
+            "extinct": false
+          },
+          {
+            "id": 40908,
+            "name": "Pteropus scapulatus",
+            "preferred_common_name": "Little Red Flying-fox",
+            "rank": "species",
+            "rank_level": 10,
+            "iconic_taxon_id": 40151,
+            "observations_count": 1292,
+            "is_active": true,
+            "extinct": false
+          },
+          {
+            "id": 343340,
+            "name": "Passerella iliaca iliaca",
+            "preferred_common_name": "Eastern Red Fox Sparrow",
+            "rank": "subspecies",
+            "rank_level": 5,
+            "iconic_taxon_id": 3,
+            "observations_count": 1090,
+            "is_active": true,
+            "extinct": false
+          },
+          {
+            "id": 490714,
+            "name": "Vulpes vulpes schrencki",
+            "preferred_common_name": "Ezo Red Fox",
+            "rank": "subspecies",
+            "rank_level": 5,
+            "iconic_taxon_id": 40151,
+            "observations_count": 818,
+            "is_active": true,
+            "extinct": false
+          },
+          {
+            "id": 361708,
+            "name": "Vulpes vulpes japonica",
+            "preferred_common_name": "Japanese Red Fox",
+            "rank": "subspecies",
+            "rank_level": 5,
+            "iconic_taxon_id": 40151,
+            "observations_count": 603,
+            "is_active": true,
+            "extinct": false
+          },
+          {
+            "id": 1080674,
+            "name": "Vulpes vulpes barbara",
+            "preferred_common_name": "Maghreb Red Fox",
+            "rank": "subspecies",
+            "rank_level": 5,
+            "iconic_taxon_id": 40151,
+            "observations_count": 576,
+            "is_active": true,
+            "extinct": false
+          },
+          {
+            "id": 715426,
+            "name": "Vulpes vulpes vulpes",
+            "preferred_common_name": "Scandinavian Red Fox",
+            "rank": "subspecies",
+            "rank_level": 5,
+            "iconic_taxon_id": 40151,
+            "observations_count": 492,
+            "is_active": true,
+            "extinct": false
+          },
+          {
+            "id": 484247,
+            "name": "Vulpes vulpes arabica",
+            "preferred_common_name": "Arabian Red Fox",
+            "rank": "subspecies",
+            "rank_level": 5,
+            "iconic_taxon_id": 40151,
+            "observations_count": 471,
+            "is_active": true,
+            "extinct": false
+          },
+          {
+            "id": 1158931,
+            "name": "Vulpes vulpes deletrix",
+            "preferred_common_name": "Insular Newfoundland Red Fox",
+            "rank": "subspecies",
+            "rank_level": 5,
+            "iconic_taxon_id": 40151,
+            "observations_count": 455,
+            "is_active": true,
+            "extinct": false
+          },
+          {
+            "id": 560469,
+            "name": "Vulpes vulpes pusilla",
+            "preferred_common_name": "White-footed Fox",
+            "rank": "subspecies",
+            "rank_level": 5,
+            "iconic_taxon_id": 40151,
+            "observations_count": 240,
+            "is_active": true,
+            "extinct": false
+          },
+          {
+            "id": 239011,
+            "name": "Vulpes vulpes cascadensis",
+            "preferred_common_name": "Cascade Red Fox",
+            "rank": "subspecies",
+            "rank_level": 5,
+            "iconic_taxon_id": 40151,
+            "observations_count": 178,
+            "is_active": true,
+            "extinct": false
+          },
+          {
+            "id": 1081617,
+            "name": "Vulpes vulpes ichnusae",
+            "preferred_common_name": "Sardinian Red Fox",
+            "rank": "subspecies",
+            "rank_level": 5,
+            "iconic_taxon_id": 40151,
+            "observations_count": 169,
+            "is_active": true,
+            "extinct": false
+          },
+          {
+            "id": 143561,
+            "name": "Vulpes vulpes necator",
+            "preferred_common_name": "Sierra Nevada Red Fox",
+            "rank": "subspecies",
+            "rank_level": 5,
+            "iconic_taxon_id": 40151,
+            "observations_count": 160,
+            "is_active": true,
+            "extinct": false
+          },
+          {
+            "id": 1308322,
+            "name": "Vulpes vulpes montana",
+            "preferred_common_name": "Himalayan Red Fox",
+            "rank": "subspecies",
+            "rank_level": 5,
+            "iconic_taxon_id": 40151,
+            "observations_count": 112,
+            "is_active": true,
+            "extinct": false
+          },
+          {
+            "id": 1081666,
+            "name": "Vulpes vulpes flavescens",
+            "preferred_common_name": "Turkmenian Red Fox",
+            "rank": "subspecies",
+            "rank_level": 5,
+            "iconic_taxon_id": 40151,
+            "observations_count": 111,
+            "is_active": true,
+            "extinct": false
+          },
+          {
+            "id": 876893,
+            "name": "Vulpes vulpes beringiana",
+            "preferred_common_name": "Anadyr Red Fox",
+            "rank": "subspecies",
+            "rank_level": 5,
+            "iconic_taxon_id": 40151,
+            "observations_count": 107,
+            "is_active": true,
+            "extinct": false
+          },
+          {
+            "id": 804406,
+            "name": "Vulpes vulpes palaestina",
+            "preferred_common_name": "Palestinian Red Fox",
+            "rank": "subspecies",
+            "rank_level": 5,
+            "iconic_taxon_id": 40151,
+            "observations_count": 105,
+            "is_active": true,
+            "extinct": false
+          },
+          {
+            "id": 1248804,
+            "name": "Vulpes vulpes harrimani",
+            "preferred_common_name": "Kodiak Red Fox",
+            "rank": "subspecies",
+            "rank_level": 5,
+            "iconic_taxon_id": 40151,
+            "observations_count": 96,
+            "is_active": true,
+            "extinct": false
+          },
+          {
+            "id": 461862,
+            "name": "Vulpes vulpes macroura",
+            "preferred_common_name": "Rocky Mountain Red Fox",
+            "rank": "subspecies",
+            "rank_level": 5,
+            "iconic_taxon_id": 40151,
+            "observations_count": 87,
+            "is_active": true,
+            "extinct": false
+          },
+          {
+            "id": 1293259,
+            "name": "Vulpes vulpes niloticus",
+            "preferred_common_name": "Egyptian Red Fox",
+            "rank": "subspecies",
+            "rank_level": 5,
+            "iconic_taxon_id": 40151,
+            "observations_count": 84,
+            "is_active": true,
+            "extinct": false
+          },
+          {
+            "id": 638290,
+            "name": "Passerella iliaca zaboria",
+            "preferred_common_name": "Western Red Fox Sparrow",
+            "rank": "subspecies",
+            "rank_level": 5,
+            "iconic_taxon_id": 3,
+            "observations_count": 58,
+            "is_active": true,
+            "extinct": false
+          },
+          {
+            "id": 1158932,
+            "name": "Vulpes vulpes rubricosa",
+            "preferred_common_name": "Nova Scotia Red Fox",
+            "rank": "subspecies",
+            "rank_level": 5,
+            "iconic_taxon_id": 40151,
+            "observations_count": 46,
+            "is_active": true,
+            "extinct": false
+          },
+          {
+            "id": 1081664,
+            "name": "Vulpes vulpes anatolica",
+            "preferred_common_name": "Anatolian Red Fox",
+            "rank": "subspecies",
+            "rank_level": 5,
+            "iconic_taxon_id": 40151,
+            "observations_count": 43,
+            "is_active": true,
+            "extinct": false
+          },
+          {
+            "id": 1020168,
+            "name": "Vatricania guentheri",
+            "preferred_common_name": "red foxtail cactus",
+            "rank": "species",
+            "rank_level": 10,
+            "iconic_taxon_id": 47126,
+            "observations_count": 36,
+            "is_active": true,
+            "extinct": false
+          },
+          {
+            "id": 1081648,
+            "name": "Vulpes vulpes indutus",
+            "preferred_common_name": "Cyprus Red Fox",
+            "rank": "subspecies",
+            "rank_level": 5,
+            "iconic_taxon_id": 40151,
+            "observations_count": 30,
+            "is_active": true,
+            "extinct": false
+          },
+          {
+            "id": 147365,
+            "name": "Urocyon cinereoargenteus townsendi",
+            "preferred_common_name": "Townsend's Gray Fox",
+            "rank": "subspecies",
+            "rank_level": 5,
+            "iconic_taxon_id": 40151,
+            "observations_count": 28,
+            "is_active": true,
+            "extinct": false
+          }
+        ]
+      },
+      "retry_after_ms": null,
+      "attempts": 1
+    }
+  },
+  "caller_bounds": null,
+  "input_mode_id": null
+}

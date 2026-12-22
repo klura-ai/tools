@@ -1,0 +1,859 @@
+{
+  "package_source_schema_version": 1,
+  "package": {
+    "package_schema_version": 1,
+    "package_id": "nuget",
+    "version": "0.1.1",
+    "authentication_contracts": {},
+    "capabilities": {
+      "list_package_versions": {
+        "description": "Versions for one package with version and publish date.",
+        "visibility": "public",
+        "effect": "read",
+        "authentication": {
+          "mode": "none"
+        },
+        "request_origins": [],
+        "navigation_origins": [
+          "https://www.nuget.org"
+        ],
+        "origin_traffic_policies": [
+          {
+            "origin": "https://www.nuget.org",
+            "max_concurrency": 1,
+            "requests_per_second": 1,
+            "burst": 1,
+            "min_delay_ms": 1000,
+            "max_redirect_hops": 2,
+            "circuit_breaker": {
+              "transient_failure_threshold": 2,
+              "transient_window_ms": 30000,
+              "cooldown_ms": 60000
+            }
+          }
+        ],
+        "browser_resources": {
+          "egress_rules": [
+            {
+              "rule_id": "navigation_packages_packageid",
+              "phase": "navigation",
+              "origin": "https://www.nuget.org",
+              "methods": [
+                "GET"
+              ],
+              "route": {
+                "path": {
+                  "kind": "prefix",
+                  "value": "/packages/"
+                },
+                "query": {
+                  "kind": "none"
+                }
+              },
+              "resource_types": [
+                "document"
+              ],
+              "max_requests": 4,
+              "max_encoded_request_body_bytes": 0,
+              "max_encoded_response_bytes": 8388608
+            },
+            {
+              "rule_id": "page_script_packages",
+              "phase": "page_script",
+              "origin": "https://www.nuget.org",
+              "methods": [
+                "POST"
+              ],
+              "route": {
+                "path": {
+                  "kind": "prefix",
+                  "value": "/packages/"
+                },
+                "query": {
+                  "kind": "none"
+                }
+              },
+              "resource_types": [
+                "fetch",
+                "xhr"
+              ],
+              "max_requests": 6,
+              "max_encoded_request_body_bytes": 16384,
+              "max_encoded_response_bytes": 8388608
+            }
+          ],
+          "max_requests_per_browser_task": 10,
+          "max_encoded_request_body_bytes_per_browser_task": 16384,
+          "max_encoded_response_bytes_per_browser_task": 33554432,
+          "max_proxy_wire_bytes_per_browser_task": 67108864,
+          "max_single_request_body_bytes": 16384,
+          "max_single_response_bytes": 8388608,
+          "service_workers": "block",
+          "downloads": "block",
+          "popups": "block",
+          "websockets": "block",
+          "webtransport": "block",
+          "webrtc_direct_egress": "block",
+          "browser_cache": "block"
+        },
+        "max_target_requests_per_call": 10,
+        "max_encoded_outcome_bytes": 8192,
+        "call_timeouts": {
+          "per_request_timeout_ms": 30000,
+          "total_timeout_ms": 90000
+        },
+        "call_retry_policy": {
+          "max_retries": 0,
+          "on": [],
+          "base_delay_ms": 100,
+          "max_delay_ms": 100,
+          "jitter_ratio": 0,
+          "honor_structural_retry_after": false
+        },
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "packageId": {
+              "type": "string"
+            },
+            "page": {
+              "type": "string"
+            },
+            "pageSize": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "packageId",
+            "page",
+            "pageSize"
+          ],
+          "additionalProperties": false
+        },
+        "outcomes": [
+          {
+            "outcome_id": "list_package_versions_result",
+            "class": "success",
+            "output_schema": {
+              "type": "object",
+              "properties": {
+                "totalCount": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "page": {
+                  "type": "number"
+                },
+                "pageSize": {
+                  "type": "number"
+                },
+                "versions": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "version": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "versionUrl": {
+                        "type": "string"
+                      },
+                      "publishedAt": {
+                        "type": "string",
+                        "nullable": true
+                      }
+                    },
+                    "required": [
+                      "versionUrl"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "page",
+                "pageSize",
+                "versions"
+              ],
+              "additionalProperties": false
+            },
+            "cases": [
+              {
+                "case_id": "list_package_versions_ok",
+                "strategy_ids": [
+                  "list_package_versions_v1"
+                ],
+                "matcher": {
+                  "op": "all",
+                  "items": [
+                    {
+                      "op": "status_in",
+                      "values": [
+                        200
+                      ]
+                    },
+                    {
+                      "op": "body_kind",
+                      "value": "json_object"
+                    }
+                  ]
+                },
+                "projection": {
+                  "kind": "body"
+                },
+                "assertions": [],
+                "retry_after": null
+              }
+            ]
+          }
+        ],
+        "control": null,
+        "collection": null,
+        "strategies": [
+          {
+            "kind": "browser_page_script",
+            "strategy_id": "list_package_versions_v1",
+            "url": {
+              "op": "concat",
+              "values": [
+                {
+                  "op": "literal",
+                  "value": "https://www.nuget.org/packages/"
+                },
+                {
+                  "op": "to_string",
+                  "value": {
+                    "op": "input",
+                    "pointer": "/packageId"
+                  }
+                }
+              ]
+            },
+            "wait": {
+              "kind": "dom_content_loaded"
+            },
+            "interaction": null,
+            "program": {
+              "source": "async (args) => { const token = document.querySelector('input[name=\"__RequestVerificationToken\"]').value; const res = await fetch(`/packages/${encodeURIComponent(args.packageId)}/latest/versiontable`, { method: 'POST', headers: { 'X-Requested-With': 'XMLHttpRequest', 'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8' }, body: new URLSearchParams({ __RequestVerificationToken: token }).toString() }); const html = await res.text(); const doc = new DOMParser().parseFromString(`<table>${html}</table>`, 'text/html'); const all = Array.from(doc.querySelectorAll('tr.version-row')).map(row => { const a = row.querySelector('td:first-child a'); const span = row.querySelector('td:nth-child(3) span[data-datetime]'); return { version: a ? a.getAttribute('title') : null, versionUrl: a ? a.getAttribute('href') : null, publishedAt: span ? span.getAttribute('data-datetime') : null }; }); const pageSize = Math.min(Math.max(parseInt(args.pageSize, 10) || 20, 1), 50); const page = Math.max(parseInt(args.page, 10) || 0, 0); const slice = all.slice(page * pageSize, page * pageSize + pageSize); return { totalCount: all.length, page, pageSize, versions: slice }; }",
+              "source_digest": null,
+              "arguments": {
+                "op": "object",
+                "fields": {
+                  "packageId": {
+                    "op": "to_string",
+                    "value": {
+                      "op": "input",
+                      "pointer": "/packageId"
+                    }
+                  },
+                  "page": {
+                    "op": "to_string",
+                    "value": {
+                      "op": "input",
+                      "pointer": "/page"
+                    }
+                  },
+                  "pageSize": {
+                    "op": "to_string",
+                    "value": {
+                      "op": "input",
+                      "pointer": "/pageSize"
+                    }
+                  }
+                }
+              },
+              "result_shape": {
+                "kind": "object",
+                "required_keys": []
+              },
+              "expect": {
+                "wait": null,
+                "egress_rule_ids": [
+                  "page_script_packages"
+                ],
+                "minimum_matching_requests": 0,
+                "maximum_matching_requests": 6
+              },
+              "request_body_limits": {
+                "max_encoded_request_body_bytes_per_script": 16384,
+                "max_single_request_body_bytes": 16384,
+                "max_encoded_request_body_bytes_by_rule": {
+                  "page_script_packages": 16384
+                }
+              }
+            },
+            "prerequisites": [],
+            "replay": "safe_read"
+          }
+        ]
+      },
+      "search_packages": {
+        "description": "Keyword search returning packages with description, downloads and latest version.",
+        "visibility": "public",
+        "effect": "read",
+        "authentication": {
+          "mode": "none"
+        },
+        "request_origins": [],
+        "navigation_origins": [
+          "https://azuresearch-usnc.nuget.org"
+        ],
+        "origin_traffic_policies": [
+          {
+            "origin": "https://azuresearch-usnc.nuget.org",
+            "max_concurrency": 1,
+            "requests_per_second": 1,
+            "burst": 1,
+            "min_delay_ms": 1000,
+            "max_redirect_hops": 2,
+            "circuit_breaker": {
+              "transient_failure_threshold": 2,
+              "transient_window_ms": 30000,
+              "cooldown_ms": 60000
+            }
+          }
+        ],
+        "browser_resources": {
+          "egress_rules": [
+            {
+              "rule_id": "navigation_query",
+              "phase": "navigation",
+              "origin": "https://azuresearch-usnc.nuget.org",
+              "methods": [
+                "GET"
+              ],
+              "route": {
+                "path": {
+                  "kind": "exact",
+                  "value": "/query"
+                },
+                "query": {
+                  "kind": "keys",
+                  "required": [
+                    "prerelease",
+                    "q",
+                    "semVerLevel",
+                    "skip",
+                    "take"
+                  ],
+                  "allowed": [
+                    "prerelease",
+                    "q",
+                    "semVerLevel",
+                    "skip",
+                    "take"
+                  ]
+                }
+              },
+              "resource_types": [
+                "document"
+              ],
+              "max_requests": 4,
+              "max_encoded_request_body_bytes": 0,
+              "max_encoded_response_bytes": 8388608
+            },
+            {
+              "rule_id": "page_script_query",
+              "phase": "page_script",
+              "origin": "https://azuresearch-usnc.nuget.org",
+              "methods": [
+                "GET"
+              ],
+              "route": {
+                "path": {
+                  "kind": "exact",
+                  "value": "/query"
+                },
+                "query": {
+                  "kind": "keys",
+                  "required": [],
+                  "allowed": [
+                    "prerelease",
+                    "q",
+                    "semVerLevel",
+                    "skip",
+                    "take"
+                  ]
+                }
+              },
+              "resource_types": [
+                "fetch",
+                "xhr"
+              ],
+              "max_requests": 6,
+              "max_encoded_request_body_bytes": 0,
+              "max_encoded_response_bytes": 8388608
+            }
+          ],
+          "max_requests_per_browser_task": 10,
+          "max_encoded_request_body_bytes_per_browser_task": 0,
+          "max_encoded_response_bytes_per_browser_task": 33554432,
+          "max_proxy_wire_bytes_per_browser_task": 67108864,
+          "max_single_request_body_bytes": 0,
+          "max_single_response_bytes": 8388608,
+          "service_workers": "block",
+          "downloads": "block",
+          "popups": "block",
+          "websockets": "block",
+          "webtransport": "block",
+          "webrtc_direct_egress": "block",
+          "browser_cache": "block"
+        },
+        "max_target_requests_per_call": 10,
+        "max_encoded_outcome_bytes": 8192,
+        "call_timeouts": {
+          "per_request_timeout_ms": 30000,
+          "total_timeout_ms": 90000
+        },
+        "call_retry_policy": {
+          "max_retries": 0,
+          "on": [],
+          "base_delay_ms": 100,
+          "max_delay_ms": 100,
+          "jitter_ratio": 0,
+          "honor_structural_retry_after": false
+        },
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "keyword": {
+              "type": "string"
+            },
+            "page": {
+              "type": "number"
+            },
+            "page_size": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "keyword",
+            "page",
+            "page_size"
+          ],
+          "additionalProperties": false
+        },
+        "outcomes": [
+          {
+            "outcome_id": "search_packages_result",
+            "class": "success",
+            "output_schema": {
+              "type": "object",
+              "properties": {
+                "total_hits": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "page": {
+                  "type": "number"
+                },
+                "page_size": {
+                  "type": "number"
+                },
+                "packages": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "package_id": {
+                        "type": "string"
+                      },
+                      "registration_id": {
+                        "type": "string"
+                      },
+                      "description": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "downloads": {
+                        "type": "number",
+                        "nullable": true
+                      },
+                      "latest_version": {
+                        "type": "string",
+                        "nullable": true
+                      }
+                    },
+                    "required": [
+                      "package_id",
+                      "registration_id"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "page",
+                "page_size",
+                "packages"
+              ],
+              "additionalProperties": false
+            },
+            "cases": [
+              {
+                "case_id": "search_packages_ok",
+                "strategy_ids": [
+                  "search_packages_v1"
+                ],
+                "matcher": {
+                  "op": "all",
+                  "items": [
+                    {
+                      "op": "status_in",
+                      "values": [
+                        200
+                      ]
+                    },
+                    {
+                      "op": "body_kind",
+                      "value": "json_object"
+                    }
+                  ]
+                },
+                "projection": {
+                  "kind": "body"
+                },
+                "assertions": [],
+                "retry_after": null
+              }
+            ]
+          }
+        ],
+        "control": null,
+        "collection": null,
+        "strategies": [
+          {
+            "kind": "browser_page_script",
+            "strategy_id": "search_packages_v1",
+            "url": {
+              "op": "concat",
+              "values": [
+                {
+                  "op": "literal",
+                  "value": "https://azuresearch-usnc.nuget.org/query?q="
+                },
+                {
+                  "op": "url_encode",
+                  "value": {
+                    "op": "to_string",
+                    "value": {
+                      "op": "input",
+                      "pointer": "/keyword"
+                    }
+                  }
+                },
+                {
+                  "op": "literal",
+                  "value": "&skip=0&take="
+                },
+                {
+                  "op": "url_encode",
+                  "value": {
+                    "op": "to_string",
+                    "value": {
+                      "op": "input",
+                      "pointer": "/page_size"
+                    }
+                  }
+                },
+                {
+                  "op": "literal",
+                  "value": "&prerelease=true&semVerLevel=2.0.0"
+                }
+              ]
+            },
+            "wait": {
+              "kind": "dom_content_loaded"
+            },
+            "interaction": null,
+            "program": {
+              "source": "async (args) => { const page=Number(args.page),pageSize=Number(args.page_size); const query=new URLSearchParams({q:String(args.keyword),skip:String((page-1)*pageSize),take:String(pageSize),prerelease:\"true\",semVerLevel:\"2.0.0\"}); const response=await fetch(\"/query?\"+query.toString(),{method:\"GET\"}); if(!response.ok) throw new Error(\"NuGet search failed: \"+response.status); const body=await response.json(); return {total_hits:body.totalHits,page,page_size:pageSize,packages:body.data.map(pkg=>({package_id:pkg.id,registration_id:pkg[\"@id\"],description:pkg.description,downloads:pkg.totalDownloads,latest_version:pkg.version}))}; }",
+              "source_digest": null,
+              "arguments": {
+                "op": "object",
+                "fields": {
+                  "keyword": {
+                    "op": "to_string",
+                    "value": {
+                      "op": "input",
+                      "pointer": "/keyword"
+                    }
+                  },
+                  "page": {
+                    "op": "input",
+                    "pointer": "/page"
+                  },
+                  "page_size": {
+                    "op": "input",
+                    "pointer": "/page_size"
+                  }
+                }
+              },
+              "result_shape": {
+                "kind": "object",
+                "required_keys": [
+                  "packages",
+                  "page",
+                  "page_size"
+                ]
+              },
+              "expect": {
+                "wait": null,
+                "egress_rule_ids": [
+                  "page_script_query"
+                ],
+                "minimum_matching_requests": 0,
+                "maximum_matching_requests": 6
+              },
+              "request_body_limits": {
+                "max_encoded_request_body_bytes_per_script": 0,
+                "max_single_request_body_bytes": 0,
+                "max_encoded_request_body_bytes_by_rule": {
+                  "page_script_query": 0
+                }
+              }
+            },
+            "prerequisites": [],
+            "replay": "safe_read"
+          }
+        ]
+      },
+      "get_package_details": {
+        "description": "One package with description, authors, license, dependencies and project url.",
+        "visibility": "public",
+        "effect": "read",
+        "authentication": {
+          "mode": "none"
+        },
+        "request_origins": [
+          "https://www.nuget.org"
+        ],
+        "navigation_origins": [],
+        "origin_traffic_policies": [
+          {
+            "origin": "https://www.nuget.org",
+            "max_concurrency": 1,
+            "requests_per_second": 1,
+            "burst": 1,
+            "min_delay_ms": 1000,
+            "max_redirect_hops": 2,
+            "circuit_breaker": {
+              "transient_failure_threshold": 2,
+              "transient_window_ms": 30000,
+              "cooldown_ms": 60000
+            }
+          }
+        ],
+        "browser_resources": null,
+        "max_target_requests_per_call": 2,
+        "max_encoded_outcome_bytes": 4096,
+        "call_timeouts": {
+          "per_request_timeout_ms": 15000,
+          "total_timeout_ms": 30000
+        },
+        "call_retry_policy": {
+          "max_retries": 1,
+          "on": [
+            "transport_failure"
+          ],
+          "base_delay_ms": 1000,
+          "max_delay_ms": 5000,
+          "jitter_ratio": 0.2,
+          "honor_structural_retry_after": true
+        },
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "package_id": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "package_id"
+          ],
+          "additionalProperties": false
+        },
+        "outcomes": [
+          {
+            "outcome_id": "get_package_details_result",
+            "class": "success",
+            "output_schema": {
+              "type": "object",
+              "properties": {
+                "package": {
+                  "type": "object",
+                  "properties": {
+                    "site_id": {
+                      "type": "string"
+                    },
+                    "package_id": {
+                      "type": "string"
+                    },
+                    "description": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "authors": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "license": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "license_id": {
+                      "type": "string"
+                    },
+                    "dependencies": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "dependency_requirements": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "project_url": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "site_id",
+                    "package_id",
+                    "license_id",
+                    "project_url"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "package"
+              ],
+              "additionalProperties": false
+            },
+            "cases": [
+              {
+                "case_id": "get_package_details_ok",
+                "strategy_ids": [
+                  "get_package_details_v1"
+                ],
+                "matcher": {
+                  "op": "all",
+                  "items": [
+                    {
+                      "op": "status_in",
+                      "values": [
+                        200
+                      ]
+                    },
+                    {
+                      "op": "body_kind",
+                      "value": "json_object"
+                    }
+                  ]
+                },
+                "projection": {
+                  "kind": "body"
+                },
+                "assertions": [],
+                "retry_after": null
+              }
+            ]
+          }
+        ],
+        "control": null,
+        "collection": null,
+        "strategies": [
+          {
+            "kind": "http_request",
+            "context": "node",
+            "request": {
+              "strategy_id": "get_package_details_v1",
+              "method": "GET",
+              "base_url": "https://www.nuget.org",
+              "endpoint": {
+                "op": "concat",
+                "values": [
+                  {
+                    "op": "literal",
+                    "value": "/packages/"
+                  },
+                  {
+                    "op": "to_string",
+                    "value": {
+                      "op": "input",
+                      "pointer": "/package_id"
+                    }
+                  }
+                ]
+              },
+              "headers": {},
+              "query": {},
+              "body": null,
+              "response_body_limit_bytes": 1000000
+            },
+            "projection": {
+              "kind": "html",
+              "extract": {
+                "package": {
+                  "selector": "html",
+                  "attr": null,
+                  "multiple": false,
+                  "fields": {
+                    "site_id": {
+                      "selector": "a[data-track=\"outbound-manual-download\"]",
+                      "attr": "href",
+                      "multiple": false
+                    },
+                    "package_id": {
+                      "selector": "main h1",
+                      "attr": null,
+                      "multiple": false
+                    },
+                    "description": {
+                      "selector": "meta[name=\"description\"]",
+                      "attr": "content",
+                      "multiple": false
+                    },
+                    "authors": {
+                      "selector": ".package-details-info a[href^=\"/profiles/\"]",
+                      "attr": "href",
+                      "multiple": true
+                    },
+                    "license": {
+                      "selector": ".package-details-info a[aria-label^=\"License \"]",
+                      "attr": null,
+                      "multiple": false
+                    },
+                    "license_id": {
+                      "selector": ".package-details-info a[aria-label^=\"License \"]",
+                      "attr": "href",
+                      "multiple": false
+                    },
+                    "dependencies": {
+                      "selector": "#dependency-groups a[href^=\"/packages/\"]",
+                      "attr": "href",
+                      "multiple": true
+                    },
+                    "dependency_requirements": {
+                      "selector": "#dependency-groups ul.dependency-group li span",
+                      "attr": null,
+                      "multiple": true
+                    },
+                    "project_url": {
+                      "selector": "a[data-track=\"outbound-project-url\"]",
+                      "attr": "href",
+                      "multiple": false
+                    }
+                  }
+                }
+              }
+            },
+            "prerequisites": [],
+            "replay": "safe_read"
+          }
+        ]
+      }
+    }
+  }
+}

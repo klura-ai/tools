@@ -1,0 +1,173 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "call",
+  "version": "0.1.3",
+  "capability": "get_station_details",
+  "input": {
+    "station_id": 175175
+  },
+  "responses": [
+    {
+      "strategy_id": "get_station_details_v1",
+      "response": {
+        "status": 200,
+        "headers": {},
+        "media_type": "application/json",
+        "body_kind": "json_object",
+        "body": {
+          "id": 175175,
+          "uuid": "7BD01B39-EB75-4950-BB99-08D802E4F926",
+          "address": {
+            "id": 175534,
+            "title": "E.On Gustav Adolfs Torg",
+            "address_line_1": "Gustav Adolfs Torg",
+            "address_line_2": "Norrmalm",
+            "town": null,
+            "state_or_province": null,
+            "postcode": "103 27",
+            "country_id": 216,
+            "country": "Sweden",
+            "latitude": 59.32969444490075,
+            "longitude": 18.069198085457288
+          },
+          "operator": {
+            "id": 3379,
+            "title": "Freshmile",
+            "website_url": "https://www.freshmile.com/"
+          },
+          "status": {
+            "id": 50,
+            "title": "Operational",
+            "is_operational": true
+          },
+          "connections": [
+            {
+              "id": 271594,
+              "connection_type_id": 1036,
+              "connection_type": "Type 2 (Tethered Connector) ",
+              "status_type_id": 50,
+              "status": "Operational",
+              "level_id": 2,
+              "level": "Level 2 : Medium (Over 2kW)",
+              "power_kw": 43,
+              "voltage": null,
+              "amps": null,
+              "current_type_id": null,
+              "current_type": null,
+              "quantity": 1
+            },
+            {
+              "id": 271595,
+              "connection_type_id": 33,
+              "connection_type": "CCS (Type 2)",
+              "status_type_id": 50,
+              "status": "Operational",
+              "level_id": 3,
+              "level": "Level 3:  High (Over 40kW)",
+              "power_kw": 50,
+              "voltage": null,
+              "amps": null,
+              "current_type_id": 30,
+              "current_type": "DC",
+              "quantity": 1
+            },
+            {
+              "id": 271596,
+              "connection_type_id": 2,
+              "connection_type": "CHAdeMO",
+              "status_type_id": 50,
+              "status": "Operational",
+              "level_id": 3,
+              "level": "Level 3:  High (Over 40kW)",
+              "power_kw": 50,
+              "voltage": null,
+              "amps": null,
+              "current_type_id": 30,
+              "current_type": "DC",
+              "quantity": 1
+            }
+          ]
+        },
+        "target_requests": 2
+      }
+    }
+  ],
+  "expected": {
+    "result": {
+      "kind": "outcome",
+      "outcome_id": "get_station_details_result",
+      "outcome_class": "success",
+      "case_id": "get_station_details_ok",
+      "data": {
+        "id": 175175,
+        "uuid": "7BD01B39-EB75-4950-BB99-08D802E4F926",
+        "address": {
+          "id": 175534,
+          "title": "E.On Gustav Adolfs Torg",
+          "address_line_1": "Gustav Adolfs Torg",
+          "address_line_2": "Norrmalm",
+          "postcode": "103 27",
+          "country_id": 216,
+          "country": "Sweden",
+          "latitude": 59.32969444490075,
+          "longitude": 18.069198085457288
+        },
+        "operator": {
+          "id": 3379,
+          "title": "Freshmile",
+          "website_url": "https://www.freshmile.com/"
+        },
+        "status": {
+          "id": 50,
+          "title": "Operational",
+          "is_operational": true
+        },
+        "connections": [
+          {
+            "id": 271594,
+            "connection_type_id": 1036,
+            "connection_type": "Type 2 (Tethered Connector) ",
+            "status_type_id": 50,
+            "status": "Operational",
+            "level_id": 2,
+            "level": "Level 2 : Medium (Over 2kW)",
+            "power_kw": 43,
+            "current_type_id": null,
+            "current_type": null,
+            "quantity": 1
+          },
+          {
+            "id": 271595,
+            "connection_type_id": 33,
+            "connection_type": "CCS (Type 2)",
+            "status_type_id": 50,
+            "status": "Operational",
+            "level_id": 3,
+            "level": "Level 3:  High (Over 40kW)",
+            "power_kw": 50,
+            "current_type_id": 30,
+            "current_type": "DC",
+            "quantity": 1
+          },
+          {
+            "id": 271596,
+            "connection_type_id": 2,
+            "connection_type": "CHAdeMO",
+            "status_type_id": 50,
+            "status": "Operational",
+            "level_id": 3,
+            "level": "Level 3:  High (Over 40kW)",
+            "power_kw": 50,
+            "current_type_id": 30,
+            "current_type": "DC",
+            "quantity": 1
+          }
+        ]
+      },
+      "retry_after_ms": null,
+      "attempts": 2
+    }
+  },
+  "caller_bounds": null,
+  "input_mode_id": null
+}

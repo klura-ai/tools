@@ -1,0 +1,94 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "call",
+  "version": "0.1.3",
+  "capability": "get_project_details",
+  "input": {
+    "project": "pip"
+  },
+  "responses": [
+    {
+      "strategy_id": "get_project_details_v1",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "media_type": "application/json",
+        "body_kind": "json_object",
+        "body": {
+          "project": {
+            "id": 13,
+            "slug": "pip",
+            "name": "pip",
+            "description": null,
+            "repository": {
+              "type": "git",
+              "url": "https://github.com/pypa/pip.git"
+            },
+            "default_version": "stable",
+            "maintainers": [
+              {
+                "username": "dstufft"
+              },
+              {
+                "username": "ewdurbin"
+              },
+              {
+                "username": "pmoore"
+              },
+              {
+                "username": "xafer"
+              },
+              {
+                "username": "pradyunsg"
+              }
+            ]
+          }
+        },
+        "target_requests": 1
+      }
+    }
+  ],
+  "expected": {
+    "result": {
+      "kind": "outcome",
+      "outcome_id": "get_project_details_result",
+      "outcome_class": "success",
+      "case_id": "get_project_details_ok",
+      "data": {
+        "project": {
+          "id": 13,
+          "slug": "pip",
+          "name": "pip",
+          "repository": {
+            "type": "git",
+            "url": "https://github.com/pypa/pip.git"
+          },
+          "default_version": "stable",
+          "maintainers": [
+            {
+              "username": "dstufft"
+            },
+            {
+              "username": "ewdurbin"
+            },
+            {
+              "username": "pmoore"
+            },
+            {
+              "username": "xafer"
+            },
+            {
+              "username": "pradyunsg"
+            }
+          ]
+        }
+      },
+      "retry_after_ms": null,
+      "attempts": 1
+    }
+  },
+  "caller_bounds": null,
+  "input_mode_id": null
+}

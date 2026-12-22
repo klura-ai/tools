@@ -1,0 +1,211 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "call",
+  "version": "0.1.2",
+  "capability": "search_artworks",
+  "input": {
+    "query": "vermeer"
+  },
+  "responses": [
+    {
+      "strategy_id": "search_artworks_v1",
+      "response": {
+        "status": 200,
+        "headers": {},
+        "media_type": "application/json",
+        "body_kind": "json_object",
+        "body": {
+          "query": "vermeer",
+          "page": 1,
+          "pageSize": 10,
+          "totalResults": 1411,
+          "hasMoreResults": true,
+          "artworks": [
+            {
+              "title": "Het melkmeisje",
+              "artist": "Johannes Vermeer",
+              "date": "ca. 1660",
+              "objectNumber": "SK-A-2344",
+              "objectId": "42dd0e658c2979aec8e144d2357c55c0",
+              "objectUri": "https://id.rijksmuseum.nl/200108369"
+            },
+            {
+              "title": "Brieflezende vrouw",
+              "artist": "Johannes Vermeer",
+              "date": "ca. 1663",
+              "objectNumber": "SK-C-251",
+              "objectId": "8e9e02c8045362ffb2171b2fb52953ba",
+              "objectUri": "https://id.rijksmuseum.nl/200108372"
+            },
+            {
+              "title": "Gezicht op huizen in Delft, bekend als ‘Het straatje’",
+              "artist": "Johannes Vermeer",
+              "date": "ca. 1658",
+              "objectNumber": "SK-A-2860",
+              "objectId": "a7dbf937cbd6f7c30f66f8aca4a0207c",
+              "objectUri": "https://id.rijksmuseum.nl/200108371"
+            },
+            {
+              "title": "De liefdesbrief",
+              "artist": "Johannes Vermeer",
+              "date": "ca. 1669 - ca. 1670",
+              "objectNumber": "SK-A-1595",
+              "objectId": "508513eb7ee162ec2f68ea3d3138d912",
+              "objectUri": "https://id.rijksmuseum.nl/200108370"
+            },
+            {
+              "title": "Monument van de gevallenen bij de Citadel van Antwerpen",
+              "artist": "M. Vermeer",
+              "date": "ca. 1874",
+              "objectNumber": "NG-NM-10388-87-A",
+              "objectId": "b814e581f035ffa3e2d38f50e59ba762",
+              "objectUri": "https://id.rijksmuseum.nl/200317161"
+            },
+            {
+              "title": "Landschap met boerderij",
+              "artist": "Jan Vermeer van Haarlem (I)",
+              "date": "1648",
+              "objectNumber": "SK-A-2351",
+              "objectId": "f21fb6e475740047819b33d1427af4a1",
+              "objectUri": "https://id.rijksmuseum.nl/200108954"
+            },
+            {
+              "title": "De astronoom",
+              "artist": "Abraham Delfos",
+              "date": "1794",
+              "objectNumber": "RP-T-1918-358",
+              "objectId": "ccfee2b31b5abb29ed2c8bc0ce0bab8c",
+              "objectUri": "https://id.rijksmuseum.nl/200314534"
+            },
+            {
+              "title": "Fotoreproductie Schilderij Vrouw met waterkan door Johannes Vermeer",
+              "artist": "anoniem (mogelijk)",
+              "date": "ca. 1890 - ca. 1910",
+              "objectNumber": "RP-F-00-596",
+              "objectId": "7940e1e24812bbd5e5ac4b53008a68f6",
+              "objectUri": "https://id.rijksmuseum.nl/200144420"
+            },
+            {
+              "title": "Muzieklezende vrouw",
+              "artist": "Han van Meegeren",
+              "date": "1935 - 1940",
+              "objectNumber": "SK-A-4240",
+              "objectId": "38c86451cca6c4348a5eea829be73e4f",
+              "objectUri": "https://id.rijksmuseum.nl/2009348"
+            },
+            {
+              "title": "Fotoreproductie van schilderij Gezicht op Delft door Johannes Vermeer",
+              "artist": "Franz Hanfstaengl (vermeld op object)",
+              "date": "1888",
+              "objectNumber": "RP-F-00-69",
+              "objectId": "b61e31d350e5e2a0738062f8c2e3765f",
+              "objectUri": "https://id.rijksmuseum.nl/200142152"
+            }
+          ]
+        },
+        "target_requests": 2
+      }
+    }
+  ],
+  "expected": {
+    "result": {
+      "kind": "outcome",
+      "outcome_id": "search_artworks_result",
+      "outcome_class": "success",
+      "case_id": "search_artworks_ok",
+      "data": {
+        "query": "vermeer",
+        "page": 1,
+        "pageSize": 10,
+        "totalResults": 1411,
+        "hasMoreResults": true,
+        "artworks": [
+          {
+            "title": "Het melkmeisje",
+            "artist": "Johannes Vermeer",
+            "date": "ca. 1660",
+            "objectNumber": "SK-A-2344",
+            "objectId": "42dd0e658c2979aec8e144d2357c55c0",
+            "objectUri": "https://id.rijksmuseum.nl/200108369"
+          },
+          {
+            "title": "Brieflezende vrouw",
+            "artist": "Johannes Vermeer",
+            "date": "ca. 1663",
+            "objectNumber": "SK-C-251",
+            "objectId": "8e9e02c8045362ffb2171b2fb52953ba",
+            "objectUri": "https://id.rijksmuseum.nl/200108372"
+          },
+          {
+            "title": "Gezicht op huizen in Delft, bekend als ‘Het straatje’",
+            "artist": "Johannes Vermeer",
+            "date": "ca. 1658",
+            "objectNumber": "SK-A-2860",
+            "objectId": "a7dbf937cbd6f7c30f66f8aca4a0207c",
+            "objectUri": "https://id.rijksmuseum.nl/200108371"
+          },
+          {
+            "title": "De liefdesbrief",
+            "artist": "Johannes Vermeer",
+            "date": "ca. 1669 - ca. 1670",
+            "objectNumber": "SK-A-1595",
+            "objectId": "508513eb7ee162ec2f68ea3d3138d912",
+            "objectUri": "https://id.rijksmuseum.nl/200108370"
+          },
+          {
+            "title": "Monument van de gevallenen bij de Citadel van Antwerpen",
+            "artist": "M. Vermeer",
+            "date": "ca. 1874",
+            "objectNumber": "NG-NM-10388-87-A",
+            "objectId": "b814e581f035ffa3e2d38f50e59ba762",
+            "objectUri": "https://id.rijksmuseum.nl/200317161"
+          },
+          {
+            "title": "Landschap met boerderij",
+            "artist": "Jan Vermeer van Haarlem (I)",
+            "date": "1648",
+            "objectNumber": "SK-A-2351",
+            "objectId": "f21fb6e475740047819b33d1427af4a1",
+            "objectUri": "https://id.rijksmuseum.nl/200108954"
+          },
+          {
+            "title": "De astronoom",
+            "artist": "Abraham Delfos",
+            "date": "1794",
+            "objectNumber": "RP-T-1918-358",
+            "objectId": "ccfee2b31b5abb29ed2c8bc0ce0bab8c",
+            "objectUri": "https://id.rijksmuseum.nl/200314534"
+          },
+          {
+            "title": "Fotoreproductie Schilderij Vrouw met waterkan door Johannes Vermeer",
+            "artist": "anoniem (mogelijk)",
+            "date": "ca. 1890 - ca. 1910",
+            "objectNumber": "RP-F-00-596",
+            "objectId": "7940e1e24812bbd5e5ac4b53008a68f6",
+            "objectUri": "https://id.rijksmuseum.nl/200144420"
+          },
+          {
+            "title": "Muzieklezende vrouw",
+            "artist": "Han van Meegeren",
+            "date": "1935 - 1940",
+            "objectNumber": "SK-A-4240",
+            "objectId": "38c86451cca6c4348a5eea829be73e4f",
+            "objectUri": "https://id.rijksmuseum.nl/2009348"
+          },
+          {
+            "title": "Fotoreproductie van schilderij Gezicht op Delft door Johannes Vermeer",
+            "artist": "Franz Hanfstaengl (vermeld op object)",
+            "date": "1888",
+            "objectNumber": "RP-F-00-69",
+            "objectId": "b61e31d350e5e2a0738062f8c2e3765f",
+            "objectUri": "https://id.rijksmuseum.nl/200142152"
+          }
+        ]
+      },
+      "retry_after_ms": null,
+      "attempts": 2
+    }
+  },
+  "caller_bounds": null,
+  "input_mode_id": null
+}

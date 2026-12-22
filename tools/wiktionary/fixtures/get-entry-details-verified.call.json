@@ -1,0 +1,161 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "call",
+  "version": "0.1.3",
+  "capability": "get_entry_details",
+  "input": {
+    "term": "dictionary"
+  },
+  "responses": [
+    {
+      "strategy_id": "get_entry_details_v1",
+      "response": {
+        "status": 200,
+        "headers": {},
+        "media_type": "application/json",
+        "body_kind": "json_object",
+        "body": {
+          "entry": {
+            "page_id": 16,
+            "revision_id": 93780484,
+            "canonical_title": "dictionary",
+            "term": "dictionary",
+            "languages": [
+              {
+                "section_id": "English",
+                "language": "English",
+                "etymology": "From Middle English dixionare,[1] a learned borrowing from Medieval Latin dictiōnārium, from Latin dictiōnārius, from dictiō (“a speaking”), from dictus, perfect past participle of dīcō (“to speak”) + -ārium (“room, place”). By surface analysis, diction +‎ -ary.",
+                "parts_of_speech": [
+                  {
+                    "section_id": "Noun",
+                    "name": "Noun",
+                    "definitions": [
+                      {
+                        "sense_id": "English:_Q23622",
+                        "order": 2,
+                        "text": "A reference work listing words or names from one or more languages, usually ordered alphabetically, explaining each term's meanings or senses, often also containing information on its etymology, pronunciation, usage, semantic relations, translations, as well as other relevant information. .mw-parser-output .defdate{font-size:smaller}[from c. 1480]"
+                      },
+                      {
+                        "sense_id": null,
+                        "order": 3,
+                        "text": "(figurative, with of or a possessive) The collection of words used or understood by a particular individual. [from 1570s]"
+                      },
+                      {
+                        "sense_id": null,
+                        "order": 4,
+                        "text": "(figurative) Someone or something regarded as a repository or compendium of information. [from 1730s]"
+                      },
+                      {
+                        "sense_id": null,
+                        "order": 5,
+                        "text": "(computing) An associative array; a data structure where each value is referenced by a particular key, analogous to words and definitions in a dictionary (sense 1). [from 1950s]"
+                      }
+                    ]
+                  },
+                  {
+                    "section_id": "Verb",
+                    "name": "Verb",
+                    "definitions": [
+                      {
+                        "sense_id": null,
+                        "order": 1,
+                        "text": "(transitive) To look up in a dictionary."
+                      },
+                      {
+                        "sense_id": null,
+                        "order": 2,
+                        "text": "(transitive) To add to a dictionary."
+                      },
+                      {
+                        "sense_id": null,
+                        "order": 3,
+                        "text": "(intransitive, rare) To compile a dictionary."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "target_requests": 5
+      }
+    }
+  ],
+  "expected": {
+    "result": {
+      "kind": "outcome",
+      "outcome_id": "get_entry_details_result",
+      "outcome_class": "success",
+      "case_id": "get_entry_details_ok",
+      "data": {
+        "entry": {
+          "page_id": 16,
+          "revision_id": 93780484,
+          "canonical_title": "dictionary",
+          "term": "dictionary",
+          "languages": [
+            {
+              "section_id": "English",
+              "language": "English",
+              "etymology": "From Middle English dixionare,[1] a learned borrowing from Medieval Latin dictiōnārium, from Latin dictiōnārius, from dictiō (“a speaking”), from dictus, perfect past participle of dīcō (“to speak”) + -ārium (“room, place”). By surface analysis, diction +‎ -ary.",
+              "parts_of_speech": [
+                {
+                  "section_id": "Noun",
+                  "name": "Noun",
+                  "definitions": [
+                    {
+                      "sense_id": "English:_Q23622",
+                      "order": 2,
+                      "text": "A reference work listing words or names from one or more languages, usually ordered alphabetically, explaining each term's meanings or senses, often also containing information on its etymology, pronunciation, usage, semantic relations, translations, as well as other relevant information. .mw-parser-output .defdate{font-size:smaller}[from c. 1480]"
+                    },
+                    {
+                      "sense_id": null,
+                      "order": 3,
+                      "text": "(figurative, with of or a possessive) The collection of words used or understood by a particular individual. [from 1570s]"
+                    },
+                    {
+                      "sense_id": null,
+                      "order": 4,
+                      "text": "(figurative) Someone or something regarded as a repository or compendium of information. [from 1730s]"
+                    },
+                    {
+                      "sense_id": null,
+                      "order": 5,
+                      "text": "(computing) An associative array; a data structure where each value is referenced by a particular key, analogous to words and definitions in a dictionary (sense 1). [from 1950s]"
+                    }
+                  ]
+                },
+                {
+                  "section_id": "Verb",
+                  "name": "Verb",
+                  "definitions": [
+                    {
+                      "sense_id": null,
+                      "order": 1,
+                      "text": "(transitive) To look up in a dictionary."
+                    },
+                    {
+                      "sense_id": null,
+                      "order": 2,
+                      "text": "(transitive) To add to a dictionary."
+                    },
+                    {
+                      "sense_id": null,
+                      "order": 3,
+                      "text": "(intransitive, rare) To compile a dictionary."
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "retry_after_ms": null,
+      "attempts": 5
+    }
+  },
+  "caller_bounds": null,
+  "input_mode_id": null
+}

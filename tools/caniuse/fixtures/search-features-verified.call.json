@@ -1,0 +1,97 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "call",
+  "version": "0.1.2",
+  "capability": "search_features",
+  "input": {
+    "query": "flexbox"
+  },
+  "responses": [
+    {
+      "strategy_id": "search_features_v1",
+      "response": {
+        "status": 200,
+        "headers": {},
+        "media_type": "application/json",
+        "body_kind": "json_array",
+        "body": [
+          {
+            "id": "flexbox",
+            "title": "CSS Flexible Box Layout Module",
+            "globalSupportPercent": 97.255,
+            "maxSupportPercent": 99.916
+          },
+          {
+            "id": "flexbox-gap",
+            "title": "gap property for Flexbox",
+            "globalSupportPercent": 97.03,
+            "maxSupportPercent": 99.691
+          },
+          {
+            "id": "justify-content-space-evenly",
+            "title": "CSS justify-content: space-evenly",
+            "globalSupportPercent": 97.145,
+            "maxSupportPercent": 99.806
+          },
+          {
+            "id": "wf-flexbox-flex-wrap-balance",
+            "title": "flex-wrap: balance",
+            "globalSupportPercent": 67.3344,
+            "maxSupportPercent": 74.6491
+          },
+          {
+            "id": "wf-flow-start-flow-end",
+            "title": "flow-start and flow-end",
+            "globalSupportPercent": 44.0531,
+            "maxSupportPercent": 51.3678
+          }
+        ],
+        "target_requests": 3
+      }
+    }
+  ],
+  "expected": {
+    "result": {
+      "kind": "outcome",
+      "outcome_id": "search_features_result",
+      "outcome_class": "success",
+      "case_id": "search_features_ok",
+      "data": [
+        {
+          "id": "flexbox",
+          "title": "CSS Flexible Box Layout Module",
+          "globalSupportPercent": 97.255,
+          "maxSupportPercent": 99.916
+        },
+        {
+          "id": "flexbox-gap",
+          "title": "gap property for Flexbox",
+          "globalSupportPercent": 97.03,
+          "maxSupportPercent": 99.691
+        },
+        {
+          "id": "justify-content-space-evenly",
+          "title": "CSS justify-content: space-evenly",
+          "globalSupportPercent": 97.145,
+          "maxSupportPercent": 99.806
+        },
+        {
+          "id": "wf-flexbox-flex-wrap-balance",
+          "title": "flex-wrap: balance",
+          "globalSupportPercent": 67.3344,
+          "maxSupportPercent": 74.6491
+        },
+        {
+          "id": "wf-flow-start-flow-end",
+          "title": "flow-start and flow-end",
+          "globalSupportPercent": 44.0531,
+          "maxSupportPercent": 51.3678
+        }
+      ],
+      "retry_after_ms": null,
+      "attempts": 3
+    }
+  },
+  "caller_bounds": null,
+  "input_mode_id": null
+}

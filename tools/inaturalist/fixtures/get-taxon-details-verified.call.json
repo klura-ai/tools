@@ -1,0 +1,303 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "call",
+  "version": "0.1.2",
+  "capability": "get_taxon_details",
+  "input": {
+    "taxon_id": "47219"
+  },
+  "responses": [
+    {
+      "strategy_id": "get_taxon_details_v1",
+      "response": {
+        "status": 200,
+        "headers": {},
+        "media_type": "application/json",
+        "body_kind": "json_object",
+        "body": {
+          "id": 47219,
+          "name": "Apis mellifera",
+          "preferred_common_name": "Western Honey Bee",
+          "rank": "species",
+          "rank_level": 10,
+          "observations_count": 746433,
+          "wikipedia_url": "https://en.wikipedia.org/wiki/Apis mellifera",
+          "description": "The <b>western honey bee</b> or <b>European honey bee</b> (<i>Apis mellifera</i>) is the most common of the 7–12 species of honey bee worldwide. The genus name <i>Apis</i> is Latin for \"bee\", and <i>mellifera</i> is the Latin for \"honey-bearing\", referring to the species' production of honey for the winter.",
+          "ancestor_ids": [
+            48460,
+            1,
+            47120,
+            372739,
+            47158,
+            184884,
+            47201,
+            124417,
+            326777,
+            47222,
+            630955,
+            47221,
+            199939,
+            538904,
+            47220,
+            578086
+          ],
+          "ancestors": [
+            {
+              "id": 1,
+              "name": "Animalia",
+              "rank": "kingdom",
+              "rank_level": 70,
+              "preferred_common_name": "Animals"
+            },
+            {
+              "id": 47120,
+              "name": "Arthropoda",
+              "rank": "phylum",
+              "rank_level": 60,
+              "preferred_common_name": "Arthropods"
+            },
+            {
+              "id": 372739,
+              "name": "Hexapoda",
+              "rank": "subphylum",
+              "rank_level": 57,
+              "preferred_common_name": "Hexapods"
+            },
+            {
+              "id": 47158,
+              "name": "Insecta",
+              "rank": "class",
+              "rank_level": 50,
+              "preferred_common_name": "Insects"
+            },
+            {
+              "id": 184884,
+              "name": "Pterygota",
+              "rank": "subclass",
+              "rank_level": 47,
+              "preferred_common_name": "Winged and Once-winged Insects"
+            },
+            {
+              "id": 47201,
+              "name": "Hymenoptera",
+              "rank": "order",
+              "rank_level": 40,
+              "preferred_common_name": "Ants, Bees, Wasps, and Sawflies"
+            },
+            {
+              "id": 124417,
+              "name": "Apocrita",
+              "rank": "suborder",
+              "rank_level": 37,
+              "preferred_common_name": "Narrow-waisted Wasps, Ants, and Bees"
+            },
+            {
+              "id": 326777,
+              "name": "Aculeata",
+              "rank": "infraorder",
+              "rank_level": 35,
+              "preferred_common_name": "Ants, Bees, and Stinging Wasps"
+            },
+            {
+              "id": 47222,
+              "name": "Apoidea",
+              "rank": "superfamily",
+              "rank_level": 33,
+              "preferred_common_name": "Bees and Apoid Wasps"
+            },
+            {
+              "id": 630955,
+              "name": "Anthophila",
+              "rank": "epifamily",
+              "rank_level": 32,
+              "preferred_common_name": "Bees"
+            },
+            {
+              "id": 47221,
+              "name": "Apidae",
+              "rank": "family",
+              "rank_level": 30,
+              "preferred_common_name": "Honey Bees, Bumble Bees, and Allies"
+            },
+            {
+              "id": 199939,
+              "name": "Apinae",
+              "rank": "subfamily",
+              "rank_level": 27,
+              "preferred_common_name": "Apine Bees"
+            },
+            {
+              "id": 538904,
+              "name": "Apini",
+              "rank": "tribe",
+              "rank_level": 25,
+              "preferred_common_name": "Honey Bees"
+            },
+            {
+              "id": 47220,
+              "name": "Apis",
+              "rank": "genus",
+              "rank_level": 20,
+              "preferred_common_name": "Honey Bees"
+            },
+            {
+              "id": 578086,
+              "name": "Apis",
+              "rank": "subgenus",
+              "rank_level": 15,
+              "preferred_common_name": "Cavity-nesting Honey Bees"
+            }
+          ]
+        },
+        "target_requests": 1
+      }
+    }
+  ],
+  "expected": {
+    "result": {
+      "kind": "outcome",
+      "outcome_id": "get_taxon_details_result",
+      "outcome_class": "success",
+      "case_id": "get_taxon_details_ok",
+      "data": {
+        "id": 47219,
+        "name": "Apis mellifera",
+        "preferred_common_name": "Western Honey Bee",
+        "rank": "species",
+        "rank_level": 10,
+        "observations_count": 746433,
+        "wikipedia_url": "https://en.wikipedia.org/wiki/Apis mellifera",
+        "description": "The <b>western honey bee</b> or <b>European honey bee</b> (<i>Apis mellifera</i>) is the most common of the 7–12 species of honey bee worldwide. The genus name <i>Apis</i> is Latin for \"bee\", and <i>mellifera</i> is the Latin for \"honey-bearing\", referring to the species' production of honey for the winter.",
+        "ancestor_ids": [
+          48460,
+          1,
+          47120,
+          372739,
+          47158,
+          184884,
+          47201,
+          124417,
+          326777,
+          47222,
+          630955,
+          47221,
+          199939,
+          538904,
+          47220,
+          578086
+        ],
+        "ancestors": [
+          {
+            "id": 1,
+            "name": "Animalia",
+            "rank": "kingdom",
+            "rank_level": 70,
+            "preferred_common_name": "Animals"
+          },
+          {
+            "id": 47120,
+            "name": "Arthropoda",
+            "rank": "phylum",
+            "rank_level": 60,
+            "preferred_common_name": "Arthropods"
+          },
+          {
+            "id": 372739,
+            "name": "Hexapoda",
+            "rank": "subphylum",
+            "rank_level": 57,
+            "preferred_common_name": "Hexapods"
+          },
+          {
+            "id": 47158,
+            "name": "Insecta",
+            "rank": "class",
+            "rank_level": 50,
+            "preferred_common_name": "Insects"
+          },
+          {
+            "id": 184884,
+            "name": "Pterygota",
+            "rank": "subclass",
+            "rank_level": 47,
+            "preferred_common_name": "Winged and Once-winged Insects"
+          },
+          {
+            "id": 47201,
+            "name": "Hymenoptera",
+            "rank": "order",
+            "rank_level": 40,
+            "preferred_common_name": "Ants, Bees, Wasps, and Sawflies"
+          },
+          {
+            "id": 124417,
+            "name": "Apocrita",
+            "rank": "suborder",
+            "rank_level": 37,
+            "preferred_common_name": "Narrow-waisted Wasps, Ants, and Bees"
+          },
+          {
+            "id": 326777,
+            "name": "Aculeata",
+            "rank": "infraorder",
+            "rank_level": 35,
+            "preferred_common_name": "Ants, Bees, and Stinging Wasps"
+          },
+          {
+            "id": 47222,
+            "name": "Apoidea",
+            "rank": "superfamily",
+            "rank_level": 33,
+            "preferred_common_name": "Bees and Apoid Wasps"
+          },
+          {
+            "id": 630955,
+            "name": "Anthophila",
+            "rank": "epifamily",
+            "rank_level": 32,
+            "preferred_common_name": "Bees"
+          },
+          {
+            "id": 47221,
+            "name": "Apidae",
+            "rank": "family",
+            "rank_level": 30,
+            "preferred_common_name": "Honey Bees, Bumble Bees, and Allies"
+          },
+          {
+            "id": 199939,
+            "name": "Apinae",
+            "rank": "subfamily",
+            "rank_level": 27,
+            "preferred_common_name": "Apine Bees"
+          },
+          {
+            "id": 538904,
+            "name": "Apini",
+            "rank": "tribe",
+            "rank_level": 25,
+            "preferred_common_name": "Honey Bees"
+          },
+          {
+            "id": 47220,
+            "name": "Apis",
+            "rank": "genus",
+            "rank_level": 20,
+            "preferred_common_name": "Honey Bees"
+          },
+          {
+            "id": 578086,
+            "name": "Apis",
+            "rank": "subgenus",
+            "rank_level": 15,
+            "preferred_common_name": "Cavity-nesting Honey Bees"
+          }
+        ]
+      },
+      "retry_after_ms": null,
+      "attempts": 1
+    }
+  },
+  "caller_bounds": null,
+  "input_mode_id": null
+}

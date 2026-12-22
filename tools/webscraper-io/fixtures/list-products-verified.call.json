@@ -1,0 +1,456 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "call",
+  "version": "0.1.1",
+  "capability": "list_products",
+  "input": {
+    "category": "computers",
+    "subcategory": "laptops"
+  },
+  "responses": [
+    {
+      "strategy_id": "list_products_v1",
+      "response": {
+        "status": 200,
+        "headers": {},
+        "media_type": "application/json",
+        "body_kind": "json_object",
+        "body": {
+          "category": "computers",
+          "subcategory": "laptops",
+          "page": 1,
+          "page_size": 20,
+          "total_items": 117,
+          "total_pages": 6,
+          "has_more": true,
+          "items": [
+            {
+              "id": "60",
+              "name": "Asus VivoBook X441NA-GA190",
+              "url": "https://webscraper.io/test-sites/e-commerce/allinone/product/60",
+              "price": 295.99,
+              "currency": "USD",
+              "reviewCount": 14,
+              "rating": 3,
+              "description": "Asus VivoBook X441NA-GA190 Chocolate Black, 14\", Celeron N3450, 4GB, 128GB SSD, Endless OS, ENG kbd"
+            },
+            {
+              "id": "61",
+              "name": "Prestigio SmartBook 133S Dark Grey",
+              "url": "https://webscraper.io/test-sites/e-commerce/allinone/product/61",
+              "price": 299,
+              "currency": "USD",
+              "reviewCount": 8,
+              "rating": 2,
+              "description": "Prestigio SmartBook 133S Dark Grey, 13.3\" FHD IPS, Celeron N3350 1.1GHz, 4GB, 32GB, Windows 10 Pro + Office 365 1 gadam"
+            },
+            {
+              "id": "62",
+              "name": "Prestigio SmartBook 133S Gold",
+              "url": "https://webscraper.io/test-sites/e-commerce/allinone/product/62",
+              "price": 299,
+              "currency": "USD",
+              "reviewCount": 12,
+              "rating": 4,
+              "description": "Prestigio SmartBook 133S Gold, 13.3\" FHD IPS, Celeron N3350 1.1GHz, 4GB, 32GB, Windows 10 Pro + Office 365 1 gadam"
+            },
+            {
+              "id": "32",
+              "name": "Aspire E1-510",
+              "url": "https://webscraper.io/test-sites/e-commerce/allinone/product/32",
+              "price": 306.99,
+              "currency": "USD",
+              "reviewCount": 2,
+              "rating": 3,
+              "description": "15.6\", Pentium N3520 2.16GHz, 4GB, 500GB, Linux"
+            },
+            {
+              "id": "63",
+              "name": "Lenovo V110-15IAP",
+              "url": "https://webscraper.io/test-sites/e-commerce/allinone/product/63",
+              "price": 321.94,
+              "currency": "USD",
+              "reviewCount": 5,
+              "rating": 3,
+              "description": "Lenovo V110-15IAP, 15.6\" HD, Celeron N3350 1.1GHz, 4GB, 128GB SSD, Windows 10 Home"
+            },
+            {
+              "id": "64",
+              "name": "Lenovo V110-15IAP",
+              "url": "https://webscraper.io/test-sites/e-commerce/allinone/product/64",
+              "price": 356.49,
+              "currency": "USD",
+              "reviewCount": 6,
+              "rating": 2,
+              "description": "Asus VivoBook 15 X540NA-GQ008T Chocolate Black, 15.6\" HD, Pentium N4200, 4GB, 500GB, Windows 10 Home, En kbd"
+            },
+            {
+              "id": "65",
+              "name": "Hewlett Packard 250 G6 Dark Ash Silver",
+              "url": "https://webscraper.io/test-sites/e-commerce/allinone/product/65",
+              "price": 364.46,
+              "currency": "USD",
+              "reviewCount": 12,
+              "rating": 1,
+              "description": "Hewlett Packard 250 G6 Dark Ash Silver, 15.6\" HD, Celeron N3060 1.6GHz, 4GB, 128GB SSD, DOS"
+            },
+            {
+              "id": "66",
+              "name": "Acer Aspire 3 A315-31 Black",
+              "url": "https://webscraper.io/test-sites/e-commerce/allinone/product/66",
+              "price": 372.7,
+              "currency": "USD",
+              "reviewCount": 2,
+              "rating": 2,
+              "description": "Acer Aspire 3 A315-31 Black, 15.6\" HD, Celeron N3350 1.1GHz, 4GB, 128GB SSD, Windows 10 Home"
+            },
+            {
+              "id": "67",
+              "name": "Acer Aspire A315-31-C33J",
+              "url": "https://webscraper.io/test-sites/e-commerce/allinone/product/67",
+              "price": 379.94,
+              "currency": "USD",
+              "reviewCount": 0,
+              "rating": 2,
+              "description": "Acer Aspire A315-31-C33J Black 15.6\", HD, Celeron N3350, 4GB DDR3L, 128GB, Windows 10 Home, ENG"
+            },
+            {
+              "id": "68",
+              "name": "Acer Aspire ES1-572 Black",
+              "url": "https://webscraper.io/test-sites/e-commerce/allinone/product/68",
+              "price": 379.95,
+              "currency": "USD",
+              "reviewCount": 9,
+              "rating": 4,
+              "description": "Acer Aspire ES1-572 Black, 15.6\" HD, Core i3-6006U, 4GB, 128GB SSD, Linux"
+            },
+            {
+              "id": "69",
+              "name": "Acer Aspire 3 A315-31 Black",
+              "url": "https://webscraper.io/test-sites/e-commerce/allinone/product/69",
+              "price": 391.48,
+              "currency": "USD",
+              "reviewCount": 10,
+              "rating": 4,
+              "description": "Acer Aspire 3 A315-31 Black, 15.6\" HD, Pentium N4200 1.1GHz, 4GB, 128GB SSD, Windows 10 Home"
+            },
+            {
+              "id": "70",
+              "name": "Acer Aspire 3 A315-21",
+              "url": "https://webscraper.io/test-sites/e-commerce/allinone/product/70",
+              "price": 393.88,
+              "currency": "USD",
+              "reviewCount": 9,
+              "rating": 3,
+              "description": "Acer Aspire 3 A315-21, 15.6\", AMD A4-9120. 4GB. 128GB SSD, Linux"
+            },
+            {
+              "id": "45",
+              "name": "Asus VivoBook Max",
+              "url": "https://webscraper.io/test-sites/e-commerce/allinone/product/45",
+              "price": 399,
+              "currency": "USD",
+              "reviewCount": 4,
+              "rating": 1,
+              "description": "Asus VivoBook Max X541NA-GQ041 Black Chocolate, 15.6\" HD, Pentium N4200 1.1GHz, 4GB, 500GB, Windows 10 Home"
+            },
+            {
+              "id": "71",
+              "name": "Asus VivoBook E502NA-GO022T Dark Blue",
+              "url": "https://webscraper.io/test-sites/e-commerce/allinone/product/71",
+              "price": 399.99,
+              "currency": "USD",
+              "reviewCount": 3,
+              "rating": 4,
+              "description": "Asus VivoBook E502NA-GO022T Dark Blue, 15.6\" HD, Pentium N4200 1.1GHz, 4GB, 128GB SSD, Windows 10 Home, En/Ru kbd"
+            },
+            {
+              "id": "72",
+              "name": "Lenovo ThinkPad E31-80",
+              "url": "https://webscraper.io/test-sites/e-commerce/allinone/product/72",
+              "price": 404.23,
+              "currency": "USD",
+              "reviewCount": 12,
+              "rating": 1,
+              "description": "Lenovo ThinkPad E31-80, 13.3\" HD, Celeron 3855U 1.6GHz, 4GB, 128GB SSD, Windows 10 Home"
+            },
+            {
+              "id": "73",
+              "name": "Acer Aspire 3 A315-31 Black",
+              "url": "https://webscraper.io/test-sites/e-commerce/allinone/product/73",
+              "price": 408.98,
+              "currency": "USD",
+              "reviewCount": 10,
+              "rating": 4,
+              "description": "Acer Aspire 3 A315-31 Black, 15.6\" HD, Pentium N4200 1.1GHz, 4GB, 128GB SSD, Windows 10 Home"
+            },
+            {
+              "id": "74",
+              "name": "Lenovo V110-15ISK",
+              "url": "https://webscraper.io/test-sites/e-commerce/allinone/product/74",
+              "price": 409.63,
+              "currency": "USD",
+              "reviewCount": 9,
+              "rating": 3,
+              "description": "Lenovo V110-15ISK, 15.6\" HD, Core i3-6006U, 8GB, 128GB SSD, Windows 10 Home"
+            },
+            {
+              "id": "75",
+              "name": "Acer Aspire ES1-732 Black",
+              "url": "https://webscraper.io/test-sites/e-commerce/allinone/product/75",
+              "price": 410.46,
+              "currency": "USD",
+              "reviewCount": 14,
+              "rating": 4,
+              "description": "Acer Aspire ES1-732 Black, 17.3\" HD+, Celeron, N3350, 4GB, 1TB, Windows 10 Home"
+            },
+            {
+              "id": "76",
+              "name": "Asus VivoBook 15 X540NA-GQ026T",
+              "url": "https://webscraper.io/test-sites/e-commerce/allinone/product/76",
+              "price": 410.66,
+              "currency": "USD",
+              "reviewCount": 4,
+              "rating": 4,
+              "description": "Asus VivoBook 15 X540NA-GQ026T Chocolate Black, 15.6\" HD, Pentium N4200, 4GB, 128GB SSD, Windows 10 Home, En/Ru kbd"
+            },
+            {
+              "id": "31",
+              "name": "Packard 255 G2",
+              "url": "https://webscraper.io/test-sites/e-commerce/allinone/product/31",
+              "price": 416.99,
+              "currency": "USD",
+              "reviewCount": 2,
+              "rating": 2,
+              "description": "15.6\", AMD E2-3800 1.3GHz, 4GB, 500GB, Windows 8.1"
+            }
+          ]
+        },
+        "target_requests": 2
+      }
+    }
+  ],
+  "expected": {
+    "result": {
+      "kind": "outcome",
+      "outcome_id": "list_products_result",
+      "outcome_class": "success",
+      "case_id": "list_products_ok",
+      "data": {
+        "category": "computers",
+        "subcategory": "laptops",
+        "page": 1,
+        "page_size": 20,
+        "total_items": 117,
+        "total_pages": 6,
+        "has_more": true,
+        "items": [
+          {
+            "id": "60",
+            "name": "Asus VivoBook X441NA-GA190",
+            "url": "https://webscraper.io/test-sites/e-commerce/allinone/product/60",
+            "price": 295.99,
+            "currency": "USD",
+            "reviewCount": 14,
+            "rating": 3,
+            "description": "Asus VivoBook X441NA-GA190 Chocolate Black, 14\", Celeron N3450, 4GB, 128GB SSD, Endless OS, ENG kbd"
+          },
+          {
+            "id": "61",
+            "name": "Prestigio SmartBook 133S Dark Grey",
+            "url": "https://webscraper.io/test-sites/e-commerce/allinone/product/61",
+            "price": 299,
+            "currency": "USD",
+            "reviewCount": 8,
+            "rating": 2,
+            "description": "Prestigio SmartBook 133S Dark Grey, 13.3\" FHD IPS, Celeron N3350 1.1GHz, 4GB, 32GB, Windows 10 Pro + Office 365 1 gadam"
+          },
+          {
+            "id": "62",
+            "name": "Prestigio SmartBook 133S Gold",
+            "url": "https://webscraper.io/test-sites/e-commerce/allinone/product/62",
+            "price": 299,
+            "currency": "USD",
+            "reviewCount": 12,
+            "rating": 4,
+            "description": "Prestigio SmartBook 133S Gold, 13.3\" FHD IPS, Celeron N3350 1.1GHz, 4GB, 32GB, Windows 10 Pro + Office 365 1 gadam"
+          },
+          {
+            "id": "32",
+            "name": "Aspire E1-510",
+            "url": "https://webscraper.io/test-sites/e-commerce/allinone/product/32",
+            "price": 306.99,
+            "currency": "USD",
+            "reviewCount": 2,
+            "rating": 3,
+            "description": "15.6\", Pentium N3520 2.16GHz, 4GB, 500GB, Linux"
+          },
+          {
+            "id": "63",
+            "name": "Lenovo V110-15IAP",
+            "url": "https://webscraper.io/test-sites/e-commerce/allinone/product/63",
+            "price": 321.94,
+            "currency": "USD",
+            "reviewCount": 5,
+            "rating": 3,
+            "description": "Lenovo V110-15IAP, 15.6\" HD, Celeron N3350 1.1GHz, 4GB, 128GB SSD, Windows 10 Home"
+          },
+          {
+            "id": "64",
+            "name": "Lenovo V110-15IAP",
+            "url": "https://webscraper.io/test-sites/e-commerce/allinone/product/64",
+            "price": 356.49,
+            "currency": "USD",
+            "reviewCount": 6,
+            "rating": 2,
+            "description": "Asus VivoBook 15 X540NA-GQ008T Chocolate Black, 15.6\" HD, Pentium N4200, 4GB, 500GB, Windows 10 Home, En kbd"
+          },
+          {
+            "id": "65",
+            "name": "Hewlett Packard 250 G6 Dark Ash Silver",
+            "url": "https://webscraper.io/test-sites/e-commerce/allinone/product/65",
+            "price": 364.46,
+            "currency": "USD",
+            "reviewCount": 12,
+            "rating": 1,
+            "description": "Hewlett Packard 250 G6 Dark Ash Silver, 15.6\" HD, Celeron N3060 1.6GHz, 4GB, 128GB SSD, DOS"
+          },
+          {
+            "id": "66",
+            "name": "Acer Aspire 3 A315-31 Black",
+            "url": "https://webscraper.io/test-sites/e-commerce/allinone/product/66",
+            "price": 372.7,
+            "currency": "USD",
+            "reviewCount": 2,
+            "rating": 2,
+            "description": "Acer Aspire 3 A315-31 Black, 15.6\" HD, Celeron N3350 1.1GHz, 4GB, 128GB SSD, Windows 10 Home"
+          },
+          {
+            "id": "67",
+            "name": "Acer Aspire A315-31-C33J",
+            "url": "https://webscraper.io/test-sites/e-commerce/allinone/product/67",
+            "price": 379.94,
+            "currency": "USD",
+            "reviewCount": 0,
+            "rating": 2,
+            "description": "Acer Aspire A315-31-C33J Black 15.6\", HD, Celeron N3350, 4GB DDR3L, 128GB, Windows 10 Home, ENG"
+          },
+          {
+            "id": "68",
+            "name": "Acer Aspire ES1-572 Black",
+            "url": "https://webscraper.io/test-sites/e-commerce/allinone/product/68",
+            "price": 379.95,
+            "currency": "USD",
+            "reviewCount": 9,
+            "rating": 4,
+            "description": "Acer Aspire ES1-572 Black, 15.6\" HD, Core i3-6006U, 4GB, 128GB SSD, Linux"
+          },
+          {
+            "id": "69",
+            "name": "Acer Aspire 3 A315-31 Black",
+            "url": "https://webscraper.io/test-sites/e-commerce/allinone/product/69",
+            "price": 391.48,
+            "currency": "USD",
+            "reviewCount": 10,
+            "rating": 4,
+            "description": "Acer Aspire 3 A315-31 Black, 15.6\" HD, Pentium N4200 1.1GHz, 4GB, 128GB SSD, Windows 10 Home"
+          },
+          {
+            "id": "70",
+            "name": "Acer Aspire 3 A315-21",
+            "url": "https://webscraper.io/test-sites/e-commerce/allinone/product/70",
+            "price": 393.88,
+            "currency": "USD",
+            "reviewCount": 9,
+            "rating": 3,
+            "description": "Acer Aspire 3 A315-21, 15.6\", AMD A4-9120. 4GB. 128GB SSD, Linux"
+          },
+          {
+            "id": "45",
+            "name": "Asus VivoBook Max",
+            "url": "https://webscraper.io/test-sites/e-commerce/allinone/product/45",
+            "price": 399,
+            "currency": "USD",
+            "reviewCount": 4,
+            "rating": 1,
+            "description": "Asus VivoBook Max X541NA-GQ041 Black Chocolate, 15.6\" HD, Pentium N4200 1.1GHz, 4GB, 500GB, Windows 10 Home"
+          },
+          {
+            "id": "71",
+            "name": "Asus VivoBook E502NA-GO022T Dark Blue",
+            "url": "https://webscraper.io/test-sites/e-commerce/allinone/product/71",
+            "price": 399.99,
+            "currency": "USD",
+            "reviewCount": 3,
+            "rating": 4,
+            "description": "Asus VivoBook E502NA-GO022T Dark Blue, 15.6\" HD, Pentium N4200 1.1GHz, 4GB, 128GB SSD, Windows 10 Home, En/Ru kbd"
+          },
+          {
+            "id": "72",
+            "name": "Lenovo ThinkPad E31-80",
+            "url": "https://webscraper.io/test-sites/e-commerce/allinone/product/72",
+            "price": 404.23,
+            "currency": "USD",
+            "reviewCount": 12,
+            "rating": 1,
+            "description": "Lenovo ThinkPad E31-80, 13.3\" HD, Celeron 3855U 1.6GHz, 4GB, 128GB SSD, Windows 10 Home"
+          },
+          {
+            "id": "73",
+            "name": "Acer Aspire 3 A315-31 Black",
+            "url": "https://webscraper.io/test-sites/e-commerce/allinone/product/73",
+            "price": 408.98,
+            "currency": "USD",
+            "reviewCount": 10,
+            "rating": 4,
+            "description": "Acer Aspire 3 A315-31 Black, 15.6\" HD, Pentium N4200 1.1GHz, 4GB, 128GB SSD, Windows 10 Home"
+          },
+          {
+            "id": "74",
+            "name": "Lenovo V110-15ISK",
+            "url": "https://webscraper.io/test-sites/e-commerce/allinone/product/74",
+            "price": 409.63,
+            "currency": "USD",
+            "reviewCount": 9,
+            "rating": 3,
+            "description": "Lenovo V110-15ISK, 15.6\" HD, Core i3-6006U, 8GB, 128GB SSD, Windows 10 Home"
+          },
+          {
+            "id": "75",
+            "name": "Acer Aspire ES1-732 Black",
+            "url": "https://webscraper.io/test-sites/e-commerce/allinone/product/75",
+            "price": 410.46,
+            "currency": "USD",
+            "reviewCount": 14,
+            "rating": 4,
+            "description": "Acer Aspire ES1-732 Black, 17.3\" HD+, Celeron, N3350, 4GB, 1TB, Windows 10 Home"
+          },
+          {
+            "id": "76",
+            "name": "Asus VivoBook 15 X540NA-GQ026T",
+            "url": "https://webscraper.io/test-sites/e-commerce/allinone/product/76",
+            "price": 410.66,
+            "currency": "USD",
+            "reviewCount": 4,
+            "rating": 4,
+            "description": "Asus VivoBook 15 X540NA-GQ026T Chocolate Black, 15.6\" HD, Pentium N4200, 4GB, 128GB SSD, Windows 10 Home, En/Ru kbd"
+          },
+          {
+            "id": "31",
+            "name": "Packard 255 G2",
+            "url": "https://webscraper.io/test-sites/e-commerce/allinone/product/31",
+            "price": 416.99,
+            "currency": "USD",
+            "reviewCount": 2,
+            "rating": 2,
+            "description": "15.6\", AMD E2-3800 1.3GHz, 4GB, 500GB, Windows 8.1"
+          }
+        ]
+      },
+      "retry_after_ms": null,
+      "attempts": 2
+    }
+  },
+  "caller_bounds": null,
+  "input_mode_id": null
+}

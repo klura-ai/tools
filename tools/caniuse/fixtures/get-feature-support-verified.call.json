@@ -1,0 +1,567 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "call",
+  "version": "0.1.2",
+  "capability": "get_feature_support",
+  "input": {
+    "feature": "flexbox"
+  },
+  "responses": [
+    {
+      "strategy_id": "get_feature_support_v1",
+      "response": {
+        "status": 200,
+        "headers": {},
+        "media_type": "application/json",
+        "body_kind": "json_object",
+        "body": {
+          "id": "flexbox",
+          "title": "CSS Flexible Box Layout Module",
+          "spec": "https://www.w3.org/TR/css3-flexbox/",
+          "status": "cr",
+          "baseline_status": {
+            "status": "high",
+            "lowDate": "2015-09-30",
+            "highDate": "2018-03-30"
+          },
+          "totalRows": 708,
+          "page": 1,
+          "pageSize": 50,
+          "totalPages": 15,
+          "rows": [
+            {
+              "browser": "and_chr",
+              "version": "158",
+              "status": "y"
+            },
+            {
+              "browser": "and_ff",
+              "version": "161",
+              "status": "y"
+            },
+            {
+              "browser": "and_qq",
+              "version": "14.9",
+              "status": "y"
+            },
+            {
+              "browser": "and_uc",
+              "version": "15.5",
+              "status": "y"
+            },
+            {
+              "browser": "android",
+              "version": "2.1",
+              "status": "a x #1"
+            },
+            {
+              "browser": "android",
+              "version": "2.2",
+              "status": "a x #1"
+            },
+            {
+              "browser": "android",
+              "version": "2.3",
+              "status": "a x #1"
+            },
+            {
+              "browser": "android",
+              "version": "3",
+              "status": "a x #1"
+            },
+            {
+              "browser": "android",
+              "version": "4",
+              "status": "a x #1"
+            },
+            {
+              "browser": "android",
+              "version": "4.1",
+              "status": "a x #1"
+            },
+            {
+              "browser": "android",
+              "version": "4.2-4.3",
+              "status": "a x #1"
+            },
+            {
+              "browser": "android",
+              "version": "4.4",
+              "status": "y"
+            },
+            {
+              "browser": "android",
+              "version": "4.4.3-4.4.4",
+              "status": "y"
+            },
+            {
+              "browser": "android",
+              "version": "158",
+              "status": "y"
+            },
+            {
+              "browser": "baidu",
+              "version": "13.52",
+              "status": "y"
+            },
+            {
+              "browser": "bb",
+              "version": "7",
+              "status": "a x #1"
+            },
+            {
+              "browser": "bb",
+              "version": "10",
+              "status": "y"
+            },
+            {
+              "browser": "chrome",
+              "version": "4",
+              "status": "a x #1"
+            },
+            {
+              "browser": "chrome",
+              "version": "5",
+              "status": "a x #1"
+            },
+            {
+              "browser": "chrome",
+              "version": "6",
+              "status": "a x #1"
+            },
+            {
+              "browser": "chrome",
+              "version": "7",
+              "status": "a x #1"
+            },
+            {
+              "browser": "chrome",
+              "version": "8",
+              "status": "a x #1"
+            },
+            {
+              "browser": "chrome",
+              "version": "9",
+              "status": "a x #1"
+            },
+            {
+              "browser": "chrome",
+              "version": "10",
+              "status": "a x #1"
+            },
+            {
+              "browser": "chrome",
+              "version": "11",
+              "status": "a x #1"
+            },
+            {
+              "browser": "chrome",
+              "version": "12",
+              "status": "a x #1"
+            },
+            {
+              "browser": "chrome",
+              "version": "13",
+              "status": "a x #1"
+            },
+            {
+              "browser": "chrome",
+              "version": "14",
+              "status": "a x #1"
+            },
+            {
+              "browser": "chrome",
+              "version": "15",
+              "status": "a x #1"
+            },
+            {
+              "browser": "chrome",
+              "version": "16",
+              "status": "a x #1"
+            },
+            {
+              "browser": "chrome",
+              "version": "17",
+              "status": "a x #1"
+            },
+            {
+              "browser": "chrome",
+              "version": "18",
+              "status": "a x #1"
+            },
+            {
+              "browser": "chrome",
+              "version": "19",
+              "status": "a x #1"
+            },
+            {
+              "browser": "chrome",
+              "version": "20",
+              "status": "a x #1"
+            },
+            {
+              "browser": "chrome",
+              "version": "21",
+              "status": "y x"
+            },
+            {
+              "browser": "chrome",
+              "version": "22",
+              "status": "y x"
+            },
+            {
+              "browser": "chrome",
+              "version": "23",
+              "status": "y x"
+            },
+            {
+              "browser": "chrome",
+              "version": "24",
+              "status": "y x"
+            },
+            {
+              "browser": "chrome",
+              "version": "25",
+              "status": "y x"
+            },
+            {
+              "browser": "chrome",
+              "version": "26",
+              "status": "y x"
+            },
+            {
+              "browser": "chrome",
+              "version": "27",
+              "status": "y x"
+            },
+            {
+              "browser": "chrome",
+              "version": "28",
+              "status": "y x"
+            },
+            {
+              "browser": "chrome",
+              "version": "29",
+              "status": "y"
+            },
+            {
+              "browser": "chrome",
+              "version": "30",
+              "status": "y"
+            },
+            {
+              "browser": "chrome",
+              "version": "31",
+              "status": "y"
+            },
+            {
+              "browser": "chrome",
+              "version": "32",
+              "status": "y"
+            },
+            {
+              "browser": "chrome",
+              "version": "33",
+              "status": "y"
+            },
+            {
+              "browser": "chrome",
+              "version": "34",
+              "status": "y"
+            },
+            {
+              "browser": "chrome",
+              "version": "35",
+              "status": "y"
+            },
+            {
+              "browser": "chrome",
+              "version": "36",
+              "status": "y"
+            }
+          ]
+        },
+        "target_requests": 2
+      }
+    }
+  ],
+  "expected": {
+    "result": {
+      "kind": "outcome",
+      "outcome_id": "get_feature_support_result",
+      "outcome_class": "success",
+      "case_id": "get_feature_support_ok",
+      "data": {
+        "id": "flexbox",
+        "title": "CSS Flexible Box Layout Module",
+        "spec": "https://www.w3.org/TR/css3-flexbox/",
+        "status": "cr",
+        "baseline_status": {
+          "status": "high",
+          "lowDate": "2015-09-30",
+          "highDate": "2018-03-30"
+        },
+        "totalRows": 708,
+        "page": 1,
+        "pageSize": 50,
+        "totalPages": 15,
+        "rows": [
+          {
+            "browser": "and_chr",
+            "version": "158",
+            "status": "y"
+          },
+          {
+            "browser": "and_ff",
+            "version": "161",
+            "status": "y"
+          },
+          {
+            "browser": "and_qq",
+            "version": "14.9",
+            "status": "y"
+          },
+          {
+            "browser": "and_uc",
+            "version": "15.5",
+            "status": "y"
+          },
+          {
+            "browser": "android",
+            "version": "2.1",
+            "status": "a x #1"
+          },
+          {
+            "browser": "android",
+            "version": "2.2",
+            "status": "a x #1"
+          },
+          {
+            "browser": "android",
+            "version": "2.3",
+            "status": "a x #1"
+          },
+          {
+            "browser": "android",
+            "version": "3",
+            "status": "a x #1"
+          },
+          {
+            "browser": "android",
+            "version": "4",
+            "status": "a x #1"
+          },
+          {
+            "browser": "android",
+            "version": "4.1",
+            "status": "a x #1"
+          },
+          {
+            "browser": "android",
+            "version": "4.2-4.3",
+            "status": "a x #1"
+          },
+          {
+            "browser": "android",
+            "version": "4.4",
+            "status": "y"
+          },
+          {
+            "browser": "android",
+            "version": "4.4.3-4.4.4",
+            "status": "y"
+          },
+          {
+            "browser": "android",
+            "version": "158",
+            "status": "y"
+          },
+          {
+            "browser": "baidu",
+            "version": "13.52",
+            "status": "y"
+          },
+          {
+            "browser": "bb",
+            "version": "7",
+            "status": "a x #1"
+          },
+          {
+            "browser": "bb",
+            "version": "10",
+            "status": "y"
+          },
+          {
+            "browser": "chrome",
+            "version": "4",
+            "status": "a x #1"
+          },
+          {
+            "browser": "chrome",
+            "version": "5",
+            "status": "a x #1"
+          },
+          {
+            "browser": "chrome",
+            "version": "6",
+            "status": "a x #1"
+          },
+          {
+            "browser": "chrome",
+            "version": "7",
+            "status": "a x #1"
+          },
+          {
+            "browser": "chrome",
+            "version": "8",
+            "status": "a x #1"
+          },
+          {
+            "browser": "chrome",
+            "version": "9",
+            "status": "a x #1"
+          },
+          {
+            "browser": "chrome",
+            "version": "10",
+            "status": "a x #1"
+          },
+          {
+            "browser": "chrome",
+            "version": "11",
+            "status": "a x #1"
+          },
+          {
+            "browser": "chrome",
+            "version": "12",
+            "status": "a x #1"
+          },
+          {
+            "browser": "chrome",
+            "version": "13",
+            "status": "a x #1"
+          },
+          {
+            "browser": "chrome",
+            "version": "14",
+            "status": "a x #1"
+          },
+          {
+            "browser": "chrome",
+            "version": "15",
+            "status": "a x #1"
+          },
+          {
+            "browser": "chrome",
+            "version": "16",
+            "status": "a x #1"
+          },
+          {
+            "browser": "chrome",
+            "version": "17",
+            "status": "a x #1"
+          },
+          {
+            "browser": "chrome",
+            "version": "18",
+            "status": "a x #1"
+          },
+          {
+            "browser": "chrome",
+            "version": "19",
+            "status": "a x #1"
+          },
+          {
+            "browser": "chrome",
+            "version": "20",
+            "status": "a x #1"
+          },
+          {
+            "browser": "chrome",
+            "version": "21",
+            "status": "y x"
+          },
+          {
+            "browser": "chrome",
+            "version": "22",
+            "status": "y x"
+          },
+          {
+            "browser": "chrome",
+            "version": "23",
+            "status": "y x"
+          },
+          {
+            "browser": "chrome",
+            "version": "24",
+            "status": "y x"
+          },
+          {
+            "browser": "chrome",
+            "version": "25",
+            "status": "y x"
+          },
+          {
+            "browser": "chrome",
+            "version": "26",
+            "status": "y x"
+          },
+          {
+            "browser": "chrome",
+            "version": "27",
+            "status": "y x"
+          },
+          {
+            "browser": "chrome",
+            "version": "28",
+            "status": "y x"
+          },
+          {
+            "browser": "chrome",
+            "version": "29",
+            "status": "y"
+          },
+          {
+            "browser": "chrome",
+            "version": "30",
+            "status": "y"
+          },
+          {
+            "browser": "chrome",
+            "version": "31",
+            "status": "y"
+          },
+          {
+            "browser": "chrome",
+            "version": "32",
+            "status": "y"
+          },
+          {
+            "browser": "chrome",
+            "version": "33",
+            "status": "y"
+          },
+          {
+            "browser": "chrome",
+            "version": "34",
+            "status": "y"
+          },
+          {
+            "browser": "chrome",
+            "version": "35",
+            "status": "y"
+          },
+          {
+            "browser": "chrome",
+            "version": "36",
+            "status": "y"
+          }
+        ]
+      },
+      "retry_after_ms": null,
+      "attempts": 2
+    }
+  },
+  "caller_bounds": null,
+  "input_mode_id": null
+}

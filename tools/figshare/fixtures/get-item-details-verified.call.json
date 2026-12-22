@@ -1,0 +1,275 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "call",
+  "version": "0.1.5",
+  "capability": "get_item_details",
+  "input": {
+    "itemId": 11752752
+  },
+  "responses": [
+    {
+      "strategy_id": "get_item_details_v1",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "media_type": "application/json",
+        "body_kind": "json_object",
+        "body": {
+          "data": {
+            "publicItem": {
+              "version": 5,
+              "id": 11752752,
+              "title": "Comparative model of novel coronavirus 2019-nCoV protease Mpro",
+              "description": "<div>Comparative model summary: This is protease Mpro encoded in the RNA of the novel coronavirus 2019-nCoV. This virus first reported in 2019 and now spreading from Wuhan, China, the primary location outbreak. The protein sequence was determined based on the data from the Wuhan seafood market pneumonia virus genome (NCBI genome ID MN908947, GenBank: MN908947.3) published by Wu Et al. (LOCUS MN90894, 23-JAN-2020) by multiple sequences alignments with known SARS proteases. Aligning the sequence region of 2019-nCoV, “orf1ab polyprotein“ with the sequence of PDB 5N5O, the SARS main protease deposited by Zhang and Hilgenfeld in 2017 yield a protease with 306 amino acids. The sequence identity compared to 2H2Z, another SARS crystal structure, published by the Rao lab in 2006 is 96.1 %, similarity is 98.7 % with 100% aligned residues. The model is expected to be of high accuracy.</div><div><br></div><div>Update:</div><div>The crystal structure of the protease of our partner Prof. Yang group from ShanghaiTech is oficially released: https://www.rcsb.org/structure/6LU7 and now included in the dataset.<br></div>",
+              "publishedDate": "2020-02-05T12:42:37+00:00",
+              "modifiedDate": "2021-02-28T18:37:10+00:00",
+              "doi": "10.6084/m9.figshare.11752752.v5",
+              "baseDoi": "10.6084/m9.figshare.11752752",
+              "downloadUrl": "https://figshare.com/ndownloader/articles/11752752/versions/5",
+              "filesCount": 4,
+              "size": 9981853,
+              "isLastVersion": true,
+              "itemType": {
+                "id": 3,
+                "name": "dataset"
+              },
+              "license": {
+                "url": "https://creativecommons.org/licenses/by/4.0/",
+                "name": "CC BY 4.0",
+                "logo": "https://s3-eu-west-1.amazonaws.com/staticfigassets/images/CC-BY.png"
+              },
+              "categories": {
+                "items": [
+                  {
+                    "id": 24208,
+                    "name": "Bioinformatics and computational biology not elsewhere classified"
+                  },
+                  {
+                    "id": 24367,
+                    "name": "Virology"
+                  }
+                ]
+              },
+              "keywords": {
+                "items": [
+                  "coronavirus",
+                  "2019-nCoV",
+                  "homology model",
+                  "Comparative model",
+                  "Wuhan",
+                  "China",
+                  "protease",
+                  "Mpro",
+                  "Bioinformatics",
+                  "Virology"
+                ]
+              },
+              "authors": {
+                "items": [
+                  {
+                    "id": 8368620,
+                    "isPublic": true,
+                    "isActive": true,
+                    "publicUrl": "https://figshare.com/authors/Christian_C_Gruber/8368620",
+                    "name": "Christian C. Gruber",
+                    "firstName": "Christian C.",
+                    "lastName": "Gruber"
+                  },
+                  {
+                    "id": 8374919,
+                    "isPublic": true,
+                    "isActive": false,
+                    "publicUrl": "https://figshare.com/authors/_/8374919",
+                    "name": "Georg Steinkellner",
+                    "firstName": "Georg",
+                    "lastName": "Steinkellner"
+                  }
+                ]
+              },
+              "files": {
+                "cursor": "",
+                "items": [
+                  {
+                    "id": 21403134,
+                    "name": "Coronavirus_2019-nCoV.3.png",
+                    "size": 3617060,
+                    "extension": "png",
+                    "mimeType": "image/png",
+                    "md5": "5eb2b043b78f37092c8524eabfbbae6c",
+                    "isLinkOnly": false,
+                    "downloadUrl": "https://figshare.com/ndownloader/files/21403134"
+                  },
+                  {
+                    "id": 21405630,
+                    "name": "coronavirus_13.full_990.png",
+                    "size": 1752765,
+                    "extension": "png",
+                    "mimeType": "image/png",
+                    "md5": "ef6382a27584659736368e7921ecee8a",
+                    "isLinkOnly": false,
+                    "downloadUrl": "https://figshare.com/ndownloader/files/21405630"
+                  },
+                  {
+                    "id": 21493326,
+                    "name": "2019-nCoV_putative_protease-Models-for_PyMOL-1.5.pse",
+                    "size": 1897860,
+                    "extension": "pse",
+                    "mimeType": "application/octet-stream",
+                    "md5": "11a841c05ee5707d6a52802a528422b9",
+                    "isLinkOnly": false,
+                    "downloadUrl": "https://figshare.com/ndownloader/files/21493326"
+                  },
+                  {
+                    "id": 21559008,
+                    "name": "2019-nCoV_putative_protease-Models.pse",
+                    "size": 2714168,
+                    "extension": "pse",
+                    "mimeType": "application/octet-stream",
+                    "md5": "1cdfdc7297b22bb2073ee647d7203efe",
+                    "isLinkOnly": false,
+                    "downloadUrl": "https://figshare.com/ndownloader/files/21559008"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "target_requests": 1
+      }
+    }
+  ],
+  "expected": {
+    "result": {
+      "kind": "outcome",
+      "outcome_id": "get_item_details_result",
+      "outcome_class": "success",
+      "case_id": "get_item_details_ok",
+      "data": {
+        "data": {
+          "publicItem": {
+            "version": 5,
+            "id": 11752752,
+            "title": "Comparative model of novel coronavirus 2019-nCoV protease Mpro",
+            "description": "<div>Comparative model summary: This is protease Mpro encoded in the RNA of the novel coronavirus 2019-nCoV. This virus first reported in 2019 and now spreading from Wuhan, China, the primary location outbreak. The protein sequence was determined based on the data from the Wuhan seafood market pneumonia virus genome (NCBI genome ID MN908947, GenBank: MN908947.3) published by Wu Et al. (LOCUS MN90894, 23-JAN-2020) by multiple sequences alignments with known SARS proteases. Aligning the sequence region of 2019-nCoV, “orf1ab polyprotein“ with the sequence of PDB 5N5O, the SARS main protease deposited by Zhang and Hilgenfeld in 2017 yield a protease with 306 amino acids. The sequence identity compared to 2H2Z, another SARS crystal structure, published by the Rao lab in 2006 is 96.1 %, similarity is 98.7 % with 100% aligned residues. The model is expected to be of high accuracy.</div><div><br></div><div>Update:</div><div>The crystal structure of the protease of our partner Prof. Yang group from ShanghaiTech is oficially released: https://www.rcsb.org/structure/6LU7 and now included in the dataset.<br></div>",
+            "publishedDate": "2020-02-05T12:42:37+00:00",
+            "modifiedDate": "2021-02-28T18:37:10+00:00",
+            "doi": "10.6084/m9.figshare.11752752.v5",
+            "baseDoi": "10.6084/m9.figshare.11752752",
+            "downloadUrl": "https://figshare.com/ndownloader/articles/11752752/versions/5",
+            "filesCount": 4,
+            "size": 9981853,
+            "isLastVersion": true,
+            "itemType": {
+              "id": 3,
+              "name": "dataset"
+            },
+            "license": {
+              "url": "https://creativecommons.org/licenses/by/4.0/",
+              "name": "CC BY 4.0",
+              "logo": "https://s3-eu-west-1.amazonaws.com/staticfigassets/images/CC-BY.png"
+            },
+            "categories": {
+              "items": [
+                {
+                  "id": 24208,
+                  "name": "Bioinformatics and computational biology not elsewhere classified"
+                },
+                {
+                  "id": 24367,
+                  "name": "Virology"
+                }
+              ]
+            },
+            "keywords": {
+              "items": [
+                "coronavirus",
+                "2019-nCoV",
+                "homology model",
+                "Comparative model",
+                "Wuhan",
+                "China",
+                "protease",
+                "Mpro",
+                "Bioinformatics",
+                "Virology"
+              ]
+            },
+            "authors": {
+              "items": [
+                {
+                  "id": 8368620,
+                  "isPublic": true,
+                  "isActive": true,
+                  "publicUrl": "https://figshare.com/authors/Christian_C_Gruber/8368620",
+                  "name": "Christian C. Gruber",
+                  "firstName": "Christian C.",
+                  "lastName": "Gruber"
+                },
+                {
+                  "id": 8374919,
+                  "isPublic": true,
+                  "isActive": false,
+                  "publicUrl": "https://figshare.com/authors/_/8374919",
+                  "name": "Georg Steinkellner",
+                  "firstName": "Georg",
+                  "lastName": "Steinkellner"
+                }
+              ]
+            },
+            "files": {
+              "cursor": "",
+              "items": [
+                {
+                  "id": 21403134,
+                  "name": "Coronavirus_2019-nCoV.3.png",
+                  "size": 3617060,
+                  "extension": "png",
+                  "mimeType": "image/png",
+                  "md5": "5eb2b043b78f37092c8524eabfbbae6c",
+                  "isLinkOnly": false,
+                  "downloadUrl": "https://figshare.com/ndownloader/files/21403134"
+                },
+                {
+                  "id": 21405630,
+                  "name": "coronavirus_13.full_990.png",
+                  "size": 1752765,
+                  "extension": "png",
+                  "mimeType": "image/png",
+                  "md5": "ef6382a27584659736368e7921ecee8a",
+                  "isLinkOnly": false,
+                  "downloadUrl": "https://figshare.com/ndownloader/files/21405630"
+                },
+                {
+                  "id": 21493326,
+                  "name": "2019-nCoV_putative_protease-Models-for_PyMOL-1.5.pse",
+                  "size": 1897860,
+                  "extension": "pse",
+                  "mimeType": "application/octet-stream",
+                  "md5": "11a841c05ee5707d6a52802a528422b9",
+                  "isLinkOnly": false,
+                  "downloadUrl": "https://figshare.com/ndownloader/files/21493326"
+                },
+                {
+                  "id": 21559008,
+                  "name": "2019-nCoV_putative_protease-Models.pse",
+                  "size": 2714168,
+                  "extension": "pse",
+                  "mimeType": "application/octet-stream",
+                  "md5": "1cdfdc7297b22bb2073ee647d7203efe",
+                  "isLinkOnly": false,
+                  "downloadUrl": "https://figshare.com/ndownloader/files/21559008"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "retry_after_ms": null,
+      "attempts": 1
+    }
+  },
+  "caller_bounds": null,
+  "input_mode_id": null
+}

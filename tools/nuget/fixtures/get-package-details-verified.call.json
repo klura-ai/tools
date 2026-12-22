@@ -1,0 +1,61 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "call",
+  "version": "0.1.1",
+  "capability": "get_package_details",
+  "input": {
+    "package_id": "Newtonsoft.Json"
+  },
+  "responses": [
+    {
+      "strategy_id": "get_package_details_v1",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "text/html; charset=utf-8"
+        },
+        "media_type": "text/html",
+        "body_kind": "json_object",
+        "body": {
+          "package": {
+            "site_id": "https://www.nuget.org/api/v2/package/Newtonsoft.Json/13.0.4",
+            "package_id": "",
+            "description": "Json.NET is a popular high-performance JSON framework for .NET",
+            "authors": "/profiles/jamesnk,/profiles/jamesnk,/profiles/newtonsoft,/profiles/newtonsoft,/profiles/dotnetfoundation,/profiles/dotnetfoundation",
+            "license": "MIT license",
+            "license_id": "https://licenses.nuget.org/MIT",
+            "dependencies": "/packages/Microsoft.CSharp/,/packages/NETStandard.Library/,/packages/System.ComponentModel.TypeConverter/,/packages/System.Runtime.Serialization.Primitives/,/packages/Microsoft.CSharp/,/packages/NETStandard.Library/,/packages/System.ComponentModel.TypeConverter/,/packages/System.Runtime.Serialization.Formatters/,/packages/System.Runtime.Serialization.Primitives/,/packages/System.Xml.XmlDocument/",
+            "dependency_requirements": "(>= 4.3.0),(>= 1.6.1),(>= 4.3.0),(>= 4.3.0),(>= 4.3.0),(>= 1.6.1),(>= 4.3.0),(>= 4.3.0),(>= 4.3.0),(>= 4.3.0)",
+            "project_url": "https://www.newtonsoft.com/json"
+          }
+        },
+        "target_requests": 1
+      }
+    }
+  ],
+  "expected": {
+    "result": {
+      "kind": "outcome",
+      "outcome_id": "get_package_details_result",
+      "outcome_class": "success",
+      "case_id": "get_package_details_ok",
+      "data": {
+        "package": {
+          "site_id": "https://www.nuget.org/api/v2/package/Newtonsoft.Json/13.0.4",
+          "package_id": "",
+          "description": "Json.NET is a popular high-performance JSON framework for .NET",
+          "authors": "/profiles/jamesnk,/profiles/jamesnk,/profiles/newtonsoft,/profiles/newtonsoft,/profiles/dotnetfoundation,/profiles/dotnetfoundation",
+          "license": "MIT license",
+          "license_id": "https://licenses.nuget.org/MIT",
+          "dependencies": "/packages/Microsoft.CSharp/,/packages/NETStandard.Library/,/packages/System.ComponentModel.TypeConverter/,/packages/System.Runtime.Serialization.Primitives/,/packages/Microsoft.CSharp/,/packages/NETStandard.Library/,/packages/System.ComponentModel.TypeConverter/,/packages/System.Runtime.Serialization.Formatters/,/packages/System.Runtime.Serialization.Primitives/,/packages/System.Xml.XmlDocument/",
+          "dependency_requirements": "(>= 4.3.0),(>= 1.6.1),(>= 4.3.0),(>= 4.3.0),(>= 4.3.0),(>= 1.6.1),(>= 4.3.0),(>= 4.3.0),(>= 4.3.0),(>= 4.3.0)",
+          "project_url": "https://www.newtonsoft.com/json"
+        }
+      },
+      "retry_after_ms": null,
+      "attempts": 1
+    }
+  },
+  "caller_bounds": null,
+  "input_mode_id": null
+}

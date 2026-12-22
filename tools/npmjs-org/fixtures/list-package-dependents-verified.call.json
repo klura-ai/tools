@@ -1,0 +1,403 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "call",
+  "version": "0.1.1",
+  "capability": "list_package_dependents",
+  "input": {
+    "package_name": "react"
+  },
+  "responses": [
+    {
+      "strategy_id": "list_package_dependents_v1",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "media_type": "application/json",
+        "body_kind": "json_object",
+        "body": {
+          "dependents": [
+            {
+              "name": "connect-ai-motion",
+              "description": "No footage needed: a script becomes a finished motion graphics video. One line is one full-frame scene, and most scenes are pictures, not text cards: charts, line drawings, diagrams, 3D, your screenshots and photos in devices and frames. Remotion packages",
+              "package_id": "/package/connect-ai-motion"
+            },
+            {
+              "name": "chayxona",
+              "description": "Local-first terminal collaboration room where Claude Code, Codex, and Google Antigravity CLIs debate and cross-review code live.",
+              "package_id": "/package/chayxona"
+            },
+            {
+              "name": "@poadio/starter-next",
+              "description": "Application Next.js branchée sur poad : connexion, compte, cadre d’application (poad create --template next)",
+              "package_id": "/package/@poadio/starter-next"
+            },
+            {
+              "name": "nowempireoff-web",
+              "description": "**THE ULTIMATE TERMINAL-FIRST FREE FIRE GAMING ECOSYSTEM**",
+              "package_id": "/package/nowempireoff-web"
+            },
+            {
+              "name": "@ohos-ports/react-native-fade-in-image",
+              "description": "Wrap Image components in <FadeIn> to have them fade in pleasantly when they finish loading",
+              "package_id": "/package/@ohos-ports/react-native-fade-in-image"
+            },
+            {
+              "name": "nowempireoff-ff",
+              "description": "**THE ULTIMATE TERMINAL-FIRST FREE FIRE GAMING ECOSYSTEM**",
+              "package_id": "/package/nowempireoff-ff"
+            },
+            {
+              "name": "@tigawanna/social-inspect",
+              "description": "Local-first Open Graph and social preview inspector. npx it, open localhost, inspect any local or remote URL.",
+              "package_id": "/package/@tigawanna/social-inspect"
+            },
+            {
+              "name": "@tigawanna/svg-compose",
+              "description": "Local SVG compositor: import, flatten, edit and export small SVG assets.",
+              "package_id": "/package/@tigawanna/svg-compose"
+            },
+            {
+              "name": "@tigawanna/screenshot-studio",
+              "description": "Local TanStack Start canvas for placing Play and App Store screenshot frames. Edits are an event log the Node server can read.",
+              "package_id": "/package/@tigawanna/screenshot-studio"
+            },
+            {
+              "name": "@modular-kit/cli",
+              "description": "modular 命令行工具(dev 启动器 + build,TUI + ipc + proxy)",
+              "package_id": "/package/@modular-kit/cli"
+            },
+            {
+              "name": "roku-raf-ad-tool",
+              "description": "All-in-one Roku Advertising Framework (RAF) workbench: BrightScript channel scanner, VAST/VMAP/SmartXML validator, live beacon certification auditor, CSAI/SSAI/DAI mock studio, CLI, MCP server, and Roku SceneGraph test harness.",
+              "package_id": "/package/roku-raf-ad-tool"
+            },
+            {
+              "name": "@agimon-ai/po-spreadsheet",
+              "description": "Excel workbooks (.xlsx) as an Author canvas on web and phone, powered by the GridCraft engine.",
+              "package_id": "/package/@agimon-ai/po-spreadsheet"
+            },
+            {
+              "name": "@burdenoff/microfe-stewards",
+              "description": "BotManor Stewards microfrontend: stewards list, charter, daybook, runs and approvals (BOFF-15352)",
+              "package_id": "/package/@burdenoff/microfe-stewards"
+            },
+            {
+              "name": "@jokkoo/sdk-embed",
+              "description": "Self-contained Jokkoo support widget for a plain script tag (WordPress and any website)",
+              "package_id": "/package/@jokkoo/sdk-embed"
+            },
+            {
+              "name": "codefy-cli",
+              "description": "Codefy Unified Security CLI & MCP Server (SAST, DAST, Autofix, Canonical Issue Graph) for developers and AI coding agents",
+              "package_id": "/package/codefy-cli"
+            },
+            {
+              "name": "@spiritjoy/widget-cli",
+              "description": "SpiritJoy external widget CLI: device login, ontology-typed scaffolding, local checks, local dev host, cloud build and publish.",
+              "package_id": "/package/@spiritjoy/widget-cli"
+            },
+            {
+              "name": "@mallssz/nexuscode-cli",
+              "description": "NexusCode — a general-purpose AI orchestration CLI with dynamic providers, MCP, tools and specialist agents",
+              "package_id": "/package/@mallssz/nexuscode-cli"
+            },
+            {
+              "name": "@narusenia/shosai",
+              "description": "縦書きの赤入れビューア。原稿を読み、赤を入れ、組版の見た目で確かめる",
+              "package_id": "/package/@narusenia/shosai"
+            },
+            {
+              "name": "@surfaces-ui/mcp",
+              "description": "MCP Apps delivery for Surfaces UI: tools, ui:// resources and a stdio server",
+              "package_id": "/package/@surfaces-ui/mcp"
+            },
+            {
+              "name": "@sharedots/tui",
+              "description": null,
+              "package_id": "/package/@sharedots/tui"
+            },
+            {
+              "name": "@iamchiwon/s-kill",
+              "description": "Terminal UI to browse, inspect, trash and restore AI agent skills (Claude Code, Codex, Gemini, Antigravity, Cursor…) across global and project scopes",
+              "package_id": "/package/@iamchiwon/s-kill"
+            },
+            {
+              "name": "@realbase/dev-deck",
+              "description": "Terminal UI to start/stop multiple local dev servers and view their logs",
+              "package_id": "/package/@realbase/dev-deck"
+            },
+            {
+              "name": "ui-kit-test-losty",
+              "description": "This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.",
+              "package_id": "/package/ui-kit-test-losty"
+            },
+            {
+              "name": "@talisikai/buddi",
+              "description": "Code Buddi: the buddi coding agent for the terminal",
+              "package_id": "/package/@talisikai/buddi"
+            },
+            {
+              "name": "@traverso/pr-reviewer",
+              "description": "A tool to make reviewing pull requests faster and clearer.",
+              "package_id": "/package/@traverso/pr-reviewer"
+            },
+            {
+              "name": "@vishin-pavel/dfl",
+              "description": "Development flow manager: per-step Agent Skills rendered from templates, an xstate-driven flow, a built-in MCP server and a terminal flow viewer for Claude Code, Cursor, Antigravity, Codex, Gemini CLI, Copilot, Windsurf, OpenCode and Kiro.",
+              "package_id": "/package/@vishin-pavel/dfl"
+            },
+            {
+              "name": "xautomator",
+              "description": "The XAutomator command line and terminal dashboard. Schedule posts, approve actions and watch your automations from the terminal.",
+              "package_id": "/package/xautomator"
+            },
+            {
+              "name": "@sudy4884/atom",
+              "description": "A collection of UI components built on top of React JS and Ant Design",
+              "package_id": "/package/@sudy4884/atom"
+            },
+            {
+              "name": "touch-type-cli",
+              "description": "A keybr-style adaptive touch-typing trainer for the terminal. Fully offline.",
+              "package_id": "/package/touch-type-cli"
+            },
+            {
+              "name": "@mchp-mcc/content-manager-ui",
+              "description": "The root project is bootstrapped by [Create React App](https://create-react-app.dev/) which manages the production build and development workflow. The main website entrypoint is `/src/index.tsx`.",
+              "package_id": "/package/@mchp-mcc/content-manager-ui"
+            },
+            {
+              "name": "flobase-editor",
+              "description": "Visual drag-and-drop canvas editor for Flobase schemas",
+              "package_id": "/package/flobase-editor"
+            },
+            {
+              "name": "@ohos-ports/html-reporter-react",
+              "description": "A react app for rendering @open-rpc/test-coverage reports",
+              "package_id": "/package/@ohos-ports/html-reporter-react"
+            },
+            {
+              "name": "gitdeck-cli",
+              "description": "Interactive Git Terminal UI — modern, keyboard-driven, intuitive Git client in your terminal",
+              "package_id": "/package/gitdeck-cli"
+            },
+            {
+              "name": "check-post",
+              "description": "Local CI/CD pipeline whose stages are Markdown files, run by an AI CLI (Claude Code). A green gate means ready to deploy.",
+              "package_id": "/package/check-post"
+            },
+            {
+              "name": "ms-po",
+              "description": "一台 88 键钢琴承载全部乐理演示的本地学习工作台；npx ms-po serve 一条命令启动",
+              "package_id": "/package/ms-po"
+            },
+            {
+              "name": "@kaminrunde/fireside-app",
+              "description": "This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).",
+              "package_id": "/package/@kaminrunde/fireside-app"
+            }
+          ]
+        },
+        "target_requests": 1
+      }
+    }
+  ],
+  "expected": {
+    "result": {
+      "kind": "outcome",
+      "outcome_id": "list_package_dependents_result",
+      "outcome_class": "success",
+      "case_id": "list_package_dependents_ok",
+      "data": {
+        "dependents": [
+          {
+            "name": "connect-ai-motion",
+            "description": "No footage needed: a script becomes a finished motion graphics video. One line is one full-frame scene, and most scenes are pictures, not text cards: charts, line drawings, diagrams, 3D, your screenshots and photos in devices and frames. Remotion packages",
+            "package_id": "/package/connect-ai-motion"
+          },
+          {
+            "name": "chayxona",
+            "description": "Local-first terminal collaboration room where Claude Code, Codex, and Google Antigravity CLIs debate and cross-review code live.",
+            "package_id": "/package/chayxona"
+          },
+          {
+            "name": "@poadio/starter-next",
+            "description": "Application Next.js branchée sur poad : connexion, compte, cadre d’application (poad create --template next)",
+            "package_id": "/package/@poadio/starter-next"
+          },
+          {
+            "name": "nowempireoff-web",
+            "description": "**THE ULTIMATE TERMINAL-FIRST FREE FIRE GAMING ECOSYSTEM**",
+            "package_id": "/package/nowempireoff-web"
+          },
+          {
+            "name": "@ohos-ports/react-native-fade-in-image",
+            "description": "Wrap Image components in <FadeIn> to have them fade in pleasantly when they finish loading",
+            "package_id": "/package/@ohos-ports/react-native-fade-in-image"
+          },
+          {
+            "name": "nowempireoff-ff",
+            "description": "**THE ULTIMATE TERMINAL-FIRST FREE FIRE GAMING ECOSYSTEM**",
+            "package_id": "/package/nowempireoff-ff"
+          },
+          {
+            "name": "@tigawanna/social-inspect",
+            "description": "Local-first Open Graph and social preview inspector. npx it, open localhost, inspect any local or remote URL.",
+            "package_id": "/package/@tigawanna/social-inspect"
+          },
+          {
+            "name": "@tigawanna/svg-compose",
+            "description": "Local SVG compositor: import, flatten, edit and export small SVG assets.",
+            "package_id": "/package/@tigawanna/svg-compose"
+          },
+          {
+            "name": "@tigawanna/screenshot-studio",
+            "description": "Local TanStack Start canvas for placing Play and App Store screenshot frames. Edits are an event log the Node server can read.",
+            "package_id": "/package/@tigawanna/screenshot-studio"
+          },
+          {
+            "name": "@modular-kit/cli",
+            "description": "modular 命令行工具(dev 启动器 + build,TUI + ipc + proxy)",
+            "package_id": "/package/@modular-kit/cli"
+          },
+          {
+            "name": "roku-raf-ad-tool",
+            "description": "All-in-one Roku Advertising Framework (RAF) workbench: BrightScript channel scanner, VAST/VMAP/SmartXML validator, live beacon certification auditor, CSAI/SSAI/DAI mock studio, CLI, MCP server, and Roku SceneGraph test harness.",
+            "package_id": "/package/roku-raf-ad-tool"
+          },
+          {
+            "name": "@agimon-ai/po-spreadsheet",
+            "description": "Excel workbooks (.xlsx) as an Author canvas on web and phone, powered by the GridCraft engine.",
+            "package_id": "/package/@agimon-ai/po-spreadsheet"
+          },
+          {
+            "name": "@burdenoff/microfe-stewards",
+            "description": "BotManor Stewards microfrontend: stewards list, charter, daybook, runs and approvals (BOFF-15352)",
+            "package_id": "/package/@burdenoff/microfe-stewards"
+          },
+          {
+            "name": "@jokkoo/sdk-embed",
+            "description": "Self-contained Jokkoo support widget for a plain script tag (WordPress and any website)",
+            "package_id": "/package/@jokkoo/sdk-embed"
+          },
+          {
+            "name": "codefy-cli",
+            "description": "Codefy Unified Security CLI & MCP Server (SAST, DAST, Autofix, Canonical Issue Graph) for developers and AI coding agents",
+            "package_id": "/package/codefy-cli"
+          },
+          {
+            "name": "@spiritjoy/widget-cli",
+            "description": "SpiritJoy external widget CLI: device login, ontology-typed scaffolding, local checks, local dev host, cloud build and publish.",
+            "package_id": "/package/@spiritjoy/widget-cli"
+          },
+          {
+            "name": "@mallssz/nexuscode-cli",
+            "description": "NexusCode — a general-purpose AI orchestration CLI with dynamic providers, MCP, tools and specialist agents",
+            "package_id": "/package/@mallssz/nexuscode-cli"
+          },
+          {
+            "name": "@narusenia/shosai",
+            "description": "縦書きの赤入れビューア。原稿を読み、赤を入れ、組版の見た目で確かめる",
+            "package_id": "/package/@narusenia/shosai"
+          },
+          {
+            "name": "@surfaces-ui/mcp",
+            "description": "MCP Apps delivery for Surfaces UI: tools, ui:// resources and a stdio server",
+            "package_id": "/package/@surfaces-ui/mcp"
+          },
+          {
+            "name": "@sharedots/tui",
+            "description": null,
+            "package_id": "/package/@sharedots/tui"
+          },
+          {
+            "name": "@iamchiwon/s-kill",
+            "description": "Terminal UI to browse, inspect, trash and restore AI agent skills (Claude Code, Codex, Gemini, Antigravity, Cursor…) across global and project scopes",
+            "package_id": "/package/@iamchiwon/s-kill"
+          },
+          {
+            "name": "@realbase/dev-deck",
+            "description": "Terminal UI to start/stop multiple local dev servers and view their logs",
+            "package_id": "/package/@realbase/dev-deck"
+          },
+          {
+            "name": "ui-kit-test-losty",
+            "description": "This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.",
+            "package_id": "/package/ui-kit-test-losty"
+          },
+          {
+            "name": "@talisikai/buddi",
+            "description": "Code Buddi: the buddi coding agent for the terminal",
+            "package_id": "/package/@talisikai/buddi"
+          },
+          {
+            "name": "@traverso/pr-reviewer",
+            "description": "A tool to make reviewing pull requests faster and clearer.",
+            "package_id": "/package/@traverso/pr-reviewer"
+          },
+          {
+            "name": "@vishin-pavel/dfl",
+            "description": "Development flow manager: per-step Agent Skills rendered from templates, an xstate-driven flow, a built-in MCP server and a terminal flow viewer for Claude Code, Cursor, Antigravity, Codex, Gemini CLI, Copilot, Windsurf, OpenCode and Kiro.",
+            "package_id": "/package/@vishin-pavel/dfl"
+          },
+          {
+            "name": "xautomator",
+            "description": "The XAutomator command line and terminal dashboard. Schedule posts, approve actions and watch your automations from the terminal.",
+            "package_id": "/package/xautomator"
+          },
+          {
+            "name": "@sudy4884/atom",
+            "description": "A collection of UI components built on top of React JS and Ant Design",
+            "package_id": "/package/@sudy4884/atom"
+          },
+          {
+            "name": "touch-type-cli",
+            "description": "A keybr-style adaptive touch-typing trainer for the terminal. Fully offline.",
+            "package_id": "/package/touch-type-cli"
+          },
+          {
+            "name": "@mchp-mcc/content-manager-ui",
+            "description": "The root project is bootstrapped by [Create React App](https://create-react-app.dev/) which manages the production build and development workflow. The main website entrypoint is `/src/index.tsx`.",
+            "package_id": "/package/@mchp-mcc/content-manager-ui"
+          },
+          {
+            "name": "flobase-editor",
+            "description": "Visual drag-and-drop canvas editor for Flobase schemas",
+            "package_id": "/package/flobase-editor"
+          },
+          {
+            "name": "@ohos-ports/html-reporter-react",
+            "description": "A react app for rendering @open-rpc/test-coverage reports",
+            "package_id": "/package/@ohos-ports/html-reporter-react"
+          },
+          {
+            "name": "gitdeck-cli",
+            "description": "Interactive Git Terminal UI — modern, keyboard-driven, intuitive Git client in your terminal",
+            "package_id": "/package/gitdeck-cli"
+          },
+          {
+            "name": "check-post",
+            "description": "Local CI/CD pipeline whose stages are Markdown files, run by an AI CLI (Claude Code). A green gate means ready to deploy.",
+            "package_id": "/package/check-post"
+          },
+          {
+            "name": "ms-po",
+            "description": "一台 88 键钢琴承载全部乐理演示的本地学习工作台；npx ms-po serve 一条命令启动",
+            "package_id": "/package/ms-po"
+          },
+          {
+            "name": "@kaminrunde/fireside-app",
+            "description": "This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).",
+            "package_id": "/package/@kaminrunde/fireside-app"
+          }
+        ]
+      },
+      "retry_after_ms": null,
+      "attempts": 1
+    }
+  },
+  "caller_bounds": null,
+  "input_mode_id": null
+}
