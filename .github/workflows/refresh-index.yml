@@ -26,11 +26,26 @@ jobs:
       - run: node scripts/build-static-registry.js --registry-origin https://registry.klura.ai --output public
         env:
           KLURA_REGISTRY_SIGNING_KEY: ${{ secrets.KLURA_REGISTRY_SIGNING_KEY }}
+      - name: Install every package with the runtime's own trusted key
+        run: node scripts/verify-deployment.js public
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
           path: public
       - uses: actions/deploy-pages@v4
+
+  # GitHub disables scheduled workflows after 60 days without repository
+  # activity, and the signed index expires after 6. Re-enabling restarts that
+  # clock.
+  keep-schedule:
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: gh workflow enable refresh-index.yml
 
   report-failure:
     if: ${{ always() && needs.deploy.result == 'failure' }}
@@ -41,4 +56,5 @@ jobs:
     steps:
       - env:
           GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
         run: gh issue create --title "Static registry refresh failed" --body "The scheduled static registry refresh failed for commit $GITHUB_SHA. The prior Pages deployment remains authoritative."

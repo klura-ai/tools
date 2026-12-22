@@ -1,0 +1,50 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "call",
+  "version": "2.0.0",
+  "capability": "search_products",
+  "input": {
+    "query": "billy",
+    "market": "se/sv"
+  },
+  "responses": [
+    {
+      "strategy_id": "ikea_search_v20250507",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "media_type": "application/json",
+        "body_kind": "json_object",
+        "body": {
+          "results": [
+            {
+              "component": "STORES"
+            },
+            {
+              "component": "PAGE_MESSAGES"
+            },
+            {
+              "component": "SEARCH_SUMMARY"
+            },
+            {
+              "component": "UNEXPECTED_AREA",
+              "items": []
+            }
+          ]
+        },
+        "target_requests": 1
+      }
+    }
+  ],
+  "expected": {
+    "result": {
+      "attempts": 1,
+      "kind": "unclassified_response",
+      "reason": "no matcher accepted the 200 json_object (application/json) response from strategy ikea_search_v20250507; cases tried: products_page, empty_page"
+    }
+  },
+  "caller_bounds": null,
+  "input_mode_id": null
+}

@@ -29,6 +29,8 @@ jobs:
       - run: node scripts/build-static-registry.js --registry-origin https://registry.klura.ai --output public
         env:
           KLURA_REGISTRY_SIGNING_KEY: ${{ secrets.KLURA_REGISTRY_SIGNING_KEY }}
+      - name: Install every package with the runtime's own trusted key
+        run: node scripts/verify-deployment.js public
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
@@ -45,4 +47,5 @@ jobs:
     steps:
       - env:
           GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
         run: gh issue create --title "Static registry release failed" --body "The post-merge static registry release failed for commit $GITHUB_SHA. The prior Pages deployment remains authoritative."
