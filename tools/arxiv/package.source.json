@@ -3,7 +3,7 @@
   "package": {
     "package_schema_version": 1,
     "package_id": "arxiv",
-    "version": "0.1.3",
+    "version": "0.1.4",
     "authentication_contracts": {},
     "capabilities": {
       "get_paper_details": {
@@ -294,7 +294,7 @@
         ]
       },
       "search_papers": {
-        "description": "Keyword search returning preprints with title, authors, abstract and submission date.",
+        "description": "Keyword search returning preprints with title, authors, abstract and submission date. At most 3 per page.",
         "visibility": "public",
         "effect": "read",
         "authentication": {
@@ -413,10 +413,13 @@
               "type": "string"
             },
             "page": {
-              "type": "number"
+              "type": "integer",
+              "minimum": 1
             },
             "page_size": {
-              "type": "number"
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 3
             }
           },
           "required": [

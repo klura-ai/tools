@@ -3,7 +3,7 @@
   "package": {
     "package_schema_version": 1,
     "package_id": "sec-edgar",
-    "version": "0.1.5",
+    "version": "0.1.6",
     "authentication_contracts": {},
     "capabilities": {
       "get_filing_details": {
@@ -394,7 +394,7 @@
         ]
       },
       "search_filings": {
-        "description": "Full-text search returning filings with company, form type, filing date and accession number.",
+        "description": "Full-text search returning filings with company, form type, filing date and accession number. At most 25 per page.",
         "visibility": "public",
         "effect": "read",
         "authentication": {
@@ -511,10 +511,13 @@
               "type": "string"
             },
             "page": {
-              "type": "number"
+              "type": "integer",
+              "minimum": 1
             },
             "page_size": {
-              "type": "number"
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 25
             }
           },
           "required": [

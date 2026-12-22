@@ -1,0 +1,803 @@
+{
+  "package_source_schema_version": 1,
+  "package": {
+    "package_schema_version": 1,
+    "package_id": "wikipedia",
+    "version": "0.1.5",
+    "authentication_contracts": {},
+    "capabilities": {
+      "search_articles": {
+        "description": "Keyword search returning articles with title, snippet and url.",
+        "visibility": "public",
+        "effect": "read",
+        "authentication": {
+          "mode": "none"
+        },
+        "request_origins": [
+          "https://en.wikipedia.org"
+        ],
+        "navigation_origins": [],
+        "origin_traffic_policies": [
+          {
+            "origin": "https://en.wikipedia.org",
+            "max_concurrency": 1,
+            "requests_per_second": 1,
+            "burst": 1,
+            "min_delay_ms": 1000,
+            "max_redirect_hops": 2,
+            "circuit_breaker": {
+              "transient_failure_threshold": 2,
+              "transient_window_ms": 30000,
+              "cooldown_ms": 60000
+            }
+          }
+        ],
+        "browser_resources": null,
+        "max_target_requests_per_call": 2,
+        "max_encoded_outcome_bytes": 16384,
+        "call_timeouts": {
+          "per_request_timeout_ms": 15000,
+          "total_timeout_ms": 30000
+        },
+        "call_retry_policy": {
+          "max_retries": 1,
+          "on": [
+            "transport_failure"
+          ],
+          "base_delay_ms": 1000,
+          "max_delay_ms": 5000,
+          "jitter_ratio": 0.2,
+          "honor_structural_retry_after": true
+        },
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "query": {
+              "type": "string"
+            },
+            "limit": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "query"
+          ],
+          "additionalProperties": false
+        },
+        "outcomes": [
+          {
+            "outcome_id": "search_articles_result",
+            "class": "success",
+            "output_schema": {
+              "type": "object",
+              "properties": {
+                "batchcomplete": {
+                  "type": "boolean",
+                  "nullable": true
+                },
+                "continue": {
+                  "type": "object",
+                  "properties": {
+                    "gsroffset": {
+                      "type": "number",
+                      "nullable": true
+                    },
+                    "continue": {
+                      "type": "string",
+                      "nullable": true
+                    }
+                  },
+                  "required": [],
+                  "additionalProperties": false
+                },
+                "query": {
+                  "type": "object",
+                  "properties": {
+                    "pages": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "pageid": {
+                            "type": "number",
+                            "nullable": true
+                          },
+                          "ns": {
+                            "type": "number",
+                            "nullable": true
+                          },
+                          "title": {
+                            "type": "string",
+                            "nullable": true
+                          },
+                          "snippet": {
+                            "type": "string",
+                            "nullable": true
+                          },
+                          "index": {
+                            "type": "number",
+                            "nullable": true
+                          },
+                          "contentmodel": {
+                            "type": "string",
+                            "nullable": true
+                          },
+                          "pagelanguage": {
+                            "type": "string",
+                            "nullable": true
+                          },
+                          "pagelanguagehtmlcode": {
+                            "type": "string",
+                            "nullable": true
+                          },
+                          "pagelanguagedir": {
+                            "type": "string",
+                            "nullable": true
+                          },
+                          "touched": {
+                            "type": "string",
+                            "nullable": true
+                          },
+                          "lastrevid": {
+                            "type": "number",
+                            "nullable": true
+                          },
+                          "length": {
+                            "type": "number",
+                            "nullable": true
+                          },
+                          "fullurl": {
+                            "type": "string",
+                            "nullable": true
+                          },
+                          "editurl": {
+                            "type": "string",
+                            "nullable": true
+                          },
+                          "canonicalurl": {
+                            "type": "string",
+                            "nullable": true
+                          }
+                        },
+                        "required": [],
+                        "additionalProperties": false
+                      }
+                    }
+                  },
+                  "required": [
+                    "pages"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "continue",
+                "query"
+              ],
+              "additionalProperties": false
+            },
+            "cases": [
+              {
+                "case_id": "search_articles_ok",
+                "strategy_ids": [
+                  "search_articles_v1"
+                ],
+                "matcher": {
+                  "op": "all",
+                  "items": [
+                    {
+                      "op": "status_in",
+                      "values": [
+                        200
+                      ]
+                    },
+                    {
+                      "op": "body_kind",
+                      "value": "json_object"
+                    }
+                  ]
+                },
+                "projection": {
+                  "kind": "body"
+                },
+                "assertions": [],
+                "retry_after": null
+              }
+            ]
+          }
+        ],
+        "control": null,
+        "collection": null,
+        "strategies": [
+          {
+            "kind": "http_request",
+            "context": "node",
+            "request": {
+              "strategy_id": "search_articles_v1",
+              "method": "GET",
+              "base_url": "https://en.wikipedia.org",
+              "endpoint": {
+                "op": "concat",
+                "values": [
+                  {
+                    "op": "literal",
+                    "value": "/w/api.php?action=query&format=json&formatversion=2&generator=search&gsrsearch="
+                  },
+                  {
+                    "op": "to_string",
+                    "value": {
+                      "op": "input",
+                      "pointer": "/query"
+                    }
+                  },
+                  {
+                    "op": "literal",
+                    "value": "&gsrprop=snippet&prop=info&inprop=url&origin=*"
+                  }
+                ]
+              },
+              "headers": {
+                "accept": {
+                  "op": "literal",
+                  "value": "application/json"
+                }
+              },
+              "query": {
+                "gsrlimit": {
+                  "op": "optional_input",
+                  "pointer": "/limit"
+                }
+              },
+              "body": null,
+              "response_body_limit_bytes": 1000000
+            },
+            "projection": {
+              "kind": "json"
+            },
+            "prerequisites": [],
+            "replay": "safe_read"
+          }
+        ]
+      },
+      "get_article": {
+        "description": "One article with lead section, sections and infobox fields.",
+        "visibility": "public",
+        "effect": "read",
+        "authentication": {
+          "mode": "none"
+        },
+        "request_origins": [],
+        "navigation_origins": [
+          "https://en.wikipedia.org"
+        ],
+        "origin_traffic_policies": [
+          {
+            "origin": "https://en.wikipedia.org",
+            "max_concurrency": 1,
+            "requests_per_second": 1,
+            "burst": 1,
+            "min_delay_ms": 1000,
+            "max_redirect_hops": 2,
+            "circuit_breaker": {
+              "transient_failure_threshold": 2,
+              "transient_window_ms": 30000,
+              "cooldown_ms": 60000
+            }
+          }
+        ],
+        "browser_resources": {
+          "egress_rules": [
+            {
+              "rule_id": "navigation_wiki_main_page",
+              "phase": "navigation",
+              "origin": "https://en.wikipedia.org",
+              "methods": [
+                "GET"
+              ],
+              "route": {
+                "path": {
+                  "kind": "exact",
+                  "value": "/wiki/Main_Page"
+                },
+                "query": {
+                  "kind": "none"
+                }
+              },
+              "resource_types": [
+                "document"
+              ],
+              "max_requests": 4,
+              "max_encoded_request_body_bytes": 0,
+              "max_encoded_response_bytes": 8388608
+            },
+            {
+              "rule_id": "page_script_w_api_php",
+              "phase": "page_script",
+              "origin": "https://en.wikipedia.org",
+              "methods": [
+                "GET"
+              ],
+              "route": {
+                "path": {
+                  "kind": "exact",
+                  "value": "/w/api.php"
+                },
+                "query": {
+                  "kind": "keys",
+                  "required": [],
+                  "allowed": [
+                    "action",
+                    "format",
+                    "formatversion",
+                    "origin",
+                    "page",
+                    "prop",
+                    "redirects"
+                  ]
+                }
+              },
+              "resource_types": [
+                "fetch",
+                "xhr"
+              ],
+              "max_requests": 6,
+              "max_encoded_request_body_bytes": 0,
+              "max_encoded_response_bytes": 8388608
+            }
+          ],
+          "max_requests_per_browser_task": 10,
+          "max_encoded_request_body_bytes_per_browser_task": 0,
+          "max_encoded_response_bytes_per_browser_task": 33554432,
+          "max_proxy_wire_bytes_per_browser_task": 67108864,
+          "max_single_request_body_bytes": 0,
+          "max_single_response_bytes": 8388608,
+          "service_workers": "block",
+          "downloads": "block",
+          "popups": "block",
+          "websockets": "block",
+          "webtransport": "block",
+          "webrtc_direct_egress": "block",
+          "browser_cache": "block"
+        },
+        "max_target_requests_per_call": 10,
+        "max_encoded_outcome_bytes": 16384,
+        "call_timeouts": {
+          "per_request_timeout_ms": 30000,
+          "total_timeout_ms": 90000
+        },
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "title": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "title"
+          ],
+          "additionalProperties": false
+        },
+        "call_retry_policy": {
+          "max_retries": 0,
+          "on": [],
+          "base_delay_ms": 100,
+          "max_delay_ms": 100,
+          "jitter_ratio": 0,
+          "honor_structural_retry_after": false
+        },
+        "outcomes": [
+          {
+            "outcome_id": "get_article_result",
+            "class": "success",
+            "output_schema": {
+              "type": "object",
+              "properties": {
+                "pageid": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "revid": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "title": {
+                  "type": "string"
+                },
+                "wikibase_item": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "lead": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "sections": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "title": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "level": {
+                        "type": "number",
+                        "nullable": true
+                      },
+                      "number": {
+                        "type": "string",
+                        "nullable": true
+                      }
+                    },
+                    "required": [
+                      "id"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "infobox": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "label": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "value": {
+                        "type": "string",
+                        "nullable": true
+                      }
+                    },
+                    "required": [],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "title",
+                "sections",
+                "infobox"
+              ],
+              "additionalProperties": false
+            },
+            "cases": [
+              {
+                "case_id": "get_article_ok",
+                "strategy_ids": [
+                  "get_article_v1"
+                ],
+                "matcher": {
+                  "op": "all",
+                  "items": [
+                    {
+                      "op": "status_in",
+                      "values": [
+                        200
+                      ]
+                    },
+                    {
+                      "op": "body_kind",
+                      "value": "json_object"
+                    }
+                  ]
+                },
+                "projection": {
+                  "kind": "body"
+                },
+                "assertions": [],
+                "retry_after": null
+              }
+            ]
+          }
+        ],
+        "control": null,
+        "collection": null,
+        "strategies": [
+          {
+            "kind": "browser_page_script",
+            "strategy_id": "get_article_v1",
+            "url": {
+              "op": "literal",
+              "value": "https://en.wikipedia.org/wiki/Main_Page"
+            },
+            "wait": {
+              "kind": "dom_content_loaded"
+            },
+            "interaction": null,
+            "program": {
+              "source": "async (args) => { const title = args.title;\nconst api = `https://en.wikipedia.org/w/api.php?action=parse&format=json&formatversion=2&page=${encodeURIComponent(title)}&prop=text%7Csections%7Crevid%7Cpageid%7Cproperties%7Cdisplaytitle&redirects=1&origin=*`;\nconst r = await fetch(api);\nif (!r.ok) throw new Error('Wikipedia article request returned HTTP ' + r.status);\nconst j = await r.json();\nif (j.error) {\n  return { error: j.error.info || j.error.code || 'error' };\n}\nconst p = j.parse;\nconst doc = new DOMParser().parseFromString(p.text, 'text/html');\nconst root = doc.body.firstElementChild;\nlet lead = [];\nif (root) {\n  for (const el of root.children) {\n    if (el.matches && el.matches('div.mw-heading')) break;\n    if (el.tagName === 'P') {\n      const clone = el.cloneNode(true);\n      clone.querySelectorAll('style,script,sup.reference').forEach(n => n.remove());\n      const t = clone.textContent.trim();\n      if (t) lead.push(t);\n    }\n  }\n}\nconst infobox = doc.querySelector('table.infobox');\nlet infoboxRows = [];\nif (infobox) {\n  infobox.querySelectorAll('tr').forEach(tr => {\n    const th = tr.querySelector('th.infobox-label');\n    const td = tr.querySelector('td.infobox-data');\n    if (th && td) {\n      const thc = th.cloneNode(true); thc.querySelectorAll('style,script').forEach(n => n.remove());\n      const tdc = td.cloneNode(true); tdc.querySelectorAll('style,script,sup.reference').forEach(n => n.remove());\n      const label = thc.textContent.trim();\n      const value = tdc.textContent.replace(/\\s+\\n/g, '\\n').trim();\n      if (label) infoboxRows.push({ label, value });\n    }\n  });\n}\nconst geo = doc.querySelector('span.geo');\nconst sections = (p.sections || []).map(s => ({ id: s.anchor, title: s.line, level: Number(s.toclevel), number: s.number }));\nreturn {\n  pageid: p.pageid,\n  revid: p.revid,\n  title: p.title,\n  wikibase_item: (p.properties && p.properties.wikibase_item) || null,\n  lead: lead.join('\\n\\n'),\n  sections,\n  infobox: infoboxRows,\n  geo: geo ? geo.textContent.trim() : null\n}; }",
+              "source_digest": null,
+              "arguments": {
+                "op": "object",
+                "fields": {
+                  "title": {
+                    "op": "to_string",
+                    "value": {
+                      "op": "input",
+                      "pointer": "/title"
+                    }
+                  }
+                }
+              },
+              "result_shape": {
+                "kind": "object",
+                "required_keys": [
+                  "infobox",
+                  "sections",
+                  "title"
+                ]
+              },
+              "expect": {
+                "wait": null,
+                "egress_rule_ids": [
+                  "page_script_w_api_php"
+                ],
+                "minimum_matching_requests": 1,
+                "maximum_matching_requests": 6
+              },
+              "request_body_limits": {
+                "max_encoded_request_body_bytes_per_script": 0,
+                "max_single_request_body_bytes": 0,
+                "max_encoded_request_body_bytes_by_rule": {
+                  "page_script_w_api_php": 0
+                }
+              }
+            },
+            "prerequisites": [],
+            "replay": "safe_read"
+          }
+        ]
+      },
+      "list_article_links": {
+        "description": "Outbound article links from one page with title and target.",
+        "visibility": "public",
+        "effect": "read",
+        "authentication": {
+          "mode": "none"
+        },
+        "request_origins": [],
+        "navigation_origins": [
+          "https://en.wikipedia.org"
+        ],
+        "origin_traffic_policies": [
+          {
+            "origin": "https://en.wikipedia.org",
+            "max_concurrency": 1,
+            "requests_per_second": 1,
+            "burst": 1,
+            "min_delay_ms": 1000,
+            "max_redirect_hops": 2,
+            "circuit_breaker": {
+              "transient_failure_threshold": 2,
+              "transient_window_ms": 30000,
+              "cooldown_ms": 60000
+            }
+          }
+        ],
+        "browser_resources": {
+          "egress_rules": [
+            {
+              "rule_id": "navigation_wiki_page_title",
+              "phase": "navigation",
+              "origin": "https://en.wikipedia.org",
+              "methods": [
+                "GET"
+              ],
+              "route": {
+                "path": {
+                  "kind": "prefix",
+                  "value": "/wiki/"
+                },
+                "query": {
+                  "kind": "none"
+                }
+              },
+              "resource_types": [
+                "document"
+              ],
+              "max_requests": 4,
+              "max_encoded_request_body_bytes": 0,
+              "max_encoded_response_bytes": 8388608
+            }
+          ],
+          "max_requests_per_browser_task": 4,
+          "max_encoded_request_body_bytes_per_browser_task": 0,
+          "max_encoded_response_bytes_per_browser_task": 16777216,
+          "max_proxy_wire_bytes_per_browser_task": 33554432,
+          "max_single_request_body_bytes": 0,
+          "max_single_response_bytes": 8388608,
+          "service_workers": "block",
+          "downloads": "block",
+          "popups": "block",
+          "websockets": "block",
+          "webtransport": "block",
+          "webrtc_direct_egress": "block",
+          "browser_cache": "block"
+        },
+        "max_target_requests_per_call": 4,
+        "max_encoded_outcome_bytes": 4096,
+        "call_timeouts": {
+          "per_request_timeout_ms": 30000,
+          "total_timeout_ms": 90000
+        },
+        "call_retry_policy": {
+          "max_retries": 0,
+          "on": [],
+          "base_delay_ms": 100,
+          "max_delay_ms": 100,
+          "jitter_ratio": 0,
+          "honor_structural_retry_after": false
+        },
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "page_title": {
+              "type": "string"
+            },
+            "page": {
+              "type": "number"
+            },
+            "page_size": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "page_title",
+            "page",
+            "page_size"
+          ],
+          "additionalProperties": false
+        },
+        "outcomes": [
+          {
+            "outcome_id": "list_article_links_result",
+            "class": "success",
+            "output_schema": {
+              "type": "object",
+              "properties": {
+                "page_id": {
+                  "type": "number"
+                },
+                "page_title": {
+                  "type": "string"
+                },
+                "page": {
+                  "type": "number"
+                },
+                "page_size": {
+                  "type": "number"
+                },
+                "links": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "title": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "target": {
+                        "type": "string",
+                        "nullable": true
+                      }
+                    },
+                    "required": [],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "page_id",
+                "page_title",
+                "page",
+                "page_size",
+                "links"
+              ],
+              "additionalProperties": false
+            },
+            "cases": [
+              {
+                "case_id": "list_article_links_ok",
+                "strategy_ids": [
+                  "list_article_links_v1"
+                ],
+                "matcher": {
+                  "op": "all",
+                  "items": [
+                    {
+                      "op": "status_in",
+                      "values": [
+                        200
+                      ]
+                    },
+                    {
+                      "op": "body_kind",
+                      "value": "json_object"
+                    }
+                  ]
+                },
+                "projection": {
+                  "kind": "body"
+                },
+                "assertions": [],
+                "retry_after": null
+              }
+            ]
+          }
+        ],
+        "control": null,
+        "collection": null,
+        "strategies": [
+          {
+            "kind": "browser_page_script",
+            "strategy_id": "list_article_links_v1",
+            "url": {
+              "op": "concat",
+              "values": [
+                {
+                  "op": "literal",
+                  "value": "https://en.wikipedia.org/wiki/"
+                },
+                {
+                  "op": "to_string",
+                  "value": {
+                    "op": "input",
+                    "pointer": "/page_title"
+                  }
+                }
+              ]
+            },
+            "wait": {
+              "kind": "dom_content_loaded"
+            },
+            "interaction": null,
+            "program": {
+              "source": "async (args) => await ((() => {\n  const page = Number(args.page), pageSize = Number(args.page_size);\n  if (!Number.isInteger(page) || page < 1) throw new Error(\"page must be a positive integer\");\n  if (!Number.isInteger(pageSize) || pageSize < 1 || pageSize > 100) throw new Error(\"page_size must be an integer from 1 to 100\");\n  const canonical = document.querySelector('link[rel=\"canonical\"][href]');\n  if (!canonical) throw new Error(\"Article has no canonical link\");\n  const article = new URL(canonical.href);\n  if (article.origin !== location.origin || !article.pathname.startsWith(\"/wiki/\")) throw new Error(\"Unexpected article URL\");\n  const pageTitle = decodeURIComponent(article.pathname.slice(\"/wiki/\".length)).replace(/ /g, \"_\");\n  const configScripts = [...document.querySelectorAll('script:not([src])')].map(node => node.textContent || \"\");\n  const config = configScripts.find(text => text.includes(\"RLCONF=\") && text.includes('\"wgArticleId\"'));\n  const id = config && /\"wgArticleId\"\\s*:\\s*(\\d+)(?=\\s*[,}])/.exec(config);\n  if (!id || !pageTitle) throw new Error(\"Article identity missing in the page HTML\");\n  const rows = [...document.querySelectorAll(\"#mw-content-text a[href]\")].map(a => {\n    const u = new URL(a.href, location.href);\n    if (u.origin !== location.origin || !u.pathname.startsWith(\"/wiki/\")) return null;\n    const target = decodeURIComponent(u.pathname.slice(6));\n    if (!target || target.includes(\":\")) return null;\n    const title = (a.getAttribute(\"title\") || a.textContent || \"\").trim();\n    return title ? { title, target } : null;\n  }).filter(Boolean);\n  const start = (page - 1) * pageSize;\n  return { page_id: Number(id[1]), page_title: pageTitle, page, page_size: pageSize, links: rows.slice(start, start + pageSize) };\n})())",
+              "source_digest": null,
+              "arguments": {
+                "op": "object",
+                "fields": {
+                  "page": {
+                    "op": "input",
+                    "pointer": "/page"
+                  },
+                  "page_size": {
+                    "op": "input",
+                    "pointer": "/page_size"
+                  }
+                }
+              },
+              "result_shape": {
+                "kind": "object",
+                "required_keys": [
+                  "links",
+                  "page",
+                  "page_id",
+                  "page_size",
+                  "page_title"
+                ]
+              },
+              "expect": {
+                "wait": null,
+                "egress_rule_ids": [],
+                "minimum_matching_requests": 0,
+                "maximum_matching_requests": 0
+              },
+              "request_body_limits": {
+                "max_encoded_request_body_bytes_per_script": 0,
+                "max_single_request_body_bytes": 0,
+                "max_encoded_request_body_bytes_by_rule": {}
+              }
+            },
+            "prerequisites": [],
+            "replay": "safe_read"
+          }
+        ]
+      }
+    }
+  }
+}

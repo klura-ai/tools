@@ -1,0 +1,213 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "call",
+  "version": "0.1.5",
+  "capability": "list_article_links",
+  "input": {
+    "page_title": "Main_Page",
+    "page": 1,
+    "page_size": 20
+  },
+  "responses": [
+    {
+      "strategy_id": "list_article_links_v1",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "media_type": "application/json",
+        "body_kind": "json_object",
+        "body": {
+          "page_id": 15580374,
+          "page_title": "Main_Page",
+          "page": 1,
+          "page_size": 20,
+          "links": [
+            {
+              "title": "Wikipedia",
+              "target": "Wikipedia"
+            },
+            {
+              "title": "Free content",
+              "target": "Free_content"
+            },
+            {
+              "title": "English language",
+              "target": "English_language"
+            },
+            {
+              "title": "American alligator",
+              "target": "American_alligator"
+            },
+            {
+              "title": "Crocodylia",
+              "target": "Crocodylia"
+            },
+            {
+              "title": "Order (taxonomy)",
+              "target": "Order_(taxonomy)"
+            },
+            {
+              "title": "Predation",
+              "target": "Predation"
+            },
+            {
+              "title": "Semiaquatic",
+              "target": "Semiaquatic"
+            },
+            {
+              "title": "Late Cretaceous",
+              "target": "Late_Cretaceous"
+            },
+            {
+              "title": "Crocodile",
+              "target": "Crocodile"
+            },
+            {
+              "title": "Alligator",
+              "target": "Alligator"
+            },
+            {
+              "title": "Caiman",
+              "target": "Caiman"
+            },
+            {
+              "title": "Gharial",
+              "target": "Gharial"
+            },
+            {
+              "title": "Tropics",
+              "target": "Tropics"
+            },
+            {
+              "title": "Carnivore",
+              "target": "Carnivore"
+            },
+            {
+              "title": "Territory (animal)",
+              "target": "Territory_(animal)"
+            },
+            {
+              "title": "Nile crocodile",
+              "target": "Nile_crocodile"
+            },
+            {
+              "title": "Crocodile attack",
+              "target": "Crocodile_attack"
+            },
+            {
+              "title": "Crocodylia",
+              "target": "Crocodylia"
+            },
+            {
+              "title": "Forever & Always",
+              "target": "Forever_&_Always"
+            }
+          ]
+        },
+        "target_requests": 1
+      }
+    }
+  ],
+  "expected": {
+    "result": {
+      "kind": "outcome",
+      "outcome_id": "list_article_links_result",
+      "outcome_class": "success",
+      "case_id": "list_article_links_ok",
+      "data": {
+        "page_id": 15580374,
+        "page_title": "Main_Page",
+        "page": 1,
+        "page_size": 20,
+        "links": [
+          {
+            "title": "Wikipedia",
+            "target": "Wikipedia"
+          },
+          {
+            "title": "Free content",
+            "target": "Free_content"
+          },
+          {
+            "title": "English language",
+            "target": "English_language"
+          },
+          {
+            "title": "American alligator",
+            "target": "American_alligator"
+          },
+          {
+            "title": "Crocodylia",
+            "target": "Crocodylia"
+          },
+          {
+            "title": "Order (taxonomy)",
+            "target": "Order_(taxonomy)"
+          },
+          {
+            "title": "Predation",
+            "target": "Predation"
+          },
+          {
+            "title": "Semiaquatic",
+            "target": "Semiaquatic"
+          },
+          {
+            "title": "Late Cretaceous",
+            "target": "Late_Cretaceous"
+          },
+          {
+            "title": "Crocodile",
+            "target": "Crocodile"
+          },
+          {
+            "title": "Alligator",
+            "target": "Alligator"
+          },
+          {
+            "title": "Caiman",
+            "target": "Caiman"
+          },
+          {
+            "title": "Gharial",
+            "target": "Gharial"
+          },
+          {
+            "title": "Tropics",
+            "target": "Tropics"
+          },
+          {
+            "title": "Carnivore",
+            "target": "Carnivore"
+          },
+          {
+            "title": "Territory (animal)",
+            "target": "Territory_(animal)"
+          },
+          {
+            "title": "Nile crocodile",
+            "target": "Nile_crocodile"
+          },
+          {
+            "title": "Crocodile attack",
+            "target": "Crocodile_attack"
+          },
+          {
+            "title": "Crocodylia",
+            "target": "Crocodylia"
+          },
+          {
+            "title": "Forever & Always",
+            "target": "Forever_&_Always"
+          }
+        ]
+      },
+      "retry_after_ms": null,
+      "attempts": 1
+    }
+  },
+  "caller_bounds": null,
+  "input_mode_id": null
+}

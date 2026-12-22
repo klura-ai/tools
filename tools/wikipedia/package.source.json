@@ -3,7 +3,7 @@
   "package": {
     "package_schema_version": 1,
     "package_id": "wikipedia",
-    "version": "0.1.5",
+    "version": "0.1.6",
     "authentication_contracts": {},
     "capabilities": {
       "search_articles": {
@@ -553,7 +553,7 @@
         ]
       },
       "list_article_links": {
-        "description": "Outbound article links from one page with title and target.",
+        "description": "Outbound article links from one page with title and target. At most 100 per page.",
         "visibility": "public",
         "effect": "read",
         "authentication": {
@@ -619,7 +619,7 @@
           "browser_cache": "block"
         },
         "max_target_requests_per_call": 4,
-        "max_encoded_outcome_bytes": 4096,
+        "max_encoded_outcome_bytes": 16384,
         "call_timeouts": {
           "per_request_timeout_ms": 30000,
           "total_timeout_ms": 90000
@@ -639,10 +639,13 @@
               "type": "string"
             },
             "page": {
-              "type": "number"
+              "type": "integer",
+              "minimum": 1
             },
             "page_size": {
-              "type": "number"
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100
             }
           },
           "required": [
