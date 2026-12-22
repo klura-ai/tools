@@ -1,0 +1,119 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "call",
+  "version": "0.1.3",
+  "capability": "search_papers",
+  "input": {
+    "query": "quantum computing",
+    "page": 1,
+    "page_size": 3
+  },
+  "responses": [
+    {
+      "strategy_id": "search_papers_v1",
+      "response": {
+        "status": 200,
+        "headers": {},
+        "media_type": "application/json",
+        "body_kind": "json_array",
+        "body": [
+          {
+            "id": "2612.06309",
+            "title": "Low-entanglement tensor-network reservoir computing with memory provided by width",
+            "authors": [
+              "Ryo Sakai",
+              "Kohei Suzuki"
+            ],
+            "abstract": "We treat the simulation of a quantum reservoir by matrix product density operators at small bond dimension $χ$ as a reservoir in its own right, not as an approximation of the original quantum reservoir, and call it the tensor-network reservoir computer (TNRC). The quantum reservoir is an Ising chain that receives the input at one end. With the standard truncation of the singular values, which follows the singular value decomposition after each two-site gate, the TNRC with $χ\\geq 2$ is chaotic in all our tests and thus does not forget its initial condition; \\textit{i.e.} it lacks the echo-state property that a reservoir requires. We introduce a tapered truncation, which damps the kept singular values that are close to the largest discarded one, and find that, with a suitable taper exponent, it restores the echo-state property for chains of up to 64 qubits. At a fixed number of features, the memory capacity of the TNRC grows with the width of the chain, its number of qubits, as that of a delay line grows with its length. At 64 qubits, it exceeds that of an echo state network with as many nodes as the TNRC has features. Meanwhile, the state remains nearly pure, and the entanglement across each bond, which cannot exceed $\\logχ$, stays far below this bound. Together, these results indicate that the memory is provided by the width of the chain and requires little entanglement. The bond dimension still matters: both the memory capacity and the information processing capacity grow with $χ$, although the latter remains below that of the echo state network.",
+            "submission_date": "3 December, 2026"
+          },
+          {
+            "id": "2612.06260",
+            "title": "Sampling from Pauli Representations of Quantum States",
+            "authors": [
+              "Michele Minervini",
+              "Josh Goldman",
+              "Mark M. Wilde",
+              "Zoë Holmes",
+              "Manuel S. Rudolph"
+            ],
+            "abstract": "Sampling the results of quantum-mechanical experiments comes naturally to quantum computers and is believed to be hard for classical computers, making it a popular route toward quantum advantage. This raises the question of when a simplified classical representation of the quantum state can still produce accurate samples. Here we present an autoregressive algorithm that samples from the Pauli expectation values of a quantum state, with locally normalized probabilities that remain valid for approximate states. In particular, we prove that accurate representations of reduced states yield globally accurate samples, without needing a globally accurate state, whenever the conditional mutual information (CMI) between measurement outcomes decays quickly. Using Patchwork Pauli Propagation to evolve such reduced states, we simulate and sample quantum states from three prominent works. First, we sample from warm-started QAOA circuits of depth 6 on random 3-regular graphs with up to 100000 qubits. Second, on near-symmetric Max-SAT problems proposed for an exponential speedup with one-layer QAOA, we find the planted solution in a time linear in the number of gates and with asymptotically a constant factor more samples than the noiseless QAOA. Finally, we simulate a recent sample-based Krylov quantum diagonalization experiment, generating millions of samples per second and reaching the exact ground-state energy with fewer samples than the quantum device.",
+            "submission_date": "3 December, 2026"
+          },
+          {
+            "id": "2612.06247",
+            "title": "H-dibaryon bound state from QCD with $m_π/M_N = 1/2$",
+            "authors": [
+              "William Detmold",
+              "Yang Fu",
+              "Anthony V. Grebe",
+              "Daniel C. Hackett",
+              "Jakob Hoffmann",
+              "Marc Illa",
+              "Robert J. Perry",
+              "Phiala E. Shanahan",
+              "Michael L. Wagman"
+            ],
+            "abstract": "A determination of the H-dibaryon binding energy and associated scattering phase shifts in quantum chromodynamics (QCD) is presented in the limit of exact SU(3) flavor symmetry at a quark mass corresponding to $m_π/M_N=1/2$. Lattice QCD calculations on 11 ensembles of gauge-field configurations spanning a factor of two in lattice spacing and a factor of three in spatial extent are used to constrain near-threshold continuum-limit scattering amplitudes. Discretization effects are included in the analysis of finite-volume quantization conditions through corrections to scattering parameters as well as through additive corrections to finite-volume energies, which can also straightforwardly incorporate quark-mass mistuning and other nuisance effects. Spectral bounds computed from Lanczos spectroscopy methods provide rigorous constraints on the finite-volume energies under the assumption that no more than one bound state is present. No assumptions about the size of excited-state effects or interpolating-operator overlaps are required. The Lüscher method is used to extract S-wave and D-wave scattering phase shifts and the H-dibaryon is identified as a bound-state pole in the baryon-baryon scattering amplitude at this set of quark masses.",
+            "submission_date": "3 December, 2026"
+          }
+        ],
+        "target_requests": 2
+      }
+    }
+  ],
+  "expected": {
+    "result": {
+      "kind": "outcome",
+      "outcome_id": "search_papers_result",
+      "outcome_class": "success",
+      "case_id": "search_papers_ok",
+      "data": [
+        {
+          "id": "2612.06309",
+          "title": "Low-entanglement tensor-network reservoir computing with memory provided by width",
+          "authors": [
+            "Ryo Sakai",
+            "Kohei Suzuki"
+          ],
+          "abstract": "We treat the simulation of a quantum reservoir by matrix product density operators at small bond dimension $χ$ as a reservoir in its own right, not as an approximation of the original quantum reservoir, and call it the tensor-network reservoir computer (TNRC). The quantum reservoir is an Ising chain that receives the input at one end. With the standard truncation of the singular values, which follows the singular value decomposition after each two-site gate, the TNRC with $χ\\geq 2$ is chaotic in all our tests and thus does not forget its initial condition; \\textit{i.e.} it lacks the echo-state property that a reservoir requires. We introduce a tapered truncation, which damps the kept singular values that are close to the largest discarded one, and find that, with a suitable taper exponent, it restores the echo-state property for chains of up to 64 qubits. At a fixed number of features, the memory capacity of the TNRC grows with the width of the chain, its number of qubits, as that of a delay line grows with its length. At 64 qubits, it exceeds that of an echo state network with as many nodes as the TNRC has features. Meanwhile, the state remains nearly pure, and the entanglement across each bond, which cannot exceed $\\logχ$, stays far below this bound. Together, these results indicate that the memory is provided by the width of the chain and requires little entanglement. The bond dimension still matters: both the memory capacity and the information processing capacity grow with $χ$, although the latter remains below that of the echo state network.",
+          "submission_date": "3 December, 2026"
+        },
+        {
+          "id": "2612.06260",
+          "title": "Sampling from Pauli Representations of Quantum States",
+          "authors": [
+            "Michele Minervini",
+            "Josh Goldman",
+            "Mark M. Wilde",
+            "Zoë Holmes",
+            "Manuel S. Rudolph"
+          ],
+          "abstract": "Sampling the results of quantum-mechanical experiments comes naturally to quantum computers and is believed to be hard for classical computers, making it a popular route toward quantum advantage. This raises the question of when a simplified classical representation of the quantum state can still produce accurate samples. Here we present an autoregressive algorithm that samples from the Pauli expectation values of a quantum state, with locally normalized probabilities that remain valid for approximate states. In particular, we prove that accurate representations of reduced states yield globally accurate samples, without needing a globally accurate state, whenever the conditional mutual information (CMI) between measurement outcomes decays quickly. Using Patchwork Pauli Propagation to evolve such reduced states, we simulate and sample quantum states from three prominent works. First, we sample from warm-started QAOA circuits of depth 6 on random 3-regular graphs with up to 100000 qubits. Second, on near-symmetric Max-SAT problems proposed for an exponential speedup with one-layer QAOA, we find the planted solution in a time linear in the number of gates and with asymptotically a constant factor more samples than the noiseless QAOA. Finally, we simulate a recent sample-based Krylov quantum diagonalization experiment, generating millions of samples per second and reaching the exact ground-state energy with fewer samples than the quantum device.",
+          "submission_date": "3 December, 2026"
+        },
+        {
+          "id": "2612.06247",
+          "title": "H-dibaryon bound state from QCD with $m_π/M_N = 1/2$",
+          "authors": [
+            "William Detmold",
+            "Yang Fu",
+            "Anthony V. Grebe",
+            "Daniel C. Hackett",
+            "Jakob Hoffmann",
+            "Marc Illa",
+            "Robert J. Perry",
+            "Phiala E. Shanahan",
+            "Michael L. Wagman"
+          ],
+          "abstract": "A determination of the H-dibaryon binding energy and associated scattering phase shifts in quantum chromodynamics (QCD) is presented in the limit of exact SU(3) flavor symmetry at a quark mass corresponding to $m_π/M_N=1/2$. Lattice QCD calculations on 11 ensembles of gauge-field configurations spanning a factor of two in lattice spacing and a factor of three in spatial extent are used to constrain near-threshold continuum-limit scattering amplitudes. Discretization effects are included in the analysis of finite-volume quantization conditions through corrections to scattering parameters as well as through additive corrections to finite-volume energies, which can also straightforwardly incorporate quark-mass mistuning and other nuisance effects. Spectral bounds computed from Lanczos spectroscopy methods provide rigorous constraints on the finite-volume energies under the assumption that no more than one bound state is present. No assumptions about the size of excited-state effects or interpolating-operator overlaps are required. The Lüscher method is used to extract S-wave and D-wave scattering phase shifts and the H-dibaryon is identified as a bound-state pole in the baryon-baryon scattering amplitude at this set of quark masses.",
+          "submission_date": "3 December, 2026"
+        }
+      ],
+      "retry_after_ms": null,
+      "attempts": 2
+    }
+  },
+  "caller_bounds": null,
+  "input_mode_id": null
+}
