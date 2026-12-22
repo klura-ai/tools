@@ -3,7 +3,7 @@
   "package": {
     "package_schema_version": 1,
     "package_id": "google-play",
-    "version": "0.1.3",
+    "version": "0.1.4",
     "authentication_contracts": {},
     "capabilities": {
       "search_apps": {
@@ -771,11 +771,13 @@
                         "type": "string"
                       },
                       "author_id": {
-                        "type": "string"
+                        "type": "string",
+                        "privacy": "withheld"
                       },
                       "author": {
                         "type": "string",
-                        "nullable": true
+                        "nullable": true,
+                        "privacy": "personal"
                       },
                       "rating": {
                         "type": "number"
@@ -795,7 +797,6 @@
                     },
                     "required": [
                       "review_id",
-                      "author_id",
                       "rating"
                     ],
                     "additionalProperties": false

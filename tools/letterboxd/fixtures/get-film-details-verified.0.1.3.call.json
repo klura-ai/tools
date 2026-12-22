@@ -1,0 +1,527 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "call",
+  "version": "0.1.3",
+  "capability": "get_film_details",
+  "input": {
+    "slug": "inception"
+  },
+  "responses": [
+    {
+      "strategy_id": "get_film_details_v1",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "media_type": "application/json",
+        "body_kind": "json_object",
+        "body": {
+          "title": "Inception",
+          "year": "2010",
+          "filmIdentifier": "{\"lid\":\"1skk\",\"uid\":\"film:34722\",\"type\":\"film\",\"typeName\":\"film\"}",
+          "synopsis": "Cobb, a skilled thief who commits corporate espionage by infiltrating the subconscious of his targets is offered a chance to regain his old life as payment for a task considered to be impossible: \"inception\", the implantation of another person's idea into a target's subconscious.",
+          "tagline": "Your mind is the scene of the crime.",
+          "directors": [
+            {
+              "name": "Christopher Nolan",
+              "slug": "/director/christopher-nolan/"
+            }
+          ],
+          "cast": [
+            {
+              "name": "Leonardo DiCaprio",
+              "slug": "/actor/leonardo-dicaprio/"
+            },
+            {
+              "name": "Joseph Gordon-Levitt",
+              "slug": "/actor/joseph-gordon-levitt/"
+            },
+            {
+              "name": "Ken Watanabe",
+              "slug": "/actor/ken-watanabe/"
+            },
+            {
+              "name": "Tom Hardy",
+              "slug": "/actor/tom-hardy/"
+            },
+            {
+              "name": "Elliot Page",
+              "slug": "/actor/contributor:17664/"
+            },
+            {
+              "name": "Dileep Rao",
+              "slug": "/actor/dileep-rao/"
+            },
+            {
+              "name": "Cillian Murphy",
+              "slug": "/actor/cillian-murphy/"
+            },
+            {
+              "name": "Tom Berenger",
+              "slug": "/actor/tom-berenger/"
+            },
+            {
+              "name": "Marion Cotillard",
+              "slug": "/actor/marion-cotillard/"
+            },
+            {
+              "name": "Pete Postlethwaite",
+              "slug": "/actor/peter-postlethwaite/"
+            },
+            {
+              "name": "Michael Caine",
+              "slug": "/actor/michael-caine/"
+            },
+            {
+              "name": "Lukas Haas",
+              "slug": "/actor/lukas-haas/"
+            },
+            {
+              "name": "Talulah Riley",
+              "slug": "/actor/talulah-riley/"
+            },
+            {
+              "name": "Tohoru Masamune",
+              "slug": "/actor/tohoru-masamune/"
+            },
+            {
+              "name": "Taylor Geare",
+              "slug": "/actor/taylor-geare/"
+            },
+            {
+              "name": "Claire Geare",
+              "slug": "/actor/claire-geare/"
+            },
+            {
+              "name": "Johnathan Geare",
+              "slug": "/actor/johnathan-geare-1/"
+            },
+            {
+              "name": "Yuji Okumoto",
+              "slug": "/actor/yuji-okumoto/"
+            },
+            {
+              "name": "Earl Cameron",
+              "slug": "/actor/earl-cameron/"
+            },
+            {
+              "name": "Ryan Hayward",
+              "slug": "/actor/ryan-hayward-1/"
+            },
+            {
+              "name": "Miranda Nolan",
+              "slug": "/actor/miranda-nolan-1/"
+            },
+            {
+              "name": "Russ Fega",
+              "slug": "/actor/russ-fega/"
+            },
+            {
+              "name": "Tim Kelleher",
+              "slug": "/actor/tim-kelleher/"
+            },
+            {
+              "name": "Coralie Dedykere",
+              "slug": "/actor/coralie-dedykere-1/"
+            },
+            {
+              "name": "Silvie Laguna",
+              "slug": "/actor/silvie-laguna/"
+            },
+            {
+              "name": "Virgile Bramly",
+              "slug": "/actor/virgile-bramly/"
+            },
+            {
+              "name": "Nicolas Clerc",
+              "slug": "/actor/nicolas-clerc-1/"
+            },
+            {
+              "name": "Jean-Michel Dagory",
+              "slug": "/actor/jean-michel-dagory-1/"
+            },
+            {
+              "name": "Marc Raducci",
+              "slug": "/actor/marc-raducci/"
+            },
+            {
+              "name": "Show All…",
+              "slug": ""
+            },
+            {
+              "name": "Tai-Li Lee",
+              "slug": "/actor/tai-li-lee-1/"
+            },
+            {
+              "name": "Magnus Nolan",
+              "slug": "/actor/magnus-nolan-1/"
+            },
+            {
+              "name": "Helena Cullinan",
+              "slug": "/actor/helena-cullinan-1/"
+            },
+            {
+              "name": "Mark Fleischmann",
+              "slug": "/actor/mark-fleischmann-1/"
+            },
+            {
+              "name": "Shelley Lang",
+              "slug": "/actor/shelley-lang-1/"
+            },
+            {
+              "name": "Adam Cole",
+              "slug": "/actor/adam-cole-2/"
+            },
+            {
+              "name": "Jack Murray",
+              "slug": "/actor/jack-murray-1/"
+            },
+            {
+              "name": "Kraig Thornber",
+              "slug": "/actor/kraig-thornber-1/"
+            },
+            {
+              "name": "Angela Nathenson",
+              "slug": "/actor/angela-nathenson-1/"
+            },
+            {
+              "name": "Natasha Beaumont",
+              "slug": "/actor/natasha-beaumont/"
+            },
+            {
+              "name": "Carl Gilliard",
+              "slug": "/actor/carl-gilliard/"
+            },
+            {
+              "name": "Jill Maddrell",
+              "slug": "/actor/jill-maddrell-1/"
+            },
+            {
+              "name": "Alex Lombard",
+              "slug": "/actor/alex-lombard/"
+            },
+            {
+              "name": "Nicole Pulliam",
+              "slug": "/actor/nicole-pulliam/"
+            },
+            {
+              "name": "Peter Basham",
+              "slug": "/actor/peter-basham/"
+            },
+            {
+              "name": "Michael Gaston",
+              "slug": "/actor/michael-gaston/"
+            },
+            {
+              "name": "Felix Scott",
+              "slug": "/actor/felix-scott/"
+            },
+            {
+              "name": "Andrew Pleavin",
+              "slug": "/actor/andrew-pleavin/"
+            },
+            {
+              "name": "Lisa Reynolds",
+              "slug": "/actor/lisa-reynolds-2/"
+            },
+            {
+              "name": "Jason Tendell",
+              "slug": "/actor/jason-tendell-1/"
+            },
+            {
+              "name": "Jack Gilroy",
+              "slug": "/actor/jack-gilroy-1/"
+            },
+            {
+              "name": "Shannon Welles",
+              "slug": "/actor/shannon-welles-1/"
+            },
+            {
+              "name": "Daniel Girondeaud",
+              "slug": "/actor/daniel-girondeaud-1/"
+            }
+          ],
+          "genres": [
+            {
+              "name": "Action",
+              "slug": "/films/genre/action/"
+            },
+            {
+              "name": "Science Fiction",
+              "slug": "/films/genre/science-fiction/"
+            },
+            {
+              "name": "Crime",
+              "slug": "/films/genre/crime/"
+            }
+          ],
+          "runtimeText": "148 mins   More at IMDb TMDB  Report this page",
+          "imdbUrl": "http://www.imdb.com/title/tt1375666/maindetails",
+          "tmdbUrl": "https://www.themoviedb.org/movie/27205/",
+          "averageRatingExact": "4.24 out of 5",
+          "jsonLd": "/* <![CDATA[ */\n{\"image\":\"https://a.ltrbxd.com/resized/sm/upload/sv/95/s9/4j/inception-0-600-0-900-crop.jpg?v=30d7224316\",\"@type\":\"Movie\",\"director\":[{\"@type\":\"Person\",\"name\":\"Christopher Nolan\",\"sameAs\":\"https://letterboxd.com/director/christopher-nolan/\"}],\"description\":\"Cobb, a skilled thief who commits corporate espionage by infiltrating the subconscious of his targets is offered a chance to regain his old life as payment for a task considered to be impossible: \\\"inception\\\", the implantation of another person's idea into a target's subconscious.\",\"inLanguage\":[\"en\",\"fr\",\"ja\",\"sw\"],\"productionCompany\":[{\"@type\":\"Organization\",\"name\":\"Warner Bros. Pictures\",\"sameAs\":\"https://letterboxd.com/studio/warner-bros-pictures/\"},{\"@type\":\"Organization\",\"name\":\"Legendary Pictures\",\"sameAs\":\"https://letterboxd.com/studio/legendary-pictures-1/\"},{\"@type\":\"Organization\",\"name\":\"Syncopy\",\"sameAs\":\"https://letterboxd.com/studio/syncopy/\"}],\"@context\":\"https://schema.org\",\"url\":\"https://letterboxd.com/film/inception/\",\"duration\":\"PT2H28M\",\"actor\":[{\"@type\":\"Person\",\"name\":\"Leonardo DiCaprio\",\"sameAs\":\"https://letterboxd.com/actor/leonardo-dicaprio/\"},{\"@type\":\"Person\",\"name\":\"Joseph Gordon-Levitt\",\"sameAs\":\"https://letterboxd.com/actor/joseph-gordon-levitt/\"},{\"@type\":\"Person\",\"name\":\"Ken Watanabe\",\"sameAs\":\"https://letterboxd.com/actor/ken-watanabe/\"},{\"@type\":\"Person\",\"name\":\"Tom Hardy\",\"sameAs\":\"https://letterboxd.com/actor/tom-hardy/\"},{\"@type\":\"Person\",\"name\":\"Elliot Page\",\"sameAs\":\"https://letterboxd.com/actor/contributor:17664/\"},{\"@type\":\"Person\",\"name\":\"Dileep Rao\",\"sameAs\":\"https://letterboxd.com/actor/dileep-rao/\"},{\"@type\":\"Person\",\"name\":\"Cillian Murphy\",\"sameAs\":\"https://letterboxd.com/actor/cillian-murphy/\"},{\"@type\":\"Person\",\"name\":\"Tom Berenger\",\"sameAs\":\"https://letterboxd.com/actor/tom-berenger/\"},{\"@type\":\"Person\",\"name\":\"Marion Cotillard\",\"sameAs\":\"https://letterboxd.com/actor/marion-cotillard/\"},{\"@type\":\"Person\",\"name\":\"Pete Postlethwaite\",\"sameAs\":\"https://letterboxd.com/actor/peter-postlethwaite/\"},{\"@type\":\"Person\",\"name\":\"Michael Caine\",\"sameAs\":\"https://letterboxd.com/actor/michael-caine/\"},{\"@type\":\"Person\",\"name\":\"Lukas Haas\",\"sameAs\":\"https://letterboxd.com/actor/lukas-haas/\"},{\"@type\":\"Person\",\"name\":\"Talulah Riley\",\"sameAs\":\"https://letterboxd.com/actor/talulah-riley/\"},{\"@type\":\"Person\",\"name\":\"Tohoru Masamune\",\"sameAs\":\"https://letterboxd.com/actor/tohoru-masamune/\"},{\"@type\":\"Person\",\"name\":\"Taylor Geare\",\"sameAs\":\"https://letterboxd.com/actor/taylor-geare/\"},{\"@type\":\"Person\",\"name\":\"Claire Geare\",\"sameAs\":\"https://letterboxd.com/actor/claire-geare/\"},{\"@type\":\"Person\",\"name\":\"Johnathan Geare\",\"sameAs\":\"https://letterboxd.com/actor/johnathan-geare-1/\"},{\"@type\":\"Person\",\"name\":\"Yuji Okumoto\",\"sameAs\":\"https://letterboxd.com/actor/yuji-okumoto/\"},{\"@type\":\"Person\",\"name\":\"Earl Cameron\",\"sameAs\":\"https://letterboxd.com/actor/earl-cameron/\"},{\"@type\":\"Person\",\"name\":\"Ryan Hayward\",\"sameAs\":\"https://letterboxd.com/actor/ryan-hayward-1/\"},{\"@type\":\"Person\",\"name\":\"Miranda Nolan\",\"sameAs\":\"https://letterboxd.com/actor/miranda-nolan-1/\"},{\"@type\":\"Person\",\"name\":\"Russ Fega\",\"sameAs\":\"https://letterboxd.com/actor/russ-fega/\"},{\"@type\":\"Person\",\"name\":\"Tim Kelleher\",\"sameAs\":\"https://letterboxd.com/actor/tim-kelleher/\"},{\"@type\":\"Person\",\"name\":\"Coralie Dedykere\",\"sameAs\":\"https://letterboxd.com/actor/coralie-dedykere-1/\"},{\"@type\":\"Person\",\"name\":\"Silvie Laguna\",\"sameAs\":\"https://letterboxd.com/actor/silvie-laguna/\"},{\"@type\":\"Person\",\"name\":\"Virgile Bramly\",\"sameAs\":\"https://letterboxd.com/actor/virgile-bramly/\"},{\"@type\":\"Person\",\"name\":\"Nicolas Clerc\",\"sameAs\":\"https://letterboxd.com/actor/nicolas-clerc-1/\"},{\"@type\":\"Person\",\"name\":\"Jean-Michel Dagory\",\"sameAs\":\"https://letterboxd.com/actor/jean-michel-dagory-1/\"},{\"@type\":\"Person\",\"name\":\"Marc Raducci\",\"sameAs\":\"https://letterboxd.com/actor/marc-raducci/\"},{\"@type\":\"Person\",\"name\":\"Tai-Li Lee\",\"sameAs\":\"https://letterboxd.com/actor/tai-li-lee-1/\"},{\"@type\":\"Person\",\"name\":\"Magnus Nolan\",\"sameAs\":\"https://letterboxd.com/actor/magnus-nolan-1/\"},{\"@type\":\"Person\",\"name\":\"Helena Cullinan\",\"sameAs\":\"https://letterboxd.com/actor/helena-cullinan-1/\"},{\"@type\":\"Person\",\"name\":\"Mark Fleischmann\",\"sameAs\":\"https://letterboxd.com/actor/mark-fleischmann-1/\"},{\"@type\":\"Person\",\"name\":\"Shelley Lang\",\"sameAs\":\"https://letterboxd.com/actor/shelley-lang-1/\"},{\"@type\":\"Person\",\"name\":\"Adam Cole\",\"sameAs\":\"https://letterboxd.com/actor/adam-cole-2/\"},{\"@type\":\"Person\",\"name\":\"Jack Murray\",\"sameAs\":\"https://letterboxd.com/actor/jack-murray-1/\"},{\"@type\":\"Person\",\"name\":\"Kraig Thornber\",\"sameAs\":\"https://letterboxd.com/actor/kraig-thornber-1/\"},{\"@type\":\"Person\",\"name\":\"Angela Nathenson\",\"sameAs\":\"https://letterboxd.com/actor/angela-nathenson-1/\"},{\"@type\":\"Person\",\"name\":\"Natasha Beaumont\",\"sameAs\":\"https://letterboxd.com/actor/natasha-beaumont/\"},{\"@type\":\"Person\",\"name\":\"Carl Gilliard\",\"sameAs\":\"https://letterboxd.com/actor/carl-gilliard/\"},{\"@type\":\"Person\",\"name\":\"Jill Maddrell\",\"sameAs\":\"https://letterboxd.com/actor/jill-maddrell-1/\"},{\"@type\":\"Person\",\"name\":\"Alex Lombard\",\"sameAs\":\"https://letterboxd.com/actor/alex-lombard/\"},{\"@type\":\"Person\",\"name\":\"Nicole Pulliam\",\"sameAs\":\"https://letterboxd.com/actor/nicole-pulliam/\"},{\"@type\":\"Person\",\"name\":\"Peter Basham\",\"sameAs\":\"https://letterboxd.com/actor/peter-basham/\"},{\"@type\":\"Person\",\"name\":\"Michael Gaston\",\"sameAs\":\"https://letterboxd.com/actor/michael-gaston/\"},{\"@type\":\"Person\",\"name\":\"Felix Scott\",\"sameAs\":\"https://letterboxd.com/actor/felix-scott/\"},{\"@type\":\"Person\",\"name\":\"Andrew Pleavin\",\"sameAs\":\"https://letterboxd.com/actor/andrew-pleavin/\"},{\"@type\":\"Person\",\"name\":\"Lisa Reynolds\",\"sameAs\":\"https://letterboxd.com/actor/lisa-reynolds-2/\"},{\"@type\":\"Person\",\"name\":\"Jason Tendell\",\"sameAs\":\"https://letterboxd.com/actor/jason-tendell-1/\"},{\"@type\":\"Person\",\"name\":\"Jack Gilroy\",\"sameAs\":\"https://letterboxd.com/actor/jack-gilroy-1/\"},{\"@type\":\"Person\",\"name\":\"Shannon Welles\",\"sameAs\":\"https://letterboxd.com/actor/shannon-welles-1/\"},{\"@type\":\"Person\",\"name\":\"Daniel Girondeaud\",\"sameAs\":\"https://letterboxd.com/actor/daniel-girondeaud-1/\"}],\"dateCreated\":\"2010-07-08\",\"name\":\"Inception\",\"genre\":[\"Action\",\"Science Fiction\",\"Crime\"],\"@id\":\"https://letterboxd.com/film/inception/\",\"countryOfOrigin\":[{\"@type\":\"Country\",\"name\":\"UK\"},{\"@type\":\"Country\",\"name\":\"USA\"}],\"aggregateRating\":{\"bestRating\":5,\"reviewCount\":460003,\"@type\":\"AggregateRating\",\"ratingValue\":4.24,\"description\":\"The Letterboxd rating is a weighted average score for a movie based on all ratings cast to date by our members.\",\"ratingCount\":4634042,\"worstRating\":0.5}}\n/* ]]> */"
+        },
+        "target_requests": 1
+      }
+    }
+  ],
+  "expected": {
+    "result": {
+      "kind": "outcome",
+      "outcome_id": "get_film_details_result",
+      "outcome_class": "success",
+      "case_id": "get_film_details_ok",
+      "data": {
+        "title": "Inception",
+        "year": "2010",
+        "filmIdentifier": "{\"lid\":\"1skk\",\"uid\":\"film:34722\",\"type\":\"film\",\"typeName\":\"film\"}",
+        "synopsis": "Cobb, a skilled thief who commits corporate espionage by infiltrating the subconscious of his targets is offered a chance to regain his old life as payment for a task considered to be impossible: \"inception\", the implantation of another person's idea into a target's subconscious.",
+        "tagline": "Your mind is the scene of the crime.",
+        "directors": [
+          {
+            "name": "Christopher Nolan",
+            "slug": "/director/christopher-nolan/"
+          }
+        ],
+        "cast": [
+          {
+            "name": "Leonardo DiCaprio",
+            "slug": "/actor/leonardo-dicaprio/"
+          },
+          {
+            "name": "Joseph Gordon-Levitt",
+            "slug": "/actor/joseph-gordon-levitt/"
+          },
+          {
+            "name": "Ken Watanabe",
+            "slug": "/actor/ken-watanabe/"
+          },
+          {
+            "name": "Tom Hardy",
+            "slug": "/actor/tom-hardy/"
+          },
+          {
+            "name": "Elliot Page",
+            "slug": "/actor/contributor:17664/"
+          },
+          {
+            "name": "Dileep Rao",
+            "slug": "/actor/dileep-rao/"
+          },
+          {
+            "name": "Cillian Murphy",
+            "slug": "/actor/cillian-murphy/"
+          },
+          {
+            "name": "Tom Berenger",
+            "slug": "/actor/tom-berenger/"
+          },
+          {
+            "name": "Marion Cotillard",
+            "slug": "/actor/marion-cotillard/"
+          },
+          {
+            "name": "Pete Postlethwaite",
+            "slug": "/actor/peter-postlethwaite/"
+          },
+          {
+            "name": "Michael Caine",
+            "slug": "/actor/michael-caine/"
+          },
+          {
+            "name": "Lukas Haas",
+            "slug": "/actor/lukas-haas/"
+          },
+          {
+            "name": "Talulah Riley",
+            "slug": "/actor/talulah-riley/"
+          },
+          {
+            "name": "Tohoru Masamune",
+            "slug": "/actor/tohoru-masamune/"
+          },
+          {
+            "name": "Taylor Geare",
+            "slug": "/actor/taylor-geare/"
+          },
+          {
+            "name": "Claire Geare",
+            "slug": "/actor/claire-geare/"
+          },
+          {
+            "name": "Johnathan Geare",
+            "slug": "/actor/johnathan-geare-1/"
+          },
+          {
+            "name": "Yuji Okumoto",
+            "slug": "/actor/yuji-okumoto/"
+          },
+          {
+            "name": "Earl Cameron",
+            "slug": "/actor/earl-cameron/"
+          },
+          {
+            "name": "Ryan Hayward",
+            "slug": "/actor/ryan-hayward-1/"
+          },
+          {
+            "name": "Miranda Nolan",
+            "slug": "/actor/miranda-nolan-1/"
+          },
+          {
+            "name": "Russ Fega",
+            "slug": "/actor/russ-fega/"
+          },
+          {
+            "name": "Tim Kelleher",
+            "slug": "/actor/tim-kelleher/"
+          },
+          {
+            "name": "Coralie Dedykere",
+            "slug": "/actor/coralie-dedykere-1/"
+          },
+          {
+            "name": "Silvie Laguna",
+            "slug": "/actor/silvie-laguna/"
+          },
+          {
+            "name": "Virgile Bramly",
+            "slug": "/actor/virgile-bramly/"
+          },
+          {
+            "name": "Nicolas Clerc",
+            "slug": "/actor/nicolas-clerc-1/"
+          },
+          {
+            "name": "Jean-Michel Dagory",
+            "slug": "/actor/jean-michel-dagory-1/"
+          },
+          {
+            "name": "Marc Raducci",
+            "slug": "/actor/marc-raducci/"
+          },
+          {
+            "name": "Show All…",
+            "slug": ""
+          },
+          {
+            "name": "Tai-Li Lee",
+            "slug": "/actor/tai-li-lee-1/"
+          },
+          {
+            "name": "Magnus Nolan",
+            "slug": "/actor/magnus-nolan-1/"
+          },
+          {
+            "name": "Helena Cullinan",
+            "slug": "/actor/helena-cullinan-1/"
+          },
+          {
+            "name": "Mark Fleischmann",
+            "slug": "/actor/mark-fleischmann-1/"
+          },
+          {
+            "name": "Shelley Lang",
+            "slug": "/actor/shelley-lang-1/"
+          },
+          {
+            "name": "Adam Cole",
+            "slug": "/actor/adam-cole-2/"
+          },
+          {
+            "name": "Jack Murray",
+            "slug": "/actor/jack-murray-1/"
+          },
+          {
+            "name": "Kraig Thornber",
+            "slug": "/actor/kraig-thornber-1/"
+          },
+          {
+            "name": "Angela Nathenson",
+            "slug": "/actor/angela-nathenson-1/"
+          },
+          {
+            "name": "Natasha Beaumont",
+            "slug": "/actor/natasha-beaumont/"
+          },
+          {
+            "name": "Carl Gilliard",
+            "slug": "/actor/carl-gilliard/"
+          },
+          {
+            "name": "Jill Maddrell",
+            "slug": "/actor/jill-maddrell-1/"
+          },
+          {
+            "name": "Alex Lombard",
+            "slug": "/actor/alex-lombard/"
+          },
+          {
+            "name": "Nicole Pulliam",
+            "slug": "/actor/nicole-pulliam/"
+          },
+          {
+            "name": "Peter Basham",
+            "slug": "/actor/peter-basham/"
+          },
+          {
+            "name": "Michael Gaston",
+            "slug": "/actor/michael-gaston/"
+          },
+          {
+            "name": "Felix Scott",
+            "slug": "/actor/felix-scott/"
+          },
+          {
+            "name": "Andrew Pleavin",
+            "slug": "/actor/andrew-pleavin/"
+          },
+          {
+            "name": "Lisa Reynolds",
+            "slug": "/actor/lisa-reynolds-2/"
+          },
+          {
+            "name": "Jason Tendell",
+            "slug": "/actor/jason-tendell-1/"
+          },
+          {
+            "name": "Jack Gilroy",
+            "slug": "/actor/jack-gilroy-1/"
+          },
+          {
+            "name": "Shannon Welles",
+            "slug": "/actor/shannon-welles-1/"
+          },
+          {
+            "name": "Daniel Girondeaud",
+            "slug": "/actor/daniel-girondeaud-1/"
+          }
+        ],
+        "genres": [
+          {
+            "name": "Action",
+            "slug": "/films/genre/action/"
+          },
+          {
+            "name": "Science Fiction",
+            "slug": "/films/genre/science-fiction/"
+          },
+          {
+            "name": "Crime",
+            "slug": "/films/genre/crime/"
+          }
+        ],
+        "runtimeText": "148 mins   More at IMDb TMDB  Report this page",
+        "imdbUrl": "http://www.imdb.com/title/tt1375666/maindetails",
+        "tmdbUrl": "https://www.themoviedb.org/movie/27205/",
+        "averageRatingExact": "4.24 out of 5",
+        "jsonLd": "/* <![CDATA[ */\n{\"image\":\"https://a.ltrbxd.com/resized/sm/upload/sv/95/s9/4j/inception-0-600-0-900-crop.jpg?v=30d7224316\",\"@type\":\"Movie\",\"director\":[{\"@type\":\"Person\",\"name\":\"Christopher Nolan\",\"sameAs\":\"https://letterboxd.com/director/christopher-nolan/\"}],\"description\":\"Cobb, a skilled thief who commits corporate espionage by infiltrating the subconscious of his targets is offered a chance to regain his old life as payment for a task considered to be impossible: \\\"inception\\\", the implantation of another person's idea into a target's subconscious.\",\"inLanguage\":[\"en\",\"fr\",\"ja\",\"sw\"],\"productionCompany\":[{\"@type\":\"Organization\",\"name\":\"Warner Bros. Pictures\",\"sameAs\":\"https://letterboxd.com/studio/warner-bros-pictures/\"},{\"@type\":\"Organization\",\"name\":\"Legendary Pictures\",\"sameAs\":\"https://letterboxd.com/studio/legendary-pictures-1/\"},{\"@type\":\"Organization\",\"name\":\"Syncopy\",\"sameAs\":\"https://letterboxd.com/studio/syncopy/\"}],\"@context\":\"https://schema.org\",\"url\":\"https://letterboxd.com/film/inception/\",\"duration\":\"PT2H28M\",\"actor\":[{\"@type\":\"Person\",\"name\":\"Leonardo DiCaprio\",\"sameAs\":\"https://letterboxd.com/actor/leonardo-dicaprio/\"},{\"@type\":\"Person\",\"name\":\"Joseph Gordon-Levitt\",\"sameAs\":\"https://letterboxd.com/actor/joseph-gordon-levitt/\"},{\"@type\":\"Person\",\"name\":\"Ken Watanabe\",\"sameAs\":\"https://letterboxd.com/actor/ken-watanabe/\"},{\"@type\":\"Person\",\"name\":\"Tom Hardy\",\"sameAs\":\"https://letterboxd.com/actor/tom-hardy/\"},{\"@type\":\"Person\",\"name\":\"Elliot Page\",\"sameAs\":\"https://letterboxd.com/actor/contributor:17664/\"},{\"@type\":\"Person\",\"name\":\"Dileep Rao\",\"sameAs\":\"https://letterboxd.com/actor/dileep-rao/\"},{\"@type\":\"Person\",\"name\":\"Cillian Murphy\",\"sameAs\":\"https://letterboxd.com/actor/cillian-murphy/\"},{\"@type\":\"Person\",\"name\":\"Tom Berenger\",\"sameAs\":\"https://letterboxd.com/actor/tom-berenger/\"},{\"@type\":\"Person\",\"name\":\"Marion Cotillard\",\"sameAs\":\"https://letterboxd.com/actor/marion-cotillard/\"},{\"@type\":\"Person\",\"name\":\"Pete Postlethwaite\",\"sameAs\":\"https://letterboxd.com/actor/peter-postlethwaite/\"},{\"@type\":\"Person\",\"name\":\"Michael Caine\",\"sameAs\":\"https://letterboxd.com/actor/michael-caine/\"},{\"@type\":\"Person\",\"name\":\"Lukas Haas\",\"sameAs\":\"https://letterboxd.com/actor/lukas-haas/\"},{\"@type\":\"Person\",\"name\":\"Talulah Riley\",\"sameAs\":\"https://letterboxd.com/actor/talulah-riley/\"},{\"@type\":\"Person\",\"name\":\"Tohoru Masamune\",\"sameAs\":\"https://letterboxd.com/actor/tohoru-masamune/\"},{\"@type\":\"Person\",\"name\":\"Taylor Geare\",\"sameAs\":\"https://letterboxd.com/actor/taylor-geare/\"},{\"@type\":\"Person\",\"name\":\"Claire Geare\",\"sameAs\":\"https://letterboxd.com/actor/claire-geare/\"},{\"@type\":\"Person\",\"name\":\"Johnathan Geare\",\"sameAs\":\"https://letterboxd.com/actor/johnathan-geare-1/\"},{\"@type\":\"Person\",\"name\":\"Yuji Okumoto\",\"sameAs\":\"https://letterboxd.com/actor/yuji-okumoto/\"},{\"@type\":\"Person\",\"name\":\"Earl Cameron\",\"sameAs\":\"https://letterboxd.com/actor/earl-cameron/\"},{\"@type\":\"Person\",\"name\":\"Ryan Hayward\",\"sameAs\":\"https://letterboxd.com/actor/ryan-hayward-1/\"},{\"@type\":\"Person\",\"name\":\"Miranda Nolan\",\"sameAs\":\"https://letterboxd.com/actor/miranda-nolan-1/\"},{\"@type\":\"Person\",\"name\":\"Russ Fega\",\"sameAs\":\"https://letterboxd.com/actor/russ-fega/\"},{\"@type\":\"Person\",\"name\":\"Tim Kelleher\",\"sameAs\":\"https://letterboxd.com/actor/tim-kelleher/\"},{\"@type\":\"Person\",\"name\":\"Coralie Dedykere\",\"sameAs\":\"https://letterboxd.com/actor/coralie-dedykere-1/\"},{\"@type\":\"Person\",\"name\":\"Silvie Laguna\",\"sameAs\":\"https://letterboxd.com/actor/silvie-laguna/\"},{\"@type\":\"Person\",\"name\":\"Virgile Bramly\",\"sameAs\":\"https://letterboxd.com/actor/virgile-bramly/\"},{\"@type\":\"Person\",\"name\":\"Nicolas Clerc\",\"sameAs\":\"https://letterboxd.com/actor/nicolas-clerc-1/\"},{\"@type\":\"Person\",\"name\":\"Jean-Michel Dagory\",\"sameAs\":\"https://letterboxd.com/actor/jean-michel-dagory-1/\"},{\"@type\":\"Person\",\"name\":\"Marc Raducci\",\"sameAs\":\"https://letterboxd.com/actor/marc-raducci/\"},{\"@type\":\"Person\",\"name\":\"Tai-Li Lee\",\"sameAs\":\"https://letterboxd.com/actor/tai-li-lee-1/\"},{\"@type\":\"Person\",\"name\":\"Magnus Nolan\",\"sameAs\":\"https://letterboxd.com/actor/magnus-nolan-1/\"},{\"@type\":\"Person\",\"name\":\"Helena Cullinan\",\"sameAs\":\"https://letterboxd.com/actor/helena-cullinan-1/\"},{\"@type\":\"Person\",\"name\":\"Mark Fleischmann\",\"sameAs\":\"https://letterboxd.com/actor/mark-fleischmann-1/\"},{\"@type\":\"Person\",\"name\":\"Shelley Lang\",\"sameAs\":\"https://letterboxd.com/actor/shelley-lang-1/\"},{\"@type\":\"Person\",\"name\":\"Adam Cole\",\"sameAs\":\"https://letterboxd.com/actor/adam-cole-2/\"},{\"@type\":\"Person\",\"name\":\"Jack Murray\",\"sameAs\":\"https://letterboxd.com/actor/jack-murray-1/\"},{\"@type\":\"Person\",\"name\":\"Kraig Thornber\",\"sameAs\":\"https://letterboxd.com/actor/kraig-thornber-1/\"},{\"@type\":\"Person\",\"name\":\"Angela Nathenson\",\"sameAs\":\"https://letterboxd.com/actor/angela-nathenson-1/\"},{\"@type\":\"Person\",\"name\":\"Natasha Beaumont\",\"sameAs\":\"https://letterboxd.com/actor/natasha-beaumont/\"},{\"@type\":\"Person\",\"name\":\"Carl Gilliard\",\"sameAs\":\"https://letterboxd.com/actor/carl-gilliard/\"},{\"@type\":\"Person\",\"name\":\"Jill Maddrell\",\"sameAs\":\"https://letterboxd.com/actor/jill-maddrell-1/\"},{\"@type\":\"Person\",\"name\":\"Alex Lombard\",\"sameAs\":\"https://letterboxd.com/actor/alex-lombard/\"},{\"@type\":\"Person\",\"name\":\"Nicole Pulliam\",\"sameAs\":\"https://letterboxd.com/actor/nicole-pulliam/\"},{\"@type\":\"Person\",\"name\":\"Peter Basham\",\"sameAs\":\"https://letterboxd.com/actor/peter-basham/\"},{\"@type\":\"Person\",\"name\":\"Michael Gaston\",\"sameAs\":\"https://letterboxd.com/actor/michael-gaston/\"},{\"@type\":\"Person\",\"name\":\"Felix Scott\",\"sameAs\":\"https://letterboxd.com/actor/felix-scott/\"},{\"@type\":\"Person\",\"name\":\"Andrew Pleavin\",\"sameAs\":\"https://letterboxd.com/actor/andrew-pleavin/\"},{\"@type\":\"Person\",\"name\":\"Lisa Reynolds\",\"sameAs\":\"https://letterboxd.com/actor/lisa-reynolds-2/\"},{\"@type\":\"Person\",\"name\":\"Jason Tendell\",\"sameAs\":\"https://letterboxd.com/actor/jason-tendell-1/\"},{\"@type\":\"Person\",\"name\":\"Jack Gilroy\",\"sameAs\":\"https://letterboxd.com/actor/jack-gilroy-1/\"},{\"@type\":\"Person\",\"name\":\"Shannon Welles\",\"sameAs\":\"https://letterboxd.com/actor/shannon-welles-1/\"},{\"@type\":\"Person\",\"name\":\"Daniel Girondeaud\",\"sameAs\":\"https://letterboxd.com/actor/daniel-girondeaud-1/\"}],\"dateCreated\":\"2010-07-08\",\"name\":\"Inception\",\"genre\":[\"Action\",\"Science Fiction\",\"Crime\"],\"@id\":\"https://letterboxd.com/film/inception/\",\"countryOfOrigin\":[{\"@type\":\"Country\",\"name\":\"UK\"},{\"@type\":\"Country\",\"name\":\"USA\"}],\"aggregateRating\":{\"bestRating\":5,\"reviewCount\":460003,\"@type\":\"AggregateRating\",\"ratingValue\":4.24,\"description\":\"The Letterboxd rating is a weighted average score for a movie based on all ratings cast to date by our members.\",\"ratingCount\":4634042,\"worstRating\":0.5}}\n/* ]]> */"
+      },
+      "retry_after_ms": null,
+      "attempts": 1
+    }
+  },
+  "caller_bounds": null,
+  "input_mode_id": null
+}

@@ -1,7 +1,7 @@
 {
   "fixture_schema_version": 1,
   "kind": "call",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "capability": "search_questions",
   "input": {
     "q": "python generators",
@@ -924,14 +924,10 @@
               "python-internals"
             ],
             "owner": {
-              "account_id": 2000001,
               "reputation": 45759,
-              "user_id": 2000002,
               "user_type": "registered",
               "accept_rate": 69,
-              "profile_image": "https://i.sstatic.net/xxxx12.jpg?s=256",
-              "display_name": "Member15",
-              "link": "https://stackoverflow.com/users/2000002/member15"
+              "display_name": "Member15"
             },
             "is_answered": true,
             "view_count": 386131,
@@ -954,14 +950,10 @@
               "generator"
             ],
             "owner": {
-              "account_id": 100003,
               "reputation": 8475,
-              "user_id": 300004,
               "user_type": "registered",
               "accept_rate": 38,
-              "profile_image": "https://www.gravatar.com/avatar/00000000000000000000000000000001?s=256&d=identicon&r=PG",
-              "display_name": "Member1",
-              "link": "https://stackoverflow.com/users/300004/member1"
+              "display_name": "Member1"
             },
             "is_answered": true,
             "view_count": 316808,
@@ -982,14 +974,10 @@
               "hidden-features"
             ],
             "owner": {
-              "account_id": 9000001,
               "reputation": 5896,
-              "user_id": 9000002,
               "user_type": "registered",
               "accept_rate": 80,
-              "profile_image": "https://www.gravatar.com/avatar/00000000000000000000000000000002?s=256&d=identicon&r=PG",
-              "display_name": "member7",
-              "link": "https://stackoverflow.com/users/9000002/member7"
+              "display_name": "member7"
             },
             "is_answered": true,
             "view_count": 735033,
@@ -1013,14 +1001,10 @@
               "integer"
             ],
             "owner": {
-              "account_id": 9000003,
               "reputation": 65162,
-              "user_id": 200005,
               "user_type": "registered",
               "accept_rate": 98,
-              "profile_image": "https://www.gravatar.com/avatar/00000000000000000000000000000003?s=256&d=identicon&r=PG",
-              "display_name": "member8",
-              "link": "https://stackoverflow.com/users/200005/member8"
+              "display_name": "member8"
             },
             "is_answered": true,
             "view_count": 3011354,
@@ -1042,14 +1026,10 @@
               "yield"
             ],
             "owner": {
-              "account_id": 100006,
               "reputation": 78589,
-              "user_id": 400007,
               "user_type": "registered",
               "accept_rate": 97,
-              "profile_image": "https://i.sstatic.net/xxxx13.jpg?s=256",
-              "display_name": "Member 2",
-              "link": "https://stackoverflow.com/users/400007/member2"
+              "display_name": "Member 2"
             },
             "is_answered": true,
             "view_count": 360155,
@@ -1070,14 +1050,10 @@
               "generator"
             ],
             "owner": {
-              "account_id": 9000004,
               "reputation": 35151,
-              "user_id": 100008,
               "user_type": "registered",
               "accept_rate": 100,
-              "profile_image": "https://i.sstatic.net/xxxx14.jpg?s=256",
-              "display_name": "Member9",
-              "link": "https://stackoverflow.com/users/100008/member9"
+              "display_name": "Member9"
             },
             "is_answered": true,
             "view_count": 217473,
@@ -1100,14 +1076,10 @@
               "syntactic-sugar"
             ],
             "owner": {
-              "account_id": 9000005,
               "reputation": 32209,
-              "user_id": 9000006,
               "user_type": "registered",
               "accept_rate": 78,
-              "profile_image": "https://www.gravatar.com/avatar/00000000000000000000000000000004?s=256&d=identicon&r=PG",
-              "display_name": "Member 10",
-              "link": "https://stackoverflow.com/users/9000006/member10"
+              "display_name": "Member 10"
             },
             "is_answered": true,
             "view_count": 2950083,
@@ -1129,13 +1101,9 @@
               "generator"
             ],
             "owner": {
-              "account_id": 100009,
               "reputation": 2971,
-              "user_id": 300010,
               "user_type": "registered",
-              "profile_image": "https://www.gravatar.com/avatar/00000000000000000000000000000005?s=256&d=identicon&r=PG",
-              "display_name": "Member 3",
-              "link": "https://stackoverflow.com/users/300010/member3"
+              "display_name": "Member 3"
             },
             "is_answered": true,
             "view_count": 166497,
@@ -1156,14 +1124,10 @@
               "web-applications"
             ],
             "owner": {
-              "account_id": 9000007,
               "reputation": 117848,
-              "user_id": 100011,
               "user_type": "registered",
               "accept_rate": 84,
-              "profile_image": "https://www.gravatar.com/avatar/00000000000000000000000000000006?s=256&d=identicon&r=PG",
-              "display_name": "Member11",
-              "link": "https://stackoverflow.com/users/100011/member11"
+              "display_name": "Member11"
             },
             "is_answered": true,
             "view_count": 590356,
@@ -1187,14 +1151,10 @@
               "project-structure"
             ],
             "owner": {
-              "account_id": 9000008,
               "reputation": 12050,
-              "user_id": 9000009,
               "user_type": "registered",
               "accept_rate": 75,
-              "profile_image": "https://www.gravatar.com/avatar/00000000000000000000000000000007?s=256&d=identicon&r=PG",
-              "display_name": "member12",
-              "link": "https://stackoverflow.com/users/9000009/member12"
+              "display_name": "member12"
             },
             "is_answered": true,
             "view_count": 799406,
@@ -1219,14 +1179,10 @@
               "monkeypatching"
             ],
             "owner": {
-              "account_id": 9000010,
               "reputation": 33609,
-              "user_id": 9000011,
               "user_type": "registered",
               "accept_rate": 33,
-              "profile_image": "https://www.gravatar.com/avatar/00000000000000000000000000000008?s=256&d=identicon&r=PG",
-              "display_name": "member13",
-              "link": "https://stackoverflow.com/users/9000011/member13"
+              "display_name": "member13"
             },
             "is_answered": true,
             "view_count": 416721,
@@ -1250,14 +1206,10 @@
               "hashlib"
             ],
             "owner": {
-              "account_id": 100012,
               "reputation": 5911,
-              "user_id": 400013,
               "user_type": "registered",
               "accept_rate": 90,
-              "profile_image": "https://www.gravatar.com/avatar/00000000000000000000000000000009?s=256&d=identicon&r=PG",
-              "display_name": "Member4",
-              "link": "https://stackoverflow.com/users/400013/member4"
+              "display_name": "Member4"
             },
             "is_answered": true,
             "view_count": 467574,
@@ -1278,14 +1230,10 @@
               "generator"
             ],
             "owner": {
-              "account_id": 300014,
               "reputation": 13882,
-              "user_id": 700015,
               "user_type": "registered",
               "accept_rate": 64,
-              "profile_image": "https://i.sstatic.net/xxxx15.jpg?s=256",
-              "display_name": "Member14",
-              "link": "https://stackoverflow.com/users/700015/member14"
+              "display_name": "Member14"
             },
             "is_answered": true,
             "view_count": 162347,
@@ -1308,14 +1256,10 @@
               "generator"
             ],
             "owner": {
-              "account_id": 9000012,
               "reputation": 12719,
-              "user_id": 9000013,
               "user_type": "registered",
               "accept_rate": 87,
-              "profile_image": "https://www.gravatar.com/avatar/000000000000000000000000000000010?s=256&d=identicon&r=PG",
-              "display_name": "Member 5",
-              "link": "https://stackoverflow.com/users/9000013/member5"
+              "display_name": "Member 5"
             },
             "is_answered": true,
             "view_count": 22774,
@@ -1338,14 +1282,10 @@
               "enumerator"
             ],
             "owner": {
-              "account_id": 9000014,
               "reputation": 30071,
-              "user_id": 9000015,
               "user_type": "registered",
               "accept_rate": 74,
-              "profile_image": "https://www.gravatar.com/avatar/000000000000000000000000000000011?s=256&d=identicon&r=PG&f=y&so-version=2",
-              "display_name": "member6",
-              "link": "https://stackoverflow.com/users/9000015/member6"
+              "display_name": "member6"
             },
             "is_answered": true,
             "view_count": 4928,

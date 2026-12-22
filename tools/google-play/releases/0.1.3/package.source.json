@@ -1,0 +1,916 @@
+{
+  "package_source_schema_version": 1,
+  "package": {
+    "package_schema_version": 1,
+    "package_id": "google-play",
+    "version": "0.1.3",
+    "authentication_contracts": {},
+    "capabilities": {
+      "search_apps": {
+        "description": "Keyword search returning apps with developer, rating and install band.",
+        "visibility": "public",
+        "effect": "read",
+        "authentication": {
+          "mode": "none"
+        },
+        "request_origins": [],
+        "navigation_origins": [
+          "https://play.google.com"
+        ],
+        "origin_traffic_policies": [
+          {
+            "origin": "https://play.google.com",
+            "max_concurrency": 1,
+            "requests_per_second": 1,
+            "burst": 1,
+            "min_delay_ms": 1000,
+            "max_redirect_hops": 2,
+            "circuit_breaker": {
+              "transient_failure_threshold": 2,
+              "transient_window_ms": 30000,
+              "cooldown_ms": 60000
+            }
+          }
+        ],
+        "browser_resources": {
+          "egress_rules": [
+            {
+              "rule_id": "navigation_store_search",
+              "phase": "navigation",
+              "origin": "https://play.google.com",
+              "methods": [
+                "GET"
+              ],
+              "route": {
+                "path": {
+                  "kind": "exact",
+                  "value": "/store/search"
+                },
+                "query": {
+                  "kind": "keys",
+                  "required": [
+                    "c",
+                    "q"
+                  ],
+                  "allowed": [
+                    "c",
+                    "q"
+                  ]
+                }
+              },
+              "resource_types": [
+                "document"
+              ],
+              "max_requests": 4,
+              "max_encoded_request_body_bytes": 0,
+              "max_encoded_response_bytes": 8388608
+            }
+          ],
+          "max_requests_per_browser_task": 4,
+          "max_encoded_request_body_bytes_per_browser_task": 0,
+          "max_encoded_response_bytes_per_browser_task": 16777216,
+          "max_proxy_wire_bytes_per_browser_task": 33554432,
+          "max_single_request_body_bytes": 0,
+          "max_single_response_bytes": 8388608,
+          "service_workers": "block",
+          "downloads": "block",
+          "popups": "block",
+          "websockets": "block",
+          "webtransport": "block",
+          "webrtc_direct_egress": "block",
+          "browser_cache": "block"
+        },
+        "max_target_requests_per_call": 4,
+        "max_encoded_outcome_bytes": 8192,
+        "call_timeouts": {
+          "per_request_timeout_ms": 30000,
+          "total_timeout_ms": 90000
+        },
+        "call_retry_policy": {
+          "max_retries": 0,
+          "on": [],
+          "base_delay_ms": 100,
+          "max_delay_ms": 100,
+          "jitter_ratio": 0,
+          "honor_structural_retry_after": false
+        },
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "query": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "query"
+          ],
+          "additionalProperties": false
+        },
+        "outcomes": [
+          {
+            "outcome_id": "search_apps_result",
+            "class": "success",
+            "output_schema": {
+              "type": "object",
+              "properties": {
+                "ok": {
+                  "type": "boolean",
+                  "nullable": true
+                },
+                "apps": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "appId": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "developer": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "ratingValue": {
+                        "type": "number",
+                        "nullable": true
+                      },
+                      "ratingValueRounded": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "installs": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "category": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "detailUrl": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "appId",
+                      "detailUrl"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "apps"
+              ],
+              "additionalProperties": false
+            },
+            "cases": [
+              {
+                "case_id": "search_apps_ok",
+                "strategy_ids": [
+                  "search_apps_v1"
+                ],
+                "matcher": {
+                  "op": "all",
+                  "items": [
+                    {
+                      "op": "status_in",
+                      "values": [
+                        200
+                      ]
+                    },
+                    {
+                      "op": "body_kind",
+                      "value": "json_object"
+                    }
+                  ]
+                },
+                "projection": {
+                  "kind": "body"
+                },
+                "assertions": [],
+                "retry_after": null
+              }
+            ]
+          }
+        ],
+        "control": null,
+        "collection": null,
+        "strategies": [
+          {
+            "kind": "browser_page_script",
+            "strategy_id": "search_apps_v1",
+            "url": {
+              "op": "concat",
+              "values": [
+                {
+                  "op": "literal",
+                  "value": "https://play.google.com/store/search?q="
+                },
+                {
+                  "op": "url_encode",
+                  "value": {
+                    "op": "to_string",
+                    "value": {
+                      "op": "input",
+                      "pointer": "/query"
+                    }
+                  }
+                },
+                {
+                  "op": "literal",
+                  "value": "&c=apps"
+                }
+              ]
+            },
+            "wait": {
+              "kind": "dom_content_loaded"
+            },
+            "interaction": null,
+            "program": {
+              "source": "async (args) => await ((() => {\n  const scripts = Array.from(document.querySelectorAll('script'));\n  let list = null;\n  for (const s of scripts) {\n    const t = s.textContent || '';\n    if (!t.startsWith('AF_initDataCallback(')) continue;\n    const dataIdx = t.indexOf('data:');\n    const sideIdx = t.lastIndexOf(', sideChannel');\n    if (dataIdx < 0 || sideIdx < 0) continue;\n    let data;\n    try { data = (0, eval)('(' + t.slice(dataIdx + 5, sideIdx) + ')'); } catch (e) { continue; }\n    let sections;\n    try { sections = data[0][1][1]; } catch (e) { continue; }\n    if (!Array.isArray(sections)) continue;\n    for (const sec of sections) {\n      if (!sec || !Array.isArray(sec[0]) || sec[0].length === 0) continue;\n      const wrapper = sec[0][0];\n      if (!Array.isArray(wrapper) || wrapper.length === 0) continue;\n      const rec = wrapper[0];\n      if (Array.isArray(rec) && Array.isArray(rec[0]) && typeof rec[0][0] === 'string' && typeof rec[3] === 'string' && Array.isArray(rec[4])) {\n        list = sec[0]; break;\n      }\n    }\n    if (list) break;\n  }\n  if (!list) return { ok: false, apps: [] };\n  const apps = list.slice(0, 10).map(w => {\n    const e = w[0];\n    return {\n      appId: (e[0] && e[0][0]) || null,\n      name: e[3] || null,\n      developer: e[14] || null,\n      ratingValue: (e[4] && typeof e[4][1] === 'number') ? e[4][1] : null,\n      ratingValueRounded: (e[4] && e[4][0]) ? e[4][0] : null,\n      installs: e[15] || null,\n      category: e[5] || null,\n      detailUrl: (e[10] && e[10][4] && e[10][4][2]) ? ('https://play.google.com' + e[10][4][2]) : null\n    };\n  });\n  return { ok: true, apps };\n})())",
+              "source_digest": null,
+              "arguments": {
+                "op": "object",
+                "fields": {}
+              },
+              "result_shape": {
+                "kind": "object",
+                "required_keys": [
+                  "apps"
+                ]
+              },
+              "expect": {
+                "wait": null,
+                "egress_rule_ids": [],
+                "minimum_matching_requests": 0,
+                "maximum_matching_requests": 0
+              },
+              "request_body_limits": {
+                "max_encoded_request_body_bytes_per_script": 0,
+                "max_single_request_body_bytes": 0,
+                "max_encoded_request_body_bytes_by_rule": {}
+              }
+            },
+            "prerequisites": [],
+            "replay": "safe_read"
+          }
+        ]
+      },
+      "get_app_details": {
+        "description": "One app with description, version, rating, install count and developer contact.",
+        "visibility": "public",
+        "effect": "read",
+        "authentication": {
+          "mode": "none"
+        },
+        "request_origins": [],
+        "navigation_origins": [
+          "https://play.google.com"
+        ],
+        "origin_traffic_policies": [
+          {
+            "origin": "https://play.google.com",
+            "max_concurrency": 1,
+            "requests_per_second": 1,
+            "burst": 1,
+            "min_delay_ms": 1000,
+            "max_redirect_hops": 2,
+            "circuit_breaker": {
+              "transient_failure_threshold": 2,
+              "transient_window_ms": 30000,
+              "cooldown_ms": 60000
+            }
+          }
+        ],
+        "browser_resources": {
+          "egress_rules": [
+            {
+              "rule_id": "navigation_store_apps_details",
+              "phase": "navigation",
+              "origin": "https://play.google.com",
+              "methods": [
+                "GET"
+              ],
+              "route": {
+                "path": {
+                  "kind": "exact",
+                  "value": "/store/apps/details"
+                },
+                "query": {
+                  "kind": "keys",
+                  "required": [
+                    "id"
+                  ],
+                  "allowed": [
+                    "gl",
+                    "hl",
+                    "id"
+                  ]
+                }
+              },
+              "resource_types": [
+                "document"
+              ],
+              "max_requests": 4,
+              "max_encoded_request_body_bytes": 0,
+              "max_encoded_response_bytes": 8388608
+            }
+          ],
+          "max_requests_per_browser_task": 4,
+          "max_encoded_request_body_bytes_per_browser_task": 0,
+          "max_encoded_response_bytes_per_browser_task": 16777216,
+          "max_proxy_wire_bytes_per_browser_task": 33554432,
+          "max_single_request_body_bytes": 0,
+          "max_single_response_bytes": 8388608,
+          "service_workers": "block",
+          "downloads": "block",
+          "popups": "block",
+          "websockets": "block",
+          "webtransport": "block",
+          "webrtc_direct_egress": "block",
+          "browser_cache": "block"
+        },
+        "max_target_requests_per_call": 4,
+        "max_encoded_outcome_bytes": 16384,
+        "call_timeouts": {
+          "per_request_timeout_ms": 30000,
+          "total_timeout_ms": 90000
+        },
+        "call_retry_policy": {
+          "max_retries": 0,
+          "on": [],
+          "base_delay_ms": 100,
+          "max_delay_ms": 100,
+          "jitter_ratio": 0,
+          "honor_structural_retry_after": false
+        },
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "appId": {
+              "type": "string"
+            },
+            "hl": {
+              "type": "string"
+            },
+            "gl": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "appId"
+          ],
+          "additionalProperties": false
+        },
+        "outcomes": [
+          {
+            "outcome_id": "get_app_details_result",
+            "class": "success",
+            "output_schema": {
+              "type": "object",
+              "properties": {
+                "ok": {
+                  "type": "boolean",
+                  "nullable": true
+                },
+                "app": {
+                  "type": "object",
+                  "properties": {
+                    "appId": {
+                      "type": "string"
+                    },
+                    "name": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "description": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "updatedOn": {
+                      "type": "object",
+                      "properties": {
+                        "text": {
+                          "type": "string",
+                          "nullable": true
+                        },
+                        "timestampSeconds": {
+                          "type": "number",
+                          "nullable": true
+                        }
+                      },
+                      "required": [],
+                      "additionalProperties": false
+                    },
+                    "rating": {
+                      "type": "object",
+                      "properties": {
+                        "value": {
+                          "type": "number",
+                          "nullable": true
+                        },
+                        "valueRounded": {
+                          "type": "string",
+                          "nullable": true
+                        },
+                        "ratingCount": {
+                          "type": "number",
+                          "nullable": true
+                        },
+                        "reviewCount": {
+                          "type": "number",
+                          "nullable": true
+                        }
+                      },
+                      "required": [],
+                      "additionalProperties": false
+                    },
+                    "installs": {
+                      "type": "object",
+                      "properties": {
+                        "text": {
+                          "type": "string",
+                          "nullable": true
+                        },
+                        "min": {
+                          "type": "number",
+                          "nullable": true
+                        },
+                        "exact": {
+                          "type": "number",
+                          "nullable": true
+                        },
+                        "shortText": {
+                          "type": "string",
+                          "nullable": true
+                        }
+                      },
+                      "required": [],
+                      "additionalProperties": false
+                    },
+                    "category": {
+                      "type": "object",
+                      "properties": {
+                        "name": {
+                          "type": "string",
+                          "nullable": true
+                        },
+                        "id": {
+                          "type": "string",
+                          "nullable": true
+                        }
+                      },
+                      "required": [],
+                      "additionalProperties": false
+                    },
+                    "developer": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "nullable": true
+                        },
+                        "name": {
+                          "type": "string",
+                          "nullable": true
+                        },
+                        "displayName": {
+                          "type": "string",
+                          "nullable": true
+                        },
+                        "website": {
+                          "type": "string",
+                          "nullable": true
+                        },
+                        "supportEmail": {
+                          "type": "string",
+                          "nullable": true
+                        },
+                        "contactEmail": {
+                          "type": "string",
+                          "nullable": true
+                        },
+                        "address": {
+                          "type": "string",
+                          "nullable": true
+                        },
+                        "phone": {
+                          "type": "string",
+                          "nullable": true
+                        }
+                      },
+                      "required": [],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "appId",
+                    "updatedOn",
+                    "rating",
+                    "installs",
+                    "category",
+                    "developer"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "app"
+              ],
+              "additionalProperties": false
+            },
+            "cases": [
+              {
+                "case_id": "get_app_details_ok",
+                "strategy_ids": [
+                  "get_app_details_v1"
+                ],
+                "matcher": {
+                  "op": "all",
+                  "items": [
+                    {
+                      "op": "status_in",
+                      "values": [
+                        200
+                      ]
+                    },
+                    {
+                      "op": "body_kind",
+                      "value": "json_object"
+                    }
+                  ]
+                },
+                "projection": {
+                  "kind": "body"
+                },
+                "assertions": [],
+                "retry_after": null
+              }
+            ]
+          }
+        ],
+        "control": null,
+        "collection": null,
+        "strategies": [
+          {
+            "kind": "browser_page_script",
+            "strategy_id": "get_app_details_v1",
+            "url": {
+              "op": "literal",
+              "value": "https://play.google.com/store/apps/details"
+            },
+            "query_segments": [
+              {
+                "value": {
+                  "op": "concat",
+                  "values": [
+                    {
+                      "op": "literal",
+                      "value": "id="
+                    },
+                    {
+                      "op": "url_encode",
+                      "value": {
+                        "op": "to_string",
+                        "value": {
+                          "op": "input",
+                          "pointer": "/appId"
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "key": "hl",
+                "optional_input": "hl"
+              },
+              {
+                "key": "gl",
+                "optional_input": "gl"
+              }
+            ],
+            "wait": {
+              "kind": "dom_content_loaded"
+            },
+            "interaction": null,
+            "program": {
+              "source": "async (args) => await ((() => {\n  const scripts = Array.from(document.querySelectorAll('script'));\n  let data = null;\n  for (const s of scripts) {\n    const t = s.textContent || '';\n    if (!t.startsWith(\"AF_initDataCallback({key: 'ds:5'\")) continue;\n    const dataIdx = t.indexOf('data:');\n    const sideIdx = t.lastIndexOf(', sideChannel');\n    if (dataIdx < 0 || sideIdx < 0) continue;\n    try { data = (0, eval)('(' + t.slice(dataIdx + 5, sideIdx) + ')'); } catch (e) { continue; }\n    break;\n  }\n  if (!data) return { ok: false, app: null };\n  const d = data[1] && data[1][2];\n  if (!d) return { ok: false, app: null };\n  const g = (v, fallback) => (v === undefined ? (fallback === undefined ? null : fallback) : v);\n  const name = g(d[0] && d[0][0]);\n  const appId = g(d[77] && d[77][0]);\n  const descBlock = d[72] && d[72][0];\n  const description = g(descBlock && descBlock[1]);\n  const ratingBlock = d[51];\n  const ratingValueRounded = g(ratingBlock && ratingBlock[0] && ratingBlock[0][0]);\n  const ratingValue = g(ratingBlock && ratingBlock[0] && ratingBlock[0][1]);\n  const ratingCount = g(ratingBlock && ratingBlock[2] && ratingBlock[2][1]);\n  const reviewCount = g(ratingBlock && ratingBlock[3] && ratingBlock[3][1]);\n  const installsBlock = d[13];\n  const installsText = g(installsBlock && installsBlock[0]);\n  const installsMin = g(installsBlock && installsBlock[1]);\n  const installsExact = g(installsBlock && installsBlock[2]);\n  const installsShortText = g(installsBlock && installsBlock[3]);\n  const devIdBlock = d[68];\n  const developerId = g(devIdBlock && devIdBlock[2]);\n  const developerDisplayName = g(devIdBlock && devIdBlock[0]);\n  const contactBlock = d[69];\n  const website = g(contactBlock && contactBlock[0] && contactBlock[0][5] && contactBlock[0][5][2]);\n  const supportEmail = g(contactBlock && contactBlock[1] && contactBlock[1][0]);\n  const legal = contactBlock && contactBlock[4];\n  const developerLegalName = g(legal && legal[0]);\n  const developerEmail = g(legal && legal[1] && legal[1][0]);\n  const developerAddress = g(legal && legal[2] && legal[2][0]);\n  const developerPhone = g(legal && legal[3]);\n  const catBlock = d[79] && d[79][0] && d[79][0][0];\n  const categoryName = g(catBlock && catBlock[0]);\n  const categoryId = g(catBlock && catBlock[2]);\n  const updatedBlock = d[145] && d[145][0];\n  const updatedOnText = g(updatedBlock && updatedBlock[0]);\n  const updatedOnTimestamp = g(updatedBlock && updatedBlock[1] && updatedBlock[1][0]);\n  if (!appId || !name) return { ok: false, app: null };\n  return {\n    ok: true,\n    app: {\n      appId,\n      name,\n      description,\n      version: null,\n      updatedOn: { text: updatedOnText, timestampSeconds: updatedOnTimestamp },\n      rating: { value: ratingValue, valueRounded: ratingValueRounded, ratingCount, reviewCount },\n      installs: { text: installsText, min: installsMin, exact: installsExact, shortText: installsShortText },\n      category: { name: categoryName, id: categoryId },\n      developer: {\n        id: developerId,\n        name: developerLegalName || developerDisplayName,\n        displayName: developerDisplayName,\n        website,\n        supportEmail,\n        contactEmail: developerEmail,\n        address: developerAddress,\n        phone: developerPhone\n      }\n    }\n  };\n})())",
+              "source_digest": null,
+              "arguments": {
+                "op": "object",
+                "fields": {}
+              },
+              "result_shape": {
+                "kind": "object",
+                "required_keys": [
+                  "app"
+                ]
+              },
+              "expect": {
+                "wait": null,
+                "egress_rule_ids": [],
+                "minimum_matching_requests": 0,
+                "maximum_matching_requests": 0
+              },
+              "request_body_limits": {
+                "max_encoded_request_body_bytes_per_script": 0,
+                "max_single_request_body_bytes": 0,
+                "max_encoded_request_body_bytes_by_rule": {}
+              }
+            },
+            "prerequisites": [],
+            "replay": "safe_read"
+          }
+        ]
+      },
+      "list_app_reviews": {
+        "description": "User reviews for one app with rating, text, version and date.",
+        "visibility": "public",
+        "effect": "read",
+        "authentication": {
+          "mode": "none"
+        },
+        "request_origins": [],
+        "navigation_origins": [
+          "https://play.google.com"
+        ],
+        "origin_traffic_policies": [
+          {
+            "origin": "https://play.google.com",
+            "max_concurrency": 1,
+            "requests_per_second": 1,
+            "burst": 1,
+            "min_delay_ms": 1000,
+            "max_redirect_hops": 2,
+            "circuit_breaker": {
+              "transient_failure_threshold": 2,
+              "transient_window_ms": 30000,
+              "cooldown_ms": 60000
+            }
+          }
+        ],
+        "browser_resources": {
+          "egress_rules": [
+            {
+              "rule_id": "navigation_store_apps_details",
+              "phase": "navigation",
+              "origin": "https://play.google.com",
+              "methods": [
+                "GET"
+              ],
+              "route": {
+                "path": {
+                  "kind": "exact",
+                  "value": "/store/apps/details"
+                },
+                "query": {
+                  "kind": "keys",
+                  "required": [
+                    "id"
+                  ],
+                  "allowed": [
+                    "id"
+                  ]
+                }
+              },
+              "resource_types": [
+                "document"
+              ],
+              "max_requests": 4,
+              "max_encoded_request_body_bytes": 0,
+              "max_encoded_response_bytes": 8388608
+            }
+          ],
+          "max_requests_per_browser_task": 4,
+          "max_encoded_request_body_bytes_per_browser_task": 0,
+          "max_encoded_response_bytes_per_browser_task": 16777216,
+          "max_proxy_wire_bytes_per_browser_task": 33554432,
+          "max_single_request_body_bytes": 0,
+          "max_single_response_bytes": 8388608,
+          "service_workers": "block",
+          "downloads": "block",
+          "popups": "block",
+          "websockets": "block",
+          "webtransport": "block",
+          "webrtc_direct_egress": "block",
+          "browser_cache": "block"
+        },
+        "max_target_requests_per_call": 4,
+        "max_encoded_outcome_bytes": 8192,
+        "call_timeouts": {
+          "per_request_timeout_ms": 30000,
+          "total_timeout_ms": 90000
+        },
+        "call_retry_policy": {
+          "max_retries": 0,
+          "on": [],
+          "base_delay_ms": 100,
+          "max_delay_ms": 100,
+          "jitter_ratio": 0,
+          "honor_structural_retry_after": false
+        },
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "app_id": {
+              "type": "string"
+            },
+            "page": {
+              "type": "number"
+            },
+            "page_size": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "app_id",
+            "page",
+            "page_size"
+          ],
+          "additionalProperties": false
+        },
+        "outcomes": [
+          {
+            "outcome_id": "list_app_reviews_result",
+            "class": "success",
+            "output_schema": {
+              "type": "object",
+              "properties": {
+                "app": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "title": {
+                      "type": "string",
+                      "nullable": true
+                    }
+                  },
+                  "required": [
+                    "id"
+                  ],
+                  "additionalProperties": false
+                },
+                "page": {
+                  "type": "number"
+                },
+                "page_size": {
+                  "type": "number"
+                },
+                "reviews": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "review_id": {
+                        "type": "string"
+                      },
+                      "author_id": {
+                        "type": "string"
+                      },
+                      "author": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "rating": {
+                        "type": "number"
+                      },
+                      "text": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "version": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "date": {
+                        "type": "string",
+                        "nullable": true
+                      }
+                    },
+                    "required": [
+                      "review_id",
+                      "author_id",
+                      "rating"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "app",
+                "page",
+                "page_size",
+                "reviews"
+              ],
+              "additionalProperties": false
+            },
+            "cases": [
+              {
+                "case_id": "list_app_reviews_ok",
+                "strategy_ids": [
+                  "list_app_reviews_v1"
+                ],
+                "matcher": {
+                  "op": "all",
+                  "items": [
+                    {
+                      "op": "status_in",
+                      "values": [
+                        200
+                      ]
+                    },
+                    {
+                      "op": "body_kind",
+                      "value": "json_object"
+                    }
+                  ]
+                },
+                "projection": {
+                  "kind": "body"
+                },
+                "assertions": [],
+                "retry_after": null
+              }
+            ]
+          }
+        ],
+        "control": null,
+        "collection": null,
+        "strategies": [
+          {
+            "kind": "browser_page_script",
+            "strategy_id": "list_app_reviews_v1",
+            "url": {
+              "op": "concat",
+              "values": [
+                {
+                  "op": "literal",
+                  "value": "https://play.google.com/store/apps/details?id="
+                },
+                {
+                  "op": "url_encode",
+                  "value": {
+                    "op": "to_string",
+                    "value": {
+                      "op": "input",
+                      "pointer": "/app_id"
+                    }
+                  }
+                }
+              ]
+            },
+            "wait": {
+              "kind": "dom_content_loaded"
+            },
+            "interaction": null,
+            "program": {
+              "source": "async (args) => await ((()=>{const blocks=[...document.scripts].map(s=>s.textContent||\"\").filter(t=>t.includes(\"AF_initDataCallback\")&&t.includes(\"ds:10\"));let payload=null;for(const t of blocks){try{let o;Function(\"AF_initDataCallback\",t)(x=>o=x);if(o&&o.key===\"ds:10\"&&Array.isArray(o.data?.[0])){payload=o.data;break}}catch(e){}}if(!payload)throw new Error(\"review payload not found\");const rows=payload[0];const page=Math.max(1,Number(args.page)||1),size=Math.max(1,Math.min(20,Number(args.page_size)||5)),start=(page-1)*size;const title=document.querySelector(\"h1\")?.textContent?.trim()||\"\";const appId=new URL(location.href).searchParams.get(\"id\")||\"\";return{app:{id:appId,title},page,page_size:size,reviews:rows.slice(start,start+size).map(r=>({review_id:String(r[0]??\"\"),author_id:String(r[9]?.[0]??\"\"),author:String(r[1]?.[0]??\"\"),rating:Number(r[2]??0),text:String(r[4]??\"\"),version:String(r[10]??\"\"),date:new Date(Number(r[5]?.[0]??0)*1000+Math.floor(Number(r[5]?.[1]??0)/1000000)).toISOString()}))}})())",
+              "source_digest": null,
+              "arguments": {
+                "op": "object",
+                "fields": {
+                  "page": {
+                    "op": "input",
+                    "pointer": "/page"
+                  },
+                  "page_size": {
+                    "op": "input",
+                    "pointer": "/page_size"
+                  }
+                }
+              },
+              "result_shape": {
+                "kind": "object",
+                "required_keys": [
+                  "app",
+                  "page",
+                  "page_size",
+                  "reviews"
+                ]
+              },
+              "expect": {
+                "wait": null,
+                "egress_rule_ids": [],
+                "minimum_matching_requests": 0,
+                "maximum_matching_requests": 0
+              },
+              "request_body_limits": {
+                "max_encoded_request_body_bytes_per_script": 0,
+                "max_single_request_body_bytes": 0,
+                "max_encoded_request_body_bytes_by_rule": {}
+              }
+            },
+            "prerequisites": [],
+            "replay": "safe_read"
+          }
+        ]
+      }
+    }
+  }
+}

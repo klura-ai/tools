@@ -1,0 +1,444 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "call",
+  "version": "0.1.1",
+  "capability": "search_games",
+  "input": {
+    "term": "half life",
+    "page": 1
+  },
+  "responses": [
+    {
+      "strategy_id": "search_games_v1",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "text/html; charset=UTF-8"
+        },
+        "media_type": "text/html",
+        "body_kind": "json_object",
+        "body": {
+          "items": [
+            {
+              "appid": "70",
+              "name": "Half-Life",
+              "released": "19 Nov, 1998",
+              "price_final_cents": "969",
+              "discount_percent": "0",
+              "review_tooltip": "Overwhelmingly Positive<br>96% of the 59,780 user reviews for this game are positive.<br><br>The review score for this product is calculated from reviews written in your language based on your preferences."
+            },
+            {
+              "appid": "220",
+              "name": "Half-Life 2",
+              "released": "10 Oct, 2007",
+              "price_final_cents": "969",
+              "discount_percent": "0",
+              "review_tooltip": "Overwhelmingly Positive<br>97% of the 92,226 user reviews for this game are positive.<br><br>The review score for this product is calculated from reviews written in your language based on your preferences."
+            },
+            {
+              "appid": "546560",
+              "name": "Half-Life: Alyx",
+              "released": "23 Mar, 2020",
+              "price_final_cents": "5799",
+              "discount_percent": "0",
+              "review_tooltip": "Overwhelmingly Positive<br>98% of the 61,988 user reviews for this game are positive.<br><br>The review score for this product is calculated from reviews written in your language based on your preferences."
+            },
+            {
+              "appid": "320",
+              "name": "Half-Life 2: Deathmatch",
+              "released": "10 Oct, 2007",
+              "price_final_cents": "0",
+              "discount_percent": "",
+              "review_tooltip": "Very Positive<br>90% of the 4,727 user reviews for this game are positive.<br><br>The review score for this product is calculated from reviews written in your language based on your preferences."
+            },
+            {
+              "appid": "50",
+              "name": "Half-Life: Opposing Force",
+              "released": "1 Nov, 1999",
+              "price_final_cents": "489",
+              "discount_percent": "0",
+              "review_tooltip": "Overwhelmingly Positive<br>95% of the 13,696 user reviews for this game are positive.<br><br>The review score for this product is calculated from reviews written in your language based on your preferences."
+            },
+            {
+              "appid": "658920",
+              "name": "Half-Life 2: VR Mod",
+              "released": "16 Sep, 2022",
+              "price_final_cents": "0",
+              "discount_percent": "",
+              "review_tooltip": "Overwhelmingly Positive<br>97% of the 5,583 user reviews for this game are positive.<br><br>The review score for this product is calculated from reviews written in your language based on your preferences."
+            },
+            {
+              "appid": "130",
+              "name": "Half-Life: Blue Shift",
+              "released": "1 Jun, 2001",
+              "price_final_cents": "489",
+              "discount_percent": "0",
+              "review_tooltip": "Very Positive<br>92% of the 10,247 user reviews for this game are positive.<br><br>The review score for this product is calculated from reviews written in your language based on your preferences."
+            },
+            {
+              "appid": "360",
+              "name": "Half-Life Deathmatch: Source",
+              "released": "1 May, 2006",
+              "price_final_cents": "969",
+              "discount_percent": "0",
+              "review_tooltip": "Mostly Positive<br>75% of the 2,030 user reviews for this game are positive.<br><br>The review score for this product is calculated from reviews written in your language based on your preferences."
+            },
+            {
+              "appid": "290930",
+              "name": "Half-Life 2: Update",
+              "released": "27 Mar, 2015",
+              "price_final_cents": "0",
+              "discount_percent": "",
+              "review_tooltip": "Very Positive<br>92% of the 4,735 user reviews for this game are positive.<br><br>The review score for this product is calculated from reviews written in your language based on your preferences."
+            },
+            {
+              "appid": "219",
+              "name": "Half-Life 2: Demo",
+              "released": "1 Dec, 2004",
+              "price_final_cents": "0",
+              "discount_percent": "",
+              "review_tooltip": "Very Positive<br>93% of the 148 user reviews for this game are positive."
+            },
+            {
+              "appid": "1761270",
+              "name": "Half-Life: MMod",
+              "released": "14 Mar, 2023",
+              "price_final_cents": "0",
+              "discount_percent": "",
+              "review_tooltip": "Overwhelmingly Positive<br>95% of the 3,170 user reviews for this game are positive.<br><br>The review score for this product is calculated from reviews written in your language based on your preferences."
+            },
+            {
+              "appid": "2477290",
+              "name": "Half-Life 2 RTX",
+              "released": "18 Mar, 2025",
+              "price_final_cents": "0",
+              "discount_percent": "",
+              "review_tooltip": "Mixed<br>53% of the 4,693 user reviews for this game are positive.<br><br>The review score for this product is calculated from reviews written in your language based on your preferences."
+            },
+            {
+              "appid": "3619040",
+              "name": "Half-Life Legacy",
+              "released": "12 Dec, 2025",
+              "price_final_cents": "0",
+              "discount_percent": "",
+              "review_tooltip": "Very Positive<br>90% of the 1,165 user reviews for this game are positive."
+            },
+            {
+              "appid": "1283930",
+              "name": "Half-Life: Restored",
+              "released": "1 Jul, 2020",
+              "price_final_cents": "0",
+              "discount_percent": "",
+              "review_tooltip": "Mostly Positive<br>75% of the 1,362 user reviews for this game are positive."
+            },
+            {
+              "appid": "2177760",
+              "name": "Half-Life 2: VR Mod - Episode Two",
+              "released": "6 Apr, 2023",
+              "price_final_cents": "0",
+              "discount_percent": "",
+              "review_tooltip": "Overwhelmingly Positive<br>97% of the 700 user reviews for this game are positive."
+            },
+            {
+              "appid": "2177750",
+              "name": "Half-Life 2: VR Mod - Episode One",
+              "released": "17 Mar, 2023",
+              "price_final_cents": "0",
+              "discount_percent": "",
+              "review_tooltip": "Overwhelmingly Positive<br>98% of the 742 user reviews for this game are positive."
+            },
+            {
+              "appid": "1874090",
+              "name": "Half-Life Decay: Solo Mission",
+              "released": "Coming soon",
+              "price_final_cents": "0",
+              "discount_percent": "",
+              "review_tooltip": ""
+            },
+            {
+              "appid": "1908720",
+              "name": "Half-Life: VR Mod",
+              "released": "19 Oct, 2022",
+              "price_final_cents": "0",
+              "discount_percent": "",
+              "review_tooltip": "Mixed<br>67% of the 674 user reviews for this game are positive."
+            },
+            {
+              "appid": "679990",
+              "name": "Half-Life: Caged",
+              "released": "21 Sep, 2017",
+              "price_final_cents": "0",
+              "discount_percent": "",
+              "review_tooltip": "Very Positive<br>90% of the 2,187 user reviews for this game are positive.<br><br>The review score for this product is calculated from reviews written in your language based on your preferences."
+            },
+            {
+              "appid": "587650",
+              "name": "Half-Life 2: DownFall",
+              "released": "17 Apr, 2017",
+              "price_final_cents": "0",
+              "discount_percent": "",
+              "review_tooltip": "Overwhelmingly Positive<br>95% of the 2,051 user reviews for this game are positive.<br><br>The review score for this product is calculated from reviews written in your language based on your preferences."
+            },
+            {
+              "appid": "1889470",
+              "name": "Half-Life Decay: Solo Mission Demo",
+              "released": "30 Mar, 2022",
+              "price_final_cents": "0",
+              "discount_percent": "",
+              "review_tooltip": ""
+            },
+            {
+              "appid": "1310460",
+              "name": "Half-Life: Alyx Soundtrack",
+              "released": "5 May, 2020",
+              "price_final_cents": "969",
+              "discount_percent": "0",
+              "review_tooltip": "Very Positive<br>94% of the 193 user reviews for this game are positive."
+            },
+            {
+              "appid": "4896610",
+              "name": "DISREPAIR — A Tale Beyond Half-Life",
+              "released": "20 Oct, 2026",
+              "price_final_cents": "0",
+              "discount_percent": "",
+              "review_tooltip": "Mostly Positive<br>76% of the 76 user reviews for this game are positive."
+            },
+            {
+              "appid": "1361700",
+              "name": "Half-Life: Alyx - Final Hours",
+              "released": "9 Jul, 2020",
+              "price_final_cents": "819",
+              "discount_percent": "0",
+              "review_tooltip": "Overwhelmingly Positive<br>95% of the 884 user reviews for this game are positive."
+            },
+            {
+              "appid": "1625220",
+              "name": "Half-Life: Element 64",
+              "released": "To be announced",
+              "price_final_cents": "0",
+              "discount_percent": "",
+              "review_tooltip": ""
+            }
+          ]
+        },
+        "target_requests": 1
+      }
+    }
+  ],
+  "expected": {
+    "result": {
+      "kind": "outcome",
+      "outcome_id": "search_games_result",
+      "outcome_class": "success",
+      "case_id": "search_games_ok",
+      "data": {
+        "items": [
+          {
+            "appid": "70",
+            "name": "Half-Life",
+            "released": "19 Nov, 1998",
+            "price_final_cents": "969",
+            "discount_percent": "0",
+            "review_tooltip": "Overwhelmingly Positive<br>96% of the 59,780 user reviews for this game are positive.<br><br>The review score for this product is calculated from reviews written in your language based on your preferences."
+          },
+          {
+            "appid": "220",
+            "name": "Half-Life 2",
+            "released": "10 Oct, 2007",
+            "price_final_cents": "969",
+            "discount_percent": "0",
+            "review_tooltip": "Overwhelmingly Positive<br>97% of the 92,226 user reviews for this game are positive.<br><br>The review score for this product is calculated from reviews written in your language based on your preferences."
+          },
+          {
+            "appid": "546560",
+            "name": "Half-Life: Alyx",
+            "released": "23 Mar, 2020",
+            "price_final_cents": "5799",
+            "discount_percent": "0",
+            "review_tooltip": "Overwhelmingly Positive<br>98% of the 61,988 user reviews for this game are positive.<br><br>The review score for this product is calculated from reviews written in your language based on your preferences."
+          },
+          {
+            "appid": "320",
+            "name": "Half-Life 2: Deathmatch",
+            "released": "10 Oct, 2007",
+            "price_final_cents": "0",
+            "discount_percent": "",
+            "review_tooltip": "Very Positive<br>90% of the 4,727 user reviews for this game are positive.<br><br>The review score for this product is calculated from reviews written in your language based on your preferences."
+          },
+          {
+            "appid": "50",
+            "name": "Half-Life: Opposing Force",
+            "released": "1 Nov, 1999",
+            "price_final_cents": "489",
+            "discount_percent": "0",
+            "review_tooltip": "Overwhelmingly Positive<br>95% of the 13,696 user reviews for this game are positive.<br><br>The review score for this product is calculated from reviews written in your language based on your preferences."
+          },
+          {
+            "appid": "658920",
+            "name": "Half-Life 2: VR Mod",
+            "released": "16 Sep, 2022",
+            "price_final_cents": "0",
+            "discount_percent": "",
+            "review_tooltip": "Overwhelmingly Positive<br>97% of the 5,583 user reviews for this game are positive.<br><br>The review score for this product is calculated from reviews written in your language based on your preferences."
+          },
+          {
+            "appid": "130",
+            "name": "Half-Life: Blue Shift",
+            "released": "1 Jun, 2001",
+            "price_final_cents": "489",
+            "discount_percent": "0",
+            "review_tooltip": "Very Positive<br>92% of the 10,247 user reviews for this game are positive.<br><br>The review score for this product is calculated from reviews written in your language based on your preferences."
+          },
+          {
+            "appid": "360",
+            "name": "Half-Life Deathmatch: Source",
+            "released": "1 May, 2006",
+            "price_final_cents": "969",
+            "discount_percent": "0",
+            "review_tooltip": "Mostly Positive<br>75% of the 2,030 user reviews for this game are positive.<br><br>The review score for this product is calculated from reviews written in your language based on your preferences."
+          },
+          {
+            "appid": "290930",
+            "name": "Half-Life 2: Update",
+            "released": "27 Mar, 2015",
+            "price_final_cents": "0",
+            "discount_percent": "",
+            "review_tooltip": "Very Positive<br>92% of the 4,735 user reviews for this game are positive.<br><br>The review score for this product is calculated from reviews written in your language based on your preferences."
+          },
+          {
+            "appid": "219",
+            "name": "Half-Life 2: Demo",
+            "released": "1 Dec, 2004",
+            "price_final_cents": "0",
+            "discount_percent": "",
+            "review_tooltip": "Very Positive<br>93% of the 148 user reviews for this game are positive."
+          },
+          {
+            "appid": "1761270",
+            "name": "Half-Life: MMod",
+            "released": "14 Mar, 2023",
+            "price_final_cents": "0",
+            "discount_percent": "",
+            "review_tooltip": "Overwhelmingly Positive<br>95% of the 3,170 user reviews for this game are positive.<br><br>The review score for this product is calculated from reviews written in your language based on your preferences."
+          },
+          {
+            "appid": "2477290",
+            "name": "Half-Life 2 RTX",
+            "released": "18 Mar, 2025",
+            "price_final_cents": "0",
+            "discount_percent": "",
+            "review_tooltip": "Mixed<br>53% of the 4,693 user reviews for this game are positive.<br><br>The review score for this product is calculated from reviews written in your language based on your preferences."
+          },
+          {
+            "appid": "3619040",
+            "name": "Half-Life Legacy",
+            "released": "12 Dec, 2025",
+            "price_final_cents": "0",
+            "discount_percent": "",
+            "review_tooltip": "Very Positive<br>90% of the 1,165 user reviews for this game are positive."
+          },
+          {
+            "appid": "1283930",
+            "name": "Half-Life: Restored",
+            "released": "1 Jul, 2020",
+            "price_final_cents": "0",
+            "discount_percent": "",
+            "review_tooltip": "Mostly Positive<br>75% of the 1,362 user reviews for this game are positive."
+          },
+          {
+            "appid": "2177760",
+            "name": "Half-Life 2: VR Mod - Episode Two",
+            "released": "6 Apr, 2023",
+            "price_final_cents": "0",
+            "discount_percent": "",
+            "review_tooltip": "Overwhelmingly Positive<br>97% of the 700 user reviews for this game are positive."
+          },
+          {
+            "appid": "2177750",
+            "name": "Half-Life 2: VR Mod - Episode One",
+            "released": "17 Mar, 2023",
+            "price_final_cents": "0",
+            "discount_percent": "",
+            "review_tooltip": "Overwhelmingly Positive<br>98% of the 742 user reviews for this game are positive."
+          },
+          {
+            "appid": "1874090",
+            "name": "Half-Life Decay: Solo Mission",
+            "released": "Coming soon",
+            "price_final_cents": "0",
+            "discount_percent": "",
+            "review_tooltip": ""
+          },
+          {
+            "appid": "1908720",
+            "name": "Half-Life: VR Mod",
+            "released": "19 Oct, 2022",
+            "price_final_cents": "0",
+            "discount_percent": "",
+            "review_tooltip": "Mixed<br>67% of the 674 user reviews for this game are positive."
+          },
+          {
+            "appid": "679990",
+            "name": "Half-Life: Caged",
+            "released": "21 Sep, 2017",
+            "price_final_cents": "0",
+            "discount_percent": "",
+            "review_tooltip": "Very Positive<br>90% of the 2,187 user reviews for this game are positive.<br><br>The review score for this product is calculated from reviews written in your language based on your preferences."
+          },
+          {
+            "appid": "587650",
+            "name": "Half-Life 2: DownFall",
+            "released": "17 Apr, 2017",
+            "price_final_cents": "0",
+            "discount_percent": "",
+            "review_tooltip": "Overwhelmingly Positive<br>95% of the 2,051 user reviews for this game are positive.<br><br>The review score for this product is calculated from reviews written in your language based on your preferences."
+          },
+          {
+            "appid": "1889470",
+            "name": "Half-Life Decay: Solo Mission Demo",
+            "released": "30 Mar, 2022",
+            "price_final_cents": "0",
+            "discount_percent": "",
+            "review_tooltip": ""
+          },
+          {
+            "appid": "1310460",
+            "name": "Half-Life: Alyx Soundtrack",
+            "released": "5 May, 2020",
+            "price_final_cents": "969",
+            "discount_percent": "0",
+            "review_tooltip": "Very Positive<br>94% of the 193 user reviews for this game are positive."
+          },
+          {
+            "appid": "4896610",
+            "name": "DISREPAIR — A Tale Beyond Half-Life",
+            "released": "20 Oct, 2026",
+            "price_final_cents": "0",
+            "discount_percent": "",
+            "review_tooltip": "Mostly Positive<br>76% of the 76 user reviews for this game are positive."
+          },
+          {
+            "appid": "1361700",
+            "name": "Half-Life: Alyx - Final Hours",
+            "released": "9 Jul, 2020",
+            "price_final_cents": "819",
+            "discount_percent": "0",
+            "review_tooltip": "Overwhelmingly Positive<br>95% of the 884 user reviews for this game are positive."
+          },
+          {
+            "appid": "1625220",
+            "name": "Half-Life: Element 64",
+            "released": "To be announced",
+            "price_final_cents": "0",
+            "discount_percent": "",
+            "review_tooltip": ""
+          }
+        ]
+      },
+      "retry_after_ms": null,
+      "attempts": 1
+    }
+  },
+  "caller_bounds": null,
+  "input_mode_id": null
+}

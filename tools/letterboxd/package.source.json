@@ -3,7 +3,7 @@
   "package": {
     "package_schema_version": 1,
     "package_id": "letterboxd",
-    "version": "0.1.3",
+    "version": "0.1.4",
     "authentication_contracts": {},
     "capabilities": {
       "search_films": {
@@ -737,11 +737,13 @@
                       },
                       "member_username_path": {
                         "type": "string",
-                        "nullable": true
+                        "nullable": true,
+                        "privacy": "personal"
                       },
                       "member_display_name": {
                         "type": "string",
-                        "nullable": true
+                        "nullable": true,
+                        "privacy": "personal"
                       },
                       "rating": {
                         "type": "string",
@@ -757,7 +759,8 @@
                       },
                       "entry_url": {
                         "type": "string",
-                        "nullable": true
+                        "nullable": true,
+                        "privacy": "personal"
                       },
                       "full_text_url": {
                         "type": "string",

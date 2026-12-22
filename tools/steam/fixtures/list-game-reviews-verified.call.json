@@ -1,7 +1,7 @@
 {
   "fixture_schema_version": 1,
   "kind": "call",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "capability": "list_game_reviews",
   "input": {
     "app_id": "570",
@@ -80,7 +80,6 @@
       "data": {
         "reviews": [
           {
-            "author_steam_id": "70000000000000001",
             "store_app_id": "570",
             "review_url": "https://steamcommunity.com/profiles/70000000000000001/recommended/570/",
             "recommendation": "Not Recommended",
@@ -89,7 +88,6 @@
             "date": "23 November"
           },
           {
-            "author_steam_id": "70000000000000002",
             "store_app_id": "570",
             "review_url": "https://steamcommunity.com/profiles/70000000000000002/recommended/570/",
             "recommendation": "Not Recommended",
@@ -98,7 +96,6 @@
             "date": "23 November"
           },
           {
-            "author_steam_id": "70000000000000003",
             "store_app_id": "570",
             "review_url": "https://steamcommunity.com/profiles/70000000000000003/recommended/570/",
             "recommendation": "Not Recommended",
@@ -107,7 +104,6 @@
             "date": "23 November"
           },
           {
-            "author_steam_id": "70000000000000004",
             "store_app_id": "570",
             "review_url": "https://steamcommunity.com/profiles/70000000000000004/recommended/570/",
             "recommendation": "Not Recommended",
@@ -116,7 +112,6 @@
             "date": "23 November"
           },
           {
-            "author_steam_id": "70000000000000005",
             "store_app_id": "570",
             "review_url": "https://steamcommunity.com/profiles/70000000000000005/recommended/570/",
             "recommendation": "Not Recommended",

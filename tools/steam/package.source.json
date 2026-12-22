@@ -3,7 +3,7 @@
   "package": {
     "package_schema_version": 1,
     "package_id": "steam",
-    "version": "0.1.1",
+    "version": "0.1.2",
     "authentication_contracts": {},
     "capabilities": {
       "search_games": {
@@ -788,13 +788,15 @@
                     "type": "object",
                     "properties": {
                       "author_steam_id": {
-                        "type": "string"
+                        "type": "string",
+                        "privacy": "withheld"
                       },
                       "store_app_id": {
                         "type": "string"
                       },
                       "review_url": {
-                        "type": "string"
+                        "type": "string",
+                        "privacy": "personal"
                       },
                       "recommendation": {
                         "type": "string",
@@ -814,7 +816,6 @@
                       }
                     },
                     "required": [
-                      "author_steam_id",
                       "store_app_id",
                       "review_url"
                     ],

@@ -1,0 +1,240 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "call",
+  "version": "0.1.6",
+  "capability": "list_repository_issues",
+  "input": {
+    "owner": "forgejo",
+    "repository": "forgejo",
+    "page": 1,
+    "page_size": 10
+  },
+  "responses": [
+    {
+      "strategy_id": "list_repository_issues_v1",
+      "response": {
+        "status": 200,
+        "headers": {},
+        "media_type": "application/json",
+        "body_kind": "json_array",
+        "body": [
+          {
+            "issue_id": 8462841,
+            "issue_number": 15517,
+            "title": "[v17.0/forgejo] fix: resolve more unsafe-goroutine semgrep errors",
+            "state": "open",
+            "author": {
+              "author_id": 100005,
+              "login": "member1"
+            }
+          },
+          {
+            "issue_id": 8462163,
+            "issue_number": 15516,
+            "title": "[v17.0/forgejo] fix(cli): make --secret-stdin a boolean flag",
+            "state": "open",
+            "author": {
+              "author_id": 100005,
+              "login": "member1"
+            }
+          },
+          {
+            "issue_id": 8462160,
+            "issue_number": 15515,
+            "title": "[v15.0/forgejo] fix(cli): make --secret-stdin a boolean flag",
+            "state": "open",
+            "author": {
+              "author_id": 100005,
+              "login": "member1"
+            }
+          },
+          {
+            "issue_id": 8461074,
+            "issue_number": 15514,
+            "title": "feat: add trending repositories page and organized explore landing page",
+            "state": "open",
+            "author": {
+              "author_id": 1000001,
+              "login": "member6"
+            }
+          },
+          {
+            "issue_id": 8459931,
+            "issue_number": 15513,
+            "title": "problem: Assign SSH certificate principals without manual registration by each user",
+            "state": "open",
+            "author": {
+              "author_id": 1000002,
+              "login": "member14"
+            }
+          },
+          {
+            "issue_id": 8451502,
+            "issue_number": 15512,
+            "title": "problem: Git-pages webhook does not show server in list of webhooks",
+            "state": "open",
+            "author": {
+              "author_id": 300006,
+              "login": "member4"
+            }
+          },
+          {
+            "issue_id": 8451256,
+            "issue_number": 15511,
+            "title": "problem: Page reloads after applying 1 label to an issue",
+            "state": "open",
+            "author": {
+              "author_id": 300006,
+              "login": "member4"
+            }
+          },
+          {
+            "issue_id": 8450509,
+            "issue_number": 15510,
+            "title": "fix: resolve more unsafe-goroutine semgrep errors",
+            "state": "closed",
+            "author": {
+              "author_id": 200007,
+              "login": "member7"
+            }
+          },
+          {
+            "issue_id": 8450434,
+            "issue_number": 15509,
+            "title": "bug: run fails with \"job X is missing output Y\" although job X set it (UpdateTask stores state before outputs)",
+            "state": "open",
+            "author": {
+              "author_id": 1000003,
+              "login": "member11"
+            }
+          },
+          {
+            "issue_id": 8447845,
+            "issue_number": 15508,
+            "title": "i18n: add missing commitstatus translation keys",
+            "state": "open",
+            "author": {
+              "author_id": 1000004,
+              "login": "member8"
+            }
+          }
+        ],
+        "target_requests": 2
+      }
+    }
+  ],
+  "expected": {
+    "result": {
+      "kind": "outcome",
+      "outcome_id": "list_repository_issues_result",
+      "outcome_class": "success",
+      "case_id": "list_repository_issues_ok",
+      "data": [
+        {
+          "issue_id": 8462841,
+          "issue_number": 15517,
+          "title": "[v17.0/forgejo] fix: resolve more unsafe-goroutine semgrep errors",
+          "state": "open",
+          "author": {
+            "author_id": 100005,
+            "login": "member1"
+          }
+        },
+        {
+          "issue_id": 8462163,
+          "issue_number": 15516,
+          "title": "[v17.0/forgejo] fix(cli): make --secret-stdin a boolean flag",
+          "state": "open",
+          "author": {
+            "author_id": 100005,
+            "login": "member1"
+          }
+        },
+        {
+          "issue_id": 8462160,
+          "issue_number": 15515,
+          "title": "[v15.0/forgejo] fix(cli): make --secret-stdin a boolean flag",
+          "state": "open",
+          "author": {
+            "author_id": 100005,
+            "login": "member1"
+          }
+        },
+        {
+          "issue_id": 8461074,
+          "issue_number": 15514,
+          "title": "feat: add trending repositories page and organized explore landing page",
+          "state": "open",
+          "author": {
+            "author_id": 1000001,
+            "login": "member6"
+          }
+        },
+        {
+          "issue_id": 8459931,
+          "issue_number": 15513,
+          "title": "problem: Assign SSH certificate principals without manual registration by each user",
+          "state": "open",
+          "author": {
+            "author_id": 1000002,
+            "login": "member14"
+          }
+        },
+        {
+          "issue_id": 8451502,
+          "issue_number": 15512,
+          "title": "problem: Git-pages webhook does not show server in list of webhooks",
+          "state": "open",
+          "author": {
+            "author_id": 300006,
+            "login": "member4"
+          }
+        },
+        {
+          "issue_id": 8451256,
+          "issue_number": 15511,
+          "title": "problem: Page reloads after applying 1 label to an issue",
+          "state": "open",
+          "author": {
+            "author_id": 300006,
+            "login": "member4"
+          }
+        },
+        {
+          "issue_id": 8450509,
+          "issue_number": 15510,
+          "title": "fix: resolve more unsafe-goroutine semgrep errors",
+          "state": "closed",
+          "author": {
+            "author_id": 200007,
+            "login": "member7"
+          }
+        },
+        {
+          "issue_id": 8450434,
+          "issue_number": 15509,
+          "title": "bug: run fails with \"job X is missing output Y\" although job X set it (UpdateTask stores state before outputs)",
+          "state": "open",
+          "author": {
+            "author_id": 1000003,
+            "login": "member11"
+          }
+        },
+        {
+          "issue_id": 8447845,
+          "issue_number": 15508,
+          "title": "i18n: add missing commitstatus translation keys",
+          "state": "open",
+          "author": {
+            "author_id": 1000004,
+            "login": "member8"
+          }
+        }
+      ],
+      "retry_after_ms": null,
+      "attempts": 2
+    }
+  },
+  "caller_bounds": null,
+  "input_mode_id": null
+}

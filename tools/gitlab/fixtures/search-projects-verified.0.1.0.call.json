@@ -1,0 +1,399 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "call",
+  "version": "0.1.0",
+  "capability": "search_projects",
+  "input": {
+    "query": "kubernetes",
+    "per_page": "20",
+    "page": "1"
+  },
+  "responses": [
+    {
+      "strategy_id": "search_projects_v1",
+      "response": {
+        "status": 200,
+        "headers": {},
+        "media_type": "application/json",
+        "body_kind": "json_array",
+        "body": [
+          {
+            "id": 87204768,
+            "name": "aospctl",
+            "path_with_namespace": "kouling/aospctl",
+            "description": "A Cloud-Native CLI tool for Android (AOSP/LineageOS) compilation. Generates ephemeral Kubernetes Jobs to manage heavy build workloads, integrating Redis CCACHE and Telegram ChatOps.",
+            "star_count": 0,
+            "last_activity_at": "2026-10-03T21:49:12.465Z",
+            "web_url": "https://gitlab.com/kouling/aospctl"
+          },
+          {
+            "id": 87204542,
+            "name": "ksec-commercial-solutions",
+            "path_with_namespace": "otusdemo/kubernetes-security/ksec-commercial-solutions",
+            "description": "Примеры к лекции «Коммерческие решения для безопасности Kubernetes»: NeuVector, Prisma Cloud, российские решения, кейс «Полка»",
+            "star_count": 0,
+            "last_activity_at": "2026-10-03T21:37:36.539Z",
+            "web_url": "https://gitlab.com/otusdemo/kubernetes-security/ksec-commercial-solutions"
+          },
+          {
+            "id": 87196187,
+            "name": "eShop-DevOps-Project",
+            "path_with_namespace": "Samad08/eShop-DevOps-Project",
+            "description": "Production-ready DevOps implementation — .NET 7 microservices on Kubernetes with full CI/CD, Terraform IaC, Prometheus monitoring and DevSecOps",
+            "star_count": 0,
+            "last_activity_at": "2026-10-03T13:15:46.898Z",
+            "web_url": "https://gitlab.com/Samad08/eShop-DevOps-Project"
+          },
+          {
+            "id": 87192727,
+            "name": "temp scan ecoscan-12584701-deletion_scheduled-87192727",
+            "path_with_namespace": "chandler.bing/ecoscan-12584701-deletion_scheduled-87192727",
+            "description": "StackGres Operator,  Full Stack PostgreSQL on Kubernetes\r\n\r\nhttps://stackgres.io",
+            "star_count": 0,
+            "last_activity_at": "2026-10-03T10:17:04.904Z",
+            "web_url": "https://gitlab.com/chandler.bing/ecoscan-12584701-deletion_scheduled-87192727"
+          },
+          {
+            "id": 87191280,
+            "name": "temp scan ecoscan-19019153-deletion_scheduled-87191280",
+            "path_with_namespace": "chandler.bing/ecoscan-19019153-deletion_scheduled-87191280",
+            "description": "  GitLab Relay - host for various GitLab Features such as:\n\n  - Workflow Engine (AutoFlow / autocore)\n  - GitLab CD\n  - Job Router and Runner Controllers\n  - GitLab Agent for Kubernetes (agentk)\n  - Operational Container Scanning\n  - Remote Development (Workspaces)\n",
+            "star_count": 0,
+            "last_activity_at": "2026-10-03T08:54:43.837Z",
+            "web_url": "https://gitlab.com/chandler.bing/ecoscan-19019153-deletion_scheduled-87191280"
+          },
+          {
+            "id": 87191214,
+            "name": "temp scan ecoscan-2323555-deletion_scheduled-87191214",
+            "path_with_namespace": "chandler.bing/ecoscan-2323555-deletion_scheduled-87191214",
+            "description": "Experimental docker-based application to deploy simple applications to Kubernetes\r\n",
+            "star_count": 0,
+            "last_activity_at": "2026-10-03T08:48:46.388Z",
+            "web_url": "https://gitlab.com/chandler.bing/ecoscan-2323555-deletion_scheduled-87191214"
+          },
+          {
+            "id": 87188679,
+            "name": "temp scan ecoscan-20400619-deletion_scheduled-87188679",
+            "path_with_namespace": "rachel.green.r/ecoscan-20400619-deletion_scheduled-87188679",
+            "description": "This is the Legacy version of PureLB. It is no longer in active development.\r\n\r\nNew version documentation at https://purelb.io\r\n\r\nNew version repo at https://github.com/purelb\r\n\r\nYou can still find us on the Slack channel.\r\n\r\nSlack channel: https://kubernetes.slack.com/archives/C01BCB7U031\r\n",
+            "star_count": 0,
+            "last_activity_at": "2026-10-03T06:02:10.105Z",
+            "web_url": "https://gitlab.com/rachel.green.r/ecoscan-20400619-deletion_scheduled-87188679"
+          },
+          {
+            "id": 87187327,
+            "name": "temp scan ecoscan-18899486-deletion_scheduled-87187327",
+            "path_with_namespace": "chandler.bing/ecoscan-18899486-deletion_scheduled-87187327",
+            "description": "Kubernetes Operator for GitLab Server",
+            "star_count": 0,
+            "last_activity_at": "2026-10-03T04:29:18.283Z",
+            "web_url": "https://gitlab.com/chandler.bing/ecoscan-18899486-deletion_scheduled-87187327"
+          },
+          {
+            "id": 87187288,
+            "name": "temp scan ecoscan-34907799-deletion_scheduled-87187288",
+            "path_with_namespace": "rachel.green.r/ecoscan-34907799-deletion_scheduled-87187288",
+            "description": "Helm chart for the client-side component (agentk) of the GitLab Agent for Kubernetes.",
+            "star_count": 0,
+            "last_activity_at": "2026-10-03T04:25:58.655Z",
+            "web_url": "https://gitlab.com/rachel.green.r/ecoscan-34907799-deletion_scheduled-87187288"
+          },
+          {
+            "id": 87186913,
+            "name": "cloud-native-order-fulfilment",
+            "path_with_namespace": "Irving-Lee/cloud-native-order-fulfilment",
+            "description": "Full-stack cloud-native order fulfilment platform built with .NET 8 microservices, React + TypeScript, SQL Server, RabbitMQ, Docker, local Kubernetes, and GitLab CI/CD. Demonstrates JWT authentication, event-driven messaging, Clean Architecture, automated testing, and container-based deployment readiness.\r\n",
+            "star_count": 0,
+            "last_activity_at": "2026-10-03T18:17:28.199Z",
+            "web_url": "https://gitlab.com/Irving-Lee/cloud-native-order-fulfilment"
+          },
+          {
+            "id": 87186344,
+            "name": "CKA-Exam-Guide",
+            "path_with_namespace": "analuizacerchiariandrade/cka-exam-guide",
+            "description": "Preparazione personale all’esame Certified Kubernetes Administrator (CKA)\r\n\r\nPreparação pessoal, literalmente para o exame Certified Kubernetes Administrator (conceito estrito, favor não fazer inferencias nem mudar o significado das palavras)",
+            "star_count": 0,
+            "last_activity_at": "2026-10-03T03:25:05.587Z",
+            "web_url": "https://gitlab.com/analuizacerchiariandrade/cka-exam-guide"
+          },
+          {
+            "id": 87186205,
+            "name": "temp scan ecoscan-12378663-deletion_scheduled-87186205",
+            "path_with_namespace": "chandler.bing/ecoscan-12378663-deletion_scheduled-87186205",
+            "description": "Personal Kubernetes charts",
+            "star_count": 0,
+            "last_activity_at": "2026-10-03T03:00:58.142Z",
+            "web_url": "https://gitlab.com/chandler.bing/ecoscan-12378663-deletion_scheduled-87186205"
+          },
+          {
+            "id": 87185582,
+            "name": "temp scan ecoscan-26454231-deletion_scheduled-87185582",
+            "path_with_namespace": "chandler.bing/ecoscan-26454231-deletion_scheduled-87185582",
+            "description": "Deployment template for [Kubernetes](https://kubernetes.io)",
+            "star_count": 0,
+            "last_activity_at": "2026-10-03T02:32:33.651Z",
+            "web_url": "https://gitlab.com/chandler.bing/ecoscan-26454231-deletion_scheduled-87185582"
+          },
+          {
+            "id": 87184740,
+            "name": "temp scan ecoscan-12547113-deletion_scheduled-87184740",
+            "path_with_namespace": "rachel.green.r/ecoscan-12547113-deletion_scheduled-87184740",
+            "description": "Kubernetes Workload configurations for GitLab.com\n\nMirrored to https://ops.gitlab.net/gitlab-com/gl-infra/k8s-workloads/gitlab-com\n",
+            "star_count": 0,
+            "last_activity_at": "2026-10-03T01:03:49.930Z",
+            "web_url": "https://gitlab.com/rachel.green.r/ecoscan-12547113-deletion_scheduled-87184740"
+          },
+          {
+            "id": 87166779,
+            "name": "xarif-user-codo",
+            "path_with_namespace": "xarif/kubernetes/xarif-user-codo",
+            "description": "This project is a mirror of https://git.xarif.de/kubernetes/xarif-user-codo",
+            "star_count": 0,
+            "last_activity_at": "2026-10-03T16:13:30.827Z",
+            "web_url": "https://gitlab.com/xarif/kubernetes/xarif-user-codo"
+          },
+          {
+            "id": 87144244,
+            "name": "kubernetes-practice",
+            "path_with_namespace": "rilyin/kubernetes-practice",
+            "description": null,
+            "star_count": 0,
+            "last_activity_at": "2026-10-01T21:53:46.100Z",
+            "web_url": "https://gitlab.com/rilyin/kubernetes-practice"
+          },
+          {
+            "id": 87143522,
+            "name": "GitLab Relay",
+            "path_with_namespace": "kabaker4/gitlab-agent",
+            "description": "  GitLab Relay - host for various GitLab Features such as:\n\n  - Workflow Engine (AutoFlow / autocore)\n  - GitLab CD\n  - Job Router and Runner Controllers\n  - GitLab Agent for Kubernetes (agentk)\n  - Operational Container Scanning\n  - Remote Development (Workspaces)\n",
+            "star_count": 0,
+            "last_activity_at": "2026-10-01T21:27:26.619Z",
+            "web_url": "https://gitlab.com/kabaker4/gitlab-agent"
+          },
+          {
+            "id": 87135154,
+            "name": "Kubernetes Native Observability",
+            "path_with_namespace": "royaniket20/kubernetes-native-observability",
+            "description": null,
+            "star_count": 0,
+            "last_activity_at": "2026-10-04T09:34:32.322Z",
+            "web_url": "https://gitlab.com/royaniket20/kubernetes-native-observability"
+          },
+          {
+            "id": 87129361,
+            "name": "poc_talos_kubernetes",
+            "path_with_namespace": "hni-yes/poc_talos_kubernetes",
+            "description": null,
+            "star_count": 0,
+            "last_activity_at": "2026-10-01T15:06:09.416Z",
+            "web_url": "https://gitlab.com/hni-yes/poc_talos_kubernetes"
+          },
+          {
+            "id": 87118124,
+            "name": "taskflow-kubernetes-aws",
+            "path_with_namespace": "madjidder/taskflow-kubernetes-aws",
+            "description": null,
+            "star_count": 0,
+            "last_activity_at": "2026-10-01T11:13:53.299Z",
+            "web_url": "https://gitlab.com/madjidder/taskflow-kubernetes-aws"
+          }
+        ],
+        "target_requests": 2
+      }
+    }
+  ],
+  "expected": {
+    "result": {
+      "kind": "outcome",
+      "outcome_id": "search_projects_result",
+      "outcome_class": "success",
+      "case_id": "search_projects_ok",
+      "data": [
+        {
+          "id": 87204768,
+          "name": "aospctl",
+          "path_with_namespace": "kouling/aospctl",
+          "description": "A Cloud-Native CLI tool for Android (AOSP/LineageOS) compilation. Generates ephemeral Kubernetes Jobs to manage heavy build workloads, integrating Redis CCACHE and Telegram ChatOps.",
+          "star_count": 0,
+          "last_activity_at": "2026-10-03T21:49:12.465Z",
+          "web_url": "https://gitlab.com/kouling/aospctl"
+        },
+        {
+          "id": 87204542,
+          "name": "ksec-commercial-solutions",
+          "path_with_namespace": "otusdemo/kubernetes-security/ksec-commercial-solutions",
+          "description": "Примеры к лекции «Коммерческие решения для безопасности Kubernetes»: NeuVector, Prisma Cloud, российские решения, кейс «Полка»",
+          "star_count": 0,
+          "last_activity_at": "2026-10-03T21:37:36.539Z",
+          "web_url": "https://gitlab.com/otusdemo/kubernetes-security/ksec-commercial-solutions"
+        },
+        {
+          "id": 87196187,
+          "name": "eShop-DevOps-Project",
+          "path_with_namespace": "Samad08/eShop-DevOps-Project",
+          "description": "Production-ready DevOps implementation — .NET 7 microservices on Kubernetes with full CI/CD, Terraform IaC, Prometheus monitoring and DevSecOps",
+          "star_count": 0,
+          "last_activity_at": "2026-10-03T13:15:46.898Z",
+          "web_url": "https://gitlab.com/Samad08/eShop-DevOps-Project"
+        },
+        {
+          "id": 87192727,
+          "name": "temp scan ecoscan-12584701-deletion_scheduled-87192727",
+          "path_with_namespace": "chandler.bing/ecoscan-12584701-deletion_scheduled-87192727",
+          "description": "StackGres Operator,  Full Stack PostgreSQL on Kubernetes\r\n\r\nhttps://stackgres.io",
+          "star_count": 0,
+          "last_activity_at": "2026-10-03T10:17:04.904Z",
+          "web_url": "https://gitlab.com/chandler.bing/ecoscan-12584701-deletion_scheduled-87192727"
+        },
+        {
+          "id": 87191280,
+          "name": "temp scan ecoscan-19019153-deletion_scheduled-87191280",
+          "path_with_namespace": "chandler.bing/ecoscan-19019153-deletion_scheduled-87191280",
+          "description": "  GitLab Relay - host for various GitLab Features such as:\n\n  - Workflow Engine (AutoFlow / autocore)\n  - GitLab CD\n  - Job Router and Runner Controllers\n  - GitLab Agent for Kubernetes (agentk)\n  - Operational Container Scanning\n  - Remote Development (Workspaces)\n",
+          "star_count": 0,
+          "last_activity_at": "2026-10-03T08:54:43.837Z",
+          "web_url": "https://gitlab.com/chandler.bing/ecoscan-19019153-deletion_scheduled-87191280"
+        },
+        {
+          "id": 87191214,
+          "name": "temp scan ecoscan-2323555-deletion_scheduled-87191214",
+          "path_with_namespace": "chandler.bing/ecoscan-2323555-deletion_scheduled-87191214",
+          "description": "Experimental docker-based application to deploy simple applications to Kubernetes\r\n",
+          "star_count": 0,
+          "last_activity_at": "2026-10-03T08:48:46.388Z",
+          "web_url": "https://gitlab.com/chandler.bing/ecoscan-2323555-deletion_scheduled-87191214"
+        },
+        {
+          "id": 87188679,
+          "name": "temp scan ecoscan-20400619-deletion_scheduled-87188679",
+          "path_with_namespace": "rachel.green.r/ecoscan-20400619-deletion_scheduled-87188679",
+          "description": "This is the Legacy version of PureLB. It is no longer in active development.\r\n\r\nNew version documentation at https://purelb.io\r\n\r\nNew version repo at https://github.com/purelb\r\n\r\nYou can still find us on the Slack channel.\r\n\r\nSlack channel: https://kubernetes.slack.com/archives/C01BCB7U031\r\n",
+          "star_count": 0,
+          "last_activity_at": "2026-10-03T06:02:10.105Z",
+          "web_url": "https://gitlab.com/rachel.green.r/ecoscan-20400619-deletion_scheduled-87188679"
+        },
+        {
+          "id": 87187327,
+          "name": "temp scan ecoscan-18899486-deletion_scheduled-87187327",
+          "path_with_namespace": "chandler.bing/ecoscan-18899486-deletion_scheduled-87187327",
+          "description": "Kubernetes Operator for GitLab Server",
+          "star_count": 0,
+          "last_activity_at": "2026-10-03T04:29:18.283Z",
+          "web_url": "https://gitlab.com/chandler.bing/ecoscan-18899486-deletion_scheduled-87187327"
+        },
+        {
+          "id": 87187288,
+          "name": "temp scan ecoscan-34907799-deletion_scheduled-87187288",
+          "path_with_namespace": "rachel.green.r/ecoscan-34907799-deletion_scheduled-87187288",
+          "description": "Helm chart for the client-side component (agentk) of the GitLab Agent for Kubernetes.",
+          "star_count": 0,
+          "last_activity_at": "2026-10-03T04:25:58.655Z",
+          "web_url": "https://gitlab.com/rachel.green.r/ecoscan-34907799-deletion_scheduled-87187288"
+        },
+        {
+          "id": 87186913,
+          "name": "cloud-native-order-fulfilment",
+          "path_with_namespace": "Irving-Lee/cloud-native-order-fulfilment",
+          "description": "Full-stack cloud-native order fulfilment platform built with .NET 8 microservices, React + TypeScript, SQL Server, RabbitMQ, Docker, local Kubernetes, and GitLab CI/CD. Demonstrates JWT authentication, event-driven messaging, Clean Architecture, automated testing, and container-based deployment readiness.\r\n",
+          "star_count": 0,
+          "last_activity_at": "2026-10-03T18:17:28.199Z",
+          "web_url": "https://gitlab.com/Irving-Lee/cloud-native-order-fulfilment"
+        },
+        {
+          "id": 87186344,
+          "name": "CKA-Exam-Guide",
+          "path_with_namespace": "analuizacerchiariandrade/cka-exam-guide",
+          "description": "Preparazione personale all’esame Certified Kubernetes Administrator (CKA)\r\n\r\nPreparação pessoal, literalmente para o exame Certified Kubernetes Administrator (conceito estrito, favor não fazer inferencias nem mudar o significado das palavras)",
+          "star_count": 0,
+          "last_activity_at": "2026-10-03T03:25:05.587Z",
+          "web_url": "https://gitlab.com/analuizacerchiariandrade/cka-exam-guide"
+        },
+        {
+          "id": 87186205,
+          "name": "temp scan ecoscan-12378663-deletion_scheduled-87186205",
+          "path_with_namespace": "chandler.bing/ecoscan-12378663-deletion_scheduled-87186205",
+          "description": "Personal Kubernetes charts",
+          "star_count": 0,
+          "last_activity_at": "2026-10-03T03:00:58.142Z",
+          "web_url": "https://gitlab.com/chandler.bing/ecoscan-12378663-deletion_scheduled-87186205"
+        },
+        {
+          "id": 87185582,
+          "name": "temp scan ecoscan-26454231-deletion_scheduled-87185582",
+          "path_with_namespace": "chandler.bing/ecoscan-26454231-deletion_scheduled-87185582",
+          "description": "Deployment template for [Kubernetes](https://kubernetes.io)",
+          "star_count": 0,
+          "last_activity_at": "2026-10-03T02:32:33.651Z",
+          "web_url": "https://gitlab.com/chandler.bing/ecoscan-26454231-deletion_scheduled-87185582"
+        },
+        {
+          "id": 87184740,
+          "name": "temp scan ecoscan-12547113-deletion_scheduled-87184740",
+          "path_with_namespace": "rachel.green.r/ecoscan-12547113-deletion_scheduled-87184740",
+          "description": "Kubernetes Workload configurations for GitLab.com\n\nMirrored to https://ops.gitlab.net/gitlab-com/gl-infra/k8s-workloads/gitlab-com\n",
+          "star_count": 0,
+          "last_activity_at": "2026-10-03T01:03:49.930Z",
+          "web_url": "https://gitlab.com/rachel.green.r/ecoscan-12547113-deletion_scheduled-87184740"
+        },
+        {
+          "id": 87166779,
+          "name": "xarif-user-codo",
+          "path_with_namespace": "xarif/kubernetes/xarif-user-codo",
+          "description": "This project is a mirror of https://git.xarif.de/kubernetes/xarif-user-codo",
+          "star_count": 0,
+          "last_activity_at": "2026-10-03T16:13:30.827Z",
+          "web_url": "https://gitlab.com/xarif/kubernetes/xarif-user-codo"
+        },
+        {
+          "id": 87144244,
+          "name": "kubernetes-practice",
+          "path_with_namespace": "rilyin/kubernetes-practice",
+          "description": null,
+          "star_count": 0,
+          "last_activity_at": "2026-10-01T21:53:46.100Z",
+          "web_url": "https://gitlab.com/rilyin/kubernetes-practice"
+        },
+        {
+          "id": 87143522,
+          "name": "GitLab Relay",
+          "path_with_namespace": "kabaker4/gitlab-agent",
+          "description": "  GitLab Relay - host for various GitLab Features such as:\n\n  - Workflow Engine (AutoFlow / autocore)\n  - GitLab CD\n  - Job Router and Runner Controllers\n  - GitLab Agent for Kubernetes (agentk)\n  - Operational Container Scanning\n  - Remote Development (Workspaces)\n",
+          "star_count": 0,
+          "last_activity_at": "2026-10-01T21:27:26.619Z",
+          "web_url": "https://gitlab.com/kabaker4/gitlab-agent"
+        },
+        {
+          "id": 87135154,
+          "name": "Kubernetes Native Observability",
+          "path_with_namespace": "royaniket20/kubernetes-native-observability",
+          "description": null,
+          "star_count": 0,
+          "last_activity_at": "2026-10-04T09:34:32.322Z",
+          "web_url": "https://gitlab.com/royaniket20/kubernetes-native-observability"
+        },
+        {
+          "id": 87129361,
+          "name": "poc_talos_kubernetes",
+          "path_with_namespace": "hni-yes/poc_talos_kubernetes",
+          "description": null,
+          "star_count": 0,
+          "last_activity_at": "2026-10-01T15:06:09.416Z",
+          "web_url": "https://gitlab.com/hni-yes/poc_talos_kubernetes"
+        },
+        {
+          "id": 87118124,
+          "name": "taskflow-kubernetes-aws",
+          "path_with_namespace": "madjidder/taskflow-kubernetes-aws",
+          "description": null,
+          "star_count": 0,
+          "last_activity_at": "2026-10-01T11:13:53.299Z",
+          "web_url": "https://gitlab.com/madjidder/taskflow-kubernetes-aws"
+        }
+      ],
+      "retry_after_ms": null,
+      "attempts": 2
+    }
+  },
+  "caller_bounds": null,
+  "input_mode_id": null
+}

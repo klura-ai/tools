@@ -1,0 +1,169 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "call",
+  "version": "0.1.5",
+  "capability": "list_nearby_features",
+  "input": {
+    "latitude": 59.3293,
+    "longitude": 18.0686,
+    "radius_m": 150,
+    "page": 1,
+    "page_size": 10
+  },
+  "responses": [
+    {
+      "strategy_id": "list_nearby_features_v1",
+      "response": {
+        "status": 200,
+        "headers": {},
+        "media_type": "application/json",
+        "body_kind": "json_object",
+        "body": {
+          "page": 1,
+          "page_size": 10,
+          "features": [
+            {
+              "id": "way/1126945067",
+              "name": "Gustav Adolfs Torg",
+              "type": "highway=pedestrian",
+              "distance_m": 7.5
+            },
+            {
+              "id": "way/1275232253",
+              "name": "Gustav II Adolf",
+              "type": "historic=memorial",
+              "distance_m": 8.2
+            },
+            {
+              "id": "way/41568974",
+              "name": "Gustav Adolfs Torg",
+              "type": "highway=unclassified",
+              "distance_m": 17.4
+            },
+            {
+              "id": "way/1211507926",
+              "name": "Gustav Adolfs Torg",
+              "type": "highway=unclassified",
+              "distance_m": 18.6
+            },
+            {
+              "id": "way/1278866356",
+              "name": "Gustav Adolfs Torg",
+              "type": "highway=unclassified",
+              "distance_m": 20.3
+            },
+            {
+              "id": "way/662947697",
+              "name": "Strömgatan",
+              "type": "highway=tertiary",
+              "distance_m": 23.1
+            },
+            {
+              "id": "way/1278866357",
+              "name": "Gustav Adolfs Torg",
+              "type": "highway=unclassified",
+              "distance_m": 28.2
+            },
+            {
+              "id": "way/1126945062",
+              "name": "Strömgatan",
+              "type": "highway=tertiary",
+              "distance_m": 28.5
+            },
+            {
+              "id": "way/382749402",
+              "name": "Gustav Adolfs Torg",
+              "type": "highway=footway",
+              "distance_m": 30.7
+            },
+            {
+              "id": "way/40278445",
+              "name": "Gustav Adolfs Torg",
+              "type": "highway=pedestrian",
+              "distance_m": 33.3
+            }
+          ]
+        },
+        "target_requests": 2
+      }
+    }
+  ],
+  "expected": {
+    "result": {
+      "kind": "outcome",
+      "outcome_id": "list_nearby_features_result",
+      "outcome_class": "success",
+      "case_id": "list_nearby_features_ok",
+      "data": {
+        "page": 1,
+        "page_size": 10,
+        "features": [
+          {
+            "id": "way/1126945067",
+            "name": "Gustav Adolfs Torg",
+            "type": "highway=pedestrian",
+            "distance_m": 7.5
+          },
+          {
+            "id": "way/1275232253",
+            "name": "Gustav II Adolf",
+            "type": "historic=memorial",
+            "distance_m": 8.2
+          },
+          {
+            "id": "way/41568974",
+            "name": "Gustav Adolfs Torg",
+            "type": "highway=unclassified",
+            "distance_m": 17.4
+          },
+          {
+            "id": "way/1211507926",
+            "name": "Gustav Adolfs Torg",
+            "type": "highway=unclassified",
+            "distance_m": 18.6
+          },
+          {
+            "id": "way/1278866356",
+            "name": "Gustav Adolfs Torg",
+            "type": "highway=unclassified",
+            "distance_m": 20.3
+          },
+          {
+            "id": "way/662947697",
+            "name": "Strömgatan",
+            "type": "highway=tertiary",
+            "distance_m": 23.1
+          },
+          {
+            "id": "way/1278866357",
+            "name": "Gustav Adolfs Torg",
+            "type": "highway=unclassified",
+            "distance_m": 28.2
+          },
+          {
+            "id": "way/1126945062",
+            "name": "Strömgatan",
+            "type": "highway=tertiary",
+            "distance_m": 28.5
+          },
+          {
+            "id": "way/382749402",
+            "name": "Gustav Adolfs Torg",
+            "type": "highway=footway",
+            "distance_m": 30.7
+          },
+          {
+            "id": "way/40278445",
+            "name": "Gustav Adolfs Torg",
+            "type": "highway=pedestrian",
+            "distance_m": 33.3
+          }
+        ]
+      },
+      "retry_after_ms": null,
+      "attempts": 2
+    }
+  },
+  "caller_bounds": null,
+  "input_mode_id": null
+}

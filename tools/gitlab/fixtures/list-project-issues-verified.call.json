@@ -1,7 +1,7 @@
 {
   "fixture_schema_version": 1,
   "kind": "call",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "capability": "list_project_issues",
   "input": {
     "project": "gitlab-org/gitlab",
@@ -357,7 +357,6 @@
             "workflow::in review"
           ],
           "author": {
-            "id": 3000004,
             "username": "member10",
             "name": "Member 2"
           },
@@ -386,7 +385,6 @@
             "workflow::problem validation"
           ],
           "author": {
-            "id": 10000001,
             "username": "member11",
             "name": "Member 5"
           },
@@ -416,7 +414,6 @@
             "type::bug"
           ],
           "author": {
-            "id": 20000002,
             "username": "member12",
             "name": "Member 9"
           },
@@ -440,7 +437,6 @@
             "type::bug"
           ],
           "author": {
-            "id": 30000003,
             "username": "member1",
             "name": "Member 6"
           },
@@ -472,7 +468,6 @@
             "type::bug"
           ],
           "author": {
-            "id": 800008,
             "username": "member15",
             "name": "Member 3"
           },
@@ -503,7 +498,6 @@
             "workflow::blocked"
           ],
           "author": {
-            "id": 4000005,
             "username": "member13",
             "name": "Member 7"
           },
@@ -530,7 +524,6 @@
             "type::bug"
           ],
           "author": {
-            "id": 4000006,
             "username": "member4",
             "name": "Member 4"
           },
@@ -559,7 +552,6 @@
             "type::bug"
           ],
           "author": {
-            "id": 9000007,
             "username": "member14",
             "name": "Member 8"
           },
@@ -590,7 +582,6 @@
             "type::bug"
           ],
           "author": {
-            "id": 9000007,
             "username": "member14",
             "name": "Member 8"
           },
@@ -621,7 +612,6 @@
             "ui"
           ],
           "author": {
-            "id": 9000007,
             "username": "member14",
             "name": "Member 8"
           },

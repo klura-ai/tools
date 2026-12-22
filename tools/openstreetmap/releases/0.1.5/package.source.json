@@ -1,0 +1,812 @@
+{
+  "package_source_schema_version": 1,
+  "package": {
+    "package_schema_version": 1,
+    "package_id": "openstreetmap",
+    "version": "0.1.5",
+    "authentication_contracts": {},
+    "capabilities": {
+      "search_places": {
+        "description": "Free-text place search returning results with display name, type and coordinates.",
+        "visibility": "public",
+        "effect": "read",
+        "authentication": {
+          "mode": "none"
+        },
+        "request_origins": [
+          "https://nominatim.openstreetmap.org"
+        ],
+        "navigation_origins": [],
+        "origin_traffic_policies": [
+          {
+            "origin": "https://nominatim.openstreetmap.org",
+            "max_concurrency": 1,
+            "requests_per_second": 1,
+            "burst": 1,
+            "min_delay_ms": 1000,
+            "max_redirect_hops": 2,
+            "circuit_breaker": {
+              "transient_failure_threshold": 2,
+              "transient_window_ms": 30000,
+              "cooldown_ms": 60000
+            }
+          }
+        ],
+        "browser_resources": null,
+        "max_target_requests_per_call": 2,
+        "max_encoded_outcome_bytes": 4096,
+        "call_timeouts": {
+          "per_request_timeout_ms": 15000,
+          "total_timeout_ms": 30000
+        },
+        "call_retry_policy": {
+          "max_retries": 1,
+          "on": [
+            "transport_failure"
+          ],
+          "base_delay_ms": 1000,
+          "max_delay_ms": 5000,
+          "jitter_ratio": 0.2,
+          "honor_structural_retry_after": true
+        },
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "query": {
+              "type": "string"
+            },
+            "limit": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "query"
+          ],
+          "additionalProperties": false
+        },
+        "outcomes": [
+          {
+            "outcome_id": "search_places_result",
+            "class": "success",
+            "output_schema": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "place_id": {
+                    "type": "number"
+                  },
+                  "licence": {
+                    "type": "string",
+                    "nullable": true
+                  },
+                  "osm_type": {
+                    "type": "string",
+                    "nullable": true
+                  },
+                  "osm_id": {
+                    "type": "number"
+                  },
+                  "lat": {
+                    "type": "string",
+                    "nullable": true
+                  },
+                  "lon": {
+                    "type": "string",
+                    "nullable": true
+                  },
+                  "category": {
+                    "type": "string",
+                    "nullable": true
+                  },
+                  "type": {
+                    "type": "string",
+                    "nullable": true
+                  },
+                  "place_rank": {
+                    "type": "number",
+                    "nullable": true
+                  },
+                  "importance": {
+                    "type": "number",
+                    "nullable": true
+                  },
+                  "addresstype": {
+                    "type": "string",
+                    "nullable": true
+                  },
+                  "name": {
+                    "type": "string"
+                  },
+                  "display_name": {
+                    "type": "string",
+                    "nullable": true
+                  },
+                  "address": {
+                    "type": "object",
+                    "properties": {},
+                    "required": [],
+                    "additionalProperties": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "maxProperties": 1000,
+                    "nullable": true
+                  },
+                  "boundingbox": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "nullable": true
+                  }
+                },
+                "required": [
+                  "place_id",
+                  "osm_id",
+                  "name"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "cases": [
+              {
+                "case_id": "search_places_ok",
+                "strategy_ids": [
+                  "search_places_v1"
+                ],
+                "matcher": {
+                  "op": "all",
+                  "items": [
+                    {
+                      "op": "status_in",
+                      "values": [
+                        200
+                      ]
+                    },
+                    {
+                      "op": "body_kind",
+                      "value": "json_array"
+                    }
+                  ]
+                },
+                "projection": {
+                  "kind": "body"
+                },
+                "assertions": [],
+                "retry_after": null
+              }
+            ]
+          }
+        ],
+        "control": null,
+        "collection": null,
+        "strategies": [
+          {
+            "kind": "http_request",
+            "context": "node",
+            "request": {
+              "strategy_id": "search_places_v1",
+              "method": "GET",
+              "base_url": "https://nominatim.openstreetmap.org",
+              "endpoint": {
+                "op": "concat",
+                "values": [
+                  {
+                    "op": "literal",
+                    "value": "/search?q="
+                  },
+                  {
+                    "op": "to_string",
+                    "value": {
+                      "op": "input",
+                      "pointer": "/query"
+                    }
+                  },
+                  {
+                    "op": "literal",
+                    "value": "&format=jsonv2&addressdetails=1"
+                  }
+                ]
+              },
+              "headers": {
+                "accept": {
+                  "op": "literal",
+                  "value": "application/json"
+                },
+                "referer": {
+                  "op": "literal",
+                  "value": "https://www.openstreetmap.org/"
+                },
+                "user-agent": {
+                  "op": "literal",
+                  "value": "Mozilla/5.0 (compatible; klura-openstreetmap-search_places/1.0)"
+                }
+              },
+              "query": {
+                "limit": {
+                  "op": "optional_input",
+                  "pointer": "/limit"
+                }
+              },
+              "body": null,
+              "response_body_limit_bytes": 1000000
+            },
+            "projection": {
+              "kind": "json"
+            },
+            "prerequisites": [],
+            "replay": "safe_read"
+          }
+        ]
+      },
+      "get_element_details": {
+        "description": "One node, way or relation with tags, version and timestamp.",
+        "visibility": "public",
+        "effect": "read",
+        "authentication": {
+          "mode": "none"
+        },
+        "request_origins": [],
+        "navigation_origins": [
+          "https://www.openstreetmap.org"
+        ],
+        "origin_traffic_policies": [
+          {
+            "origin": "https://www.openstreetmap.org",
+            "max_concurrency": 1,
+            "requests_per_second": 1,
+            "burst": 1,
+            "min_delay_ms": 1000,
+            "max_redirect_hops": 2,
+            "circuit_breaker": {
+              "transient_failure_threshold": 2,
+              "transient_window_ms": 30000,
+              "cooldown_ms": 60000
+            }
+          }
+        ],
+        "browser_resources": {
+          "egress_rules": [
+            {
+              "rule_id": "navigation_root",
+              "phase": "navigation",
+              "origin": "https://www.openstreetmap.org",
+              "methods": [
+                "GET"
+              ],
+              "route": {
+                "path": {
+                  "kind": "exact",
+                  "value": "/"
+                },
+                "query": {
+                  "kind": "none"
+                }
+              },
+              "resource_types": [
+                "document"
+              ],
+              "max_requests": 4,
+              "max_encoded_request_body_bytes": 0,
+              "max_encoded_response_bytes": 8388608
+            },
+            {
+              "rule_id": "page_script_api_0_6",
+              "phase": "page_script",
+              "origin": "https://www.openstreetmap.org",
+              "methods": [
+                "GET"
+              ],
+              "route": {
+                "path": {
+                  "kind": "prefix",
+                  "value": "/api/0.6/"
+                },
+                "query": {
+                  "kind": "none"
+                }
+              },
+              "resource_types": [
+                "fetch",
+                "xhr"
+              ],
+              "max_requests": 6,
+              "max_encoded_request_body_bytes": 0,
+              "max_encoded_response_bytes": 8388608
+            }
+          ],
+          "max_requests_per_browser_task": 10,
+          "max_encoded_request_body_bytes_per_browser_task": 0,
+          "max_encoded_response_bytes_per_browser_task": 33554432,
+          "max_proxy_wire_bytes_per_browser_task": 67108864,
+          "max_single_request_body_bytes": 0,
+          "max_single_response_bytes": 8388608,
+          "service_workers": "block",
+          "downloads": "block",
+          "popups": "block",
+          "websockets": "block",
+          "webtransport": "block",
+          "webrtc_direct_egress": "block",
+          "browser_cache": "block"
+        },
+        "max_target_requests_per_call": 10,
+        "max_encoded_outcome_bytes": 16384,
+        "call_timeouts": {
+          "per_request_timeout_ms": 30000,
+          "total_timeout_ms": 90000
+        },
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "elementType": {
+              "type": "string"
+            },
+            "elementId": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "elementType",
+            "elementId"
+          ],
+          "additionalProperties": false
+        },
+        "call_retry_policy": {
+          "max_retries": 0,
+          "on": [],
+          "base_delay_ms": 100,
+          "max_delay_ms": 100,
+          "jitter_ratio": 0,
+          "honor_structural_retry_after": false
+        },
+        "outcomes": [
+          {
+            "outcome_id": "get_element_details_result",
+            "class": "success",
+            "output_schema": {
+              "type": "object",
+              "properties": {
+                "osm_type": {
+                  "type": "string"
+                },
+                "osm_id": {
+                  "type": "number"
+                },
+                "version": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "timestamp": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "changeset": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "user": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "uid": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "tags": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "key": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "value": {
+                        "type": "string",
+                        "nullable": true
+                      }
+                    },
+                    "required": [],
+                    "additionalProperties": false
+                  }
+                },
+                "tags_truncated": {
+                  "type": "boolean",
+                  "nullable": true
+                },
+                "member_count": {
+                  "type": "number",
+                  "nullable": true
+                }
+              },
+              "required": [
+                "osm_type",
+                "osm_id",
+                "tags"
+              ],
+              "additionalProperties": false
+            },
+            "cases": [
+              {
+                "case_id": "get_element_details_ok",
+                "strategy_ids": [
+                  "get_element_details_v1"
+                ],
+                "matcher": {
+                  "op": "all",
+                  "items": [
+                    {
+                      "op": "status_in",
+                      "values": [
+                        200
+                      ]
+                    },
+                    {
+                      "op": "body_kind",
+                      "value": "json_object"
+                    }
+                  ]
+                },
+                "projection": {
+                  "kind": "body"
+                },
+                "assertions": [],
+                "retry_after": null
+              }
+            ]
+          }
+        ],
+        "control": null,
+        "collection": null,
+        "strategies": [
+          {
+            "kind": "browser_page_script",
+            "strategy_id": "get_element_details_v1",
+            "url": {
+              "op": "literal",
+              "value": "https://www.openstreetmap.org/"
+            },
+            "wait": {
+              "kind": "dom_content_loaded"
+            },
+            "interaction": null,
+            "program": {
+              "source": "async (args) => { const type = String(args.elementType).trim().toLowerCase(); const id = String(args.elementId).trim(); const resp = await fetch(`/api/0.6/${encodeURIComponent(type)}/${encodeURIComponent(id)}.json`, {headers: {accept: 'application/json'}, credentials: 'include'}); if (!resp.ok) throw new Error('osm api error: ' + resp.status); const data = await resp.json(); const el = (data.elements || [])[0]; if (!el) throw new Error('element not found'); const tagEntries = Object.entries(el.tags || {}); const truncated = tagEntries.length > 200; const tags = tagEntries.slice(0, 200).map(([key, value]) => ({key, value})); const out = {osm_type: el.type, osm_id: el.id, version: el.version, timestamp: el.timestamp, changeset: el.changeset != null ? el.changeset : null, user: el.user || null, uid: el.uid != null ? el.uid : null, tags: tags, tags_truncated: truncated}; if (el.lat !== undefined) out.lat = el.lat; if (el.lon !== undefined) out.lon = el.lon; if (Array.isArray(el.nodes)) out.node_count = el.nodes.length; if (Array.isArray(el.members)) out.member_count = el.members.length; return out; }",
+              "source_digest": null,
+              "arguments": {
+                "op": "object",
+                "fields": {
+                  "elementType": {
+                    "op": "to_string",
+                    "value": {
+                      "op": "input",
+                      "pointer": "/elementType"
+                    }
+                  },
+                  "elementId": {
+                    "op": "to_string",
+                    "value": {
+                      "op": "input",
+                      "pointer": "/elementId"
+                    }
+                  }
+                }
+              },
+              "result_shape": {
+                "kind": "object",
+                "required_keys": [
+                  "osm_id",
+                  "osm_type",
+                  "tags"
+                ]
+              },
+              "expect": {
+                "wait": null,
+                "egress_rule_ids": [
+                  "page_script_api_0_6"
+                ],
+                "minimum_matching_requests": 0,
+                "maximum_matching_requests": 6
+              },
+              "request_body_limits": {
+                "max_encoded_request_body_bytes_per_script": 0,
+                "max_single_request_body_bytes": 0,
+                "max_encoded_request_body_bytes_by_rule": {
+                  "page_script_api_0_6": 0
+                }
+              }
+            },
+            "prerequisites": [],
+            "replay": "safe_read"
+          }
+        ]
+      },
+      "list_nearby_features": {
+        "description": "Mapped features near one coordinate with name, type and distance.",
+        "visibility": "public",
+        "effect": "read",
+        "authentication": {
+          "mode": "none"
+        },
+        "request_origins": [],
+        "navigation_origins": [
+          "https://www.openstreetmap.org"
+        ],
+        "origin_traffic_policies": [
+          {
+            "origin": "https://www.openstreetmap.org",
+            "max_concurrency": 1,
+            "requests_per_second": 1,
+            "burst": 1,
+            "min_delay_ms": 1000,
+            "max_redirect_hops": 2,
+            "circuit_breaker": {
+              "transient_failure_threshold": 2,
+              "transient_window_ms": 30000,
+              "cooldown_ms": 60000
+            }
+          }
+        ],
+        "browser_resources": {
+          "egress_rules": [
+            {
+              "rule_id": "navigation_root",
+              "phase": "navigation",
+              "origin": "https://www.openstreetmap.org",
+              "methods": [
+                "GET"
+              ],
+              "route": {
+                "path": {
+                  "kind": "exact",
+                  "value": "/"
+                },
+                "query": {
+                  "kind": "none"
+                }
+              },
+              "resource_types": [
+                "document"
+              ],
+              "max_requests": 4,
+              "max_encoded_request_body_bytes": 0,
+              "max_encoded_response_bytes": 8388608
+            },
+            {
+              "rule_id": "page_script_api_0_6_map",
+              "phase": "page_script",
+              "origin": "https://www.openstreetmap.org",
+              "methods": [
+                "GET"
+              ],
+              "route": {
+                "path": {
+                  "kind": "exact",
+                  "value": "/api/0.6/map"
+                },
+                "query": {
+                  "kind": "keys",
+                  "required": [],
+                  "allowed": [
+                    "bbox"
+                  ]
+                }
+              },
+              "resource_types": [
+                "fetch",
+                "xhr"
+              ],
+              "max_requests": 6,
+              "max_encoded_request_body_bytes": 0,
+              "max_encoded_response_bytes": 8388608
+            }
+          ],
+          "max_requests_per_browser_task": 10,
+          "max_encoded_request_body_bytes_per_browser_task": 0,
+          "max_encoded_response_bytes_per_browser_task": 33554432,
+          "max_proxy_wire_bytes_per_browser_task": 67108864,
+          "max_single_request_body_bytes": 0,
+          "max_single_response_bytes": 8388608,
+          "service_workers": "block",
+          "downloads": "block",
+          "popups": "block",
+          "websockets": "block",
+          "webtransport": "block",
+          "webrtc_direct_egress": "block",
+          "browser_cache": "block"
+        },
+        "max_target_requests_per_call": 10,
+        "max_encoded_outcome_bytes": 4096,
+        "call_timeouts": {
+          "per_request_timeout_ms": 30000,
+          "total_timeout_ms": 90000
+        },
+        "call_retry_policy": {
+          "max_retries": 0,
+          "on": [],
+          "base_delay_ms": 100,
+          "max_delay_ms": 100,
+          "jitter_ratio": 0,
+          "honor_structural_retry_after": false
+        },
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "latitude": {
+              "type": "number"
+            },
+            "longitude": {
+              "type": "number"
+            },
+            "radius_m": {
+              "type": "number"
+            },
+            "page": {
+              "type": "number"
+            },
+            "page_size": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "latitude",
+            "longitude",
+            "radius_m",
+            "page",
+            "page_size"
+          ],
+          "additionalProperties": false
+        },
+        "outcomes": [
+          {
+            "outcome_id": "list_nearby_features_result",
+            "class": "success",
+            "output_schema": {
+              "type": "object",
+              "properties": {
+                "page": {
+                  "type": "number"
+                },
+                "page_size": {
+                  "type": "number"
+                },
+                "features": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "type": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "distance_m": {
+                        "type": "number",
+                        "nullable": true
+                      }
+                    },
+                    "required": [
+                      "id"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "page",
+                "page_size",
+                "features"
+              ],
+              "additionalProperties": false
+            },
+            "cases": [
+              {
+                "case_id": "list_nearby_features_ok",
+                "strategy_ids": [
+                  "list_nearby_features_v1"
+                ],
+                "matcher": {
+                  "op": "all",
+                  "items": [
+                    {
+                      "op": "status_in",
+                      "values": [
+                        200
+                      ]
+                    },
+                    {
+                      "op": "body_kind",
+                      "value": "json_object"
+                    }
+                  ]
+                },
+                "projection": {
+                  "kind": "body"
+                },
+                "assertions": [],
+                "retry_after": null
+              }
+            ]
+          }
+        ],
+        "control": null,
+        "collection": null,
+        "strategies": [
+          {
+            "kind": "browser_page_script",
+            "strategy_id": "list_nearby_features_v1",
+            "url": {
+              "op": "literal",
+              "value": "https://www.openstreetmap.org/"
+            },
+            "wait": {
+              "kind": "dom_content_loaded"
+            },
+            "interaction": null,
+            "program": {
+              "source": "async (args) => { const lat=+args.latitude,lon=+args.longitude,radius=+args.radius_m,page=Math.max(1,args.page|0),pageSize=Math.min(25,Math.max(1,args.page_size|0));if(!Number.isFinite(lat)||lat < -90||lat > 90||!Number.isFinite(lon)||lon < -180||lon > 180||!Number.isFinite(radius)||radius<=0||radius>1000)throw Error(\"invalid coordinate or radius\");const dy=radius/111320,dx=radius/(111320*Math.max(.01,Math.cos(lat*Math.PI/180))),u=\"/api/0.6/map?bbox=\"+[lon-dx,lat-dy,lon+dx,lat+dy].join(\",\"),res=await fetch(u);if(!res.ok)throw Error(\"OSM read failed: \"+res.status);const d=new DOMParser().parseFromString(await res.text(),\"application/xml\"),nm=new Map([...d.querySelectorAll(\"node\")].map(n=>[n.id,{lat:+n.getAttribute(\"lat\"),lon:+n.getAttribute(\"lon\")}])),dist=p=>{const R=6371000,q=Math.PI/180,a=(p.lat-lat)*q,b=(p.lon-lon)*q,h=Math.sin(a/2)**2+Math.cos(lat*q)*Math.cos(p.lat*q)*Math.sin(b/2)**2;return 2*R*Math.asin(Math.sqrt(h))},keys=[\"amenity\",\"shop\",\"tourism\",\"leisure\",\"historic\",\"office\",\"craft\",\"healthcare\",\"public_transport\",\"railway\",\"highway\",\"building\",\"natural\",\"place\"],rows=[];for(const e of d.querySelectorAll(\"node,way,relation\")){const ts=[...e.querySelectorAll(\":scope > tag\")],tags=Object.fromEntries(ts.map(t=>[t.getAttribute(\"k\"),t.getAttribute(\"v\")]));if(!tags.name)continue;let p;if(e.tagName===\"node\")p=nm.get(e.id);else{const ps=[...e.querySelectorAll(\":scope > nd\")].map(n=>nm.get(n.getAttribute(\"ref\"))).filter(Boolean);if(!ps.length)continue;p={lat:ps.reduce((s,x)=>s+x.lat,0)/ps.length,lon:ps.reduce((s,x)=>s+x.lon,0)/ps.length}}if(!p)continue;const m=dist(p);if(m<=radius){const k=keys.find(k=>tags[k]);rows.push({id:e.tagName+\"/\"+e.id,name:tags.name,type:k?k+\"=\"+tags[k]:e.tagName,distance_m:Math.round(m*10)/10})}}rows.sort((a,b)=>a.distance_m-b.distance_m||a.id.localeCompare(b.id));const start=(page-1)*pageSize;return{page,page_size:pageSize,features:rows.slice(start,start+pageSize)}; }",
+              "source_digest": null,
+              "arguments": {
+                "op": "object",
+                "fields": {
+                  "latitude": {
+                    "op": "input",
+                    "pointer": "/latitude"
+                  },
+                  "longitude": {
+                    "op": "input",
+                    "pointer": "/longitude"
+                  },
+                  "radius_m": {
+                    "op": "input",
+                    "pointer": "/radius_m"
+                  },
+                  "page": {
+                    "op": "input",
+                    "pointer": "/page"
+                  },
+                  "page_size": {
+                    "op": "input",
+                    "pointer": "/page_size"
+                  }
+                }
+              },
+              "result_shape": {
+                "kind": "object",
+                "required_keys": [
+                  "features",
+                  "page",
+                  "page_size"
+                ]
+              },
+              "expect": {
+                "wait": null,
+                "egress_rule_ids": [
+                  "page_script_api_0_6_map"
+                ],
+                "minimum_matching_requests": 0,
+                "maximum_matching_requests": 6
+              },
+              "request_body_limits": {
+                "max_encoded_request_body_bytes_per_script": 0,
+                "max_single_request_body_bytes": 0,
+                "max_encoded_request_body_bytes_by_rule": {
+                  "page_script_api_0_6_map": 0
+                }
+              }
+            },
+            "prerequisites": [],
+            "replay": "safe_read"
+          }
+        ]
+      }
+    }
+  }
+}

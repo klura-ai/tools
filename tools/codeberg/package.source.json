@@ -3,7 +3,7 @@
   "package": {
     "package_schema_version": 1,
     "package_id": "codeberg",
-    "version": "0.1.6",
+    "version": "0.1.7",
     "authentication_contracts": {},
     "capabilities": {
       "get_repository_details": {
@@ -721,11 +721,13 @@
                     "properties": {
                       "author_id": {
                         "type": "number",
-                        "nullable": true
+                        "nullable": true,
+                        "privacy": "withheld"
                       },
                       "login": {
                         "type": "string",
-                        "nullable": true
+                        "nullable": true,
+                        "privacy": "personal"
                       }
                     },
                     "required": [],
