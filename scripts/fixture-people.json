@@ -1,0 +1,108 @@
+{
+  "archive-org": {
+    "get_item_details.creator": "Published authorship: the name is part of the public record of the work.",
+    "list_collection_items.creator": "Published authorship: the name is part of the public record of the work."
+  },
+  "arxiv": {
+    "get_paper_details.authors": "Published authorship: the name is part of the public record of the work.",
+    "list_category_recent.authors": "Published authorship: the name is part of the public record of the work.",
+    "search_papers.authors": "Published authorship: the name is part of the public record of the work."
+  },
+  "biorxiv": {
+    "get_preprint_details.authors": "Published authorship: the name is part of the public record of the work.",
+    "list_recent_preprints.authors": "Published authorship: the name is part of the public record of the work.",
+    "search_preprints.authors": "Published authorship: the name is part of the public record of the work."
+  },
+  "codeberg": {
+    "get_repository_details.owner_id": "An organisation or a made-up sample account, not a person.",
+    "get_repository_details.owner_login": "An organisation or a made-up sample account, not a person.",
+    "search_repositories.owner": "An organisation or a made-up sample account, not a person."
+  },
+  "crates-io": {
+    "get_crate_details.owners.id": "Maintainers of a public package, named in that role.",
+    "get_crate_details.owners.login": "Maintainers of a public package, named in that role.",
+    "get_crate_details.owners.name": "Maintainers of a public package, named in that role.",
+    "get_crate_details.owners.url": "Maintainers of a public package, named in that role."
+  },
+  "doaj": {
+    "list_journal_articles.author.name": "Published authorship: the name is part of the public record of the work.",
+    "search_articles.author.name": "Published authorship: the name is part of the public record of the work."
+  },
+  "docker-hub": {
+    "get_image_details.hub_user": "An organisation or a made-up sample account, not a person."
+  },
+  "figshare": {
+    "get_item_details.firstName": "Published authorship: the name is part of the public record of the work.",
+    "get_item_details.lastName": "Published authorship: the name is part of the public record of the work.",
+    "search_items.authors.id": "Published authorship: the name is part of the public record of the work.",
+    "search_items.authors.name": "Published authorship: the name is part of the public record of the work."
+  },
+  "github": {
+    "get_repository.owner_login": "An organisation or a made-up sample account, not a person.",
+    "get_user.login": "An organisation or a made-up sample account, not a person.",
+    "search_repositories_page.owner_login": "An organisation or a made-up sample account, not a person.",
+    "search_repositories.owner_login": "An organisation or a made-up sample account, not a person."
+  },
+  "hackernews": {
+    "get_story.author": "A well-known public account that is the input of the test.",
+    "get_user.username": "A well-known public account that is the input of the test.",
+    "search_stories_page.author": "An organisation or a made-up sample account, not a person.",
+    "search_stories.author": "An organisation or a made-up sample account, not a person."
+  },
+  "hex-pm": {
+    "get_package_details.owners.username": "Maintainers of a public package, named in that role.",
+    "get_package_details.owners.url": "Maintainers of a public package, named in that role."
+  },
+  "npmjs-org": {
+    "list_package_maintainers.maintainers.name": "Maintainers of a public package, named in that role."
+  },
+  "nuget": {
+    "get_package_details.authors": "Published authorship: the name is part of the public record of the work."
+  },
+  "openalex": {
+    "get_work_details.authors.id": "Published authorship: the name is part of the public record of the work.",
+    "get_work_details.authors.display_name": "Published authorship: the name is part of the public record of the work.",
+    "search_works.authors.id": "Published authorship: the name is part of the public record of the work.",
+    "search_works.authors.name": "Published authorship: the name is part of the public record of the work."
+  },
+  "packagist": {
+    "get_package_details.maintainers.id": "Maintainers of a public package, named in that role."
+  },
+  "pubmed": {
+    "get_article_details.authors.last_name": "Published authorship: the name is part of the public record of the work.",
+    "get_article_details.authors.fore_name": "Published authorship: the name is part of the public record of the work.",
+    "list_related_articles.authors": "Published authorship: the name is part of the public record of the work.",
+    "list_related_articles.authors_short": "Published authorship: the name is part of the public record of the work.",
+    "search_articles.authors": "Published authorship: the name is part of the public record of the work.",
+    "search_articles.authors_short": "Published authorship: the name is part of the public record of the work."
+  },
+  "pypi": {
+    "get_package_details.author_email": "Maintainers of a public package, named in that role.",
+    "get_package_details.maintainer_email": "Maintainers of a public package, named in that role."
+  },
+  "readthedocs": {
+    "get_project_details.maintainers.username": "Maintainers of a public package, named in that role."
+  },
+  "rubygems": {
+    "get_gem_details.authors": "Published authorship: the name is part of the public record of the work."
+  },
+  "seriouseats": {
+    "get_article_content.author_name": "Published authorship: the name is part of the public record of the work.",
+    "search_recipes.byline": "Published authorship: the name is part of the public record of the work."
+  },
+  "stackoverflow": {
+    "get_user.user_id": "A well-known public account that is the input of the test."
+  },
+  "uspto": {
+    "get_patent_details.inventors": "Published authorship: the name is part of the public record of the work.",
+    "search_patents.applicant": "An organisation or a made-up sample account, not a person."
+  },
+  "wikisource": {
+    "get_text_content.author.name": "Published authorship: the name is part of the public record of the work.",
+    "get_text_content.author.url": "Published authorship: the name is part of the public record of the work.",
+    "list_author_texts.author.id": "Published authorship: the name is part of the public record of the work."
+  },
+  "yahoo-finance": {
+    "get_company_profile.officers.name": "Company officers named in public filings."
+  }
+}
