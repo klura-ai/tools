@@ -47,9 +47,9 @@
               "workflow::in review"
             ],
             "author": {
-              "id": 3672006,
-              "username": "iganbaruch",
-              "name": "Itzik Gan Baruch"
+              "id": 3000004,
+              "username": "member10",
+              "name": "Member 2"
             },
             "web_url": "https://gitlab.com/gitlab-org/gitlab/-/work_items/620788",
             "created_at": "2026-08-23T09:06:30.111Z",
@@ -76,9 +76,9 @@
               "workflow::problem validation"
             ],
             "author": {
-              "id": 10828633,
-              "username": "lkarumuri",
-              "name": "Laks Karumuri"
+              "id": 10000001,
+              "username": "member11",
+              "name": "Member 5"
             },
             "web_url": "https://gitlab.com/gitlab-org/gitlab/-/work_items/608802",
             "created_at": "2026-08-06T17:51:59.913Z",
@@ -106,9 +106,9 @@
               "type::bug"
             ],
             "author": {
-              "id": 27790694,
-              "username": "rfisher5",
-              "name": "Ross Fisher"
+              "id": 20000002,
+              "username": "member12",
+              "name": "Member 9"
             },
             "web_url": "https://gitlab.com/gitlab-org/gitlab/-/work_items/608064",
             "created_at": "2026-08-04T16:36:10.108Z",
@@ -130,9 +130,9 @@
               "type::bug"
             ],
             "author": {
-              "id": 32742183,
-              "username": "duo-developer-gitlab-org",
-              "name": "Duo Developer"
+              "id": 30000003,
+              "username": "member1",
+              "name": "Member 6"
             },
             "web_url": "https://gitlab.com/gitlab-org/gitlab/-/work_items/605835",
             "created_at": "2026-07-13T11:16:51.063Z",
@@ -162,9 +162,9 @@
               "type::bug"
             ],
             "author": {
-              "id": 895869,
-              "username": "andrewn",
-              "name": "Andrew Newdigate"
+              "id": 800008,
+              "username": "member15",
+              "name": "Member 3"
             },
             "web_url": "https://gitlab.com/gitlab-org/gitlab/-/work_items/604218",
             "created_at": "2026-06-26T08:14:19.267Z",
@@ -193,9 +193,9 @@
               "workflow::blocked"
             ],
             "author": {
-              "id": 4377833,
-              "username": "esybrant",
-              "name": "Emily Sybrant"
+              "id": 4000005,
+              "username": "member13",
+              "name": "Member 7"
             },
             "web_url": "https://gitlab.com/gitlab-org/gitlab/-/work_items/602129",
             "created_at": "2026-06-04T22:42:36.230Z",
@@ -220,9 +220,9 @@
               "type::bug"
             ],
             "author": {
-              "id": 4414431,
-              "username": "thomasrandolph",
-              "name": "Thomas Randolph"
+              "id": 4000006,
+              "username": "member4",
+              "name": "Member 4"
             },
             "web_url": "https://gitlab.com/gitlab-org/gitlab/-/work_items/600914",
             "created_at": "2026-05-22T00:04:10.482Z",
@@ -249,9 +249,9 @@
               "type::bug"
             ],
             "author": {
-              "id": 9938509,
-              "username": "faleksic",
-              "name": "Filip Aleksic"
+              "id": 9000007,
+              "username": "member14",
+              "name": "Member 8"
             },
             "web_url": "https://gitlab.com/gitlab-org/gitlab/-/work_items/598494",
             "created_at": "2026-04-29T05:55:00.429Z",
@@ -280,9 +280,9 @@
               "type::bug"
             ],
             "author": {
-              "id": 9938509,
-              "username": "faleksic",
-              "name": "Filip Aleksic"
+              "id": 9000007,
+              "username": "member14",
+              "name": "Member 8"
             },
             "web_url": "https://gitlab.com/gitlab-org/gitlab/-/work_items/598391",
             "created_at": "2026-04-28T12:34:52.742Z",
@@ -311,9 +311,9 @@
               "ui"
             ],
             "author": {
-              "id": 9938509,
-              "username": "faleksic",
-              "name": "Filip Aleksic"
+              "id": 9000007,
+              "username": "member14",
+              "name": "Member 8"
             },
             "web_url": "https://gitlab.com/gitlab-org/gitlab/-/work_items/597783",
             "created_at": "2026-04-22T06:46:39.329Z",
@@ -357,9 +357,9 @@
             "workflow::in review"
           ],
           "author": {
-            "id": 3672006,
-            "username": "iganbaruch",
-            "name": "Itzik Gan Baruch"
+            "id": 3000004,
+            "username": "member10",
+            "name": "Member 2"
           },
           "web_url": "https://gitlab.com/gitlab-org/gitlab/-/work_items/620788",
           "created_at": "2026-08-23T09:06:30.111Z",
@@ -386,9 +386,9 @@
             "workflow::problem validation"
           ],
           "author": {
-            "id": 10828633,
-            "username": "lkarumuri",
-            "name": "Laks Karumuri"
+            "id": 10000001,
+            "username": "member11",
+            "name": "Member 5"
           },
           "web_url": "https://gitlab.com/gitlab-org/gitlab/-/work_items/608802",
           "created_at": "2026-08-06T17:51:59.913Z",
@@ -416,9 +416,9 @@
             "type::bug"
           ],
           "author": {
-            "id": 27790694,
-            "username": "rfisher5",
-            "name": "Ross Fisher"
+            "id": 20000002,
+            "username": "member12",
+            "name": "Member 9"
           },
           "web_url": "https://gitlab.com/gitlab-org/gitlab/-/work_items/608064",
           "created_at": "2026-08-04T16:36:10.108Z",
@@ -440,9 +440,9 @@
             "type::bug"
           ],
           "author": {
-            "id": 32742183,
-            "username": "duo-developer-gitlab-org",
-            "name": "Duo Developer"
+            "id": 30000003,
+            "username": "member1",
+            "name": "Member 6"
           },
           "web_url": "https://gitlab.com/gitlab-org/gitlab/-/work_items/605835",
           "created_at": "2026-07-13T11:16:51.063Z",
@@ -472,9 +472,9 @@
             "type::bug"
           ],
           "author": {
-            "id": 895869,
-            "username": "andrewn",
-            "name": "Andrew Newdigate"
+            "id": 800008,
+            "username": "member15",
+            "name": "Member 3"
           },
           "web_url": "https://gitlab.com/gitlab-org/gitlab/-/work_items/604218",
           "created_at": "2026-06-26T08:14:19.267Z",
@@ -503,9 +503,9 @@
             "workflow::blocked"
           ],
           "author": {
-            "id": 4377833,
-            "username": "esybrant",
-            "name": "Emily Sybrant"
+            "id": 4000005,
+            "username": "member13",
+            "name": "Member 7"
           },
           "web_url": "https://gitlab.com/gitlab-org/gitlab/-/work_items/602129",
           "created_at": "2026-06-04T22:42:36.230Z",
@@ -530,9 +530,9 @@
             "type::bug"
           ],
           "author": {
-            "id": 4414431,
-            "username": "thomasrandolph",
-            "name": "Thomas Randolph"
+            "id": 4000006,
+            "username": "member4",
+            "name": "Member 4"
           },
           "web_url": "https://gitlab.com/gitlab-org/gitlab/-/work_items/600914",
           "created_at": "2026-05-22T00:04:10.482Z",
@@ -559,9 +559,9 @@
             "type::bug"
           ],
           "author": {
-            "id": 9938509,
-            "username": "faleksic",
-            "name": "Filip Aleksic"
+            "id": 9000007,
+            "username": "member14",
+            "name": "Member 8"
           },
           "web_url": "https://gitlab.com/gitlab-org/gitlab/-/work_items/598494",
           "created_at": "2026-04-29T05:55:00.429Z",
@@ -590,9 +590,9 @@
             "type::bug"
           ],
           "author": {
-            "id": 9938509,
-            "username": "faleksic",
-            "name": "Filip Aleksic"
+            "id": 9000007,
+            "username": "member14",
+            "name": "Member 8"
           },
           "web_url": "https://gitlab.com/gitlab-org/gitlab/-/work_items/598391",
           "created_at": "2026-04-28T12:34:52.742Z",
@@ -621,9 +621,9 @@
             "ui"
           ],
           "author": {
-            "id": 9938509,
-            "username": "faleksic",
-            "name": "Filip Aleksic"
+            "id": 9000007,
+            "username": "member14",
+            "name": "Member 8"
           },
           "web_url": "https://gitlab.com/gitlab-org/gitlab/-/work_items/597783",
           "created_at": "2026-04-22T06:46:39.329Z",

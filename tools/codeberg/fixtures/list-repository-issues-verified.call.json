@@ -24,8 +24,8 @@
             "title": "[v17.0/forgejo] fix: resolve more unsafe-goroutine semgrep errors",
             "state": "open",
             "author": {
-              "author_id": 165271,
-              "login": "forgejo-backport-action"
+              "author_id": 100005,
+              "login": "member1"
             }
           },
           {
@@ -34,8 +34,8 @@
             "title": "[v17.0/forgejo] fix(cli): make --secret-stdin a boolean flag",
             "state": "open",
             "author": {
-              "author_id": 165271,
-              "login": "forgejo-backport-action"
+              "author_id": 100005,
+              "login": "member1"
             }
           },
           {
@@ -44,8 +44,8 @@
             "title": "[v15.0/forgejo] fix(cli): make --secret-stdin a boolean flag",
             "state": "open",
             "author": {
-              "author_id": 165271,
-              "login": "forgejo-backport-action"
+              "author_id": 100005,
+              "login": "member1"
             }
           },
           {
@@ -54,8 +54,8 @@
             "title": "feat: add trending repositories page and organized explore landing page",
             "state": "open",
             "author": {
-              "author_id": 1075898,
-              "login": "kairosci"
+              "author_id": 1000001,
+              "login": "member6"
             }
           },
           {
@@ -64,8 +64,8 @@
             "title": "problem: Assign SSH certificate principals without manual registration by each user",
             "state": "open",
             "author": {
-              "author_id": 1694881,
-              "login": "fstore"
+              "author_id": 1000002,
+              "login": "member14"
             }
           },
           {
@@ -74,8 +74,8 @@
             "title": "problem: Git-pages webhook does not show server in list of webhooks",
             "state": "open",
             "author": {
-              "author_id": 363735,
-              "login": "whitequark"
+              "author_id": 300006,
+              "login": "member4"
             }
           },
           {
@@ -84,8 +84,8 @@
             "title": "problem: Page reloads after applying 1 label to an issue",
             "state": "open",
             "author": {
-              "author_id": 363735,
-              "login": "whitequark"
+              "author_id": 300006,
+              "login": "member4"
             }
           },
           {
@@ -94,8 +94,8 @@
             "title": "fix: resolve more unsafe-goroutine semgrep errors",
             "state": "closed",
             "author": {
-              "author_id": 222642,
-              "login": "mfenniak"
+              "author_id": 200007,
+              "login": "member7"
             }
           },
           {
@@ -104,8 +104,8 @@
             "title": "bug: run fails with \"job X is missing output Y\" although job X set it (UpdateTask stores state before outputs)",
             "state": "open",
             "author": {
-              "author_id": 1709047,
-              "login": "sjwoodr"
+              "author_id": 1000003,
+              "login": "member11"
             }
           },
           {
@@ -114,8 +114,8 @@
             "title": "i18n: add missing commitstatus translation keys",
             "state": "open",
             "author": {
-              "author_id": 1708564,
-              "login": "nekusoul"
+              "author_id": 1000004,
+              "login": "member8"
             }
           }
         ],
@@ -136,8 +136,8 @@
           "title": "[v17.0/forgejo] fix: resolve more unsafe-goroutine semgrep errors",
           "state": "open",
           "author": {
-            "author_id": 165271,
-            "login": "forgejo-backport-action"
+            "author_id": 100005,
+            "login": "member1"
           }
         },
         {
@@ -146,8 +146,8 @@
           "title": "[v17.0/forgejo] fix(cli): make --secret-stdin a boolean flag",
           "state": "open",
           "author": {
-            "author_id": 165271,
-            "login": "forgejo-backport-action"
+            "author_id": 100005,
+            "login": "member1"
           }
         },
         {
@@ -156,8 +156,8 @@
           "title": "[v15.0/forgejo] fix(cli): make --secret-stdin a boolean flag",
           "state": "open",
           "author": {
-            "author_id": 165271,
-            "login": "forgejo-backport-action"
+            "author_id": 100005,
+            "login": "member1"
           }
         },
         {
@@ -166,8 +166,8 @@
           "title": "feat: add trending repositories page and organized explore landing page",
           "state": "open",
           "author": {
-            "author_id": 1075898,
-            "login": "kairosci"
+            "author_id": 1000001,
+            "login": "member6"
           }
         },
         {
@@ -176,8 +176,8 @@
           "title": "problem: Assign SSH certificate principals without manual registration by each user",
           "state": "open",
           "author": {
-            "author_id": 1694881,
-            "login": "fstore"
+            "author_id": 1000002,
+            "login": "member14"
           }
         },
         {
@@ -186,8 +186,8 @@
           "title": "problem: Git-pages webhook does not show server in list of webhooks",
           "state": "open",
           "author": {
-            "author_id": 363735,
-            "login": "whitequark"
+            "author_id": 300006,
+            "login": "member4"
           }
         },
         {
@@ -196,8 +196,8 @@
           "title": "problem: Page reloads after applying 1 label to an issue",
           "state": "open",
           "author": {
-            "author_id": 363735,
-            "login": "whitequark"
+            "author_id": 300006,
+            "login": "member4"
           }
         },
         {
@@ -206,8 +206,8 @@
           "title": "fix: resolve more unsafe-goroutine semgrep errors",
           "state": "closed",
           "author": {
-            "author_id": 222642,
-            "login": "mfenniak"
+            "author_id": 200007,
+            "login": "member7"
           }
         },
         {
@@ -216,8 +216,8 @@
           "title": "bug: run fails with \"job X is missing output Y\" although job X set it (UpdateTask stores state before outputs)",
           "state": "open",
           "author": {
-            "author_id": 1709047,
-            "login": "sjwoodr"
+            "author_id": 1000003,
+            "login": "member11"
           }
         },
         {
@@ -226,8 +226,8 @@
           "title": "i18n: add missing commitstatus translation keys",
           "state": "open",
           "author": {
-            "author_id": 1708564,
-            "login": "nekusoul"
+            "author_id": 1000004,
+            "login": "member8"
           }
         }
       ],
