@@ -23,8 +23,8 @@
           "version": 451,
           "timestamp": "2026-09-07T16:07:43Z",
           "changeset": 188679053,
-          "user": "Aleksandar Matejevic",
-          "uid": 8724788,
+          "user": "Member 1",
+          "uid": 8000001,
           "tags": [
             {
               "key": "admin_level",
@@ -846,8 +846,8 @@
         "version": 451,
         "timestamp": "2026-09-07T16:07:43Z",
         "changeset": 188679053,
-        "user": "Aleksandar Matejevic",
-        "uid": 8724788,
+        "user": "Member 1",
+        "uid": 8000001,
         "tags": [
           {
             "key": "admin_level",

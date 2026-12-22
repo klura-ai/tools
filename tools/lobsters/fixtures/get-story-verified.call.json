@@ -30,7 +30,7 @@
           "comments": [
             {
               "short_id": "lfeqxh",
-              "author": "gcollazo",
+              "author": "member2",
               "score": 44,
               "depth": 0,
               "parent_short_id": null,
@@ -39,7 +39,7 @@
             },
             {
               "short_id": "pebb74",
-              "author": "Relax",
+              "author": "Member4",
               "score": 8,
               "depth": 1,
               "parent_short_id": "lfeqxh",
@@ -48,7 +48,7 @@
             },
             {
               "short_id": "8w8val",
-              "author": "abrambleninja",
+              "author": "member1",
               "score": 13,
               "depth": 2,
               "parent_short_id": "pebb74",
@@ -57,7 +57,7 @@
             },
             {
               "short_id": "hb7ew6",
-              "author": "Johz",
+              "author": "Member6",
               "score": 5,
               "depth": 2,
               "parent_short_id": "pebb74",
@@ -66,7 +66,7 @@
             },
             {
               "short_id": "bfmi62",
-              "author": "pcaisse",
+              "author": "member3",
               "score": 1,
               "depth": 1,
               "parent_short_id": "lfeqxh",
@@ -75,7 +75,7 @@
             },
             {
               "short_id": "v0ixoy",
-              "author": "kv",
+              "author": "member10",
               "score": 1,
               "depth": 1,
               "parent_short_id": "lfeqxh",
@@ -84,7 +84,7 @@
             },
             {
               "short_id": "ckbytg",
-              "author": "wrs",
+              "author": "member8",
               "score": 37,
               "depth": 0,
               "parent_short_id": null,
@@ -93,7 +93,7 @@
             },
             {
               "short_id": "m6hkev",
-              "author": "mort",
+              "author": "member7",
               "score": 6,
               "depth": 1,
               "parent_short_id": "ckbytg",
@@ -102,7 +102,7 @@
             },
             {
               "short_id": "kkav6r",
-              "author": "brn",
+              "author": "member9",
               "score": 1,
               "depth": 2,
               "parent_short_id": "m6hkev",
@@ -111,7 +111,7 @@
             },
             {
               "short_id": "xwiwlt",
-              "author": "alper",
+              "author": "member5",
               "score": 1,
               "depth": 1,
               "parent_short_id": "ckbytg",
@@ -143,7 +143,7 @@
         "comments": [
           {
             "short_id": "lfeqxh",
-            "author": "gcollazo",
+            "author": "member2",
             "score": 44,
             "depth": 0,
             "parent_short_id": null,
@@ -152,7 +152,7 @@
           },
           {
             "short_id": "pebb74",
-            "author": "Relax",
+            "author": "Member4",
             "score": 8,
             "depth": 1,
             "parent_short_id": "lfeqxh",
@@ -161,7 +161,7 @@
           },
           {
             "short_id": "8w8val",
-            "author": "abrambleninja",
+            "author": "member1",
             "score": 13,
             "depth": 2,
             "parent_short_id": "pebb74",
@@ -170,7 +170,7 @@
           },
           {
             "short_id": "hb7ew6",
-            "author": "Johz",
+            "author": "Member6",
             "score": 5,
             "depth": 2,
             "parent_short_id": "pebb74",
@@ -179,7 +179,7 @@
           },
           {
             "short_id": "bfmi62",
-            "author": "pcaisse",
+            "author": "member3",
             "score": 1,
             "depth": 1,
             "parent_short_id": "lfeqxh",
@@ -188,7 +188,7 @@
           },
           {
             "short_id": "v0ixoy",
-            "author": "kv",
+            "author": "member10",
             "score": 1,
             "depth": 1,
             "parent_short_id": "lfeqxh",
@@ -197,7 +197,7 @@
           },
           {
             "short_id": "ckbytg",
-            "author": "wrs",
+            "author": "member8",
             "score": 37,
             "depth": 0,
             "parent_short_id": null,
@@ -206,7 +206,7 @@
           },
           {
             "short_id": "m6hkev",
-            "author": "mort",
+            "author": "member7",
             "score": 6,
             "depth": 1,
             "parent_short_id": "ckbytg",
@@ -215,7 +215,7 @@
           },
           {
             "short_id": "kkav6r",
-            "author": "brn",
+            "author": "member9",
             "score": 1,
             "depth": 2,
             "parent_short_id": "m6hkev",
@@ -224,7 +224,7 @@
           },
           {
             "short_id": "xwiwlt",
-            "author": "alper",
+            "author": "member5",
             "score": 1,
             "depth": 1,
             "parent_short_id": "ckbytg",
