@@ -1,0 +1,281 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "call",
+  "version": "0.1.5",
+  "capability": "screen_stocks",
+  "input": {},
+  "responses": [
+    {
+      "strategy_id": "screen_stocks_v1",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "media_type": "application/json",
+        "body_kind": "json_object",
+        "body": {
+          "results": [
+            {
+              "ticker": "A",
+              "company": "Agilent Technologies Inc",
+              "sector": "Healthcare",
+              "price": "183.52"
+            },
+            {
+              "ticker": "AA",
+              "company": "Alcoa Corp",
+              "sector": "Basic Materials",
+              "price": "34.19"
+            },
+            {
+              "ticker": "AAC",
+              "company": "Ares Acquisition Corp III",
+              "sector": "Financial",
+              "price": "9.90"
+            },
+            {
+              "ticker": "AACG",
+              "company": "ATA Creativity Global ADR",
+              "sector": "Consumer Defensive",
+              "price": "0.45"
+            },
+            {
+              "ticker": "AACI",
+              "company": "Armada Acquisition Corp III",
+              "sector": "Financial",
+              "price": "10.12"
+            },
+            {
+              "ticker": "AACO",
+              "company": "Abony Acquisition Corp I",
+              "sector": "Financial",
+              "price": "10.02"
+            },
+            {
+              "ticker": "AACP",
+              "company": "Apogee Acquisition Corp",
+              "sector": "Financial",
+              "price": "10.14"
+            },
+            {
+              "ticker": "AADX",
+              "company": "Applied Aerospace & Defense Inc",
+              "sector": "Industrials",
+              "price": "6.45"
+            },
+            {
+              "ticker": "AAL",
+              "company": "American Airlines Group Inc",
+              "sector": "Industrials",
+              "price": "12.60"
+            },
+            {
+              "ticker": "AAME",
+              "company": "Atlantic American Corp",
+              "sector": "Financial",
+              "price": "1.20"
+            },
+            {
+              "ticker": "AAMI",
+              "company": "Acadian Asset Management Inc",
+              "sector": "Financial",
+              "price": "83.63"
+            },
+            {
+              "ticker": "AAOI",
+              "company": "Applied Optoelectronics Inc",
+              "sector": "Technology",
+              "price": "38.40"
+            },
+            {
+              "ticker": "AAON",
+              "company": "AAON Inc",
+              "sector": "Industrials",
+              "price": "75.05"
+            },
+            {
+              "ticker": "AAP",
+              "company": "Advance Auto Parts Inc",
+              "sector": "Consumer Cyclical",
+              "price": "45.89"
+            },
+            {
+              "ticker": "AAPG",
+              "company": "Ascentage Pharma Group International ADR",
+              "sector": "Healthcare",
+              "price": "12.33"
+            },
+            {
+              "ticker": "AAPL",
+              "company": "Apple Inc",
+              "sector": "Technology",
+              "price": "354.07"
+            },
+            {
+              "ticker": "AARD",
+              "company": "Aardvark Therapeutics Inc",
+              "sector": "Healthcare",
+              "price": "0.94"
+            },
+            {
+              "ticker": "AAT",
+              "company": "American Assets Trust Inc",
+              "sector": "Real Estate",
+              "price": "21.57"
+            },
+            {
+              "ticker": "AAUC",
+              "company": "Allied Gold Corp",
+              "sector": "Basic Materials",
+              "price": "18.35"
+            },
+            {
+              "ticker": "AB",
+              "company": "AllianceBernstein Holding Lp",
+              "sector": "Financial",
+              "price": "31.51"
+            }
+          ]
+        },
+        "target_requests": 1
+      }
+    }
+  ],
+  "expected": {
+    "result": {
+      "kind": "outcome",
+      "outcome_id": "screen_stocks_result",
+      "outcome_class": "success",
+      "case_id": "screen_stocks_ok",
+      "data": {
+        "results": [
+          {
+            "ticker": "A",
+            "company": "Agilent Technologies Inc",
+            "sector": "Healthcare",
+            "price": "183.52"
+          },
+          {
+            "ticker": "AA",
+            "company": "Alcoa Corp",
+            "sector": "Basic Materials",
+            "price": "34.19"
+          },
+          {
+            "ticker": "AAC",
+            "company": "Ares Acquisition Corp III",
+            "sector": "Financial",
+            "price": "9.90"
+          },
+          {
+            "ticker": "AACG",
+            "company": "ATA Creativity Global ADR",
+            "sector": "Consumer Defensive",
+            "price": "0.45"
+          },
+          {
+            "ticker": "AACI",
+            "company": "Armada Acquisition Corp III",
+            "sector": "Financial",
+            "price": "10.12"
+          },
+          {
+            "ticker": "AACO",
+            "company": "Abony Acquisition Corp I",
+            "sector": "Financial",
+            "price": "10.02"
+          },
+          {
+            "ticker": "AACP",
+            "company": "Apogee Acquisition Corp",
+            "sector": "Financial",
+            "price": "10.14"
+          },
+          {
+            "ticker": "AADX",
+            "company": "Applied Aerospace & Defense Inc",
+            "sector": "Industrials",
+            "price": "6.45"
+          },
+          {
+            "ticker": "AAL",
+            "company": "American Airlines Group Inc",
+            "sector": "Industrials",
+            "price": "12.60"
+          },
+          {
+            "ticker": "AAME",
+            "company": "Atlantic American Corp",
+            "sector": "Financial",
+            "price": "1.20"
+          },
+          {
+            "ticker": "AAMI",
+            "company": "Acadian Asset Management Inc",
+            "sector": "Financial",
+            "price": "83.63"
+          },
+          {
+            "ticker": "AAOI",
+            "company": "Applied Optoelectronics Inc",
+            "sector": "Technology",
+            "price": "38.40"
+          },
+          {
+            "ticker": "AAON",
+            "company": "AAON Inc",
+            "sector": "Industrials",
+            "price": "75.05"
+          },
+          {
+            "ticker": "AAP",
+            "company": "Advance Auto Parts Inc",
+            "sector": "Consumer Cyclical",
+            "price": "45.89"
+          },
+          {
+            "ticker": "AAPG",
+            "company": "Ascentage Pharma Group International ADR",
+            "sector": "Healthcare",
+            "price": "12.33"
+          },
+          {
+            "ticker": "AAPL",
+            "company": "Apple Inc",
+            "sector": "Technology",
+            "price": "354.07"
+          },
+          {
+            "ticker": "AARD",
+            "company": "Aardvark Therapeutics Inc",
+            "sector": "Healthcare",
+            "price": "0.94"
+          },
+          {
+            "ticker": "AAT",
+            "company": "American Assets Trust Inc",
+            "sector": "Real Estate",
+            "price": "21.57"
+          },
+          {
+            "ticker": "AAUC",
+            "company": "Allied Gold Corp",
+            "sector": "Basic Materials",
+            "price": "18.35"
+          },
+          {
+            "ticker": "AB",
+            "company": "AllianceBernstein Holding Lp",
+            "sector": "Financial",
+            "price": "31.51"
+          }
+        ]
+      },
+      "retry_after_ms": null,
+      "attempts": 1
+    }
+  },
+  "caller_bounds": null,
+  "input_mode_id": null
+}

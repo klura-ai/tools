@@ -1,0 +1,181 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "call",
+  "version": "0.1.2",
+  "capability": "search_titles",
+  "input": {
+    "keyword": "matrix",
+    "page": 1,
+    "page_size": 10
+  },
+  "responses": [
+    {
+      "strategy_id": "search_titles_v1",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "media_type": "application/json",
+        "body_kind": "json_array",
+        "body": [
+          {
+            "id": "/m/matrix",
+            "type": "movie",
+            "title": "The Matrix",
+            "year": 1999,
+            "tomatometer": 83
+          },
+          {
+            "id": "/tv/matrix",
+            "type": "show",
+            "title": "Matrix",
+            "year": null,
+            "tomatometer": null
+          },
+          {
+            "id": "/m/the_matrix_resurrections",
+            "type": "movie",
+            "title": "The Matrix Resurrections",
+            "year": 2021,
+            "tomatometer": 63
+          },
+          {
+            "id": "/tv/threat_matrix",
+            "type": "show",
+            "title": "Threat Matrix",
+            "year": null,
+            "tomatometer": null
+          },
+          {
+            "id": "/m/matrix_reloaded",
+            "type": "movie",
+            "title": "The Matrix Reloaded",
+            "year": 2003,
+            "tomatometer": 73
+          },
+          {
+            "id": "/m/matrix_revolutions",
+            "type": "movie",
+            "title": "The Matrix Revolutions",
+            "year": 2003,
+            "tomatometer": 34
+          },
+          {
+            "id": "/m/illuminati_matrix",
+            "type": "movie",
+            "title": "Illuminati Matrix",
+            "year": 2023,
+            "tomatometer": null
+          },
+          {
+            "id": "/m/a_false_reality_behind_the_matrix_of_illusion",
+            "type": "movie",
+            "title": "A False Reality: Behind the Matrix of Illusion",
+            "year": 2026,
+            "tomatometer": null
+          },
+          {
+            "id": "/m/a_glitch_in_the_matrix",
+            "type": "movie",
+            "title": "A Glitch in the Matrix",
+            "year": 2020,
+            "tomatometer": 66
+          },
+          {
+            "id": "/m/sexual_matrix",
+            "type": "movie",
+            "title": "Sexual Matrix",
+            "year": 1999,
+            "tomatometer": null
+          }
+        ],
+        "target_requests": 1
+      }
+    }
+  ],
+  "expected": {
+    "result": {
+      "kind": "outcome",
+      "outcome_id": "search_titles_result",
+      "outcome_class": "success",
+      "case_id": "search_titles_ok",
+      "data": [
+        {
+          "id": "/m/matrix",
+          "type": "movie",
+          "title": "The Matrix",
+          "year": 1999,
+          "tomatometer": 83
+        },
+        {
+          "id": "/tv/matrix",
+          "type": "show",
+          "title": "Matrix",
+          "year": null,
+          "tomatometer": null
+        },
+        {
+          "id": "/m/the_matrix_resurrections",
+          "type": "movie",
+          "title": "The Matrix Resurrections",
+          "year": 2021,
+          "tomatometer": 63
+        },
+        {
+          "id": "/tv/threat_matrix",
+          "type": "show",
+          "title": "Threat Matrix",
+          "year": null,
+          "tomatometer": null
+        },
+        {
+          "id": "/m/matrix_reloaded",
+          "type": "movie",
+          "title": "The Matrix Reloaded",
+          "year": 2003,
+          "tomatometer": 73
+        },
+        {
+          "id": "/m/matrix_revolutions",
+          "type": "movie",
+          "title": "The Matrix Revolutions",
+          "year": 2003,
+          "tomatometer": 34
+        },
+        {
+          "id": "/m/illuminati_matrix",
+          "type": "movie",
+          "title": "Illuminati Matrix",
+          "year": 2023,
+          "tomatometer": null
+        },
+        {
+          "id": "/m/a_false_reality_behind_the_matrix_of_illusion",
+          "type": "movie",
+          "title": "A False Reality: Behind the Matrix of Illusion",
+          "year": 2026,
+          "tomatometer": null
+        },
+        {
+          "id": "/m/a_glitch_in_the_matrix",
+          "type": "movie",
+          "title": "A Glitch in the Matrix",
+          "year": 2020,
+          "tomatometer": 66
+        },
+        {
+          "id": "/m/sexual_matrix",
+          "type": "movie",
+          "title": "Sexual Matrix",
+          "year": 1999,
+          "tomatometer": null
+        }
+      ],
+      "retry_after_ms": null,
+      "attempts": 1
+    }
+  },
+  "caller_bounds": null,
+  "input_mode_id": null
+}

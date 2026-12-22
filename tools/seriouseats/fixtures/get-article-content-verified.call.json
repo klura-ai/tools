@@ -1,0 +1,47 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "call",
+  "version": "0.1.6",
+  "capability": "get_article_content",
+  "input": {
+    "slug": "finishing-tip-for-chicken-soup-12172634"
+  },
+  "responses": [
+    {
+      "strategy_id": "get_article_content_v1",
+      "response": {
+        "status": 200,
+        "headers": {},
+        "media_type": "application/json",
+        "body_kind": "json_object",
+        "body": {
+          "title": "If Your Chicken Soup Tastes Like It’s Missing Something, Add a Spoonful of This Before Serving",
+          "author_name": "Leah Colins",
+          "date_published": "2026-10-13T19:46:06-04:00",
+          "canonical_url": "https://www.seriouseats.com/finishing-tip-for-chicken-soup-12172634",
+          "body_text": "If your chicken soup tastes a little flat, a small squeeze of fresh lemon juice can brighten the broth without making it taste distinctly lemony. Here’s why it works, when to add it, and how much to start with.\n\nEvery fall, the combination of early evenings and cooler nights makes me reach for my soup pot. It’s my unofficial start to chicken soup season when I roll out my favorites like the chicken-and-rice soup my mom made for me growing up, the chicken noodle my kids love, or something hearty and fragrant like Filipino arroz caldo, thick with rice, ginger, and garlic.\n\nThere are plenty of ways to build a good chicken soup. But when a finished bowl tastes a little flat, I almost always reach for a squeeze of fresh lemon juice to perk it up. The goal is to taste the chicken, vegetables, and herbs more distinctly, not to turn chicken soup distinctly lemony (unless, of course, that’s the flavor profile I’m going for).\n\nChicken broth is savory and often rich, especially if you made it with skin-on chicken or finished it with cream. Noodles and rice add comfort, but their starch can also make a bowl taste heavier. A little lemon supplies acidity that cuts through that richness and gives the broth a livelier finish.\n\nLemon juice gets its tartness primarily from citric acid,  and that acidity remains even after the soup simmers. But prolonged heat can soften the delicate aromas that make freshly squeezed lemon taste like more than just something sour. Adding it just before serving gives you both: acidity to balance the rich broth and fresh citrus aroma in the finished bowl. It also lets you adjust the flavor a little at a time. We use that approach in our creamy chicken and wild rice soup, finishing it with lemon juice and zest.\n\nLime juice and other citrus work just as well as lemon juice. For example, we finish our arroz caldo with calamansi or lime juice, with more citrus available at the table.\n\nWhen the soup is cooked, turn off the heat and taste a spoonful. If it needs salt, adjust that first. Then squeeze in about a half teaspoon of fresh lemon juice per 2 cups of soup, stir, and taste again. Add more a little at a time until the broth tastes brighter but not sharply sour. If you prefer, instead of seasoning the pot (or in addition to seasoning the pot), you can put lemon wedges on the table so everyone can season their own bowl. And if you’re saving leftovers, be sure to have some wedges on hand for brightening up your bowl after you reheat the soup."
+        },
+        "target_requests": 1
+      }
+    }
+  ],
+  "caller_bounds": null,
+  "input_mode_id": null,
+  "expected": {
+    "result": {
+      "kind": "outcome",
+      "outcome_id": "get_article_content_result",
+      "outcome_class": "success",
+      "case_id": "get_article_content_ok",
+      "data": {
+        "title": "If Your Chicken Soup Tastes Like It’s Missing Something, Add a Spoonful of This Before Serving",
+        "author_name": "Leah Colins",
+        "date_published": "2026-10-13T19:46:06-04:00",
+        "canonical_url": "https://www.seriouseats.com/finishing-tip-for-chicken-soup-12172634",
+        "body_text": "If your chicken soup tastes a little flat, a small squeeze of fresh lemon juice can brighten the broth without making it taste distinctly lemony. Here’s why it works, when to add it, and how much to start with.\n\nEvery fall, the combination of early evenings and cooler nights makes me reach for my soup pot. It’s my unofficial start to chicken soup season when I roll out my favorites like the chicken-and-rice soup my mom made for me growing up, the chicken noodle my kids love, or something hearty and fragrant like Filipino arroz caldo, thick with rice, ginger, and garlic.\n\nThere are plenty of ways to build a good chicken soup. But when a finished bowl tastes a little flat, I almost always reach for a squeeze of fresh lemon juice to perk it up. The goal is to taste the chicken, vegetables, and herbs more distinctly, not to turn chicken soup distinctly lemony (unless, of course, that’s the flavor profile I’m going for).\n\nChicken broth is savory and often rich, especially if you made it with skin-on chicken or finished it with cream. Noodles and rice add comfort, but their starch can also make a bowl taste heavier. A little lemon supplies acidity that cuts through that richness and gives the broth a livelier finish.\n\nLemon juice gets its tartness primarily from citric acid,  and that acidity remains even after the soup simmers. But prolonged heat can soften the delicate aromas that make freshly squeezed lemon taste like more than just something sour. Adding it just before serving gives you both: acidity to balance the rich broth and fresh citrus aroma in the finished bowl. It also lets you adjust the flavor a little at a time. We use that approach in our creamy chicken and wild rice soup, finishing it with lemon juice and zest.\n\nLime juice and other citrus work just as well as lemon juice. For example, we finish our arroz caldo with calamansi or lime juice, with more citrus available at the table.\n\nWhen the soup is cooked, turn off the heat and taste a spoonful. If it needs salt, adjust that first. Then squeeze in about a half teaspoon of fresh lemon juice per 2 cups of soup, stir, and taste again. Add more a little at a time until the broth tastes brighter but not sharply sour. If you prefer, instead of seasoning the pot (or in addition to seasoning the pot), you can put lemon wedges on the table so everyone can season their own bowl. And if you’re saving leftovers, be sure to have some wedges on hand for brightening up your bowl after you reheat the soup."
+      },
+      "retry_after_ms": null,
+      "attempts": 1
+    }
+  }
+}

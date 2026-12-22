@@ -1,0 +1,103 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "call",
+  "version": "0.1.5",
+  "capability": "get_quote",
+  "input": {
+    "ticker": "AAPL"
+  },
+  "responses": [
+    {
+      "strategy_id": "get_quote_v1",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "text/html; charset=utf-8"
+        },
+        "media_type": "text/html",
+        "body_kind": "json_object",
+        "body": {
+          "ticker": "AAPL",
+          "company_name": "Apple Inc",
+          "exchange_code": "screener?v=111&f=exch_nasd",
+          "sector_code": "screener?v=111&f=sec_technology",
+          "industry_code": "screener?v=111&f=ind_consumerelectronics",
+          "country_code": "screener?v=111&f=geo_usa",
+          "market_cap_class_code": "screener?v=111&f=cap_mega",
+          "price": "332.82",
+          "prev_close": "332.89",
+          "change_pct": "-0.02%",
+          "volume": "92,421",
+          "avg_volume_3m": "45.82M",
+          "market_cap": "4857.23B",
+          "enterprise_value": "4879.18B",
+          "pe": "38.15",
+          "forward_pe": "34.64",
+          "peg": "2.72",
+          "ps": "10.40",
+          "pb": "45.22",
+          "eps_ttm": "8.72",
+          "eps_next_year": "9.61",
+          "sales_ttm": "466.82B",
+          "income_ttm": "128.93B",
+          "roe": "148.75%",
+          "roa": "36.08%",
+          "profit_margin": "27.62%",
+          "gross_margin": "48.65%",
+          "debt_to_equity": "0.78",
+          "insider_own": "0.12%",
+          "inst_own": "68.88%",
+          "shares_outstanding": "14.61B",
+          "employees": "166000"
+        },
+        "target_requests": 1
+      }
+    }
+  ],
+  "expected": {
+    "result": {
+      "kind": "outcome",
+      "outcome_id": "get_quote_result",
+      "outcome_class": "success",
+      "case_id": "get_quote_ok",
+      "data": {
+        "ticker": "AAPL",
+        "company_name": "Apple Inc",
+        "exchange_code": "screener?v=111&f=exch_nasd",
+        "sector_code": "screener?v=111&f=sec_technology",
+        "industry_code": "screener?v=111&f=ind_consumerelectronics",
+        "country_code": "screener?v=111&f=geo_usa",
+        "market_cap_class_code": "screener?v=111&f=cap_mega",
+        "price": "332.82",
+        "prev_close": "332.89",
+        "change_pct": "-0.02%",
+        "volume": "92,421",
+        "avg_volume_3m": "45.82M",
+        "market_cap": "4857.23B",
+        "enterprise_value": "4879.18B",
+        "pe": "38.15",
+        "forward_pe": "34.64",
+        "peg": "2.72",
+        "ps": "10.40",
+        "pb": "45.22",
+        "eps_ttm": "8.72",
+        "eps_next_year": "9.61",
+        "sales_ttm": "466.82B",
+        "income_ttm": "128.93B",
+        "roe": "148.75%",
+        "roa": "36.08%",
+        "profit_margin": "27.62%",
+        "gross_margin": "48.65%",
+        "debt_to_equity": "0.78",
+        "insider_own": "0.12%",
+        "inst_own": "68.88%",
+        "shares_outstanding": "14.61B",
+        "employees": "166000"
+      },
+      "retry_after_ms": null,
+      "attempts": 1
+    }
+  },
+  "caller_bounds": null,
+  "input_mode_id": null
+}

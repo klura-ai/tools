@@ -1,0 +1,111 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "call",
+  "version": "0.1.7",
+  "capability": "list_artist_releases",
+  "input": {
+    "artist_id": 1604844455,
+    "page": 1,
+    "page_size": 5
+  },
+  "responses": [
+    {
+      "strategy_id": "list_artist_releases_v1",
+      "response": {
+        "status": 200,
+        "headers": {},
+        "media_type": "application/json",
+        "body_kind": "json_object",
+        "body": {
+          "artist_id": 1604844455,
+          "artist_name": "Sands of Time Music",
+          "page": 1,
+          "page_size": 5,
+          "releases": [
+            {
+              "release_id": 4132886486,
+              "release_type": "album",
+              "title": "Reda Henkesh Live",
+              "release_date": "21 Mar 2021 00:00:00 GMT"
+            },
+            {
+              "release_id": 1486193280,
+              "release_type": "album",
+              "title": "Remix Sayed Darwish",
+              "release_date": "24 Sep 2020 00:00:00 GMT"
+            },
+            {
+              "release_id": 3828536159,
+              "release_type": "album",
+              "title": "Zar 3: Harim Masri",
+              "release_date": "26 Oct 2016 00:00:00 GMT"
+            },
+            {
+              "release_id": 1643225534,
+              "release_type": "album",
+              "title": "Zar 2: Tumboura",
+              "release_date": "21 Oct 2016 00:00:00 GMT"
+            },
+            {
+              "release_id": 1230793373,
+              "release_type": "album",
+              "title": "Hymn to Hathor",
+              "release_date": "03 Aug 2013 00:00:00 GMT"
+            }
+          ]
+        },
+        "target_requests": 2
+      }
+    }
+  ],
+  "expected": {
+    "result": {
+      "kind": "outcome",
+      "outcome_id": "list_artist_releases_result",
+      "outcome_class": "success",
+      "case_id": "list_artist_releases_ok",
+      "data": {
+        "artist_id": 1604844455,
+        "artist_name": "Sands of Time Music",
+        "page": 1,
+        "page_size": 5,
+        "releases": [
+          {
+            "release_id": 4132886486,
+            "release_type": "album",
+            "title": "Reda Henkesh Live",
+            "release_date": "21 Mar 2021 00:00:00 GMT"
+          },
+          {
+            "release_id": 1486193280,
+            "release_type": "album",
+            "title": "Remix Sayed Darwish",
+            "release_date": "24 Sep 2020 00:00:00 GMT"
+          },
+          {
+            "release_id": 3828536159,
+            "release_type": "album",
+            "title": "Zar 3: Harim Masri",
+            "release_date": "26 Oct 2016 00:00:00 GMT"
+          },
+          {
+            "release_id": 1643225534,
+            "release_type": "album",
+            "title": "Zar 2: Tumboura",
+            "release_date": "21 Oct 2016 00:00:00 GMT"
+          },
+          {
+            "release_id": 1230793373,
+            "release_type": "album",
+            "title": "Hymn to Hathor",
+            "release_date": "03 Aug 2013 00:00:00 GMT"
+          }
+        ]
+      },
+      "retry_after_ms": null,
+      "attempts": 2
+    }
+  },
+  "caller_bounds": null,
+  "input_mode_id": null
+}

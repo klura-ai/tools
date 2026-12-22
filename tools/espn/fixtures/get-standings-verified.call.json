@@ -1,0 +1,640 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "call",
+  "version": "0.1.3",
+  "capability": "get_standings",
+  "input": {
+    "sport": "football",
+    "league": "nfl"
+  },
+  "responses": [
+    {
+      "strategy_id": "get_standings_v1",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "media_type": "application/json",
+        "body_kind": "json_object",
+        "body": {
+          "league": {
+            "id": "9",
+            "uid": "s:20~l:28~g:9",
+            "name": "National Football League",
+            "season": 2026,
+            "seasonType": 2
+          },
+          "page": 1,
+          "pageSize": 50,
+          "total": 32,
+          "teams": [
+            {
+              "id": "2",
+              "uid": "s:20~l:28~t:2",
+              "abbreviation": "BUF",
+              "displayName": "Buffalo Bills",
+              "wins": 9,
+              "losses": 1,
+              "ties": 0
+            },
+            {
+              "id": "25",
+              "uid": "s:20~l:28~t:25",
+              "abbreviation": "SF",
+              "displayName": "San Francisco 49ers",
+              "wins": 9,
+              "losses": 1,
+              "ties": 0
+            },
+            {
+              "id": "7",
+              "uid": "s:20~l:28~t:7",
+              "abbreviation": "DEN",
+              "displayName": "Denver Broncos",
+              "wins": 8,
+              "losses": 2,
+              "ties": 0
+            },
+            {
+              "id": "8",
+              "uid": "s:20~l:28~t:8",
+              "abbreviation": "DET",
+              "displayName": "Detroit Lions",
+              "wins": 8,
+              "losses": 2,
+              "ties": 0
+            },
+            {
+              "id": "3",
+              "uid": "s:20~l:28~t:3",
+              "abbreviation": "CHI",
+              "displayName": "Chicago Bears",
+              "wins": 8,
+              "losses": 2,
+              "ties": 0
+            },
+            {
+              "id": "12",
+              "uid": "s:20~l:28~t:12",
+              "abbreviation": "KC",
+              "displayName": "Kansas City Chiefs",
+              "wins": 8,
+              "losses": 2,
+              "ties": 0
+            },
+            {
+              "id": "4",
+              "uid": "s:20~l:28~t:4",
+              "abbreviation": "CIN",
+              "displayName": "Cincinnati Bengals",
+              "wins": 7,
+              "losses": 2,
+              "ties": 0
+            },
+            {
+              "id": "30",
+              "uid": "s:20~l:28~t:30",
+              "abbreviation": "JAX",
+              "displayName": "Jacksonville Jaguars",
+              "wins": 7,
+              "losses": 3,
+              "ties": 0
+            },
+            {
+              "id": "16",
+              "uid": "s:20~l:28~t:16",
+              "abbreviation": "MIN",
+              "displayName": "Minnesota Vikings",
+              "wins": 7,
+              "losses": 3,
+              "ties": 0
+            },
+            {
+              "id": "19",
+              "uid": "s:20~l:28~t:19",
+              "abbreviation": "NYG",
+              "displayName": "New York Giants",
+              "wins": 6,
+              "losses": 3,
+              "ties": 1
+            },
+            {
+              "id": "5",
+              "uid": "s:20~l:28~t:5",
+              "abbreviation": "CLE",
+              "displayName": "Cleveland Browns",
+              "wins": 6,
+              "losses": 4,
+              "ties": 0
+            },
+            {
+              "id": "9",
+              "uid": "s:20~l:28~t:9",
+              "abbreviation": "GB",
+              "displayName": "Green Bay Packers",
+              "wins": 6,
+              "losses": 4,
+              "ties": 0
+            },
+            {
+              "id": "23",
+              "uid": "s:20~l:28~t:23",
+              "abbreviation": "PIT",
+              "displayName": "Pittsburgh Steelers",
+              "wins": 6,
+              "losses": 4,
+              "ties": 0
+            },
+            {
+              "id": "26",
+              "uid": "s:20~l:28~t:26",
+              "abbreviation": "SEA",
+              "displayName": "Seattle Seahawks",
+              "wins": 6,
+              "losses": 4,
+              "ties": 0
+            },
+            {
+              "id": "14",
+              "uid": "s:20~l:28~t:14",
+              "abbreviation": "LAR",
+              "displayName": "Los Angeles Rams",
+              "wins": 6,
+              "losses": 4,
+              "ties": 0
+            },
+            {
+              "id": "29",
+              "uid": "s:20~l:28~t:29",
+              "abbreviation": "CAR",
+              "displayName": "Carolina Panthers",
+              "wins": 5,
+              "losses": 5,
+              "ties": 0
+            },
+            {
+              "id": "17",
+              "uid": "s:20~l:28~t:17",
+              "abbreviation": "NE",
+              "displayName": "New England Patriots",
+              "wins": 5,
+              "losses": 5,
+              "ties": 0
+            },
+            {
+              "id": "6",
+              "uid": "s:20~l:28~t:6",
+              "abbreviation": "DAL",
+              "displayName": "Dallas Cowboys",
+              "wins": 5,
+              "losses": 6,
+              "ties": 0
+            },
+            {
+              "id": "34",
+              "uid": "s:20~l:28~t:34",
+              "abbreviation": "HOU",
+              "displayName": "Houston Texans",
+              "wins": 4,
+              "losses": 6,
+              "ties": 0
+            },
+            {
+              "id": "28",
+              "uid": "s:20~l:28~t:28",
+              "abbreviation": "WSH",
+              "displayName": "Washington Commanders",
+              "wins": 3,
+              "losses": 5,
+              "ties": 1
+            },
+            {
+              "id": "13",
+              "uid": "s:20~l:28~t:13",
+              "abbreviation": "LV",
+              "displayName": "Las Vegas Raiders",
+              "wins": 4,
+              "losses": 7,
+              "ties": 0
+            },
+            {
+              "id": "33",
+              "uid": "s:20~l:28~t:33",
+              "abbreviation": "BAL",
+              "displayName": "Baltimore Ravens",
+              "wins": 4,
+              "losses": 7,
+              "ties": 0
+            },
+            {
+              "id": "27",
+              "uid": "s:20~l:28~t:27",
+              "abbreviation": "TB",
+              "displayName": "Tampa Bay Buccaneers",
+              "wins": 3,
+              "losses": 7,
+              "ties": 0
+            },
+            {
+              "id": "1",
+              "uid": "s:20~l:28~t:1",
+              "abbreviation": "ATL",
+              "displayName": "Atlanta Falcons",
+              "wins": 3,
+              "losses": 7,
+              "ties": 0
+            },
+            {
+              "id": "18",
+              "uid": "s:20~l:28~t:18",
+              "abbreviation": "NO",
+              "displayName": "New Orleans Saints",
+              "wins": 3,
+              "losses": 7,
+              "ties": 0
+            },
+            {
+              "id": "21",
+              "uid": "s:20~l:28~t:21",
+              "abbreviation": "PHI",
+              "displayName": "Philadelphia Eagles",
+              "wins": 3,
+              "losses": 7,
+              "ties": 0
+            },
+            {
+              "id": "20",
+              "uid": "s:20~l:28~t:20",
+              "abbreviation": "NYJ",
+              "displayName": "New York Jets",
+              "wins": 3,
+              "losses": 8,
+              "ties": 0
+            },
+            {
+              "id": "11",
+              "uid": "s:20~l:28~t:11",
+              "abbreviation": "IND",
+              "displayName": "Indianapolis Colts",
+              "wins": 3,
+              "losses": 8,
+              "ties": 0
+            },
+            {
+              "id": "22",
+              "uid": "s:20~l:28~t:22",
+              "abbreviation": "ARI",
+              "displayName": "Arizona Cardinals",
+              "wins": 3,
+              "losses": 8,
+              "ties": 0
+            },
+            {
+              "id": "24",
+              "uid": "s:20~l:28~t:24",
+              "abbreviation": "LAC",
+              "displayName": "Los Angeles Chargers",
+              "wins": 1,
+              "losses": 9,
+              "ties": 0
+            },
+            {
+              "id": "15",
+              "uid": "s:20~l:28~t:15",
+              "abbreviation": "MIA",
+              "displayName": "Miami Dolphins",
+              "wins": 1,
+              "losses": 9,
+              "ties": 0
+            },
+            {
+              "id": "10",
+              "uid": "s:20~l:28~t:10",
+              "abbreviation": "TEN",
+              "displayName": "Tennessee Titans",
+              "wins": 1,
+              "losses": 9,
+              "ties": 0
+            }
+          ]
+        },
+        "target_requests": 1
+      }
+    }
+  ],
+  "expected": {
+    "result": {
+      "kind": "outcome",
+      "outcome_id": "get_standings_result",
+      "outcome_class": "success",
+      "case_id": "get_standings_ok",
+      "data": {
+        "league": {
+          "id": "9",
+          "uid": "s:20~l:28~g:9",
+          "name": "National Football League",
+          "season": 2026,
+          "seasonType": 2
+        },
+        "page": 1,
+        "pageSize": 50,
+        "total": 32,
+        "teams": [
+          {
+            "id": "2",
+            "uid": "s:20~l:28~t:2",
+            "abbreviation": "BUF",
+            "displayName": "Buffalo Bills",
+            "wins": 9,
+            "losses": 1,
+            "ties": 0
+          },
+          {
+            "id": "25",
+            "uid": "s:20~l:28~t:25",
+            "abbreviation": "SF",
+            "displayName": "San Francisco 49ers",
+            "wins": 9,
+            "losses": 1,
+            "ties": 0
+          },
+          {
+            "id": "7",
+            "uid": "s:20~l:28~t:7",
+            "abbreviation": "DEN",
+            "displayName": "Denver Broncos",
+            "wins": 8,
+            "losses": 2,
+            "ties": 0
+          },
+          {
+            "id": "8",
+            "uid": "s:20~l:28~t:8",
+            "abbreviation": "DET",
+            "displayName": "Detroit Lions",
+            "wins": 8,
+            "losses": 2,
+            "ties": 0
+          },
+          {
+            "id": "3",
+            "uid": "s:20~l:28~t:3",
+            "abbreviation": "CHI",
+            "displayName": "Chicago Bears",
+            "wins": 8,
+            "losses": 2,
+            "ties": 0
+          },
+          {
+            "id": "12",
+            "uid": "s:20~l:28~t:12",
+            "abbreviation": "KC",
+            "displayName": "Kansas City Chiefs",
+            "wins": 8,
+            "losses": 2,
+            "ties": 0
+          },
+          {
+            "id": "4",
+            "uid": "s:20~l:28~t:4",
+            "abbreviation": "CIN",
+            "displayName": "Cincinnati Bengals",
+            "wins": 7,
+            "losses": 2,
+            "ties": 0
+          },
+          {
+            "id": "30",
+            "uid": "s:20~l:28~t:30",
+            "abbreviation": "JAX",
+            "displayName": "Jacksonville Jaguars",
+            "wins": 7,
+            "losses": 3,
+            "ties": 0
+          },
+          {
+            "id": "16",
+            "uid": "s:20~l:28~t:16",
+            "abbreviation": "MIN",
+            "displayName": "Minnesota Vikings",
+            "wins": 7,
+            "losses": 3,
+            "ties": 0
+          },
+          {
+            "id": "19",
+            "uid": "s:20~l:28~t:19",
+            "abbreviation": "NYG",
+            "displayName": "New York Giants",
+            "wins": 6,
+            "losses": 3,
+            "ties": 1
+          },
+          {
+            "id": "5",
+            "uid": "s:20~l:28~t:5",
+            "abbreviation": "CLE",
+            "displayName": "Cleveland Browns",
+            "wins": 6,
+            "losses": 4,
+            "ties": 0
+          },
+          {
+            "id": "9",
+            "uid": "s:20~l:28~t:9",
+            "abbreviation": "GB",
+            "displayName": "Green Bay Packers",
+            "wins": 6,
+            "losses": 4,
+            "ties": 0
+          },
+          {
+            "id": "23",
+            "uid": "s:20~l:28~t:23",
+            "abbreviation": "PIT",
+            "displayName": "Pittsburgh Steelers",
+            "wins": 6,
+            "losses": 4,
+            "ties": 0
+          },
+          {
+            "id": "26",
+            "uid": "s:20~l:28~t:26",
+            "abbreviation": "SEA",
+            "displayName": "Seattle Seahawks",
+            "wins": 6,
+            "losses": 4,
+            "ties": 0
+          },
+          {
+            "id": "14",
+            "uid": "s:20~l:28~t:14",
+            "abbreviation": "LAR",
+            "displayName": "Los Angeles Rams",
+            "wins": 6,
+            "losses": 4,
+            "ties": 0
+          },
+          {
+            "id": "29",
+            "uid": "s:20~l:28~t:29",
+            "abbreviation": "CAR",
+            "displayName": "Carolina Panthers",
+            "wins": 5,
+            "losses": 5,
+            "ties": 0
+          },
+          {
+            "id": "17",
+            "uid": "s:20~l:28~t:17",
+            "abbreviation": "NE",
+            "displayName": "New England Patriots",
+            "wins": 5,
+            "losses": 5,
+            "ties": 0
+          },
+          {
+            "id": "6",
+            "uid": "s:20~l:28~t:6",
+            "abbreviation": "DAL",
+            "displayName": "Dallas Cowboys",
+            "wins": 5,
+            "losses": 6,
+            "ties": 0
+          },
+          {
+            "id": "34",
+            "uid": "s:20~l:28~t:34",
+            "abbreviation": "HOU",
+            "displayName": "Houston Texans",
+            "wins": 4,
+            "losses": 6,
+            "ties": 0
+          },
+          {
+            "id": "28",
+            "uid": "s:20~l:28~t:28",
+            "abbreviation": "WSH",
+            "displayName": "Washington Commanders",
+            "wins": 3,
+            "losses": 5,
+            "ties": 1
+          },
+          {
+            "id": "13",
+            "uid": "s:20~l:28~t:13",
+            "abbreviation": "LV",
+            "displayName": "Las Vegas Raiders",
+            "wins": 4,
+            "losses": 7,
+            "ties": 0
+          },
+          {
+            "id": "33",
+            "uid": "s:20~l:28~t:33",
+            "abbreviation": "BAL",
+            "displayName": "Baltimore Ravens",
+            "wins": 4,
+            "losses": 7,
+            "ties": 0
+          },
+          {
+            "id": "27",
+            "uid": "s:20~l:28~t:27",
+            "abbreviation": "TB",
+            "displayName": "Tampa Bay Buccaneers",
+            "wins": 3,
+            "losses": 7,
+            "ties": 0
+          },
+          {
+            "id": "1",
+            "uid": "s:20~l:28~t:1",
+            "abbreviation": "ATL",
+            "displayName": "Atlanta Falcons",
+            "wins": 3,
+            "losses": 7,
+            "ties": 0
+          },
+          {
+            "id": "18",
+            "uid": "s:20~l:28~t:18",
+            "abbreviation": "NO",
+            "displayName": "New Orleans Saints",
+            "wins": 3,
+            "losses": 7,
+            "ties": 0
+          },
+          {
+            "id": "21",
+            "uid": "s:20~l:28~t:21",
+            "abbreviation": "PHI",
+            "displayName": "Philadelphia Eagles",
+            "wins": 3,
+            "losses": 7,
+            "ties": 0
+          },
+          {
+            "id": "20",
+            "uid": "s:20~l:28~t:20",
+            "abbreviation": "NYJ",
+            "displayName": "New York Jets",
+            "wins": 3,
+            "losses": 8,
+            "ties": 0
+          },
+          {
+            "id": "11",
+            "uid": "s:20~l:28~t:11",
+            "abbreviation": "IND",
+            "displayName": "Indianapolis Colts",
+            "wins": 3,
+            "losses": 8,
+            "ties": 0
+          },
+          {
+            "id": "22",
+            "uid": "s:20~l:28~t:22",
+            "abbreviation": "ARI",
+            "displayName": "Arizona Cardinals",
+            "wins": 3,
+            "losses": 8,
+            "ties": 0
+          },
+          {
+            "id": "24",
+            "uid": "s:20~l:28~t:24",
+            "abbreviation": "LAC",
+            "displayName": "Los Angeles Chargers",
+            "wins": 1,
+            "losses": 9,
+            "ties": 0
+          },
+          {
+            "id": "15",
+            "uid": "s:20~l:28~t:15",
+            "abbreviation": "MIA",
+            "displayName": "Miami Dolphins",
+            "wins": 1,
+            "losses": 9,
+            "ties": 0
+          },
+          {
+            "id": "10",
+            "uid": "s:20~l:28~t:10",
+            "abbreviation": "TEN",
+            "displayName": "Tennessee Titans",
+            "wins": 1,
+            "losses": 9,
+            "ties": 0
+          }
+        ]
+      },
+      "retry_after_ms": null,
+      "attempts": 1
+    }
+  },
+  "caller_bounds": null,
+  "input_mode_id": null
+}

@@ -1,0 +1,71 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "call",
+  "version": "0.1.2",
+  "capability": "get_title_scores",
+  "input": {
+    "title_id": "m/titanic"
+  },
+  "responses": [
+    {
+      "strategy_id": "get_title_scores_v1",
+      "response": {
+        "status": 200,
+        "headers": {},
+        "media_type": "application/json",
+        "body_kind": "json_object",
+        "body": {
+          "site_title_id": "3f297cf0-2e9d-31c0-b566-6676dd8548b2",
+          "title_path": "/m/titanic",
+          "title": "Titanic",
+          "title_type": "Movie",
+          "tomatometer": {
+            "score_percent": 88,
+            "average_rating": 8.4,
+            "rating_count": 256,
+            "review_count": 256,
+            "certified": true
+          },
+          "audience_score": {
+            "score_percent": 69,
+            "average_rating": 3.3
+          },
+          "critic_consensus": "A mostly unqualified triumph for James Cameron, who offers a dizzying blend of spectacular visuals and old-fashioned melodrama.",
+          "rating": "PG-13"
+        },
+        "target_requests": 1
+      }
+    }
+  ],
+  "expected": {
+    "result": {
+      "kind": "outcome",
+      "outcome_id": "get_title_scores_result",
+      "outcome_class": "success",
+      "case_id": "get_title_scores_ok",
+      "data": {
+        "site_title_id": "3f297cf0-2e9d-31c0-b566-6676dd8548b2",
+        "title_path": "/m/titanic",
+        "title": "Titanic",
+        "title_type": "Movie",
+        "tomatometer": {
+          "score_percent": 88,
+          "average_rating": 8.4,
+          "rating_count": 256,
+          "review_count": 256,
+          "certified": true
+        },
+        "audience_score": {
+          "score_percent": 69,
+          "average_rating": 3.3
+        },
+        "critic_consensus": "A mostly unqualified triumph for James Cameron, who offers a dizzying blend of spectacular visuals and old-fashioned melodrama.",
+        "rating": "PG-13"
+      },
+      "retry_after_ms": null,
+      "attempts": 1
+    }
+  },
+  "caller_bounds": null,
+  "input_mode_id": null
+}

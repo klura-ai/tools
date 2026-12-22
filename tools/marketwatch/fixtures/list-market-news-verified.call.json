@@ -1,0 +1,268 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "call",
+  "version": "0.1.1",
+  "capability": "list_market_news",
+  "input": {
+    "page": 1,
+    "page_size": 10
+  },
+  "responses": [
+    {
+      "strategy_id": "list_market_news_v1",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "media_type": "application/json",
+        "body_kind": "json_object",
+        "body": {
+          "page": 1,
+          "page_size": 10,
+          "items": [
+            {
+              "id": "249c9678",
+              "headline": "S&P 500 changes are coming. These companies are top picks to join the index.",
+              "source": "MarketWatch",
+              "time": "2026-12-04T17:01:00.000Z",
+              "time_epoch_ms": 1796403660000,
+              "url": "https://www.marketwatch.com/story/s-p-500-changes-are-coming-these-companies-are-top-picks-to-join-the-index-249c9678",
+              "stream_sequence": "da83d06e-751d-44be-ab69-da73c16b7150",
+              "message_number": 69400,
+              "label": ""
+            },
+            {
+              "id": "de404ef5",
+              "headline": "‘It was 8 years of torture’: My sister emptied my parents’ $1.8 million estate. She did it so easily.",
+              "source": "MarketWatch",
+              "time": "2026-12-04T17:00:00.000Z",
+              "time_epoch_ms": 1796403600000,
+              "url": "https://www.marketwatch.com/story/we-lawyered-up-my-sister-emptied-my-parents-1-8-million-estate-heres-how-she-did-it-de404ef5",
+              "stream_sequence": "da83d06e-751d-44be-ab69-da73c16b7150",
+              "message_number": 69399,
+              "label": ""
+            },
+            {
+              "id": "3ddda6c5",
+              "headline": "My adviser is pretty tax savvy, but he still relies on our CPA – which is annoying. Where do I find an adviser who is also a CPA?",
+              "source": "MarketWatch",
+              "time": "2026-12-04T16:58:00.000Z",
+              "time_epoch_ms": 1796403480000,
+              "url": "https://www.marketwatch.com/picks/my-adviser-is-pretty-tax-savvy-but-he-still-relies-on-our-cpa-which-is-annoying-where-do-i-find-an-adviser-who-is-also-a-cpa-3ddda6c5",
+              "stream_sequence": "da83d06e-751d-44be-ab69-da73c16b7150",
+              "message_number": 69397,
+              "label": "Picks"
+            },
+            {
+              "id": "66dd1562",
+              "headline": "This savings account offers 10.47% — and 9 more with the highest APYs of December 2026",
+              "source": "MarketWatch",
+              "time": "2026-12-04T16:57:00.000Z",
+              "time_epoch_ms": 1796403420000,
+              "url": "https://www.marketwatch.com/picks/this-savings-account-offers-10-47-and-9-more-with-the-highest-apys-of-december-2026-66dd1562",
+              "stream_sequence": "da83d06e-751d-44be-ab69-da73c16b7150",
+              "message_number": 69395,
+              "label": "Picks"
+            },
+            {
+              "id": "8d9fccf9",
+              "headline": "10 of the best Warren Buffett quotes on how to save smarter, avoid debt and build wealth",
+              "source": "MarketWatch",
+              "time": "2026-12-04T16:47:00.000Z",
+              "time_epoch_ms": 1796402820000,
+              "url": "https://www.marketwatch.com/picks/10-of-the-best-warren-buffett-quotes-on-how-to-save-smarter-avoid-debt-and-build-wealth-8d9fccf9",
+              "stream_sequence": "da83d06e-751d-44be-ab69-da73c16b7150",
+              "message_number": 69393,
+              "label": "Picks"
+            },
+            {
+              "id": "6dde7a35",
+              "headline": "‘He wants to play golf’: My husband broke his promise to retire by the ocean. Do I go to battle over this?",
+              "source": "MarketWatch",
+              "time": "2026-12-04T16:30:00.000Z",
+              "time_epoch_ms": 1796401800000,
+              "url": "https://www.marketwatch.com/story/he-wants-to-play-golf-my-husband-and-i-agreed-to-retire-to-a-condo-by-the-ocean-now-hes-changed-his-mind-6dde7a35",
+              "stream_sequence": "da83d06e-751d-44be-ab69-da73c16b7150",
+              "message_number": 69391,
+              "label": ""
+            },
+            {
+              "id": "93a1fb1a",
+              "headline": "I need a reputable financial adviser to manage my IRA — and I want to pay for that from a separate account. How?",
+              "source": "MarketWatch",
+              "time": "2026-12-04T16:28:00.000Z",
+              "time_epoch_ms": 1796401680000,
+              "url": "https://www.marketwatch.com/picks/i-need-a-reputable-financial-adviser-to-manage-my-ira-and-i-want-to-pay-for-that-from-a-separate-account-how-93a1fb1a",
+              "stream_sequence": "da83d06e-751d-44be-ab69-da73c16b7150",
+              "message_number": 69389,
+              "label": "Picks"
+            },
+            {
+              "id": "c0a06f11",
+              "headline": "Treasury yields are falling Friday, but don’t blame the ugly jobs report",
+              "source": "MarketWatch",
+              "time": "2026-12-04T16:16:00.000Z",
+              "time_epoch_ms": 1796400960000,
+              "url": "https://www.marketwatch.com/story/treasury-yields-are-falling-friday-but-dont-blame-the-ugly-jobs-report-c0a06f11",
+              "stream_sequence": "da83d06e-751d-44be-ab69-da73c16b7150",
+              "message_number": 69387,
+              "label": ""
+            },
+            {
+              "id": "af7e04f1",
+              "headline": "‘We have $4,000 a month in interest we don’t even touch’: I’m 66 and financially secure. Why is it so hard to spend money?",
+              "source": "MarketWatch",
+              "time": "2026-12-04T16:15:00.000Z",
+              "time_epoch_ms": 1796400900000,
+              "url": "https://www.marketwatch.com/story/we-have-4-000-a-month-in-interest-we-dont-even-touch-im-66-and-financially-secure-why-is-it-so-hard-to-spend-money-af7e04f1",
+              "stream_sequence": "da83d06e-751d-44be-ab69-da73c16b7150",
+              "message_number": 69386,
+              "label": ""
+            },
+            {
+              "id": "d6d6dd00",
+              "headline": "The Fed is expected to hike rates this month. Should you try for a mortgage ahead of that?",
+              "source": "MarketWatch",
+              "time": "2026-12-04T16:14:00.000Z",
+              "time_epoch_ms": 1796400840000,
+              "url": "https://www.marketwatch.com/picks/the-fed-is-expected-to-hike-rates-this-month-should-you-try-for-a-mortgage-ahead-of-that-d6d6dd00",
+              "stream_sequence": "da83d06e-751d-44be-ab69-da73c16b7150",
+              "message_number": 69383,
+              "label": "Picks"
+            }
+          ]
+        },
+        "target_requests": 1
+      }
+    }
+  ],
+  "expected": {
+    "result": {
+      "kind": "outcome",
+      "outcome_id": "list_market_news_result",
+      "outcome_class": "success",
+      "case_id": "list_market_news_ok",
+      "data": {
+        "page": 1,
+        "page_size": 10,
+        "items": [
+          {
+            "id": "249c9678",
+            "headline": "S&P 500 changes are coming. These companies are top picks to join the index.",
+            "source": "MarketWatch",
+            "time": "2026-12-04T17:01:00.000Z",
+            "time_epoch_ms": 1796403660000,
+            "url": "https://www.marketwatch.com/story/s-p-500-changes-are-coming-these-companies-are-top-picks-to-join-the-index-249c9678",
+            "stream_sequence": "da83d06e-751d-44be-ab69-da73c16b7150",
+            "message_number": 69400,
+            "label": ""
+          },
+          {
+            "id": "de404ef5",
+            "headline": "‘It was 8 years of torture’: My sister emptied my parents’ $1.8 million estate. She did it so easily.",
+            "source": "MarketWatch",
+            "time": "2026-12-04T17:00:00.000Z",
+            "time_epoch_ms": 1796403600000,
+            "url": "https://www.marketwatch.com/story/we-lawyered-up-my-sister-emptied-my-parents-1-8-million-estate-heres-how-she-did-it-de404ef5",
+            "stream_sequence": "da83d06e-751d-44be-ab69-da73c16b7150",
+            "message_number": 69399,
+            "label": ""
+          },
+          {
+            "id": "3ddda6c5",
+            "headline": "My adviser is pretty tax savvy, but he still relies on our CPA – which is annoying. Where do I find an adviser who is also a CPA?",
+            "source": "MarketWatch",
+            "time": "2026-12-04T16:58:00.000Z",
+            "time_epoch_ms": 1796403480000,
+            "url": "https://www.marketwatch.com/picks/my-adviser-is-pretty-tax-savvy-but-he-still-relies-on-our-cpa-which-is-annoying-where-do-i-find-an-adviser-who-is-also-a-cpa-3ddda6c5",
+            "stream_sequence": "da83d06e-751d-44be-ab69-da73c16b7150",
+            "message_number": 69397,
+            "label": "Picks"
+          },
+          {
+            "id": "66dd1562",
+            "headline": "This savings account offers 10.47% — and 9 more with the highest APYs of December 2026",
+            "source": "MarketWatch",
+            "time": "2026-12-04T16:57:00.000Z",
+            "time_epoch_ms": 1796403420000,
+            "url": "https://www.marketwatch.com/picks/this-savings-account-offers-10-47-and-9-more-with-the-highest-apys-of-december-2026-66dd1562",
+            "stream_sequence": "da83d06e-751d-44be-ab69-da73c16b7150",
+            "message_number": 69395,
+            "label": "Picks"
+          },
+          {
+            "id": "8d9fccf9",
+            "headline": "10 of the best Warren Buffett quotes on how to save smarter, avoid debt and build wealth",
+            "source": "MarketWatch",
+            "time": "2026-12-04T16:47:00.000Z",
+            "time_epoch_ms": 1796402820000,
+            "url": "https://www.marketwatch.com/picks/10-of-the-best-warren-buffett-quotes-on-how-to-save-smarter-avoid-debt-and-build-wealth-8d9fccf9",
+            "stream_sequence": "da83d06e-751d-44be-ab69-da73c16b7150",
+            "message_number": 69393,
+            "label": "Picks"
+          },
+          {
+            "id": "6dde7a35",
+            "headline": "‘He wants to play golf’: My husband broke his promise to retire by the ocean. Do I go to battle over this?",
+            "source": "MarketWatch",
+            "time": "2026-12-04T16:30:00.000Z",
+            "time_epoch_ms": 1796401800000,
+            "url": "https://www.marketwatch.com/story/he-wants-to-play-golf-my-husband-and-i-agreed-to-retire-to-a-condo-by-the-ocean-now-hes-changed-his-mind-6dde7a35",
+            "stream_sequence": "da83d06e-751d-44be-ab69-da73c16b7150",
+            "message_number": 69391,
+            "label": ""
+          },
+          {
+            "id": "93a1fb1a",
+            "headline": "I need a reputable financial adviser to manage my IRA — and I want to pay for that from a separate account. How?",
+            "source": "MarketWatch",
+            "time": "2026-12-04T16:28:00.000Z",
+            "time_epoch_ms": 1796401680000,
+            "url": "https://www.marketwatch.com/picks/i-need-a-reputable-financial-adviser-to-manage-my-ira-and-i-want-to-pay-for-that-from-a-separate-account-how-93a1fb1a",
+            "stream_sequence": "da83d06e-751d-44be-ab69-da73c16b7150",
+            "message_number": 69389,
+            "label": "Picks"
+          },
+          {
+            "id": "c0a06f11",
+            "headline": "Treasury yields are falling Friday, but don’t blame the ugly jobs report",
+            "source": "MarketWatch",
+            "time": "2026-12-04T16:16:00.000Z",
+            "time_epoch_ms": 1796400960000,
+            "url": "https://www.marketwatch.com/story/treasury-yields-are-falling-friday-but-dont-blame-the-ugly-jobs-report-c0a06f11",
+            "stream_sequence": "da83d06e-751d-44be-ab69-da73c16b7150",
+            "message_number": 69387,
+            "label": ""
+          },
+          {
+            "id": "af7e04f1",
+            "headline": "‘We have $4,000 a month in interest we don’t even touch’: I’m 66 and financially secure. Why is it so hard to spend money?",
+            "source": "MarketWatch",
+            "time": "2026-12-04T16:15:00.000Z",
+            "time_epoch_ms": 1796400900000,
+            "url": "https://www.marketwatch.com/story/we-have-4-000-a-month-in-interest-we-dont-even-touch-im-66-and-financially-secure-why-is-it-so-hard-to-spend-money-af7e04f1",
+            "stream_sequence": "da83d06e-751d-44be-ab69-da73c16b7150",
+            "message_number": 69386,
+            "label": ""
+          },
+          {
+            "id": "d6d6dd00",
+            "headline": "The Fed is expected to hike rates this month. Should you try for a mortgage ahead of that?",
+            "source": "MarketWatch",
+            "time": "2026-12-04T16:14:00.000Z",
+            "time_epoch_ms": 1796400840000,
+            "url": "https://www.marketwatch.com/picks/the-fed-is-expected-to-hike-rates-this-month-should-you-try-for-a-mortgage-ahead-of-that-d6d6dd00",
+            "stream_sequence": "da83d06e-751d-44be-ab69-da73c16b7150",
+            "message_number": 69383,
+            "label": "Picks"
+          }
+        ]
+      },
+      "retry_after_ms": null,
+      "attempts": 1
+    }
+  },
+  "caller_bounds": null,
+  "input_mode_id": null
+}

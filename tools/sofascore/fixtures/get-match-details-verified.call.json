@@ -1,0 +1,1847 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "call",
+  "version": "0.1.7",
+  "capability": "get_match_details",
+  "input": {
+    "match_id": 16363660
+  },
+  "responses": [
+    {
+      "strategy_id": "get_match_details_v1",
+      "response": {
+        "status": 200,
+        "headers": {},
+        "media_type": "application/json",
+        "body_kind": "json_object",
+        "body": {
+          "match": {
+            "id": 16363660,
+            "custom_id": "KU",
+            "slug": "liverpool-fc-manchester-united",
+            "status": "finished",
+            "start_timestamp": 1795365000,
+            "home_team": {
+              "id": 44,
+              "name": "Liverpool FC"
+            },
+            "away_team": {
+              "id": 35,
+              "name": "Manchester United"
+            },
+            "score": {
+              "home": 4,
+              "away": 0
+            }
+          },
+          "lineups": {
+            "confirmed": true,
+            "home": [
+              {
+                "id": 243609,
+                "sofascore_id": "bh2-kiq",
+                "name": "Alisson",
+                "position": "G",
+                "shirt_number": 1,
+                "substitute": false
+              },
+              {
+                "id": 925097,
+                "sofascore_id": "8jk-j4c",
+                "name": "Ronald Araújo",
+                "position": "D",
+                "shirt_number": 33,
+                "substitute": false
+              },
+              {
+                "id": 1445625,
+                "sofascore_id": "b7r-jc4",
+                "name": "Jérémy Jacquet",
+                "position": "D",
+                "shirt_number": 5,
+                "substitute": false
+              },
+              {
+                "id": 151545,
+                "sofascore_id": "b24-3rq",
+                "name": "Virgil van Dijk",
+                "position": "D",
+                "shirt_number": 4,
+                "substitute": false
+              },
+              {
+                "id": 1097425,
+                "sofascore_id": "kmu-gwg",
+                "name": "Miloš Kerkez",
+                "position": "D",
+                "shirt_number": 6,
+                "substitute": false
+              },
+              {
+                "id": 869856,
+                "sofascore_id": "8e3-vgw",
+                "name": "Dominik Szoboszlai",
+                "position": "M",
+                "shirt_number": 8,
+                "substitute": false
+              },
+              {
+                "id": 895324,
+                "sofascore_id": "hhi-bnc",
+                "name": "Alexis Mac Allister",
+                "position": "M",
+                "shirt_number": 10,
+                "substitute": false
+              },
+              {
+                "id": 996952,
+                "sofascore_id": "5fb-ghv",
+                "name": "Bradley Barcola",
+                "position": "M",
+                "shirt_number": 29,
+                "substitute": false
+              },
+              {
+                "id": 1019322,
+                "sofascore_id": "tdb-7jy",
+                "name": "Florian Wirtz",
+                "position": "M",
+                "shirt_number": 7,
+                "substitute": false
+              },
+              {
+                "id": 1881902,
+                "sofascore_id": "wmr-3xp",
+                "name": "Rio Ngumoha",
+                "position": "M",
+                "shirt_number": 73,
+                "substitute": false
+              },
+              {
+                "id": 823941,
+                "sofascore_id": "zxr-hsd",
+                "name": "Alexander Isak",
+                "position": "F",
+                "shirt_number": 9,
+                "substitute": false
+              },
+              {
+                "id": 1145642,
+                "sofascore_id": "cem-tkr",
+                "name": "Víctor Muñoz",
+                "position": "F",
+                "shirt_number": 23,
+                "substitute": true
+              },
+              {
+                "id": 1445945,
+                "sofascore_id": "b7r-jve",
+                "name": "Trey Nyoni",
+                "position": "M",
+                "shirt_number": 42,
+                "substitute": true
+              },
+              {
+                "id": 970361,
+                "sofascore_id": "b77-rub",
+                "name": "Jeremie Frimpong",
+                "position": "D",
+                "shirt_number": 30,
+                "substitute": true
+              },
+              {
+                "id": 318927,
+                "sofascore_id": "in4-6ie",
+                "name": "Joe Gomez",
+                "position": "D",
+                "shirt_number": 2,
+                "substitute": true
+              },
+              {
+                "id": 1403111,
+                "sofascore_id": "6gt-egf",
+                "name": "Lewis Koumas",
+                "position": "F",
+                "shirt_number": 67,
+                "substitute": true
+              },
+              {
+                "id": 930997,
+                "sofascore_id": "cei-m9j",
+                "name": "Giorgi Mamardashvili",
+                "position": "G",
+                "shirt_number": 25,
+                "substitute": true
+              },
+              {
+                "id": 786259,
+                "sofascore_id": "uma-fbn",
+                "name": "Kostas Tsimikas",
+                "position": "D",
+                "shirt_number": 21,
+                "substitute": true
+              },
+              {
+                "id": 1138428,
+                "sofascore_id": "hir-jft",
+                "name": "James McConnell",
+                "position": "M",
+                "shirt_number": 53,
+                "substitute": true
+              },
+              {
+                "id": 845386,
+                "sofascore_id": "c6u-pzg",
+                "name": "Federico Chiesa",
+                "position": "F",
+                "shirt_number": 14,
+                "substitute": true
+              }
+            ],
+            "away": [
+              {
+                "id": 964753,
+                "sofascore_id": "kmm-d8v",
+                "name": "Senne Lammens",
+                "position": "G",
+                "shirt_number": 1,
+                "substitute": false
+              },
+              {
+                "id": 843200,
+                "sofascore_id": "8ix-dkw",
+                "name": "Diogo Dalot",
+                "position": "D",
+                "shirt_number": 2,
+                "substitute": false
+              },
+              {
+                "id": 1153315,
+                "sofascore_id": "jvt-h3h",
+                "name": "Leny Yoro",
+                "position": "D",
+                "shirt_number": 15,
+                "substitute": false
+              },
+              {
+                "id": 803031,
+                "sofascore_id": "xsn-87t",
+                "name": "Matthijs de Ligt",
+                "position": "D",
+                "shirt_number": 4,
+                "substitute": false
+              },
+              {
+                "id": 859999,
+                "sofascore_id": "hya-2yc",
+                "name": "Lisandro Martínez",
+                "position": "D",
+                "shirt_number": 6,
+                "substitute": false
+              },
+              {
+                "id": 331737,
+                "sofascore_id": "bia-yyq",
+                "name": "Youri Tielemans",
+                "position": "M",
+                "shirt_number": 18,
+                "substitute": false
+              },
+              {
+                "id": 1142175,
+                "sofascore_id": "hir-s53",
+                "name": "Kobbie Mainoo",
+                "position": "M",
+                "shirt_number": 37,
+                "substitute": false
+              },
+              {
+                "id": 927083,
+                "sofascore_id": "vu3-xgr",
+                "name": "Bryan Mbeumo",
+                "position": "M",
+                "shirt_number": 19,
+                "substitute": false
+              },
+              {
+                "id": 288205,
+                "sofascore_id": "wta-i8k",
+                "name": "Bruno Fernandes",
+                "position": "M",
+                "shirt_number": 8,
+                "substitute": false
+              },
+              {
+                "id": 1397168,
+                "sofascore_id": "sn2-rjv",
+                "name": "Patrick Dorgu",
+                "position": "M",
+                "shirt_number": 13,
+                "substitute": false
+              },
+              {
+                "id": 886363,
+                "sofascore_id": "iga-nxe",
+                "name": "Matheus Cunha",
+                "position": "F",
+                "shirt_number": 10,
+                "substitute": false
+              },
+              {
+                "id": 149380,
+                "sofascore_id": "qy7-wnp",
+                "name": "Harry Maguire",
+                "position": "D",
+                "shirt_number": 5,
+                "substitute": true
+              },
+              {
+                "id": 917007,
+                "sofascore_id": "ii2-vhe",
+                "name": "Joshua Zirkzee",
+                "position": "F",
+                "shirt_number": 11,
+                "substitute": true
+              },
+              {
+                "id": 847030,
+                "sofascore_id": "d5i-gkf",
+                "name": "Noussair Mazraoui",
+                "position": "D",
+                "shirt_number": 3,
+                "substitute": true
+              },
+              {
+                "id": 836694,
+                "sofascore_id": "d5p-m4f",
+                "name": "Mason Mount",
+                "position": "M",
+                "shirt_number": 7,
+                "substitute": true
+              },
+              {
+                "id": 1105779,
+                "sofascore_id": "utb-ze7",
+                "name": "Andrey Santos",
+                "position": "M",
+                "shirt_number": 17,
+                "substitute": true
+              },
+              {
+                "id": 18122,
+                "sofascore_id": "cf2-fgi",
+                "name": "Tom Heaton",
+                "position": "G",
+                "shirt_number": 22,
+                "substitute": true
+              },
+              {
+                "id": 1445799,
+                "sofascore_id": "6g5-tnb",
+                "name": "Ayden Heaven",
+                "position": "D",
+                "shirt_number": 26,
+                "substitute": true
+              },
+              {
+                "id": 971037,
+                "sofascore_id": "kmm-9bc",
+                "name": "Amad Diallo",
+                "position": "F",
+                "shirt_number": 16,
+                "substitute": true
+              },
+              {
+                "id": 1465865,
+                "sofascore_id": "8j7-3t8",
+                "name": "Shea Lacey",
+                "position": "F",
+                "shirt_number": 31,
+                "substitute": true
+              }
+            ]
+          },
+          "statistics": [
+            {
+              "group": "Match overview",
+              "items": [
+                {
+                  "name": "Ball possession",
+                  "home_value": 63,
+                  "away_value": 37
+                },
+                {
+                  "name": "Distance covered",
+                  "home_value": 110.1234971,
+                  "away_value": 101.0211356
+                },
+                {
+                  "name": "Expected goals",
+                  "home_value": 4.35,
+                  "away_value": 0.65
+                },
+                {
+                  "name": "Big chances",
+                  "home_value": 9,
+                  "away_value": 0
+                },
+                {
+                  "name": "Total shots",
+                  "home_value": 28,
+                  "away_value": 10
+                },
+                {
+                  "name": "Goalkeeper saves",
+                  "home_value": 4,
+                  "away_value": 7
+                },
+                {
+                  "name": "Number of sprints",
+                  "home_value": 140,
+                  "away_value": 110
+                },
+                {
+                  "name": "Corner kicks",
+                  "home_value": 15,
+                  "away_value": 5
+                },
+                {
+                  "name": "Fouls",
+                  "home_value": 15,
+                  "away_value": 7
+                },
+                {
+                  "name": "Passes",
+                  "home_value": 581,
+                  "away_value": 341
+                },
+                {
+                  "name": "Tackles",
+                  "home_value": 12,
+                  "away_value": 18
+                },
+                {
+                  "name": "Free kicks",
+                  "home_value": 7,
+                  "away_value": 15
+                },
+                {
+                  "name": "Yellow cards",
+                  "home_value": 1,
+                  "away_value": 0
+                },
+                {
+                  "name": "Red cards",
+                  "home_value": 0,
+                  "away_value": 1
+                },
+                {
+                  "name": "Average rating",
+                  "home_value": 8.6,
+                  "away_value": 6.44
+                }
+              ]
+            },
+            {
+              "group": "Shots",
+              "items": [
+                {
+                  "name": "Total shots",
+                  "home_value": 28,
+                  "away_value": 10
+                },
+                {
+                  "name": "Shots on target",
+                  "home_value": 11,
+                  "away_value": 3
+                },
+                {
+                  "name": "Expected goals",
+                  "home_value": 4.35,
+                  "away_value": 0.65
+                },
+                {
+                  "name": "Expected goals on target",
+                  "home_value": 3.68,
+                  "away_value": 0.32
+                },
+                {
+                  "name": "Shots off target",
+                  "home_value": 7,
+                  "away_value": 5
+                },
+                {
+                  "name": "Blocked shots",
+                  "home_value": 10,
+                  "away_value": 2
+                },
+                {
+                  "name": "Shots inside box",
+                  "home_value": 19,
+                  "away_value": 4
+                },
+                {
+                  "name": "Shots outside box",
+                  "home_value": 9,
+                  "away_value": 6
+                }
+              ]
+            },
+            {
+              "group": "Attack",
+              "items": [
+                {
+                  "name": "Big chances scored",
+                  "home_value": 3,
+                  "away_value": 0
+                },
+                {
+                  "name": "Big chances missed",
+                  "home_value": 6,
+                  "away_value": 0
+                },
+                {
+                  "name": "Through balls",
+                  "home_value": 3,
+                  "away_value": 0
+                },
+                {
+                  "name": "Touches in penalty area",
+                  "home_value": 60,
+                  "away_value": 9
+                },
+                {
+                  "name": "Fouled in final third",
+                  "home_value": 1,
+                  "away_value": 1
+                },
+                {
+                  "name": "Offsides",
+                  "home_value": 2,
+                  "away_value": 2
+                }
+              ]
+            },
+            {
+              "group": "Passes",
+              "items": [
+                {
+                  "name": "Accurate passes",
+                  "home_value": 514,
+                  "away_value": 261
+                },
+                {
+                  "name": "Throw-ins",
+                  "home_value": 15,
+                  "away_value": 13
+                },
+                {
+                  "name": "Final third entries",
+                  "home_value": 70,
+                  "away_value": 31
+                },
+                {
+                  "name": "Final third phase",
+                  "home_value": 239,
+                  "away_value": 31
+                },
+                {
+                  "name": "Long balls",
+                  "home_value": 18,
+                  "away_value": 16
+                },
+                {
+                  "name": "Crosses",
+                  "home_value": 3,
+                  "away_value": 3
+                }
+              ]
+            },
+            {
+              "group": "Duels",
+              "items": [
+                {
+                  "name": "Duels",
+                  "home_value": 49,
+                  "away_value": 51
+                },
+                {
+                  "name": "Dispossessed",
+                  "home_value": 3,
+                  "away_value": 4
+                },
+                {
+                  "name": "Ground duels",
+                  "home_value": 30,
+                  "away_value": 39
+                },
+                {
+                  "name": "Aerial duels",
+                  "home_value": 15,
+                  "away_value": 8
+                },
+                {
+                  "name": "Dribbles",
+                  "home_value": 11,
+                  "away_value": 7
+                }
+              ]
+            },
+            {
+              "group": "Defending",
+              "items": [
+                {
+                  "name": "Tackles won",
+                  "home_value": 9,
+                  "away_value": 12
+                },
+                {
+                  "name": "Total tackles",
+                  "home_value": 12,
+                  "away_value": 18
+                },
+                {
+                  "name": "Interceptions",
+                  "home_value": 9,
+                  "away_value": 9
+                },
+                {
+                  "name": "Recoveries",
+                  "home_value": 58,
+                  "away_value": 51
+                },
+                {
+                  "name": "Clearances",
+                  "home_value": 14,
+                  "away_value": 34
+                },
+                {
+                  "name": "Errors lead to a shot",
+                  "home_value": 0,
+                  "away_value": 1
+                }
+              ]
+            },
+            {
+              "group": "Goalkeeping",
+              "items": [
+                {
+                  "name": "Total saves",
+                  "home_value": 4,
+                  "away_value": 7
+                },
+                {
+                  "name": "Goals prevented",
+                  "home_value": 0.3219,
+                  "away_value": -0.3163
+                },
+                {
+                  "name": "Big saves",
+                  "home_value": 1,
+                  "away_value": 3
+                },
+                {
+                  "name": "High claims",
+                  "home_value": 1,
+                  "away_value": 1
+                },
+                {
+                  "name": "Punches",
+                  "home_value": 0,
+                  "away_value": 1
+                },
+                {
+                  "name": "Goal kicks",
+                  "home_value": 2,
+                  "away_value": 8
+                }
+              ]
+            }
+          ],
+          "incidents": [
+            {
+              "id": null,
+              "type": "period",
+              "class": null,
+              "time": 90,
+              "is_home": null,
+              "home_score": 4,
+              "away_score": 0,
+              "player_id": null,
+              "player_name": null,
+              "player_in_id": null,
+              "player_out_id": null
+            },
+            {
+              "id": null,
+              "type": "injuryTime",
+              "class": null,
+              "time": 90,
+              "is_home": null,
+              "home_score": null,
+              "away_score": null,
+              "player_id": null,
+              "player_name": null,
+              "player_in_id": null,
+              "player_out_id": null
+            },
+            {
+              "id": 127431374,
+              "type": "substitution",
+              "class": "regular",
+              "time": 87,
+              "is_home": false,
+              "home_score": null,
+              "away_score": null,
+              "player_id": null,
+              "player_name": null,
+              "player_in_id": 1105779,
+              "player_out_id": 1142175
+            },
+            {
+              "id": 127431356,
+              "type": "substitution",
+              "class": "regular",
+              "time": 85,
+              "is_home": true,
+              "home_score": null,
+              "away_score": null,
+              "player_id": null,
+              "player_name": null,
+              "player_in_id": 1403111,
+              "player_out_id": 823941
+            },
+            {
+              "id": 127431355,
+              "type": "substitution",
+              "class": "regular",
+              "time": 85,
+              "is_home": true,
+              "home_score": null,
+              "away_score": null,
+              "player_id": null,
+              "player_name": null,
+              "player_in_id": 318927,
+              "player_out_id": 925097
+            },
+            {
+              "id": 370949894,
+              "type": "goal",
+              "class": "regular",
+              "time": 82,
+              "is_home": true,
+              "home_score": 4,
+              "away_score": 0,
+              "player_id": 1145642,
+              "player_name": "Víctor Muñoz",
+              "player_in_id": null,
+              "player_out_id": null
+            },
+            {
+              "id": 127431268,
+              "type": "substitution",
+              "class": "regular",
+              "time": 78,
+              "is_home": true,
+              "home_score": null,
+              "away_score": null,
+              "player_id": null,
+              "player_name": null,
+              "player_in_id": 970361,
+              "player_out_id": 1881902
+            },
+            {
+              "id": 127431199,
+              "type": "substitution",
+              "class": "regular",
+              "time": 72,
+              "is_home": true,
+              "home_score": null,
+              "away_score": null,
+              "player_id": null,
+              "player_name": null,
+              "player_in_id": 1145642,
+              "player_out_id": 996952
+            },
+            {
+              "id": 127431198,
+              "type": "substitution",
+              "class": "regular",
+              "time": 72,
+              "is_home": true,
+              "home_score": null,
+              "away_score": null,
+              "player_id": null,
+              "player_name": null,
+              "player_in_id": 1445945,
+              "player_out_id": 895324
+            },
+            {
+              "id": 370946399,
+              "type": "goal",
+              "class": "regular",
+              "time": 66,
+              "is_home": true,
+              "home_score": 3,
+              "away_score": 0,
+              "player_id": 1881902,
+              "player_name": "Rio Ngumoha",
+              "player_in_id": null,
+              "player_out_id": null
+            },
+            {
+              "id": 127431145,
+              "type": "substitution",
+              "class": "regular",
+              "time": 65,
+              "is_home": false,
+              "home_score": null,
+              "away_score": null,
+              "player_id": null,
+              "player_name": null,
+              "player_in_id": 847030,
+              "player_out_id": 1397168
+            },
+            {
+              "id": 127431144,
+              "type": "substitution",
+              "class": "regular",
+              "time": 65,
+              "is_home": false,
+              "home_score": null,
+              "away_score": null,
+              "player_id": null,
+              "player_name": null,
+              "player_in_id": 836694,
+              "player_out_id": 331737
+            },
+            {
+              "id": 126036489,
+              "type": "card",
+              "class": "yellow",
+              "time": 62,
+              "is_home": true,
+              "home_score": null,
+              "away_score": null,
+              "player_id": 996952,
+              "player_name": "Bradley Barcola",
+              "player_in_id": null,
+              "player_out_id": null
+            },
+            {
+              "id": 127430927,
+              "type": "substitution",
+              "class": "regular",
+              "time": 46,
+              "is_home": false,
+              "home_score": null,
+              "away_score": null,
+              "player_id": null,
+              "player_name": null,
+              "player_in_id": 917007,
+              "player_out_id": 886363
+            },
+            {
+              "id": null,
+              "type": "period",
+              "class": null,
+              "time": 45,
+              "is_home": null,
+              "home_score": 2,
+              "away_score": 0,
+              "player_id": null,
+              "player_name": null,
+              "player_in_id": null,
+              "player_out_id": null
+            },
+            {
+              "id": null,
+              "type": "injuryTime",
+              "class": null,
+              "time": 45,
+              "is_home": null,
+              "home_score": null,
+              "away_score": null,
+              "player_id": null,
+              "player_name": null,
+              "player_in_id": null,
+              "player_out_id": null
+            },
+            {
+              "id": 127430384,
+              "type": "substitution",
+              "class": "regular",
+              "time": 22,
+              "is_home": false,
+              "home_score": null,
+              "away_score": null,
+              "player_id": null,
+              "player_name": null,
+              "player_in_id": 149380,
+              "player_out_id": 927083
+            },
+            {
+              "id": 370929071,
+              "type": "goal",
+              "class": "regular",
+              "time": 13,
+              "is_home": true,
+              "home_score": 2,
+              "away_score": 0,
+              "player_id": 1019322,
+              "player_name": "Florian Wirtz",
+              "player_in_id": null,
+              "player_out_id": null
+            },
+            {
+              "id": 370928076,
+              "type": "goal",
+              "class": "regular",
+              "time": 10,
+              "is_home": true,
+              "home_score": 1,
+              "away_score": 0,
+              "player_id": 869856,
+              "player_name": "Dominik Szoboszlai",
+              "player_in_id": null,
+              "player_out_id": null
+            },
+            {
+              "id": 126035561,
+              "type": "card",
+              "class": "red",
+              "time": 8,
+              "is_home": false,
+              "home_score": null,
+              "away_score": null,
+              "player_id": 1153315,
+              "player_name": "Leny Yoro",
+              "player_in_id": null,
+              "player_out_id": null
+            }
+          ]
+        },
+        "target_requests": 5
+      }
+    }
+  ],
+  "expected": {
+    "result": {
+      "kind": "outcome",
+      "outcome_id": "get_match_details_result",
+      "outcome_class": "success",
+      "case_id": "get_match_details_ok",
+      "data": {
+        "match": {
+          "id": 16363660,
+          "custom_id": "KU",
+          "slug": "liverpool-fc-manchester-united",
+          "status": "finished",
+          "start_timestamp": 1795365000,
+          "home_team": {
+            "id": 44,
+            "name": "Liverpool FC"
+          },
+          "away_team": {
+            "id": 35,
+            "name": "Manchester United"
+          },
+          "score": {
+            "home": 4,
+            "away": 0
+          }
+        },
+        "lineups": {
+          "confirmed": true,
+          "home": [
+            {
+              "id": 243609,
+              "sofascore_id": "bh2-kiq",
+              "name": "Alisson",
+              "position": "G",
+              "shirt_number": 1,
+              "substitute": false
+            },
+            {
+              "id": 925097,
+              "sofascore_id": "8jk-j4c",
+              "name": "Ronald Araújo",
+              "position": "D",
+              "shirt_number": 33,
+              "substitute": false
+            },
+            {
+              "id": 1445625,
+              "sofascore_id": "b7r-jc4",
+              "name": "Jérémy Jacquet",
+              "position": "D",
+              "shirt_number": 5,
+              "substitute": false
+            },
+            {
+              "id": 151545,
+              "sofascore_id": "b24-3rq",
+              "name": "Virgil van Dijk",
+              "position": "D",
+              "shirt_number": 4,
+              "substitute": false
+            },
+            {
+              "id": 1097425,
+              "sofascore_id": "kmu-gwg",
+              "name": "Miloš Kerkez",
+              "position": "D",
+              "shirt_number": 6,
+              "substitute": false
+            },
+            {
+              "id": 869856,
+              "sofascore_id": "8e3-vgw",
+              "name": "Dominik Szoboszlai",
+              "position": "M",
+              "shirt_number": 8,
+              "substitute": false
+            },
+            {
+              "id": 895324,
+              "sofascore_id": "hhi-bnc",
+              "name": "Alexis Mac Allister",
+              "position": "M",
+              "shirt_number": 10,
+              "substitute": false
+            },
+            {
+              "id": 996952,
+              "sofascore_id": "5fb-ghv",
+              "name": "Bradley Barcola",
+              "position": "M",
+              "shirt_number": 29,
+              "substitute": false
+            },
+            {
+              "id": 1019322,
+              "sofascore_id": "tdb-7jy",
+              "name": "Florian Wirtz",
+              "position": "M",
+              "shirt_number": 7,
+              "substitute": false
+            },
+            {
+              "id": 1881902,
+              "sofascore_id": "wmr-3xp",
+              "name": "Rio Ngumoha",
+              "position": "M",
+              "shirt_number": 73,
+              "substitute": false
+            },
+            {
+              "id": 823941,
+              "sofascore_id": "zxr-hsd",
+              "name": "Alexander Isak",
+              "position": "F",
+              "shirt_number": 9,
+              "substitute": false
+            },
+            {
+              "id": 1145642,
+              "sofascore_id": "cem-tkr",
+              "name": "Víctor Muñoz",
+              "position": "F",
+              "shirt_number": 23,
+              "substitute": true
+            },
+            {
+              "id": 1445945,
+              "sofascore_id": "b7r-jve",
+              "name": "Trey Nyoni",
+              "position": "M",
+              "shirt_number": 42,
+              "substitute": true
+            },
+            {
+              "id": 970361,
+              "sofascore_id": "b77-rub",
+              "name": "Jeremie Frimpong",
+              "position": "D",
+              "shirt_number": 30,
+              "substitute": true
+            },
+            {
+              "id": 318927,
+              "sofascore_id": "in4-6ie",
+              "name": "Joe Gomez",
+              "position": "D",
+              "shirt_number": 2,
+              "substitute": true
+            },
+            {
+              "id": 1403111,
+              "sofascore_id": "6gt-egf",
+              "name": "Lewis Koumas",
+              "position": "F",
+              "shirt_number": 67,
+              "substitute": true
+            },
+            {
+              "id": 930997,
+              "sofascore_id": "cei-m9j",
+              "name": "Giorgi Mamardashvili",
+              "position": "G",
+              "shirt_number": 25,
+              "substitute": true
+            },
+            {
+              "id": 786259,
+              "sofascore_id": "uma-fbn",
+              "name": "Kostas Tsimikas",
+              "position": "D",
+              "shirt_number": 21,
+              "substitute": true
+            },
+            {
+              "id": 1138428,
+              "sofascore_id": "hir-jft",
+              "name": "James McConnell",
+              "position": "M",
+              "shirt_number": 53,
+              "substitute": true
+            },
+            {
+              "id": 845386,
+              "sofascore_id": "c6u-pzg",
+              "name": "Federico Chiesa",
+              "position": "F",
+              "shirt_number": 14,
+              "substitute": true
+            }
+          ],
+          "away": [
+            {
+              "id": 964753,
+              "sofascore_id": "kmm-d8v",
+              "name": "Senne Lammens",
+              "position": "G",
+              "shirt_number": 1,
+              "substitute": false
+            },
+            {
+              "id": 843200,
+              "sofascore_id": "8ix-dkw",
+              "name": "Diogo Dalot",
+              "position": "D",
+              "shirt_number": 2,
+              "substitute": false
+            },
+            {
+              "id": 1153315,
+              "sofascore_id": "jvt-h3h",
+              "name": "Leny Yoro",
+              "position": "D",
+              "shirt_number": 15,
+              "substitute": false
+            },
+            {
+              "id": 803031,
+              "sofascore_id": "xsn-87t",
+              "name": "Matthijs de Ligt",
+              "position": "D",
+              "shirt_number": 4,
+              "substitute": false
+            },
+            {
+              "id": 859999,
+              "sofascore_id": "hya-2yc",
+              "name": "Lisandro Martínez",
+              "position": "D",
+              "shirt_number": 6,
+              "substitute": false
+            },
+            {
+              "id": 331737,
+              "sofascore_id": "bia-yyq",
+              "name": "Youri Tielemans",
+              "position": "M",
+              "shirt_number": 18,
+              "substitute": false
+            },
+            {
+              "id": 1142175,
+              "sofascore_id": "hir-s53",
+              "name": "Kobbie Mainoo",
+              "position": "M",
+              "shirt_number": 37,
+              "substitute": false
+            },
+            {
+              "id": 927083,
+              "sofascore_id": "vu3-xgr",
+              "name": "Bryan Mbeumo",
+              "position": "M",
+              "shirt_number": 19,
+              "substitute": false
+            },
+            {
+              "id": 288205,
+              "sofascore_id": "wta-i8k",
+              "name": "Bruno Fernandes",
+              "position": "M",
+              "shirt_number": 8,
+              "substitute": false
+            },
+            {
+              "id": 1397168,
+              "sofascore_id": "sn2-rjv",
+              "name": "Patrick Dorgu",
+              "position": "M",
+              "shirt_number": 13,
+              "substitute": false
+            },
+            {
+              "id": 886363,
+              "sofascore_id": "iga-nxe",
+              "name": "Matheus Cunha",
+              "position": "F",
+              "shirt_number": 10,
+              "substitute": false
+            },
+            {
+              "id": 149380,
+              "sofascore_id": "qy7-wnp",
+              "name": "Harry Maguire",
+              "position": "D",
+              "shirt_number": 5,
+              "substitute": true
+            },
+            {
+              "id": 917007,
+              "sofascore_id": "ii2-vhe",
+              "name": "Joshua Zirkzee",
+              "position": "F",
+              "shirt_number": 11,
+              "substitute": true
+            },
+            {
+              "id": 847030,
+              "sofascore_id": "d5i-gkf",
+              "name": "Noussair Mazraoui",
+              "position": "D",
+              "shirt_number": 3,
+              "substitute": true
+            },
+            {
+              "id": 836694,
+              "sofascore_id": "d5p-m4f",
+              "name": "Mason Mount",
+              "position": "M",
+              "shirt_number": 7,
+              "substitute": true
+            },
+            {
+              "id": 1105779,
+              "sofascore_id": "utb-ze7",
+              "name": "Andrey Santos",
+              "position": "M",
+              "shirt_number": 17,
+              "substitute": true
+            },
+            {
+              "id": 18122,
+              "sofascore_id": "cf2-fgi",
+              "name": "Tom Heaton",
+              "position": "G",
+              "shirt_number": 22,
+              "substitute": true
+            },
+            {
+              "id": 1445799,
+              "sofascore_id": "6g5-tnb",
+              "name": "Ayden Heaven",
+              "position": "D",
+              "shirt_number": 26,
+              "substitute": true
+            },
+            {
+              "id": 971037,
+              "sofascore_id": "kmm-9bc",
+              "name": "Amad Diallo",
+              "position": "F",
+              "shirt_number": 16,
+              "substitute": true
+            },
+            {
+              "id": 1465865,
+              "sofascore_id": "8j7-3t8",
+              "name": "Shea Lacey",
+              "position": "F",
+              "shirt_number": 31,
+              "substitute": true
+            }
+          ]
+        },
+        "statistics": [
+          {
+            "group": "Match overview",
+            "items": [
+              {
+                "name": "Ball possession",
+                "home_value": 63,
+                "away_value": 37
+              },
+              {
+                "name": "Distance covered",
+                "home_value": 110.1234971,
+                "away_value": 101.0211356
+              },
+              {
+                "name": "Expected goals",
+                "home_value": 4.35,
+                "away_value": 0.65
+              },
+              {
+                "name": "Big chances",
+                "home_value": 9,
+                "away_value": 0
+              },
+              {
+                "name": "Total shots",
+                "home_value": 28,
+                "away_value": 10
+              },
+              {
+                "name": "Goalkeeper saves",
+                "home_value": 4,
+                "away_value": 7
+              },
+              {
+                "name": "Number of sprints",
+                "home_value": 140,
+                "away_value": 110
+              },
+              {
+                "name": "Corner kicks",
+                "home_value": 15,
+                "away_value": 5
+              },
+              {
+                "name": "Fouls",
+                "home_value": 15,
+                "away_value": 7
+              },
+              {
+                "name": "Passes",
+                "home_value": 581,
+                "away_value": 341
+              },
+              {
+                "name": "Tackles",
+                "home_value": 12,
+                "away_value": 18
+              },
+              {
+                "name": "Free kicks",
+                "home_value": 7,
+                "away_value": 15
+              },
+              {
+                "name": "Yellow cards",
+                "home_value": 1,
+                "away_value": 0
+              },
+              {
+                "name": "Red cards",
+                "home_value": 0,
+                "away_value": 1
+              },
+              {
+                "name": "Average rating",
+                "home_value": 8.6,
+                "away_value": 6.44
+              }
+            ]
+          },
+          {
+            "group": "Shots",
+            "items": [
+              {
+                "name": "Total shots",
+                "home_value": 28,
+                "away_value": 10
+              },
+              {
+                "name": "Shots on target",
+                "home_value": 11,
+                "away_value": 3
+              },
+              {
+                "name": "Expected goals",
+                "home_value": 4.35,
+                "away_value": 0.65
+              },
+              {
+                "name": "Expected goals on target",
+                "home_value": 3.68,
+                "away_value": 0.32
+              },
+              {
+                "name": "Shots off target",
+                "home_value": 7,
+                "away_value": 5
+              },
+              {
+                "name": "Blocked shots",
+                "home_value": 10,
+                "away_value": 2
+              },
+              {
+                "name": "Shots inside box",
+                "home_value": 19,
+                "away_value": 4
+              },
+              {
+                "name": "Shots outside box",
+                "home_value": 9,
+                "away_value": 6
+              }
+            ]
+          },
+          {
+            "group": "Attack",
+            "items": [
+              {
+                "name": "Big chances scored",
+                "home_value": 3,
+                "away_value": 0
+              },
+              {
+                "name": "Big chances missed",
+                "home_value": 6,
+                "away_value": 0
+              },
+              {
+                "name": "Through balls",
+                "home_value": 3,
+                "away_value": 0
+              },
+              {
+                "name": "Touches in penalty area",
+                "home_value": 60,
+                "away_value": 9
+              },
+              {
+                "name": "Fouled in final third",
+                "home_value": 1,
+                "away_value": 1
+              },
+              {
+                "name": "Offsides",
+                "home_value": 2,
+                "away_value": 2
+              }
+            ]
+          },
+          {
+            "group": "Passes",
+            "items": [
+              {
+                "name": "Accurate passes",
+                "home_value": 514,
+                "away_value": 261
+              },
+              {
+                "name": "Throw-ins",
+                "home_value": 15,
+                "away_value": 13
+              },
+              {
+                "name": "Final third entries",
+                "home_value": 70,
+                "away_value": 31
+              },
+              {
+                "name": "Final third phase",
+                "home_value": 239,
+                "away_value": 31
+              },
+              {
+                "name": "Long balls",
+                "home_value": 18,
+                "away_value": 16
+              },
+              {
+                "name": "Crosses",
+                "home_value": 3,
+                "away_value": 3
+              }
+            ]
+          },
+          {
+            "group": "Duels",
+            "items": [
+              {
+                "name": "Duels",
+                "home_value": 49,
+                "away_value": 51
+              },
+              {
+                "name": "Dispossessed",
+                "home_value": 3,
+                "away_value": 4
+              },
+              {
+                "name": "Ground duels",
+                "home_value": 30,
+                "away_value": 39
+              },
+              {
+                "name": "Aerial duels",
+                "home_value": 15,
+                "away_value": 8
+              },
+              {
+                "name": "Dribbles",
+                "home_value": 11,
+                "away_value": 7
+              }
+            ]
+          },
+          {
+            "group": "Defending",
+            "items": [
+              {
+                "name": "Tackles won",
+                "home_value": 9,
+                "away_value": 12
+              },
+              {
+                "name": "Total tackles",
+                "home_value": 12,
+                "away_value": 18
+              },
+              {
+                "name": "Interceptions",
+                "home_value": 9,
+                "away_value": 9
+              },
+              {
+                "name": "Recoveries",
+                "home_value": 58,
+                "away_value": 51
+              },
+              {
+                "name": "Clearances",
+                "home_value": 14,
+                "away_value": 34
+              },
+              {
+                "name": "Errors lead to a shot",
+                "home_value": 0,
+                "away_value": 1
+              }
+            ]
+          },
+          {
+            "group": "Goalkeeping",
+            "items": [
+              {
+                "name": "Total saves",
+                "home_value": 4,
+                "away_value": 7
+              },
+              {
+                "name": "Goals prevented",
+                "home_value": 0.3219,
+                "away_value": -0.3163
+              },
+              {
+                "name": "Big saves",
+                "home_value": 1,
+                "away_value": 3
+              },
+              {
+                "name": "High claims",
+                "home_value": 1,
+                "away_value": 1
+              },
+              {
+                "name": "Punches",
+                "home_value": 0,
+                "away_value": 1
+              },
+              {
+                "name": "Goal kicks",
+                "home_value": 2,
+                "away_value": 8
+              }
+            ]
+          }
+        ],
+        "incidents": [
+          {
+            "id": null,
+            "type": "period",
+            "class": null,
+            "time": 90,
+            "is_home": null,
+            "home_score": 4,
+            "away_score": 0,
+            "player_id": null,
+            "player_name": null,
+            "player_in_id": null,
+            "player_out_id": null
+          },
+          {
+            "id": null,
+            "type": "injuryTime",
+            "class": null,
+            "time": 90,
+            "is_home": null,
+            "home_score": null,
+            "away_score": null,
+            "player_id": null,
+            "player_name": null,
+            "player_in_id": null,
+            "player_out_id": null
+          },
+          {
+            "id": 127431374,
+            "type": "substitution",
+            "class": "regular",
+            "time": 87,
+            "is_home": false,
+            "home_score": null,
+            "away_score": null,
+            "player_id": null,
+            "player_name": null,
+            "player_in_id": 1105779,
+            "player_out_id": 1142175
+          },
+          {
+            "id": 127431356,
+            "type": "substitution",
+            "class": "regular",
+            "time": 85,
+            "is_home": true,
+            "home_score": null,
+            "away_score": null,
+            "player_id": null,
+            "player_name": null,
+            "player_in_id": 1403111,
+            "player_out_id": 823941
+          },
+          {
+            "id": 127431355,
+            "type": "substitution",
+            "class": "regular",
+            "time": 85,
+            "is_home": true,
+            "home_score": null,
+            "away_score": null,
+            "player_id": null,
+            "player_name": null,
+            "player_in_id": 318927,
+            "player_out_id": 925097
+          },
+          {
+            "id": 370949894,
+            "type": "goal",
+            "class": "regular",
+            "time": 82,
+            "is_home": true,
+            "home_score": 4,
+            "away_score": 0,
+            "player_id": 1145642,
+            "player_name": "Víctor Muñoz",
+            "player_in_id": null,
+            "player_out_id": null
+          },
+          {
+            "id": 127431268,
+            "type": "substitution",
+            "class": "regular",
+            "time": 78,
+            "is_home": true,
+            "home_score": null,
+            "away_score": null,
+            "player_id": null,
+            "player_name": null,
+            "player_in_id": 970361,
+            "player_out_id": 1881902
+          },
+          {
+            "id": 127431199,
+            "type": "substitution",
+            "class": "regular",
+            "time": 72,
+            "is_home": true,
+            "home_score": null,
+            "away_score": null,
+            "player_id": null,
+            "player_name": null,
+            "player_in_id": 1145642,
+            "player_out_id": 996952
+          },
+          {
+            "id": 127431198,
+            "type": "substitution",
+            "class": "regular",
+            "time": 72,
+            "is_home": true,
+            "home_score": null,
+            "away_score": null,
+            "player_id": null,
+            "player_name": null,
+            "player_in_id": 1445945,
+            "player_out_id": 895324
+          },
+          {
+            "id": 370946399,
+            "type": "goal",
+            "class": "regular",
+            "time": 66,
+            "is_home": true,
+            "home_score": 3,
+            "away_score": 0,
+            "player_id": 1881902,
+            "player_name": "Rio Ngumoha",
+            "player_in_id": null,
+            "player_out_id": null
+          },
+          {
+            "id": 127431145,
+            "type": "substitution",
+            "class": "regular",
+            "time": 65,
+            "is_home": false,
+            "home_score": null,
+            "away_score": null,
+            "player_id": null,
+            "player_name": null,
+            "player_in_id": 847030,
+            "player_out_id": 1397168
+          },
+          {
+            "id": 127431144,
+            "type": "substitution",
+            "class": "regular",
+            "time": 65,
+            "is_home": false,
+            "home_score": null,
+            "away_score": null,
+            "player_id": null,
+            "player_name": null,
+            "player_in_id": 836694,
+            "player_out_id": 331737
+          },
+          {
+            "id": 126036489,
+            "type": "card",
+            "class": "yellow",
+            "time": 62,
+            "is_home": true,
+            "home_score": null,
+            "away_score": null,
+            "player_id": 996952,
+            "player_name": "Bradley Barcola",
+            "player_in_id": null,
+            "player_out_id": null
+          },
+          {
+            "id": 127430927,
+            "type": "substitution",
+            "class": "regular",
+            "time": 46,
+            "is_home": false,
+            "home_score": null,
+            "away_score": null,
+            "player_id": null,
+            "player_name": null,
+            "player_in_id": 917007,
+            "player_out_id": 886363
+          },
+          {
+            "id": null,
+            "type": "period",
+            "class": null,
+            "time": 45,
+            "is_home": null,
+            "home_score": 2,
+            "away_score": 0,
+            "player_id": null,
+            "player_name": null,
+            "player_in_id": null,
+            "player_out_id": null
+          },
+          {
+            "id": null,
+            "type": "injuryTime",
+            "class": null,
+            "time": 45,
+            "is_home": null,
+            "home_score": null,
+            "away_score": null,
+            "player_id": null,
+            "player_name": null,
+            "player_in_id": null,
+            "player_out_id": null
+          },
+          {
+            "id": 127430384,
+            "type": "substitution",
+            "class": "regular",
+            "time": 22,
+            "is_home": false,
+            "home_score": null,
+            "away_score": null,
+            "player_id": null,
+            "player_name": null,
+            "player_in_id": 149380,
+            "player_out_id": 927083
+          },
+          {
+            "id": 370929071,
+            "type": "goal",
+            "class": "regular",
+            "time": 13,
+            "is_home": true,
+            "home_score": 2,
+            "away_score": 0,
+            "player_id": 1019322,
+            "player_name": "Florian Wirtz",
+            "player_in_id": null,
+            "player_out_id": null
+          },
+          {
+            "id": 370928076,
+            "type": "goal",
+            "class": "regular",
+            "time": 10,
+            "is_home": true,
+            "home_score": 1,
+            "away_score": 0,
+            "player_id": 869856,
+            "player_name": "Dominik Szoboszlai",
+            "player_in_id": null,
+            "player_out_id": null
+          },
+          {
+            "id": 126035561,
+            "type": "card",
+            "class": "red",
+            "time": 8,
+            "is_home": false,
+            "home_score": null,
+            "away_score": null,
+            "player_id": 1153315,
+            "player_name": "Leny Yoro",
+            "player_in_id": null,
+            "player_out_id": null
+          }
+        ]
+      },
+      "retry_after_ms": null,
+      "attempts": 5
+    }
+  },
+  "caller_bounds": null,
+  "input_mode_id": null
+}

@@ -1,0 +1,993 @@
+{
+  "package_source_schema_version": 1,
+  "package": {
+    "package_schema_version": 1,
+    "package_id": "bandcamp",
+    "version": "0.1.7",
+    "authentication_contracts": {},
+    "capabilities": {
+      "search_music": {
+        "description": "Keyword search returning artists, albums and tracks with name and url.",
+        "visibility": "public",
+        "effect": "read",
+        "authentication": {
+          "mode": "none"
+        },
+        "request_origins": [],
+        "navigation_origins": [
+          "https://bandcamp.com"
+        ],
+        "origin_traffic_policies": [
+          {
+            "origin": "https://bandcamp.com",
+            "max_concurrency": 1,
+            "requests_per_second": 1,
+            "burst": 1,
+            "min_delay_ms": 1000,
+            "max_redirect_hops": 2,
+            "circuit_breaker": {
+              "transient_failure_threshold": 2,
+              "transient_window_ms": 30000,
+              "cooldown_ms": 60000
+            }
+          }
+        ],
+        "browser_resources": {
+          "egress_rules": [
+            {
+              "rule_id": "navigation_root",
+              "phase": "navigation",
+              "origin": "https://bandcamp.com",
+              "methods": [
+                "GET"
+              ],
+              "route": {
+                "path": {
+                  "kind": "exact",
+                  "value": "/"
+                },
+                "query": {
+                  "kind": "none"
+                }
+              },
+              "resource_types": [
+                "document"
+              ],
+              "max_requests": 4,
+              "max_encoded_request_body_bytes": 0,
+              "max_encoded_response_bytes": 8388608
+            },
+            {
+              "rule_id": "page_script_api_bcsearch_public_api_1_autocomplete_e",
+              "phase": "page_script",
+              "origin": "https://bandcamp.com",
+              "methods": [
+                "POST"
+              ],
+              "route": {
+                "path": {
+                  "kind": "exact",
+                  "value": "/api/bcsearch_public_api/1/autocomplete_elastic"
+                },
+                "query": {
+                  "kind": "none"
+                }
+              },
+              "resource_types": [
+                "fetch",
+                "xhr"
+              ],
+              "max_requests": 6,
+              "max_encoded_request_body_bytes": 16384,
+              "max_encoded_response_bytes": 8388608
+            }
+          ],
+          "max_requests_per_browser_task": 10,
+          "max_encoded_request_body_bytes_per_browser_task": 16384,
+          "max_encoded_response_bytes_per_browser_task": 33554432,
+          "max_proxy_wire_bytes_per_browser_task": 67108864,
+          "max_single_request_body_bytes": 16384,
+          "max_single_response_bytes": 8388608,
+          "service_workers": "block",
+          "downloads": "block",
+          "popups": "block",
+          "websockets": "block",
+          "webtransport": "block",
+          "webrtc_direct_egress": "block",
+          "browser_cache": "block"
+        },
+        "max_target_requests_per_call": 10,
+        "max_encoded_outcome_bytes": 8192,
+        "call_timeouts": {
+          "per_request_timeout_ms": 30000,
+          "total_timeout_ms": 90000
+        },
+        "call_retry_policy": {
+          "max_retries": 0,
+          "on": [],
+          "base_delay_ms": 100,
+          "max_delay_ms": 100,
+          "jitter_ratio": 0,
+          "honor_structural_retry_after": false
+        },
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "query": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "query"
+          ],
+          "additionalProperties": false
+        },
+        "outcomes": [
+          {
+            "outcome_id": "search_music_result",
+            "class": "success",
+            "output_schema": {
+              "type": "object",
+              "properties": {
+                "artists": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "number"
+                      },
+                      "name": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "url": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "url"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "albums": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "number"
+                      },
+                      "name": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "url": {
+                        "type": "string"
+                      },
+                      "band_id": {
+                        "type": "number"
+                      },
+                      "band_name": {
+                        "type": "string",
+                        "nullable": true
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "url",
+                      "band_id"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "tracks": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "number"
+                      },
+                      "name": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "url": {
+                        "type": "string"
+                      },
+                      "band_id": {
+                        "type": "number"
+                      },
+                      "band_name": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "album_id": {
+                        "type": "number",
+                        "nullable": true
+                      },
+                      "album_name": {
+                        "type": "string",
+                        "nullable": true
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "url",
+                      "band_id"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "artists",
+                "albums",
+                "tracks"
+              ],
+              "additionalProperties": false
+            },
+            "cases": [
+              {
+                "case_id": "search_music_ok",
+                "strategy_ids": [
+                  "search_music_v1"
+                ],
+                "matcher": {
+                  "op": "all",
+                  "items": [
+                    {
+                      "op": "status_in",
+                      "values": [
+                        200
+                      ]
+                    },
+                    {
+                      "op": "body_kind",
+                      "value": "json_object"
+                    }
+                  ]
+                },
+                "projection": {
+                  "kind": "body"
+                },
+                "assertions": [],
+                "retry_after": null
+              }
+            ]
+          }
+        ],
+        "control": null,
+        "collection": null,
+        "strategies": [
+          {
+            "kind": "browser_page_script",
+            "strategy_id": "search_music_v1",
+            "url": {
+              "op": "literal",
+              "value": "https://bandcamp.com/"
+            },
+            "wait": {
+              "kind": "dom_content_loaded"
+            },
+            "interaction": null,
+            "program": {
+              "source": "async (args) => { const j = await fetch('/api/bcsearch_public_api/1/autocomplete_elastic', {method:'POST', headers:{'Content-Type':'application/json; charset=UTF-8'}, body: JSON.stringify({search_text: args.query, search_filter: '', fan_id: null, full_page: false})}).then(r=>r.json()); const results=(j.auto&&j.auto.results)||[]; const cap=8; const artists=results.filter(x=>x.type==='b').slice(0,cap).map(x=>({id:x.id,name:x.name,url:x.item_url_root})); const albums=results.filter(x=>x.type==='a').slice(0,cap).map(x=>({id:x.id,name:x.name,url:x.item_url_path,band_id:x.band_id,band_name:x.band_name})); const tracks=results.filter(x=>x.type==='t').slice(0,cap).map(x=>({id:x.id,name:x.name,url:x.item_url_path,band_id:x.band_id,band_name:x.band_name,album_id:x.album_id,album_name:x.album_name})); return {artists, albums, tracks}; }",
+              "source_digest": null,
+              "arguments": {
+                "op": "object",
+                "fields": {
+                  "query": {
+                    "op": "to_string",
+                    "value": {
+                      "op": "input",
+                      "pointer": "/query"
+                    }
+                  }
+                }
+              },
+              "result_shape": {
+                "kind": "object",
+                "required_keys": [
+                  "albums",
+                  "artists",
+                  "tracks"
+                ]
+              },
+              "expect": {
+                "wait": null,
+                "egress_rule_ids": [
+                  "page_script_api_bcsearch_public_api_1_autocomplete_e"
+                ],
+                "minimum_matching_requests": 0,
+                "maximum_matching_requests": 6
+              },
+              "request_body_limits": {
+                "max_encoded_request_body_bytes_per_script": 16384,
+                "max_single_request_body_bytes": 16384,
+                "max_encoded_request_body_bytes_by_rule": {
+                  "page_script_api_bcsearch_public_api_1_autocomplete_e": 16384
+                }
+              }
+            },
+            "prerequisites": [],
+            "replay": "safe_read"
+          }
+        ]
+      },
+      "list_artist_releases": {
+        "description": "Releases by one artist with title and date.",
+        "visibility": "public",
+        "effect": "read",
+        "authentication": {
+          "mode": "none"
+        },
+        "request_origins": [],
+        "navigation_origins": [
+          "https://bandcamp.com"
+        ],
+        "origin_traffic_policies": [
+          {
+            "origin": "https://bandcamp.com",
+            "max_concurrency": 1,
+            "requests_per_second": 1,
+            "burst": 1,
+            "min_delay_ms": 1000,
+            "max_redirect_hops": 2,
+            "circuit_breaker": {
+              "transient_failure_threshold": 2,
+              "transient_window_ms": 30000,
+              "cooldown_ms": 60000
+            }
+          }
+        ],
+        "browser_resources": {
+          "egress_rules": [
+            {
+              "rule_id": "navigation_api_mobile_24_band_details",
+              "phase": "navigation",
+              "origin": "https://bandcamp.com",
+              "methods": [
+                "GET"
+              ],
+              "route": {
+                "path": {
+                  "kind": "exact",
+                  "value": "/api/mobile/24/band_details"
+                },
+                "query": {
+                  "kind": "keys",
+                  "required": [
+                    "band_id"
+                  ],
+                  "allowed": [
+                    "band_id"
+                  ]
+                }
+              },
+              "resource_types": [
+                "document"
+              ],
+              "max_requests": 4,
+              "max_encoded_request_body_bytes": 0,
+              "max_encoded_response_bytes": 8388608
+            },
+            {
+              "rule_id": "page_script_api_mobile_digits_band_details",
+              "phase": "page_script",
+              "origin": "https://bandcamp.com",
+              "methods": [
+                "GET"
+              ],
+              "route": {
+                "path": {
+                  "kind": "template",
+                  "value": "/api/mobile/:digits/band_details"
+                },
+                "query": {
+                  "kind": "keys",
+                  "required": [],
+                  "allowed": [
+                    "band_id"
+                  ]
+                }
+              },
+              "resource_types": [
+                "fetch",
+                "xhr"
+              ],
+              "max_requests": 6,
+              "max_encoded_request_body_bytes": 0,
+              "max_encoded_response_bytes": 8388608
+            }
+          ],
+          "max_requests_per_browser_task": 10,
+          "max_encoded_request_body_bytes_per_browser_task": 0,
+          "max_encoded_response_bytes_per_browser_task": 33554432,
+          "max_proxy_wire_bytes_per_browser_task": 67108864,
+          "max_single_request_body_bytes": 0,
+          "max_single_response_bytes": 8388608,
+          "service_workers": "block",
+          "downloads": "block",
+          "popups": "block",
+          "websockets": "block",
+          "webtransport": "block",
+          "webrtc_direct_egress": "block",
+          "browser_cache": "block"
+        },
+        "max_target_requests_per_call": 10,
+        "max_encoded_outcome_bytes": 4096,
+        "call_timeouts": {
+          "per_request_timeout_ms": 30000,
+          "total_timeout_ms": 90000
+        },
+        "call_retry_policy": {
+          "max_retries": 0,
+          "on": [],
+          "base_delay_ms": 100,
+          "max_delay_ms": 100,
+          "jitter_ratio": 0,
+          "honor_structural_retry_after": false
+        },
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "artist_id": {
+              "type": "number"
+            },
+            "page": {
+              "type": "number"
+            },
+            "page_size": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "artist_id",
+            "page",
+            "page_size"
+          ],
+          "additionalProperties": false
+        },
+        "outcomes": [
+          {
+            "outcome_id": "list_artist_releases_result",
+            "class": "success",
+            "output_schema": {
+              "type": "object",
+              "properties": {
+                "artist_id": {
+                  "type": "number"
+                },
+                "artist_name": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "page": {
+                  "type": "number"
+                },
+                "page_size": {
+                  "type": "number"
+                },
+                "releases": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "release_id": {
+                        "type": "number",
+                        "nullable": true
+                      },
+                      "release_type": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "title": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "release_date": {
+                        "type": "string",
+                        "nullable": true
+                      }
+                    },
+                    "required": [],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "artist_id",
+                "page",
+                "page_size",
+                "releases"
+              ],
+              "additionalProperties": false
+            },
+            "cases": [
+              {
+                "case_id": "list_artist_releases_ok",
+                "strategy_ids": [
+                  "list_artist_releases_v1"
+                ],
+                "matcher": {
+                  "op": "all",
+                  "items": [
+                    {
+                      "op": "status_in",
+                      "values": [
+                        200
+                      ]
+                    },
+                    {
+                      "op": "body_kind",
+                      "value": "json_object"
+                    }
+                  ]
+                },
+                "projection": {
+                  "kind": "body"
+                },
+                "assertions": [],
+                "retry_after": null
+              }
+            ]
+          }
+        ],
+        "control": null,
+        "collection": null,
+        "strategies": [
+          {
+            "kind": "browser_page_script",
+            "strategy_id": "list_artist_releases_v1",
+            "url": {
+              "op": "concat",
+              "values": [
+                {
+                  "op": "literal",
+                  "value": "https://bandcamp.com/api/mobile/24/band_details?band_id="
+                },
+                {
+                  "op": "url_encode",
+                  "value": {
+                    "op": "to_string",
+                    "value": {
+                      "op": "input",
+                      "pointer": "/artist_id"
+                    }
+                  }
+                }
+              ]
+            },
+            "wait": {
+              "kind": "dom_content_loaded"
+            },
+            "interaction": null,
+            "program": {
+              "source": "async (args) => { const r=await fetch(location.href,{method:'GET',credentials:'same-origin'}); if(!r.ok) throw new Error('Bandcamp HTTP '+r.status); const d=await r.json(), page=Math.max(1,Number(args.page)), pageSize=Math.min(20,Math.max(1,Number(args.page_size))), rows=Array.isArray(d.discography)?d.discography:[], start=(page-1)*pageSize; return {artist_id:d.id,artist_name:d.name,page,page_size:pageSize,releases:rows.slice(start,start+pageSize).map(x=>({release_id:x.item_id,release_type:x.item_type,title:x.title,release_date:x.release_date}))}; }",
+              "source_digest": null,
+              "arguments": {
+                "op": "object",
+                "fields": {
+                  "page": {
+                    "op": "input",
+                    "pointer": "/page"
+                  },
+                  "page_size": {
+                    "op": "input",
+                    "pointer": "/page_size"
+                  }
+                }
+              },
+              "result_shape": {
+                "kind": "object",
+                "required_keys": [
+                  "artist_id",
+                  "page",
+                  "page_size",
+                  "releases"
+                ]
+              },
+              "expect": {
+                "wait": null,
+                "egress_rule_ids": [
+                  "page_script_api_mobile_digits_band_details"
+                ],
+                "minimum_matching_requests": 0,
+                "maximum_matching_requests": 6
+              },
+              "request_body_limits": {
+                "max_encoded_request_body_bytes_per_script": 0,
+                "max_single_request_body_bytes": 0,
+                "max_encoded_request_body_bytes_by_rule": {
+                  "page_script_api_mobile_digits_band_details": 0
+                }
+              }
+            },
+            "prerequisites": [],
+            "replay": "safe_read"
+          }
+        ]
+      },
+      "get_album_details": {
+        "description": "One album with artist, tracklist, release date, price and tags.",
+        "visibility": "public",
+        "effect": "read",
+        "authentication": {
+          "mode": "none"
+        },
+        "request_origins": [],
+        "navigation_origins": [
+          "https://bandcamp.com"
+        ],
+        "origin_traffic_policies": [
+          {
+            "origin": "https://bandcamp.com",
+            "max_concurrency": 1,
+            "requests_per_second": 1,
+            "burst": 1,
+            "min_delay_ms": 1000,
+            "max_redirect_hops": 2,
+            "circuit_breaker": {
+              "transient_failure_threshold": 2,
+              "transient_window_ms": 30000,
+              "cooldown_ms": 60000
+            }
+          }
+        ],
+        "browser_resources": {
+          "egress_rules": [
+            {
+              "rule_id": "navigation_api_mobile_24_tralbum_details",
+              "phase": "navigation",
+              "origin": "https://bandcamp.com",
+              "methods": [
+                "GET"
+              ],
+              "route": {
+                "path": {
+                  "kind": "exact",
+                  "value": "/api/mobile/24/tralbum_details"
+                },
+                "query": {
+                  "kind": "keys",
+                  "required": [
+                    "band_id",
+                    "tralbum_id",
+                    "tralbum_type"
+                  ],
+                  "allowed": [
+                    "band_id",
+                    "tralbum_id",
+                    "tralbum_type"
+                  ]
+                }
+              },
+              "resource_types": [
+                "document"
+              ],
+              "max_requests": 4,
+              "max_encoded_request_body_bytes": 0,
+              "max_encoded_response_bytes": 8388608
+            },
+            {
+              "rule_id": "page_script_api_mobile_24_tralbum_details",
+              "phase": "page_script",
+              "origin": "https://bandcamp.com",
+              "methods": [
+                "GET"
+              ],
+              "route": {
+                "path": {
+                  "kind": "exact",
+                  "value": "/api/mobile/24/tralbum_details"
+                },
+                "query": {
+                  "kind": "keys",
+                  "required": [],
+                  "allowed": [
+                    "band_id",
+                    "tralbum_id",
+                    "tralbum_type"
+                  ]
+                }
+              },
+              "resource_types": [
+                "fetch",
+                "xhr"
+              ],
+              "max_requests": 6,
+              "max_encoded_request_body_bytes": 0,
+              "max_encoded_response_bytes": 8388608
+            }
+          ],
+          "max_requests_per_browser_task": 10,
+          "max_encoded_request_body_bytes_per_browser_task": 0,
+          "max_encoded_response_bytes_per_browser_task": 33554432,
+          "max_proxy_wire_bytes_per_browser_task": 67108864,
+          "max_single_request_body_bytes": 0,
+          "max_single_response_bytes": 8388608,
+          "service_workers": "block",
+          "downloads": "block",
+          "popups": "block",
+          "websockets": "block",
+          "webtransport": "block",
+          "webrtc_direct_egress": "block",
+          "browser_cache": "block"
+        },
+        "max_target_requests_per_call": 10,
+        "max_encoded_outcome_bytes": 4096,
+        "call_timeouts": {
+          "per_request_timeout_ms": 30000,
+          "total_timeout_ms": 90000
+        },
+        "call_retry_policy": {
+          "max_retries": 0,
+          "on": [],
+          "base_delay_ms": 100,
+          "max_delay_ms": 100,
+          "jitter_ratio": 0,
+          "honor_structural_retry_after": false
+        },
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "band_id": {
+              "type": "string"
+            },
+            "album_id": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "band_id",
+            "album_id"
+          ],
+          "additionalProperties": false
+        },
+        "outcomes": [
+          {
+            "outcome_id": "get_album_details_result",
+            "class": "success",
+            "output_schema": {
+              "type": "object",
+              "properties": {
+                "album_id": {
+                  "type": "number"
+                },
+                "band_id": {
+                  "type": "number"
+                },
+                "title": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "artist": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "band_name": {
+                      "type": "string",
+                      "nullable": true
+                    }
+                  },
+                  "required": [],
+                  "additionalProperties": false
+                },
+                "release_date": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "price": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "currency": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "track_count": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "tracklist": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "track_id": {
+                        "type": "number",
+                        "nullable": true
+                      },
+                      "track_num": {
+                        "type": "number",
+                        "nullable": true
+                      },
+                      "title": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "duration": {
+                        "type": "number",
+                        "nullable": true
+                      }
+                    },
+                    "required": [],
+                    "additionalProperties": false
+                  }
+                },
+                "tags": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "norm_name": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "is_location": {
+                        "type": "boolean",
+                        "nullable": true
+                      },
+                      "location_id": {
+                        "type": "number",
+                        "nullable": true
+                      },
+                      "geoname_id": {
+                        "type": "number",
+                        "nullable": true
+                      }
+                    },
+                    "required": [],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "album_id",
+                "band_id",
+                "artist",
+                "tracklist",
+                "tags"
+              ],
+              "additionalProperties": false
+            },
+            "cases": [
+              {
+                "case_id": "get_album_details_ok",
+                "strategy_ids": [
+                  "get_album_details_v1"
+                ],
+                "matcher": {
+                  "op": "all",
+                  "items": [
+                    {
+                      "op": "status_in",
+                      "values": [
+                        200
+                      ]
+                    },
+                    {
+                      "op": "body_kind",
+                      "value": "json_object"
+                    }
+                  ]
+                },
+                "projection": {
+                  "kind": "body"
+                },
+                "assertions": [],
+                "retry_after": null
+              }
+            ]
+          }
+        ],
+        "control": null,
+        "collection": null,
+        "strategies": [
+          {
+            "kind": "browser_page_script",
+            "strategy_id": "get_album_details_v1",
+            "url": {
+              "op": "concat",
+              "values": [
+                {
+                  "op": "literal",
+                  "value": "https://bandcamp.com/api/mobile/24/tralbum_details?band_id="
+                },
+                {
+                  "op": "url_encode",
+                  "value": {
+                    "op": "to_string",
+                    "value": {
+                      "op": "input",
+                      "pointer": "/band_id"
+                    }
+                  }
+                },
+                {
+                  "op": "literal",
+                  "value": "&tralbum_type=a&tralbum_id="
+                },
+                {
+                  "op": "url_encode",
+                  "value": {
+                    "op": "to_string",
+                    "value": {
+                      "op": "input",
+                      "pointer": "/album_id"
+                    }
+                  }
+                }
+              ]
+            },
+            "wait": {
+              "kind": "dom_content_loaded"
+            },
+            "interaction": null,
+            "program": {
+              "source": "async (args) => { const r=await fetch(location.href,{method:'GET',credentials:'same-origin'}); if(!r.ok) throw new Error('Bandcamp HTTP '+r.status); const d=await r.json(); return {album_id:d.id,band_id:d.band&&d.band.band_id,title:d.title,artist:{name:d.tralbum_artist,band_name:d.band&&d.band.name},release_date:d.release_date,price:d.price,currency:d.currency,track_count:Array.isArray(d.tracks)?d.tracks.length:0,tracklist:(Array.isArray(d.tracks)?d.tracks:[]).slice(0,100).map(x=>({track_id:x.track_id,track_num:x.track_num,title:x.title,duration:x.duration})),tags:(Array.isArray(d.tags)?d.tags:[]).slice(0,50).map(x=>({name:x.name,norm_name:x.norm_name,is_location:x.isloc,location_id:x.loc_id,geoname_id:x.geoname&&x.geoname.id||null}))}; }",
+              "source_digest": null,
+              "arguments": {
+                "op": "object",
+                "fields": {
+                  "band_id": {
+                    "op": "to_string",
+                    "value": {
+                      "op": "input",
+                      "pointer": "/band_id"
+                    }
+                  },
+                  "album_id": {
+                    "op": "to_string",
+                    "value": {
+                      "op": "input",
+                      "pointer": "/album_id"
+                    }
+                  }
+                }
+              },
+              "result_shape": {
+                "kind": "object",
+                "required_keys": [
+                  "album_id",
+                  "artist",
+                  "band_id",
+                  "tags",
+                  "tracklist"
+                ]
+              },
+              "expect": {
+                "wait": null,
+                "egress_rule_ids": [
+                  "page_script_api_mobile_24_tralbum_details"
+                ],
+                "minimum_matching_requests": 0,
+                "maximum_matching_requests": 6
+              },
+              "request_body_limits": {
+                "max_encoded_request_body_bytes_per_script": 0,
+                "max_single_request_body_bytes": 0,
+                "max_encoded_request_body_bytes_by_rule": {
+                  "page_script_api_mobile_24_tralbum_details": 0
+                }
+              }
+            },
+            "prerequisites": [],
+            "replay": "safe_read"
+          }
+        ]
+      }
+    }
+  }
+}

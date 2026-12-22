@@ -1,0 +1,219 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "call",
+  "version": "0.1.2",
+  "capability": "search_products",
+  "input": {
+    "keyword": "borrmaskin",
+    "page": 1,
+    "page_size": 12
+  },
+  "responses": [
+    {
+      "strategy_id": "search_products_v1",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "media_type": "application/json",
+        "body_kind": "json_object",
+        "body": {
+          "total": 49,
+          "page": 1,
+          "page_size": 12,
+          "products": [
+            {
+              "product_id": 2000043656,
+              "name": "Pelarborrmaskin BD258",
+              "article_number": "18047",
+              "price": 1149,
+              "currency": "SEK"
+            },
+            {
+              "product_id": 2000054358,
+              "name": "Pelarborrmaskin BD 350",
+              "article_number": "18643",
+              "price": 1299,
+              "currency": "SEK"
+            },
+            {
+              "product_id": 2000046661,
+              "name": "Slagborrmaskin ID 900W",
+              "article_number": "17891",
+              "price": 399,
+              "currency": "SEK"
+            },
+            {
+              "product_id": 2000046662,
+              "name": "Slagborrmaskin ID 650W",
+              "article_number": "17890",
+              "price": 249,
+              "currency": "SEK"
+            },
+            {
+              "product_id": 2000045469,
+              "name": "Borrhammare BL RH 18V",
+              "article_number": "18451",
+              "price": 899,
+              "currency": "SEK"
+            },
+            {
+              "product_id": 2000035427,
+              "name": "Borrmaskin AD10",
+              "article_number": "15019",
+              "price": 379,
+              "currency": "SEK"
+            },
+            {
+              "product_id": 2000043560,
+              "name": "Slagskruvdragare IDR 18V",
+              "article_number": "18324",
+              "price": 349,
+              "currency": "SEK"
+            },
+            {
+              "product_id": 2000046665,
+              "name": "Skruvdragare DD 10,8",
+              "article_number": "18393",
+              "price": 299,
+              "currency": "SEK"
+            },
+            {
+              "product_id": 2000043408,
+              "name": "Borr och skruvdragare HDB 18V",
+              "article_number": "18319",
+              "price": 749,
+              "currency": "SEK"
+            },
+            {
+              "product_id": 2000043635,
+              "name": "Pelarborrmaskin BD5512",
+              "article_number": "18049",
+              "price": 2999,
+              "currency": "SEK"
+            },
+            {
+              "product_id": 2000043669,
+              "name": "Pelarborrmaskin BD410",
+              "article_number": "18048",
+              "price": 1999,
+              "currency": "SEK"
+            },
+            {
+              "product_id": 2000043405,
+              "name": "Slagborrmaskin RH 18V ",
+              "article_number": "18315",
+              "price": 469,
+              "currency": "SEK"
+            }
+          ]
+        },
+        "target_requests": 1
+      }
+    }
+  ],
+  "expected": {
+    "result": {
+      "kind": "outcome",
+      "outcome_id": "search_products_result",
+      "outcome_class": "success",
+      "case_id": "search_products_ok",
+      "data": {
+        "total": 49,
+        "page": 1,
+        "page_size": 12,
+        "products": [
+          {
+            "product_id": 2000043656,
+            "name": "Pelarborrmaskin BD258",
+            "article_number": "18047",
+            "price": 1149,
+            "currency": "SEK"
+          },
+          {
+            "product_id": 2000054358,
+            "name": "Pelarborrmaskin BD 350",
+            "article_number": "18643",
+            "price": 1299,
+            "currency": "SEK"
+          },
+          {
+            "product_id": 2000046661,
+            "name": "Slagborrmaskin ID 900W",
+            "article_number": "17891",
+            "price": 399,
+            "currency": "SEK"
+          },
+          {
+            "product_id": 2000046662,
+            "name": "Slagborrmaskin ID 650W",
+            "article_number": "17890",
+            "price": 249,
+            "currency": "SEK"
+          },
+          {
+            "product_id": 2000045469,
+            "name": "Borrhammare BL RH 18V",
+            "article_number": "18451",
+            "price": 899,
+            "currency": "SEK"
+          },
+          {
+            "product_id": 2000035427,
+            "name": "Borrmaskin AD10",
+            "article_number": "15019",
+            "price": 379,
+            "currency": "SEK"
+          },
+          {
+            "product_id": 2000043560,
+            "name": "Slagskruvdragare IDR 18V",
+            "article_number": "18324",
+            "price": 349,
+            "currency": "SEK"
+          },
+          {
+            "product_id": 2000046665,
+            "name": "Skruvdragare DD 10,8",
+            "article_number": "18393",
+            "price": 299,
+            "currency": "SEK"
+          },
+          {
+            "product_id": 2000043408,
+            "name": "Borr och skruvdragare HDB 18V",
+            "article_number": "18319",
+            "price": 749,
+            "currency": "SEK"
+          },
+          {
+            "product_id": 2000043635,
+            "name": "Pelarborrmaskin BD5512",
+            "article_number": "18049",
+            "price": 2999,
+            "currency": "SEK"
+          },
+          {
+            "product_id": 2000043669,
+            "name": "Pelarborrmaskin BD410",
+            "article_number": "18048",
+            "price": 1999,
+            "currency": "SEK"
+          },
+          {
+            "product_id": 2000043405,
+            "name": "Slagborrmaskin RH 18V ",
+            "article_number": "18315",
+            "price": 469,
+            "currency": "SEK"
+          }
+        ]
+      },
+      "retry_after_ms": null,
+      "attempts": 1
+    }
+  },
+  "caller_bounds": null,
+  "input_mode_id": null
+}

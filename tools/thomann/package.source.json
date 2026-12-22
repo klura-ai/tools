@@ -1,0 +1,868 @@
+{
+  "package_source_schema_version": 1,
+  "package": {
+    "package_schema_version": 1,
+    "package_id": "thomann",
+    "version": "0.1.2",
+    "authentication_contracts": {},
+    "capabilities": {
+      "get_product_details": {
+        "description": "One product with description, specifications, price, availability and rating.",
+        "visibility": "public",
+        "effect": "read",
+        "authentication": {
+          "mode": "none"
+        },
+        "request_origins": [
+          "https://www.thomann.de"
+        ],
+        "navigation_origins": [],
+        "origin_traffic_policies": [
+          {
+            "origin": "https://www.thomann.de",
+            "max_concurrency": 1,
+            "requests_per_second": 1,
+            "burst": 1,
+            "min_delay_ms": 1000,
+            "max_redirect_hops": 2,
+            "circuit_breaker": {
+              "transient_failure_threshold": 2,
+              "transient_window_ms": 30000,
+              "cooldown_ms": 60000
+            }
+          }
+        ],
+        "browser_resources": null,
+        "max_target_requests_per_call": 2,
+        "max_encoded_outcome_bytes": 4096,
+        "call_timeouts": {
+          "per_request_timeout_ms": 15000,
+          "total_timeout_ms": 30000
+        },
+        "call_retry_policy": {
+          "max_retries": 1,
+          "on": [
+            "transport_failure"
+          ],
+          "base_delay_ms": 1000,
+          "max_delay_ms": 5000,
+          "jitter_ratio": 0.2,
+          "honor_structural_retry_after": true
+        },
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "product_slug": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "product_slug"
+          ],
+          "additionalProperties": false
+        },
+        "outcomes": [
+          {
+            "outcome_id": "get_product_details_result",
+            "class": "success",
+            "output_schema": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "brand": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "sku": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "price": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "price_currency": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "availability": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "rating_value": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "rating_count": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "review_count": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "canonical_path": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "description_highlights": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "nullable": true
+                },
+                "specifications": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "label": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "value": {
+                        "type": "string",
+                        "nullable": true
+                      }
+                    },
+                    "required": [],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "specifications"
+              ],
+              "additionalProperties": false
+            },
+            "cases": [
+              {
+                "case_id": "get_product_details_ok",
+                "strategy_ids": [
+                  "get_product_details_v1"
+                ],
+                "matcher": {
+                  "op": "all",
+                  "items": [
+                    {
+                      "op": "status_in",
+                      "values": [
+                        200
+                      ]
+                    },
+                    {
+                      "op": "body_kind",
+                      "value": "json_object"
+                    }
+                  ]
+                },
+                "projection": {
+                  "kind": "body"
+                },
+                "assertions": [],
+                "retry_after": null
+              }
+            ]
+          }
+        ],
+        "control": null,
+        "collection": null,
+        "strategies": [
+          {
+            "kind": "http_request",
+            "context": "node",
+            "request": {
+              "strategy_id": "get_product_details_v1",
+              "method": "GET",
+              "base_url": "https://www.thomann.de",
+              "endpoint": {
+                "op": "concat",
+                "values": [
+                  {
+                    "op": "literal",
+                    "value": "/de/"
+                  },
+                  {
+                    "op": "to_string",
+                    "value": {
+                      "op": "input",
+                      "pointer": "/product_slug"
+                    }
+                  },
+                  {
+                    "op": "literal",
+                    "value": ".htm"
+                  }
+                ]
+              },
+              "headers": {},
+              "query": {},
+              "body": null,
+              "response_body_limit_bytes": 1000000
+            },
+            "projection": {
+              "kind": "html",
+              "extract": {
+                "name": {
+                  "selector": "h1[itemprop=\"name\"]",
+                  "attr": null,
+                  "multiple": false,
+                  "fields": null
+                },
+                "brand": {
+                  "selector": "div[itemprop=\"brand\"] meta[itemprop=\"name\"]",
+                  "attr": "content",
+                  "multiple": false,
+                  "fields": null
+                },
+                "sku": {
+                  "selector": "meta[itemprop=\"sku\"]",
+                  "attr": "content",
+                  "multiple": false,
+                  "fields": null
+                },
+                "price": {
+                  "selector": "meta[itemprop=\"price\"]",
+                  "attr": "content",
+                  "multiple": false,
+                  "fields": null
+                },
+                "price_currency": {
+                  "selector": "meta[itemprop=\"priceCurrency\"]",
+                  "attr": "content",
+                  "multiple": false,
+                  "fields": null
+                },
+                "availability": {
+                  "selector": "link[itemprop=\"availability\"]",
+                  "attr": "href",
+                  "multiple": false,
+                  "fields": null
+                },
+                "rating_value": {
+                  "selector": "span[itemprop=\"ratingValue\"]",
+                  "attr": null,
+                  "multiple": false,
+                  "fields": null
+                },
+                "rating_count": {
+                  "selector": "span[itemprop=\"ratingCount\"]",
+                  "attr": null,
+                  "multiple": false,
+                  "fields": null
+                },
+                "review_count": {
+                  "selector": "span[itemprop=\"reviewCount\"]",
+                  "attr": null,
+                  "multiple": false,
+                  "fields": null
+                },
+                "canonical_path": {
+                  "selector": "meta[itemprop=\"url\"]",
+                  "attr": "content",
+                  "multiple": false,
+                  "fields": null
+                },
+                "description_highlights": {
+                  "selector": ".text-original .product-text__list .list-item__text",
+                  "attr": null,
+                  "multiple": true,
+                  "fields": null
+                },
+                "specifications": {
+                  "selector": ".keyfeatures .keyfeature",
+                  "attr": null,
+                  "multiple": true,
+                  "fields": {
+                    "label": {
+                      "selector": ".keyfeature__label",
+                      "attr": null,
+                      "multiple": false
+                    },
+                    "value": {
+                      "selector": ".fx-text--bold",
+                      "attr": null,
+                      "multiple": false
+                    }
+                  }
+                }
+              }
+            },
+            "prerequisites": [],
+            "replay": "safe_read"
+          }
+        ]
+      },
+      "search_products": {
+        "description": "Keyword search returning instruments and gear with name, price and rating.",
+        "visibility": "public",
+        "effect": "read",
+        "authentication": {
+          "mode": "none"
+        },
+        "request_origins": [],
+        "navigation_origins": [
+          "https://www.thomann.de"
+        ],
+        "origin_traffic_policies": [
+          {
+            "origin": "https://www.thomann.de",
+            "max_concurrency": 1,
+            "requests_per_second": 1,
+            "burst": 1,
+            "min_delay_ms": 1000,
+            "max_redirect_hops": 2,
+            "circuit_breaker": {
+              "transient_failure_threshold": 2,
+              "transient_window_ms": 30000,
+              "cooldown_ms": 60000
+            }
+          }
+        ],
+        "browser_resources": {
+          "egress_rules": [
+            {
+              "rule_id": "navigation_de_search_html",
+              "phase": "navigation",
+              "origin": "https://www.thomann.de",
+              "methods": [
+                "GET"
+              ],
+              "route": {
+                "path": {
+                  "kind": "exact",
+                  "value": "/de/search.html"
+                },
+                "query": {
+                  "kind": "keys",
+                  "required": [
+                    "ls",
+                    "pg",
+                    "sw"
+                  ],
+                  "allowed": [
+                    "ls",
+                    "pg",
+                    "sw"
+                  ]
+                }
+              },
+              "resource_types": [
+                "document"
+              ],
+              "max_requests": 4,
+              "max_encoded_request_body_bytes": 0,
+              "max_encoded_response_bytes": 8388608
+            }
+          ],
+          "max_requests_per_browser_task": 4,
+          "max_encoded_request_body_bytes_per_browser_task": 0,
+          "max_encoded_response_bytes_per_browser_task": 16777216,
+          "max_proxy_wire_bytes_per_browser_task": 33554432,
+          "max_single_request_body_bytes": 0,
+          "max_single_response_bytes": 8388608,
+          "service_workers": "block",
+          "downloads": "block",
+          "popups": "block",
+          "websockets": "block",
+          "webtransport": "block",
+          "webrtc_direct_egress": "block",
+          "browser_cache": "block"
+        },
+        "max_target_requests_per_call": 4,
+        "max_encoded_outcome_bytes": 4096,
+        "call_timeouts": {
+          "per_request_timeout_ms": 30000,
+          "total_timeout_ms": 90000
+        },
+        "call_retry_policy": {
+          "max_retries": 0,
+          "on": [],
+          "base_delay_ms": 100,
+          "max_delay_ms": 100,
+          "jitter_ratio": 0,
+          "honor_structural_retry_after": false
+        },
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "keyword": {
+              "type": "string"
+            },
+            "page": {
+              "type": "number"
+            },
+            "page_size": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "keyword",
+            "page",
+            "page_size"
+          ],
+          "additionalProperties": false
+        },
+        "outcomes": [
+          {
+            "outcome_id": "search_products_result",
+            "class": "success",
+            "output_schema": {
+              "type": "object",
+              "properties": {
+                "page": {
+                  "type": "number"
+                },
+                "page_size": {
+                  "type": "number"
+                },
+                "products": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "number"
+                      },
+                      "article_number": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "name": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "url": {
+                        "type": "string"
+                      },
+                      "price": {
+                        "type": "number",
+                        "nullable": true
+                      },
+                      "currency": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "rating": {
+                        "type": "number",
+                        "nullable": true
+                      },
+                      "rating_count": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "url",
+                      "rating_count"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "page",
+                "page_size",
+                "products"
+              ],
+              "additionalProperties": false
+            },
+            "cases": [
+              {
+                "case_id": "search_products_ok",
+                "strategy_ids": [
+                  "search_products_v1"
+                ],
+                "matcher": {
+                  "op": "all",
+                  "items": [
+                    {
+                      "op": "status_in",
+                      "values": [
+                        200
+                      ]
+                    },
+                    {
+                      "op": "body_kind",
+                      "value": "json_object"
+                    }
+                  ]
+                },
+                "projection": {
+                  "kind": "body"
+                },
+                "assertions": [],
+                "retry_after": null
+              }
+            ]
+          }
+        ],
+        "control": null,
+        "collection": null,
+        "strategies": [
+          {
+            "kind": "browser_page_script",
+            "strategy_id": "search_products_v1",
+            "url": {
+              "op": "concat",
+              "values": [
+                {
+                  "op": "literal",
+                  "value": "https://www.thomann.de/de/search.html?ls="
+                },
+                {
+                  "op": "url_encode",
+                  "value": {
+                    "op": "to_string",
+                    "value": {
+                      "op": "input",
+                      "pointer": "/page_size"
+                    }
+                  }
+                },
+                {
+                  "op": "literal",
+                  "value": "&pg="
+                },
+                {
+                  "op": "url_encode",
+                  "value": {
+                    "op": "to_string",
+                    "value": {
+                      "op": "input",
+                      "pointer": "/page"
+                    }
+                  }
+                },
+                {
+                  "op": "literal",
+                  "value": "&sw="
+                },
+                {
+                  "op": "url_encode",
+                  "value": {
+                    "op": "to_string",
+                    "value": {
+                      "op": "input",
+                      "pointer": "/keyword"
+                    }
+                  }
+                }
+              ]
+            },
+            "wait": {
+              "kind": "dom_content_loaded"
+            },
+            "interaction": null,
+            "program": {
+              "source": "async (args) => { return (()=>{const s=[...document.scripts].find(x=>x.textContent.includes(\"tho.bootstrapModule('search.index'\"));if(!s)throw new Error(\"search bootstrap missing\");const t=s.textContent,p=\"tho.bootstrapModule('search.index', \",st=t.indexOf(p)+p.length;let d=0,q=false,e=false,end=-1;for(let i=st;i<t.length;i++){const c=t[i];if(q){if(e)e=false;else if(c===\"\\\\\")e=true;else if(c==='\"')q=false}else{if(c==='\"')q=true;else if(c==='['||c==='{')d++;else if(c===']'||c==='}'){d--;if(d===0){end=i+1;break}}}}const r=JSON.parse(t.slice(st,end))[0],n=Math.max(1,Math.min(50,Number(args.page_size)));return {page:Number(args.page),page_size:n,products:r.articleListsSettings.articles.slice(0,n).map(x=>({id:x.id,article_number:x.number,name:(x.manufacturer+\" \"+x.model).trim(),url:new URL(x.relativeLink,location.href).href,price:Number(x.price.primary.rawPrice),currency:x.price.primary.currency.key,rating:Number(x.rating.rating||0),rating_count:Number(x.rating.count||0)}))}})() }",
+              "source_digest": null,
+              "arguments": {
+                "op": "object",
+                "fields": {
+                  "page": {
+                    "op": "input",
+                    "pointer": "/page"
+                  },
+                  "page_size": {
+                    "op": "input",
+                    "pointer": "/page_size"
+                  }
+                }
+              },
+              "result_shape": {
+                "kind": "object",
+                "required_keys": [
+                  "page",
+                  "page_size",
+                  "products"
+                ]
+              },
+              "expect": {
+                "wait": null,
+                "egress_rule_ids": [],
+                "minimum_matching_requests": 0,
+                "maximum_matching_requests": 0
+              },
+              "request_body_limits": {
+                "max_encoded_request_body_bytes_per_script": 0,
+                "max_single_request_body_bytes": 0,
+                "max_encoded_request_body_bytes_by_rule": {}
+              }
+            },
+            "prerequisites": [],
+            "replay": "safe_read"
+          }
+        ]
+      },
+      "list_category_products": {
+        "description": "Products in one category with name and price.",
+        "visibility": "public",
+        "effect": "read",
+        "authentication": {
+          "mode": "none"
+        },
+        "request_origins": [],
+        "navigation_origins": [
+          "https://www.thomann.de"
+        ],
+        "origin_traffic_policies": [
+          {
+            "origin": "https://www.thomann.de",
+            "max_concurrency": 1,
+            "requests_per_second": 1,
+            "burst": 1,
+            "min_delay_ms": 1000,
+            "max_redirect_hops": 2,
+            "circuit_breaker": {
+              "transient_failure_threshold": 2,
+              "transient_window_ms": 30000,
+              "cooldown_ms": 60000
+            }
+          }
+        ],
+        "browser_resources": {
+          "egress_rules": [
+            {
+              "rule_id": "navigation_de_alle_produkte_der_kategorie_category_",
+              "phase": "navigation",
+              "origin": "https://www.thomann.de",
+              "methods": [
+                "GET"
+              ],
+              "route": {
+                "path": {
+                  "kind": "prefix",
+                  "value": "/de/alle-produkte-der-kategorie-"
+                },
+                "query": {
+                  "kind": "none"
+                }
+              },
+              "resource_types": [
+                "document"
+              ],
+              "max_requests": 4,
+              "max_encoded_request_body_bytes": 0,
+              "max_encoded_response_bytes": 8388608
+            }
+          ],
+          "max_requests_per_browser_task": 4,
+          "max_encoded_request_body_bytes_per_browser_task": 0,
+          "max_encoded_response_bytes_per_browser_task": 16777216,
+          "max_proxy_wire_bytes_per_browser_task": 33554432,
+          "max_single_request_body_bytes": 0,
+          "max_single_response_bytes": 8388608,
+          "service_workers": "block",
+          "downloads": "block",
+          "popups": "block",
+          "websockets": "block",
+          "webtransport": "block",
+          "webrtc_direct_egress": "block",
+          "browser_cache": "block"
+        },
+        "max_target_requests_per_call": 4,
+        "max_encoded_outcome_bytes": 4096,
+        "call_timeouts": {
+          "per_request_timeout_ms": 30000,
+          "total_timeout_ms": 90000
+        },
+        "call_retry_policy": {
+          "max_retries": 0,
+          "on": [],
+          "base_delay_ms": 100,
+          "max_delay_ms": 100,
+          "jitter_ratio": 0,
+          "honor_structural_retry_after": false
+        },
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "category_id": {
+              "type": "string"
+            },
+            "page": {
+              "type": "number"
+            },
+            "page_size": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "category_id",
+            "page",
+            "page_size"
+          ],
+          "additionalProperties": false
+        },
+        "outcomes": [
+          {
+            "outcome_id": "list_category_products_result",
+            "class": "success",
+            "output_schema": {
+              "type": "object",
+              "properties": {
+                "category_id": {
+                  "type": "string"
+                },
+                "page": {
+                  "type": "number"
+                },
+                "page_size": {
+                  "type": "number"
+                },
+                "products": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "product_id": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "listing_id": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "name": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "price_amount": {
+                        "type": "number",
+                        "nullable": true
+                      },
+                      "currency": {
+                        "type": "string",
+                        "nullable": true
+                      }
+                    },
+                    "required": [],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "category_id",
+                "page",
+                "page_size",
+                "products"
+              ],
+              "additionalProperties": false
+            },
+            "cases": [
+              {
+                "case_id": "list_category_products_ok",
+                "strategy_ids": [
+                  "list_category_products_v1"
+                ],
+                "matcher": {
+                  "op": "all",
+                  "items": [
+                    {
+                      "op": "status_in",
+                      "values": [
+                        200
+                      ]
+                    },
+                    {
+                      "op": "body_kind",
+                      "value": "json_object"
+                    }
+                  ]
+                },
+                "projection": {
+                  "kind": "body"
+                },
+                "assertions": [],
+                "retry_after": null
+              }
+            ]
+          }
+        ],
+        "control": null,
+        "collection": null,
+        "strategies": [
+          {
+            "kind": "browser_page_script",
+            "strategy_id": "list_category_products_v1",
+            "url": {
+              "op": "concat",
+              "values": [
+                {
+                  "op": "literal",
+                  "value": "https://www.thomann.de/de/alle-produkte-der-kategorie-"
+                },
+                {
+                  "op": "to_string",
+                  "value": {
+                    "op": "input",
+                    "pointer": "/category_id"
+                  }
+                },
+                {
+                  "op": "literal",
+                  "value": ".html"
+                }
+              ]
+            },
+            "wait": {
+              "kind": "dom_content_loaded"
+            },
+            "interaction": null,
+            "program": {
+              "source": "async (args) => await ((() => {\n const page=Number(args.page), pageSize=Math.min(Number(args.page_size),50);\n const rows=[...document.querySelectorAll('.fx-product-list-entry')], start=(page-1)*pageSize;\n const products=rows.slice(start,start+pageSize).map(e=>{const name=e.querySelector('.product__title')?.textContent?.replace(/\\s+/g,' ').trim()||'';const priceText=e.querySelector('.product__price-primary')?.textContent?.replace(/\\s+/g,' ').trim()||'';const normalized=priceText.replace(/[^0-9,.]/g,'').replace(/\\./g,'').replace(',','.');return {product_id:String(e.getAttribute('data-product-id')||''),listing_id:String(e.id||''),name,price_amount:Number(normalized),currency:'EUR'};});\n return {category_id:args.category_id,page,page_size:pageSize,products};\n})())",
+              "source_digest": null,
+              "arguments": {
+                "op": "object",
+                "fields": {
+                  "category_id": {
+                    "op": "to_string",
+                    "value": {
+                      "op": "input",
+                      "pointer": "/category_id"
+                    }
+                  },
+                  "page": {
+                    "op": "input",
+                    "pointer": "/page"
+                  },
+                  "page_size": {
+                    "op": "input",
+                    "pointer": "/page_size"
+                  }
+                }
+              },
+              "result_shape": {
+                "kind": "object",
+                "required_keys": [
+                  "category_id",
+                  "page",
+                  "page_size",
+                  "products"
+                ]
+              },
+              "expect": {
+                "wait": null,
+                "egress_rule_ids": [],
+                "minimum_matching_requests": 0,
+                "maximum_matching_requests": 0
+              },
+              "request_body_limits": {
+                "max_encoded_request_body_bytes_per_script": 0,
+                "max_single_request_body_bytes": 0,
+                "max_encoded_request_body_bytes_by_rule": {}
+              }
+            },
+            "prerequisites": [],
+            "replay": "safe_read"
+          }
+        ]
+      }
+    }
+  }
+}

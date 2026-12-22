@@ -1,0 +1,147 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "call",
+  "version": "0.1.0",
+  "capability": "list_series_episodes",
+  "input": {
+    "seriesUrl": "https://www.webtoons.com/th/fantasy/a-wimps-tower-strategy-guide/list?title_no=9810"
+  },
+  "responses": [
+    {
+      "strategy_id": "list_series_episodes_v1",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "media_type": "application/json",
+        "body_kind": "json_array",
+        "body": [
+          {
+            "title": "Ep.40",
+            "date": "5 ธ.ค. 2026",
+            "href": "https://www.webtoons.com/th/fantasy/a-wimps-tower-strategy-guide/ep40/viewer?title_no=9810&episode_no=40"
+          },
+          {
+            "title": "Ep.39",
+            "date": "28 พ.ย. 2026",
+            "href": "https://www.webtoons.com/th/fantasy/a-wimps-tower-strategy-guide/ep39/viewer?title_no=9810&episode_no=39"
+          },
+          {
+            "title": "Ep.38",
+            "date": "21 พ.ย. 2026",
+            "href": "https://www.webtoons.com/th/fantasy/a-wimps-tower-strategy-guide/ep38/viewer?title_no=9810&episode_no=38"
+          },
+          {
+            "title": "Ep.37",
+            "date": "14 พ.ย. 2026",
+            "href": "https://www.webtoons.com/th/fantasy/a-wimps-tower-strategy-guide/ep37/viewer?title_no=9810&episode_no=37"
+          },
+          {
+            "title": "Ep.36",
+            "date": "7 พ.ย. 2026",
+            "href": "https://www.webtoons.com/th/fantasy/a-wimps-tower-strategy-guide/ep36/viewer?title_no=9810&episode_no=36"
+          },
+          {
+            "title": "Ep.35",
+            "date": "31 ต.ค. 2026",
+            "href": "https://www.webtoons.com/th/fantasy/a-wimps-tower-strategy-guide/ep35/viewer?title_no=9810&episode_no=35"
+          },
+          {
+            "title": "Ep.34",
+            "date": "24 ต.ค. 2026",
+            "href": "https://www.webtoons.com/th/fantasy/a-wimps-tower-strategy-guide/ep34/viewer?title_no=9810&episode_no=34"
+          },
+          {
+            "title": "Ep.33",
+            "date": "17 ต.ค. 2026",
+            "href": "https://www.webtoons.com/th/fantasy/a-wimps-tower-strategy-guide/ep33/viewer?title_no=9810&episode_no=33"
+          },
+          {
+            "title": "Ep.32",
+            "date": "10 ต.ค. 2026",
+            "href": "https://www.webtoons.com/th/fantasy/a-wimps-tower-strategy-guide/ep32/viewer?title_no=9810&episode_no=32"
+          },
+          {
+            "title": "Ep.31",
+            "date": "3 ต.ค. 2026",
+            "href": "https://www.webtoons.com/th/fantasy/a-wimps-tower-strategy-guide/ep31/viewer?title_no=9810&episode_no=31"
+          },
+          {
+            "title": "อ่านตอนที่ 1",
+            "href": "https://www.webtoons.com/th/fantasy/a-wimps-tower-strategy-guide/ep1/viewer?title_no=9810&episode_no=1"
+          }
+        ],
+        "target_requests": 1
+      }
+    }
+  ],
+  "expected": {
+    "result": {
+      "kind": "outcome",
+      "outcome_id": "list_series_episodes_result",
+      "outcome_class": "success",
+      "case_id": "list_series_episodes_ok",
+      "data": [
+        {
+          "title": "Ep.40",
+          "date": "5 ธ.ค. 2026",
+          "href": "https://www.webtoons.com/th/fantasy/a-wimps-tower-strategy-guide/ep40/viewer?title_no=9810&episode_no=40"
+        },
+        {
+          "title": "Ep.39",
+          "date": "28 พ.ย. 2026",
+          "href": "https://www.webtoons.com/th/fantasy/a-wimps-tower-strategy-guide/ep39/viewer?title_no=9810&episode_no=39"
+        },
+        {
+          "title": "Ep.38",
+          "date": "21 พ.ย. 2026",
+          "href": "https://www.webtoons.com/th/fantasy/a-wimps-tower-strategy-guide/ep38/viewer?title_no=9810&episode_no=38"
+        },
+        {
+          "title": "Ep.37",
+          "date": "14 พ.ย. 2026",
+          "href": "https://www.webtoons.com/th/fantasy/a-wimps-tower-strategy-guide/ep37/viewer?title_no=9810&episode_no=37"
+        },
+        {
+          "title": "Ep.36",
+          "date": "7 พ.ย. 2026",
+          "href": "https://www.webtoons.com/th/fantasy/a-wimps-tower-strategy-guide/ep36/viewer?title_no=9810&episode_no=36"
+        },
+        {
+          "title": "Ep.35",
+          "date": "31 ต.ค. 2026",
+          "href": "https://www.webtoons.com/th/fantasy/a-wimps-tower-strategy-guide/ep35/viewer?title_no=9810&episode_no=35"
+        },
+        {
+          "title": "Ep.34",
+          "date": "24 ต.ค. 2026",
+          "href": "https://www.webtoons.com/th/fantasy/a-wimps-tower-strategy-guide/ep34/viewer?title_no=9810&episode_no=34"
+        },
+        {
+          "title": "Ep.33",
+          "date": "17 ต.ค. 2026",
+          "href": "https://www.webtoons.com/th/fantasy/a-wimps-tower-strategy-guide/ep33/viewer?title_no=9810&episode_no=33"
+        },
+        {
+          "title": "Ep.32",
+          "date": "10 ต.ค. 2026",
+          "href": "https://www.webtoons.com/th/fantasy/a-wimps-tower-strategy-guide/ep32/viewer?title_no=9810&episode_no=32"
+        },
+        {
+          "title": "Ep.31",
+          "date": "3 ต.ค. 2026",
+          "href": "https://www.webtoons.com/th/fantasy/a-wimps-tower-strategy-guide/ep31/viewer?title_no=9810&episode_no=31"
+        },
+        {
+          "title": "อ่านตอนที่ 1",
+          "href": "https://www.webtoons.com/th/fantasy/a-wimps-tower-strategy-guide/ep1/viewer?title_no=9810&episode_no=1"
+        }
+      ],
+      "retry_after_ms": null,
+      "attempts": 1
+    }
+  },
+  "caller_bounds": null,
+  "input_mode_id": null
+}

@@ -1,0 +1,543 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "call",
+  "version": "0.1.3",
+  "capability": "search_films",
+  "input": {
+    "query": "inception"
+  },
+  "responses": [
+    {
+      "strategy_id": "search_films_v1",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "media_type": "application/json",
+        "body_kind": "json_array",
+        "body": [
+          {
+            "slug": "inception",
+            "url": "/film/inception/",
+            "identifier": "{\"lid\":\"1skk\",\"uid\":\"film:34722\",\"type\":\"film\",\"typeName\":\"film\"}",
+            "title": "Inception",
+            "year": "2010",
+            "directors": [
+              "Christopher Nolan"
+            ],
+            "director_slugs": [
+              "/director/christopher-nolan/"
+            ]
+          },
+          {
+            "slug": "inception-1980",
+            "url": "/film/inception-1980/",
+            "identifier": "{\"lid\":\"QnLi\",\"uid\":\"film:1248440\",\"type\":\"film\",\"typeName\":\"film\"}",
+            "title": "Inception",
+            "year": "1980",
+            "directors": [],
+            "director_slugs": []
+          },
+          {
+            "slug": "inception-the-cobol-job",
+            "url": "/film/inception-the-cobol-job/",
+            "identifier": "{\"lid\":\"kO\",\"uid\":\"film:129\",\"type\":\"film\",\"typeName\":\"film\"}",
+            "title": "Inception: The Cobol Job",
+            "year": "2010",
+            "directors": [
+              "Ian Kirby"
+            ],
+            "director_slugs": [
+              "/director/ian-kirby/"
+            ]
+          },
+          {
+            "slug": "inception-jump-right-into-the-action",
+            "url": "/film/inception-jump-right-into-the-action/",
+            "identifier": "{\"lid\":\"A9dk\",\"uid\":\"film:861523\",\"type\":\"film\",\"typeName\":\"film\"}",
+            "title": "Inception: Jump Right Into the Action",
+            "year": null,
+            "directors": [],
+            "director_slugs": []
+          },
+          {
+            "slug": "the-inception-of-seeking",
+            "url": "/film/the-inception-of-seeking/",
+            "identifier": "{\"lid\":\"WJxO\",\"uid\":\"film:1399810\",\"type\":\"film\",\"typeName\":\"film\"}",
+            "title": "The Inception of Seeking",
+            "year": "2025",
+            "directors": [
+              "Lin Hung-yun"
+            ],
+            "director_slugs": [
+              "/director/lin-hung-yun/"
+            ]
+          },
+          {
+            "slug": "the-exception",
+            "url": "/film/the-exception/",
+            "identifier": "{\"lid\":\"bj1y\",\"uid\":\"film:269474\",\"type\":\"film\",\"typeName\":\"film\"}",
+            "title": "The Exception",
+            "year": "2016",
+            "directors": [
+              "David Leveaux"
+            ],
+            "director_slugs": [
+              "/director/david-leveaux/"
+            ]
+          },
+          {
+            "slug": "deception-2008",
+            "url": "/film/deception-2008/",
+            "identifier": "{\"lid\":\"1R0E\",\"uid\":\"film:44210\",\"type\":\"film\",\"typeName\":\"film\"}",
+            "title": "Deception",
+            "year": "2008",
+            "directors": [
+              "Marcel Langenegger"
+            ],
+            "director_slugs": [
+              "/director/marcel-langenegger/"
+            ]
+          },
+          {
+            "slug": "deception-1",
+            "url": "/film/deception-1/",
+            "identifier": "{\"lid\":\"t6fy\",\"uid\":\"film:693554\",\"type\":\"film\",\"typeName\":\"film\"}",
+            "title": "Deception",
+            "year": "2021",
+            "directors": [
+              "Arnaud Desplechin"
+            ],
+            "director_slugs": [
+              "/director/arnaud-desplechin/"
+            ]
+          },
+          {
+            "slug": "infection-2004",
+            "url": "/film/infection-2004/",
+            "identifier": "{\"lid\":\"1hzo\",\"uid\":\"film:30587\",\"type\":\"film\",\"typeName\":\"film\"}",
+            "title": "Infection",
+            "year": "2004",
+            "directors": [
+              "Masayuki Ochiai"
+            ],
+            "director_slugs": [
+              "/director/masayuki-ochiai/"
+            ]
+          },
+          {
+            "slug": "invention-2024",
+            "url": "/film/invention-2024/",
+            "identifier": "{\"lid\":\"ObBc\",\"uid\":\"film:1196099\",\"type\":\"film\",\"typeName\":\"film\"}",
+            "title": "Invention",
+            "year": "2024",
+            "directors": [
+              "Courtney Stephens"
+            ],
+            "director_slugs": [
+              "/director/courtney-stephens/"
+            ]
+          },
+          {
+            "slug": "deception",
+            "url": "/film/deception/",
+            "identifier": "{\"lid\":\"1vH2\",\"uid\":\"film:36016\",\"type\":\"film\",\"typeName\":\"film\"}",
+            "title": "Deception",
+            "year": "1946",
+            "directors": [
+              "Irving Rapper"
+            ],
+            "director_slugs": [
+              "/director/irving-rapper/"
+            ]
+          },
+          {
+            "slug": "the-crack-inception",
+            "url": "/film/the-crack-inception/",
+            "identifier": "{\"lid\":\"mFjc\",\"uid\":\"film:540201\",\"type\":\"film\",\"typeName\":\"film\"}",
+            "title": "The Crack: Inception",
+            "year": "2019",
+            "directors": [
+              "José Luis Garci"
+            ],
+            "director_slugs": [
+              "/director/jose-luis-garci-1/"
+            ]
+          },
+          {
+            "slug": "reception-2017",
+            "url": "/film/reception-2017/",
+            "identifier": "{\"lid\":\"jvuI\",\"uid\":\"film:464930\",\"type\":\"film\",\"typeName\":\"film\"}",
+            "title": "Reception",
+            "year": "2017",
+            "directors": [
+              "Joe Gillette"
+            ],
+            "director_slugs": [
+              "/director/joe-gillette/"
+            ]
+          },
+          {
+            "slug": "infection-2019",
+            "url": "/film/infection-2019/",
+            "identifier": "{\"lid\":\"lC0Y\",\"uid\":\"film:515102\",\"type\":\"film\",\"typeName\":\"film\"}",
+            "title": "Infection",
+            "year": "2019",
+            "directors": [
+              "Flavio Pedota"
+            ],
+            "director_slugs": [
+              "/director/flavio-pedota/"
+            ]
+          },
+          {
+            "slug": "bikini-inception",
+            "url": "/film/bikini-inception/",
+            "identifier": "{\"lid\":\"jMkq\",\"uid\":\"film:471401\",\"type\":\"film\",\"typeName\":\"film\"}",
+            "title": "Bikini Inception",
+            "year": "2015",
+            "directors": [
+              "John Sjogren"
+            ],
+            "director_slugs": [
+              "/director/john-sjogren/"
+            ]
+          },
+          {
+            "slug": "conception-2005",
+            "url": "/film/conception-2005/",
+            "identifier": "{\"lid\":\"366O\",\"uid\":\"film:73847\",\"type\":\"film\",\"typeName\":\"film\"}",
+            "title": "Conception",
+            "year": "2005",
+            "directors": [
+              "José Eduardo Belmonte"
+            ],
+            "director_slugs": [
+              "/director/jose-eduardo-belmonte/"
+            ]
+          },
+          {
+            "slug": "syndrome-halla-the-inception-of-croatian",
+            "url": "/film/syndrome-halla-the-inception-of-croatian/",
+            "identifier": "{\"lid\":\"QKEk\",\"uid\":\"film:1257238\",\"type\":\"film\",\"typeName\":\"film\"}",
+            "title": "Syndrome Halla, the Inception of Croatian Professional Film – Born to Die",
+            "year": "2017",
+            "directors": [
+              "Mladen Juran"
+            ],
+            "director_slugs": [
+              "/director/mladen-juran/"
+            ]
+          },
+          {
+            "slug": "insha-allah-an-inception-at-closure",
+            "url": "/film/insha-allah-an-inception-at-closure/",
+            "identifier": "{\"lid\":\"15GDi\",\"uid\":\"film:1613186\",\"type\":\"film\",\"typeName\":\"film\"}",
+            "title": "Insha Allah: An Inception at Closure",
+            "year": "2019",
+            "directors": [
+              "Seerkatchi Packil Pandian Bhaskaran"
+            ],
+            "director_slugs": [
+              "/director/seerkatchi-packil-pandian-bhaskaran/"
+            ]
+          },
+          {
+            "slug": "the-kawayoku-inception",
+            "url": "/film/the-kawayoku-inception/",
+            "identifier": "{\"lid\":\"11jeQ\",\"uid\":\"film:1508862\",\"type\":\"film\",\"typeName\":\"film\"}",
+            "title": "The Kawayoku Inception",
+            "year": "2020",
+            "directors": [
+              "Noura Tafeche"
+            ],
+            "director_slugs": [
+              "/director/noura-tafeche/"
+            ]
+          },
+          {
+            "slug": "the-exception-2019",
+            "url": "/film/the-exception-2019/",
+            "identifier": "{\"lid\":\"iN00\",\"uid\":\"film:447826\",\"type\":\"film\",\"typeName\":\"film\"}",
+            "title": "The Exception",
+            "year": "2019",
+            "directors": [
+              "Jesper W. Nielsen"
+            ],
+            "director_slugs": [
+              "/director/jesper-w-nielsen/"
+            ]
+          }
+        ],
+        "target_requests": 1
+      }
+    }
+  ],
+  "expected": {
+    "result": {
+      "kind": "outcome",
+      "outcome_id": "search_films_result",
+      "outcome_class": "success",
+      "case_id": "search_films_ok",
+      "data": [
+        {
+          "slug": "inception",
+          "url": "/film/inception/",
+          "identifier": "{\"lid\":\"1skk\",\"uid\":\"film:34722\",\"type\":\"film\",\"typeName\":\"film\"}",
+          "title": "Inception",
+          "year": "2010",
+          "directors": [
+            "Christopher Nolan"
+          ],
+          "director_slugs": [
+            "/director/christopher-nolan/"
+          ]
+        },
+        {
+          "slug": "inception-1980",
+          "url": "/film/inception-1980/",
+          "identifier": "{\"lid\":\"QnLi\",\"uid\":\"film:1248440\",\"type\":\"film\",\"typeName\":\"film\"}",
+          "title": "Inception",
+          "year": "1980",
+          "directors": [],
+          "director_slugs": []
+        },
+        {
+          "slug": "inception-the-cobol-job",
+          "url": "/film/inception-the-cobol-job/",
+          "identifier": "{\"lid\":\"kO\",\"uid\":\"film:129\",\"type\":\"film\",\"typeName\":\"film\"}",
+          "title": "Inception: The Cobol Job",
+          "year": "2010",
+          "directors": [
+            "Ian Kirby"
+          ],
+          "director_slugs": [
+            "/director/ian-kirby/"
+          ]
+        },
+        {
+          "slug": "inception-jump-right-into-the-action",
+          "url": "/film/inception-jump-right-into-the-action/",
+          "identifier": "{\"lid\":\"A9dk\",\"uid\":\"film:861523\",\"type\":\"film\",\"typeName\":\"film\"}",
+          "title": "Inception: Jump Right Into the Action",
+          "year": null,
+          "directors": [],
+          "director_slugs": []
+        },
+        {
+          "slug": "the-inception-of-seeking",
+          "url": "/film/the-inception-of-seeking/",
+          "identifier": "{\"lid\":\"WJxO\",\"uid\":\"film:1399810\",\"type\":\"film\",\"typeName\":\"film\"}",
+          "title": "The Inception of Seeking",
+          "year": "2025",
+          "directors": [
+            "Lin Hung-yun"
+          ],
+          "director_slugs": [
+            "/director/lin-hung-yun/"
+          ]
+        },
+        {
+          "slug": "the-exception",
+          "url": "/film/the-exception/",
+          "identifier": "{\"lid\":\"bj1y\",\"uid\":\"film:269474\",\"type\":\"film\",\"typeName\":\"film\"}",
+          "title": "The Exception",
+          "year": "2016",
+          "directors": [
+            "David Leveaux"
+          ],
+          "director_slugs": [
+            "/director/david-leveaux/"
+          ]
+        },
+        {
+          "slug": "deception-2008",
+          "url": "/film/deception-2008/",
+          "identifier": "{\"lid\":\"1R0E\",\"uid\":\"film:44210\",\"type\":\"film\",\"typeName\":\"film\"}",
+          "title": "Deception",
+          "year": "2008",
+          "directors": [
+            "Marcel Langenegger"
+          ],
+          "director_slugs": [
+            "/director/marcel-langenegger/"
+          ]
+        },
+        {
+          "slug": "deception-1",
+          "url": "/film/deception-1/",
+          "identifier": "{\"lid\":\"t6fy\",\"uid\":\"film:693554\",\"type\":\"film\",\"typeName\":\"film\"}",
+          "title": "Deception",
+          "year": "2021",
+          "directors": [
+            "Arnaud Desplechin"
+          ],
+          "director_slugs": [
+            "/director/arnaud-desplechin/"
+          ]
+        },
+        {
+          "slug": "infection-2004",
+          "url": "/film/infection-2004/",
+          "identifier": "{\"lid\":\"1hzo\",\"uid\":\"film:30587\",\"type\":\"film\",\"typeName\":\"film\"}",
+          "title": "Infection",
+          "year": "2004",
+          "directors": [
+            "Masayuki Ochiai"
+          ],
+          "director_slugs": [
+            "/director/masayuki-ochiai/"
+          ]
+        },
+        {
+          "slug": "invention-2024",
+          "url": "/film/invention-2024/",
+          "identifier": "{\"lid\":\"ObBc\",\"uid\":\"film:1196099\",\"type\":\"film\",\"typeName\":\"film\"}",
+          "title": "Invention",
+          "year": "2024",
+          "directors": [
+            "Courtney Stephens"
+          ],
+          "director_slugs": [
+            "/director/courtney-stephens/"
+          ]
+        },
+        {
+          "slug": "deception",
+          "url": "/film/deception/",
+          "identifier": "{\"lid\":\"1vH2\",\"uid\":\"film:36016\",\"type\":\"film\",\"typeName\":\"film\"}",
+          "title": "Deception",
+          "year": "1946",
+          "directors": [
+            "Irving Rapper"
+          ],
+          "director_slugs": [
+            "/director/irving-rapper/"
+          ]
+        },
+        {
+          "slug": "the-crack-inception",
+          "url": "/film/the-crack-inception/",
+          "identifier": "{\"lid\":\"mFjc\",\"uid\":\"film:540201\",\"type\":\"film\",\"typeName\":\"film\"}",
+          "title": "The Crack: Inception",
+          "year": "2019",
+          "directors": [
+            "José Luis Garci"
+          ],
+          "director_slugs": [
+            "/director/jose-luis-garci-1/"
+          ]
+        },
+        {
+          "slug": "reception-2017",
+          "url": "/film/reception-2017/",
+          "identifier": "{\"lid\":\"jvuI\",\"uid\":\"film:464930\",\"type\":\"film\",\"typeName\":\"film\"}",
+          "title": "Reception",
+          "year": "2017",
+          "directors": [
+            "Joe Gillette"
+          ],
+          "director_slugs": [
+            "/director/joe-gillette/"
+          ]
+        },
+        {
+          "slug": "infection-2019",
+          "url": "/film/infection-2019/",
+          "identifier": "{\"lid\":\"lC0Y\",\"uid\":\"film:515102\",\"type\":\"film\",\"typeName\":\"film\"}",
+          "title": "Infection",
+          "year": "2019",
+          "directors": [
+            "Flavio Pedota"
+          ],
+          "director_slugs": [
+            "/director/flavio-pedota/"
+          ]
+        },
+        {
+          "slug": "bikini-inception",
+          "url": "/film/bikini-inception/",
+          "identifier": "{\"lid\":\"jMkq\",\"uid\":\"film:471401\",\"type\":\"film\",\"typeName\":\"film\"}",
+          "title": "Bikini Inception",
+          "year": "2015",
+          "directors": [
+            "John Sjogren"
+          ],
+          "director_slugs": [
+            "/director/john-sjogren/"
+          ]
+        },
+        {
+          "slug": "conception-2005",
+          "url": "/film/conception-2005/",
+          "identifier": "{\"lid\":\"366O\",\"uid\":\"film:73847\",\"type\":\"film\",\"typeName\":\"film\"}",
+          "title": "Conception",
+          "year": "2005",
+          "directors": [
+            "José Eduardo Belmonte"
+          ],
+          "director_slugs": [
+            "/director/jose-eduardo-belmonte/"
+          ]
+        },
+        {
+          "slug": "syndrome-halla-the-inception-of-croatian",
+          "url": "/film/syndrome-halla-the-inception-of-croatian/",
+          "identifier": "{\"lid\":\"QKEk\",\"uid\":\"film:1257238\",\"type\":\"film\",\"typeName\":\"film\"}",
+          "title": "Syndrome Halla, the Inception of Croatian Professional Film – Born to Die",
+          "year": "2017",
+          "directors": [
+            "Mladen Juran"
+          ],
+          "director_slugs": [
+            "/director/mladen-juran/"
+          ]
+        },
+        {
+          "slug": "insha-allah-an-inception-at-closure",
+          "url": "/film/insha-allah-an-inception-at-closure/",
+          "identifier": "{\"lid\":\"15GDi\",\"uid\":\"film:1613186\",\"type\":\"film\",\"typeName\":\"film\"}",
+          "title": "Insha Allah: An Inception at Closure",
+          "year": "2019",
+          "directors": [
+            "Seerkatchi Packil Pandian Bhaskaran"
+          ],
+          "director_slugs": [
+            "/director/seerkatchi-packil-pandian-bhaskaran/"
+          ]
+        },
+        {
+          "slug": "the-kawayoku-inception",
+          "url": "/film/the-kawayoku-inception/",
+          "identifier": "{\"lid\":\"11jeQ\",\"uid\":\"film:1508862\",\"type\":\"film\",\"typeName\":\"film\"}",
+          "title": "The Kawayoku Inception",
+          "year": "2020",
+          "directors": [
+            "Noura Tafeche"
+          ],
+          "director_slugs": [
+            "/director/noura-tafeche/"
+          ]
+        },
+        {
+          "slug": "the-exception-2019",
+          "url": "/film/the-exception-2019/",
+          "identifier": "{\"lid\":\"iN00\",\"uid\":\"film:447826\",\"type\":\"film\",\"typeName\":\"film\"}",
+          "title": "The Exception",
+          "year": "2019",
+          "directors": [
+            "Jesper W. Nielsen"
+          ],
+          "director_slugs": [
+            "/director/jesper-w-nielsen/"
+          ]
+        }
+      ],
+      "retry_after_ms": null,
+      "attempts": 1
+    }
+  },
+  "caller_bounds": null,
+  "input_mode_id": null
+}

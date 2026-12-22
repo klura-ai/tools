@@ -1,0 +1,843 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "call",
+  "version": "0.1.5",
+  "capability": "list_ticker_news",
+  "input": {
+    "ticker": "AAPL"
+  },
+  "responses": [
+    {
+      "strategy_id": "list_ticker_news_v1",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "media_type": "application/json",
+        "body_kind": "json_object",
+        "body": {
+          "queried_ticker": "AAPL",
+          "articles": [
+            {
+              "time": "Today 09:00AM",
+              "headline": "Trump admin circle the wagons in push for Nvidia to bring  back Jensen Huang",
+              "url": "https://finance.yahoo.com/technology/articles/trump-admin-circle-wagons-push-140026409.html",
+              "source": "(Investing.com)"
+            },
+            {
+              "time": "07:41AM",
+              "headline": "Chuck Shehadi named Unspun CEO as OneWeave enters global rollout",
+              "url": "https://finance.yahoo.com/news/chuck-shehadi-named-unspun-ceo-124120918.html",
+              "source": "(Just Style)"
+            },
+            {
+              "time": "06:41AM",
+              "headline": "Nvidia Stock Surges as Trump Urges Board to Rehire Huang. Is the Selling Finally Over?",
+              "url": "https://www.barrons.com/articles/nvidia-stock-price-trump-huang-return-bb303081?mod=bar_FV",
+              "source": "(Barrons.com)"
+            },
+            {
+              "time": "06:34AM",
+              "headline": "Nvidia stock jumps as Trump makes U-turn on Jensen Huang",
+              "url": "https://finance.yahoo.com/markets/stocks/article/nvidia-stock-jumps-as-trump-makes-u-turn-on-jensen-huang-133907693.html",
+              "source": "(Yahoo Finance)"
+            },
+            {
+              "time": "06:34AM",
+              "headline": "Nvidia stock jumps as DC makes stunning u-turn on Jensen Huang",
+              "url": "https://finance.yahoo.com/markets/stocks/article/nvidia-stock-jumps-as-dc-makes-stunning-u-turn-on-jensen-huang-113419437.html",
+              "source": "(Yahoo Finance)"
+            },
+            {
+              "time": "02:48AM",
+              "headline": "Michael Burry Names Apple, Costco And Walmart Early Crash Havens  The Generals Fell Months After 2000 And 2007 Peaks",
+              "url": "https://finance.yahoo.com/markets/stocks/articles/michael-burry-names-apple-costco-074858711.html",
+              "source": "(Stocktwits)"
+            },
+            {
+              "time": "Nov-22-26 11:29PM",
+              "headline": "Apple enters silicon photonics race with optical packaging hires for custom chips",
+              "url": "https://www.digitimes.com/news/a20261123PD222/apple-photonics-silicon-packaging-chips.html",
+              "source": "(DigiTimes)"
+            },
+            {
+              "time": "11:13PM",
+              "headline": "Trump Throws His Weight Behind Jensen Huangs Return As Nvidia CEO: It Would Be The Best Thing For The Company",
+              "url": "https://finance.yahoo.com/markets/stocks/articles/trump-throws-weight-behind-jensen-041337724.html",
+              "source": "(Stocktwits)"
+            },
+            {
+              "time": "11:00PM",
+              "headline": "BTIG's Krinsky Says S&P 500 Bottom Unlikely While Apple Holds Near Highs",
+              "url": "https://finance.yahoo.com/markets/stocks/articles/btigs-krinsky-says-p-500-040000193.html",
+              "source": "(BeInCrypto)"
+            },
+            {
+              "time": "07:25AM",
+              "headline": "Why is Apple Stock Holding Strong While the Rest of the Market Falls?",
+              "url": "https://finance.yahoo.com/markets/stocks/articles/why-apple-stock-holding-strong-122531842.html",
+              "source": "(BeInCrypto)"
+            },
+            {
+              "time": "Nov-21-26 07:47PM",
+              "headline": "5 big analyst AI moves: Nvidia downgrade, Anthropic seen as generational company",
+              "url": "https://finance.yahoo.com/technology/ai/articles/5-big-analyst-ai-moves-004732439.html",
+              "source": "(Investing.com)"
+            },
+            {
+              "time": "Nov-20-26 11:00PM",
+              "headline": "Startup sues Apple in India over tap-to-share contacts feature",
+              "url": "https://finance.yahoo.com/technology/articles/startup-sues-apple-india-over-040000799.html",
+              "source": "(TechCrunch)"
+            },
+            {
+              "time": "07:46PM",
+              "headline": "Has AI's honeymoon ended on Wall Street?",
+              "url": "https://finance.yahoo.com/markets/stocks/articles/ais-honeymoon-ended-wall-street-004604807.html",
+              "source": "(AFP)"
+            },
+            {
+              "time": "04:53PM",
+              "headline": "Apple's secret AI agent shows John Ternus is done sitting out the AI race",
+              "url": "https://finance.yahoo.com/markets/article/apples-secret-ai-agent-shows-john-ternus-is-done-sitting-out-the-ai-race-164226953.html",
+              "source": "(Yahoo Finance)"
+            },
+            {
+              "time": "04:46PM",
+              "headline": "Anthropic's IPO Is Triggering a Selloff. How to Play It Now.",
+              "url": "https://www.barrons.com/articles/anthropic-ipo-triggering-selloff-options-10cb0c08?mod=bar_FV",
+              "source": "(Barrons.com)"
+            },
+            {
+              "time": "03:21PM",
+              "headline": "Major Indexes Dragged as Tech Selloff Intensifies",
+              "url": "/news/425863/major-indexes-dragged-as-tech-selloff-intensifies",
+              "source": "(Schaeffer's Research)"
+            },
+            {
+              "time": "03:01PM",
+              "headline": "Would be unprecedented to see final bottom on S&P with Apple where it is: BTIG's Jonathan Krinsky",
+              "url": "https://www.youtube.com/watch?v=P-Aej5E1S0A",
+              "source": "(CNBC TV)"
+            },
+            {
+              "time": "12:21PM",
+              "headline": "One Potential Factor Weighing on Meta Shares Today: a Job Posting at Apple",
+              "url": "https://www.wsj.com/livecoverage/stock-market-today-dow-sp-500-nasdaq-11-20-2026/card/one-potential-factor-weighing-on-meta-shares-today-a-job-posting-at-apple-R0uFVdRzJuMw532CGiQe?mod=wsj_FV",
+              "source": "(The Wall Street Journal)"
+            },
+            {
+              "time": "11:18AM",
+              "headline": "Asia Offers Explosive Innovation at Bargain Prices. 16 Stock Picks From Our Roundtable Experts.",
+              "url": "https://www.barrons.com/articles/asia-offers-explosive-innovation-at-bargain-prices-16-stock-picks-from-our-roundtable-experts-e8151fb7?mod=bar_FV",
+              "source": "(Barrons.com)"
+            },
+            {
+              "time": "11:16AM",
+              "headline": "Anthropic shares slide towards IPO price as AI investors reassess valuation",
+              "url": "https://finance.yahoo.com/technology/ai/articles/anthropic-shares-slide-towards-ipo-161600119.html",
+              "source": "(Proactive)"
+            },
+            {
+              "time": "10:49AM",
+              "headline": "Bloomberg Report Signals Apple Has Joined the AI Agent Race",
+              "url": "/news/425828/bloomberg-report-signals-apple-has-joined-the-ai-agent-race",
+              "source": "(Schaeffer's Research)"
+            },
+            {
+              "time": "10:48AM",
+              "headline": "Banks race to patch vulnerabilities amid amplified tech outage risk",
+              "url": "https://finance.yahoo.com/technology/ai/articles/banks-race-patch-vulnerabilities-amid-154843210.html",
+              "source": "(Banking Dive)"
+            },
+            {
+              "time": "07:48AM",
+              "headline": "343 Companies Report $28.5 Billion In Trump Tariff Refunds. Here's Where The Money Is Going.",
+              "url": "https://finance.yahoo.com/economy/policy/articles/343-companies-report-28-5-124819208.html",
+              "source": "(International Business Times)"
+            },
+            {
+              "time": "06:30AM",
+              "headline": "Tokenized Stocks Are Weird. Regular Stocks May Be Weirder.",
+              "url": "https://www.barrons.com/articles/tokenized-stocks-are-weird-regular-stocks-may-be-weirder-33bb5066?mod=bar_FV",
+              "source": "(Barrons.com)"
+            },
+            {
+              "time": "03:58AM",
+              "headline": "Dean Of Valuation Says Nvidia Is 30% Below Fair Value, Waits For $140  Calls Jensen Huang Great CEO, But Human",
+              "url": "https://finance.yahoo.com/markets/stocks/articles/dean-valuation-says-nvidia-30-085810133.html",
+              "source": "(Stocktwits)"
+            },
+            {
+              "time": "03:29AM",
+              "headline": "Tech takes a beating as Anthropic surge fails to ease AI worries",
+              "url": "https://finance.yahoo.com/markets/stocks/articles/tech-takes-beating-ai-trade-030257717.html",
+              "source": "(AFP)"
+            },
+            {
+              "time": "Nov-19-26 06:51PM",
+              "headline": "Apple May Try to Challenge Meta for Personal Agent Supremacy",
+              "url": "https://www.barrons.com/articles/apple-meta-siri-muse-ai-82985299?mod=bar_FV",
+              "source": "(Barrons.com)"
+            },
+            {
+              "time": "06:01PM",
+              "headline": "S&P 500, Nasdaq, Dow End Lower As Anthropic Trading Debut Fails To Provide Adequate Confidence   ANT, META, AAPL, GME In Focus",
+              "url": "https://finance.yahoo.com/markets/stocks/articles/p-500-nasdaq-dow-end-230105109.html",
+              "source": "(Stocktwits)"
+            },
+            {
+              "time": "05:01PM",
+              "headline": "Anthropic Closes Up 17% While Nasdaq Falls; Mohamed El-Erian Calls It Making Room For AI",
+              "url": "https://finance.yahoo.com/markets/stocks/articles/anthropic-closes-17-while-nasdaq-220152540.html",
+              "source": "(Stocktwits)"
+            },
+            {
+              "time": "04:54PM",
+              "headline": "Intuit Stock Tumbles After Earnings Beat. It's Selling Mailchimp.",
+              "url": "https://www.barrons.com/articles/intuit-earnings-stock-price-50cb5c01?mod=bar_FV",
+              "source": "(Barrons.com)"
+            },
+            {
+              "time": "03:44PM",
+              "headline": "Nvidia Up 8.9% After a Strong Anthropic IPO? Thats What Tilts New Investing Tool Modeled",
+              "url": "https://finance.yahoo.com/markets/stocks/articles/nvidia-8-9-strong-anthropic-204406766.html",
+              "source": "(Benzinga Prediction Markets)"
+            },
+            {
+              "time": "02:19PM",
+              "headline": "Walmart, Costco see some panic-buying after tech outages",
+              "url": "https://finance.yahoo.com/markets/article/walmart-costco-see-some-panic-buying-after-tech-outages-191922568.html",
+              "source": "(Yahoo Finance)"
+            },
+            {
+              "time": "01:55PM",
+              "headline": "Apples head of iPhone camera software retires after eight years - Bloomberg",
+              "url": "https://finance.yahoo.com/technology/articles/apple-head-iphone-camera-software-185551906.html",
+              "source": "(Investing.com)"
+            },
+            {
+              "time": "11:53AM",
+              "headline": "Visa, Mastercard, JPMorgan Hit By Reported Data Leak, Payment Information Not Affected",
+              "url": "https://finance.yahoo.com/technology/articles/visa-mastercard-jpmorgan-hit-reported-165341009.html",
+              "source": "(Stocktwits)"
+            },
+            {
+              "time": "10:58AM",
+              "headline": "Why Anthropic Won't Be the Next Apple or Amazon",
+              "url": "https://www.barrons.com/livecoverage/ipo-anthropic-claude-stock-price-ticker/card/why-anthropic-won-t-be-the-next-apple-or-amazon-Jk9vvcW3IXWWxFfH2J57?mod=bar_FV",
+              "source": "(Barrons.com)"
+            },
+            {
+              "time": "10:00AM",
+              "headline": "Anthropic goes public as AI bug hunters push cybersecurity stocks higher: Chart of the Day",
+              "url": "https://finance.yahoo.com/markets/article/anthropic-goes-public-as-ai-bug-hunters-push-cybersecurity-stocks-higher-chart-of-the-day-150054810.html",
+              "source": "(Yahoo Finance)"
+            },
+            {
+              "time": "08:01AM",
+              "headline": "Coca-Cola Stock Could Lose Its Fizz. Its Valuation Is the Highest in 25 Years.",
+              "url": "https://www.barrons.com/articles/buy-coca-cola-stock-price-pick-e6a89bce?mod=bar_FV",
+              "source": "(Barrons.com)"
+            },
+            {
+              "time": "Nov-18-26 09:09PM",
+              "headline": "A glossary to help understand what happens in an initial public offering",
+              "url": "https://finance.yahoo.com/markets/stocks/articles/glossary-help-understand-happens-initial-020950912.html",
+              "source": "(Associated Press)"
+            },
+            {
+              "time": "08:12PM",
+              "headline": "Apple's Ambient Sensing Strategy",
+              "url": "https://www.aboveavalon.com/notes/2026/11/18/apples-ambient-sensing-strategy",
+              "source": "(Above Avalon)"
+            },
+            {
+              "time": "04:14PM",
+              "headline": "Want to Play Defense With Your Stock Portfolio? Here Are Pros' Picks.",
+              "url": "https://www.barrons.com/advisor/articles/defensive-stock-picks-9d5b889a?mod=bar_FV",
+              "source": "(Barrons.com)"
+            },
+            {
+              "time": "02:25PM",
+              "headline": "Trump and Xi to Discuss Trade at APEC Summit. What Isn't Said May Matter More.",
+              "url": "https://www.barrons.com/articles/trump-xi-apec-summit-trade-4f4ef20c?mod=bar_FV",
+              "source": "(Barrons.com)"
+            },
+            {
+              "time": "02:23PM",
+              "headline": "Nasdaq on track for best outperformance of Dow and S&P 500 in more than a week",
+              "url": "https://www.marketwatch.com/livecoverage/stock-market-today-s-p-500-nasdaq-dow-nvidia-q3-results-anthropic-expected-price-ipo/card/nasdaq-on-track-for-best-outperformance-of-dow-and-s-p-500-in-more-than-a-week-Z5utDDT7PoQXLQZ1w34O?mod=mw_FV",
+              "source": "(MarketWatch)"
+            },
+            {
+              "time": "12:37PM",
+              "headline": "MP To Become Major Domestic Permanent Magnet Supplier Over Next 3 Years, Says Needham",
+              "url": "https://finance.yahoo.com/markets/stocks/articles/mp-become-major-domestic-permanent-173729618.html",
+              "source": "(Stocktwits)"
+            },
+            {
+              "time": "11:10AM",
+              "headline": "Apple Stock Polishes Breakout As Nvidia-Led AI Boom Gets Wake-Up Call",
+              "url": "https://www.investors.com/research/ibd-stock-analysis/apple-stock-outshines-ai-peers-nvidia-meta?mod=IBD_FV",
+              "source": "(Investor's Business Daily)"
+            },
+            {
+              "time": "09:21AM",
+              "headline": "Apple's outage hit 5 areas, from iCloud and Apple Pay to AppleCare and stores",
+              "url": "https://qz.com/apple-outage-what-to-know-time",
+              "source": "(Quartz)"
+            },
+            {
+              "time": "08:33AM",
+              "headline": "Bill Gurley says giving away AI is Google's 'No. 1' move against Anthropic",
+              "url": "https://finance.yahoo.com/markets/article/bill-gurley-says-giving-away-ai-is-googles-no-1-move-against-anthropic-133314859.html",
+              "source": "(Yahoo Finance)"
+            },
+            {
+              "time": "06:17AM",
+              "headline": "Apple Reports iCloud and Apple Pay Outages Following Internal Update Amid Wider US Technology Disruptions",
+              "url": "/news/424451/apple-reports-icloud-and-apple-pay-outages-following-internal-update-amid-wider-us-technology-disruptions",
+              "source": "(InvestorsHub)"
+            },
+            {
+              "time": "03:00AM",
+              "headline": "OKX-ICE Tokenized Stocks Lean on 6 Crypto Firms: Will Wall Street Ever Follow?",
+              "url": "https://finance.yahoo.com/markets/crypto/articles/okx-ice-tokenized-stocks-lean-080000308.html",
+              "source": "(BeInCrypto)"
+            },
+            {
+              "time": "01:26AM",
+              "headline": "Samsung Display, LG Display to start OLED production for Apple's 2027 iPhones",
+              "url": "https://www.digitimes.com/news/a20261118VL215/lg-display-production-iphone-apple-sdc.html",
+              "source": "(DigiTimes)"
+            },
+            {
+              "time": "Nov-17-26 10:23PM",
+              "headline": "Apple reportedly keeps iPhone Duo shipment target unchanged despite screen issues",
+              "url": "https://www.digitimes.com/news/a20261118VL207/apple-iphone-duo-production-component-2026.html",
+              "source": "(DigiTimes)"
+            },
+            {
+              "time": "08:32PM",
+              "headline": "Nvidia says 'no' to rehiring Huang and WSJ reports SEC is probing the chipmaker",
+              "url": "https://finance.yahoo.com/news/nvidia-board-forms-committee-national-102208048.html",
+              "source": "(Reuters)"
+            },
+            {
+              "time": "05:03PM",
+              "headline": "Fund Manager Lists Three Reasons He Still Wont Buy Tesla Stock",
+              "url": "https://finance.yahoo.com/markets/stocks/articles/fund-manager-lists-three-reasons-220349289.html",
+              "source": "(Stocktwits)"
+            },
+            {
+              "time": "03:44PM",
+              "headline": "HomeView Is Here: Families Will Love It",
+              "url": "https://www.aboveavalon.com/notes/2026/11/17/homeview-is-here-families-will-love-it",
+              "source": "(Above Avalon)"
+            },
+            {
+              "time": "03:16PM",
+              "headline": "Only two 'Magnificent Seven' stocks have managed to beat the S&P 500 since the start of 2025",
+              "url": "https://www.marketwatch.com/story/only-two-magnificent-seven-stocks-have-managed-to-beat-the-s-p-500-since-the-start-of-2025-a3daa0f8?mod=mw_FV",
+              "source": "(MarketWatch)"
+            },
+            {
+              "time": "02:57PM",
+              "headline": "Apple outage today: iCloud and App Store down after a week of big outages",
+              "url": "https://finance.yahoo.com/markets/article/why-apple-is-down-in-a-week-of-outages-from-microsoft-to-chase-193424335.html",
+              "source": "(Yahoo Finance)"
+            },
+            {
+              "time": "02:46PM",
+              "headline": "Apple users report service interruptions - the latest in a series of tech outages",
+              "url": "https://www.marketwatch.com/story/apple-users-report-service-interruptions-the-latest-in-a-series-of-tech-outages-d1a5ff9f?mod=mw_FV",
+              "source": "(MarketWatch)"
+            },
+            {
+              "time": "11:00AM",
+              "headline": "Apple moves towards rare long-term Samsung memory deal as AI boom tightens supply",
+              "url": "https://finance.yahoo.com/technology/ai/articles/apple-moves-towards-rare-long-160000552.html",
+              "source": "(Proactive)"
+            },
+            {
+              "time": "06:48AM",
+              "headline": "Samsung and Apple Reportedly Near Multi-Year DRAM Supply Agreement",
+              "url": "/news/423811/samsung-and-apple-reportedly-near-multi-year-dram-supply-agreement",
+              "source": "(InvestorsHub)"
+            },
+            {
+              "time": "02:47AM",
+              "headline": "Apple faces French trial over alleged planned obsolescence of iPhones: source",
+              "url": "https://finance.yahoo.com/technology/articles/apple-faces-french-trial-over-074746257.html",
+              "source": "(AFP)"
+            },
+            {
+              "time": "Nov-16-26 06:02PM",
+              "headline": "Berkshire Boosts Lennar, Starts Bending Spoons, Trims Bank Of America In Q3",
+              "url": "https://finance.yahoo.com/markets/stocks/articles/berkshire-boosts-lennar-starts-bending-230247468.html",
+              "source": "(Stocktwits)"
+            },
+            {
+              "time": "04:58PM",
+              "headline": "The S&P 500's shot at 4 straight double-digit years is in Nvidia's hands",
+              "url": "https://finance.yahoo.com/markets/article/the-sp-500s-shot-at-4-straight-double-digit-years-is-in-nvidias-hands-191852498.html",
+              "source": "(Yahoo Finance)"
+            },
+            {
+              "time": "04:41PM",
+              "headline": "Eli Lilly is trouncing Nvidia  and the weight-loss drug trade is beating AI again",
+              "url": "https://finance.yahoo.com/markets/article/eli-lilly-is-trouncing-nvidia--and-the-weight-loss-drug-trade-is-beating-ai-again-170530198.html",
+              "source": "(Yahoo Finance)"
+            },
+            {
+              "time": "03:50PM",
+              "headline": "Nvidia set to wipe out $2 trillion in market value",
+              "url": "https://www.marketwatch.com/livecoverage/stock-market-today-dow-s-p-500-nasdaq-investors-nvidia-results-anthropic-ipo/card/nvidia-set-to-wipe-out-2-trillion-in-market-value-rm7eWO3NRdVNdpCBIbYs?mod=mw_FV",
+              "source": "(MarketWatch)"
+            },
+            {
+              "time": "02:14PM",
+              "headline": "Apple adds facial recognition unlock to iPhone Duo",
+              "url": "https://finance.yahoo.com/news/apple-adds-facial-recognition-unlock-191440685.html",
+              "source": "(Investing.com)"
+            },
+            {
+              "time": "02:46AM",
+              "headline": "AAPL Stock Posted Best Week In 4 Months Amid Nvidia Disruption: Apple Reportedly Plans Smart Glasses To Rival Meta Next Year",
+              "url": "https://finance.yahoo.com/markets/stocks/articles/aapl-stock-posted-best-week-074605436.html",
+              "source": "(Stocktwits)"
+            },
+            {
+              "time": "12:03AM",
+              "headline": "More Pain For NVDA? Top Supply Chain Analyst Says New OpenAI, Anthropic Chip Orders Boost Googles TPU Outlook",
+              "url": "https://finance.yahoo.com/technology/ai/articles/more-pain-nvda-top-supply-050330578.html",
+              "source": "(Stocktwits)"
+            },
+            {
+              "time": "Nov-15-26 09:41PM",
+              "headline": "Why Did AAPL, ZETA, FROG Stocks Jump To 52-Week Highs Last Week?c",
+              "url": "https://finance.yahoo.com/markets/stocks/articles/why-did-aapl-zeta-frog-024109115.html",
+              "source": "(Stocktwits)"
+            },
+            {
+              "time": "04:30AM",
+              "headline": "5 big analyst AI moves: Nvidia hit with downgrades after Huangs exit",
+              "url": "https://finance.yahoo.com/technology/ai/articles/5-big-analyst-ai-moves-093002830.html",
+              "source": "(Investing.com)"
+            },
+            {
+              "time": "Nov-14-26 09:08PM",
+              "headline": "Evercore explains why Apple has the right assets to win the personal agents race",
+              "url": "https://finance.yahoo.com/technology/ai/articles/evercore-explains-why-apple-assets-020804809.html",
+              "source": "(Investing.com)"
+            },
+            {
+              "time": "07:30AM",
+              "headline": "Elon Musk, Trump, Kress, Nvidias Board On Jensen Huangs Exit: Mag 7 Voices This Week",
+              "url": "https://finance.yahoo.com/markets/stocks/articles/elon-musk-trump-kress-nvidia-123000106.html",
+              "source": "(Stocktwits)"
+            },
+            {
+              "time": "Nov-13-26 03:52PM",
+              "headline": "10 executives who left their companies and later returned as CEO",
+              "url": "https://qz.com/boomerang-ceos-returned-lead-companies",
+              "source": "(Quartz)"
+            },
+            {
+              "time": "03:32PM",
+              "headline": "The Price Tag on Jensen Huang's Resignation: $639 Billion and Counting",
+              "url": "https://www.barrons.com/articles/nvidia-stock-jensen-huang-resignation-cost-1893df0f?mod=bar_FV",
+              "source": "(Barrons.com)"
+            },
+            {
+              "time": "03:30PM",
+              "headline": "Meta tests prediction-market app for employees, WSJ reports",
+              "url": "https://finance.yahoo.com/technology/articles/meta-tests-prediction-market-app-203017664.html",
+              "source": "(Investing.com)"
+            },
+            {
+              "time": "12:51PM",
+              "headline": "Big Tech trades mixed, as Nvidia, Tesla, Alphabet weigh on Magnificent Seven ETF",
+              "url": "https://www.marketwatch.com/livecoverage/stock-market-today-dow-s-p-500-nasdaq-nvidia-ceo-jensen-huang-resigns-ppi-inflation-data/card/big-tech-trades-mixed-as-nvidia-tesla-alphabet-weigh-on-magnificent-seven-etf-usCGojHXQWkJerttry68?mod=mw_FV",
+              "source": "(MarketWatch)"
+            },
+            {
+              "time": "08:29AM",
+              "headline": "Even in Crisis, Nvidia Stock Is Still a Buy",
+              "url": "https://www.barrons.com/articles/buy-nvidia-stock-jensen-huang-ee276ed1?mod=bar_FV",
+              "source": "(Barrons.com)"
+            },
+            {
+              "time": "12:01AM",
+              "headline": "Fallout from the Nvidia scandal may dampen the exuberance around the AI boom",
+              "url": "https://finance.yahoo.com/technology/ai/articles/fallout-nvidia-scandal-may-dampen-050149172.html",
+              "source": "(Associated Press)"
+            },
+            {
+              "time": "Nov-12-26 11:19PM",
+              "headline": "Jensen Huang Resigns as NVIDIA CEO: Flying Too Close to the Sun Was Always the Risk",
+              "url": "https://www.aboveavalon.com/notes/2026/11/12/jensen-huang-resigns-as-nvidia-ceo-flying-too-close-to-the-sun-was-always-the-risk",
+              "source": "(Above Avalon)"
+            },
+            {
+              "time": "11:13PM",
+              "headline": "Michael Burry Sees A Mechanical Bid Under NVDA Stock  Even As He Questions Nvidias Succession Plan And Asia Sales",
+              "url": "https://finance.yahoo.com/markets/stocks/articles/michael-burry-sees-mechanical-bid-041314501.html",
+              "source": "(Stocktwits)"
+            },
+            {
+              "time": "10:07PM",
+              "headline": "Dow, S&P 500, Nasdaq Futures Edge Higher As Markets Attempt To Recover From Nvidia Rout: SLS, MSFT, CADL, MSTR In Focus",
+              "url": "https://finance.yahoo.com/markets/stocks/articles/dow-p-500-nasdaq-futures-030745752.html",
+              "source": "(Stocktwits)"
+            },
+            {
+              "time": "10:00PM",
+              "headline": "They Were the Indispensable CEOs-Until They Weren't",
+              "url": "https://www.wsj.com/business/they-were-the-indispensable-ceosuntil-they-werent-1bb8a52c?mod=wsj_FV",
+              "source": "(The Wall Street Journal)"
+            },
+            {
+              "time": "09:57PM",
+              "headline": "Jensen Huang to Rejoin Nvidia? Crypto Prediction Markets Weigh the Odds as Colette Kress Emerges as Interim CEO",
+              "url": "https://finance.yahoo.com/markets/stocks/articles/jensen-huang-rejoin-nvidia-crypto-025758270.html",
+              "source": "(Benzinga Prediction Markets)"
+            },
+            {
+              "time": "09:32PM",
+              "headline": "Why Did AAPL, COST, JNJ Stocks Hit 52-Week Highs Today?",
+              "url": "https://finance.yahoo.com/markets/stocks/articles/why-did-aapl-cost-jnj-023255388.html",
+              "source": "(Stocktwits)"
+            },
+            {
+              "time": "05:44PM",
+              "headline": "Nvidia market cap plunges $490 billion following former CEO Huang's affair scandals",
+              "url": "https://finance.yahoo.com/technology/article/nvidia-market-cap-plunges-490-billion-following-former-ceo-huangs-affair-scandals-224412004.html",
+              "source": "(Yahoo Finance)"
+            },
+            {
+              "time": "05:31PM",
+              "headline": "Trump Wants Apple's Cook to Run Nvidia. Why That's a Bad Idea.",
+              "url": "https://www.barrons.com/articles/nvidia-apple-jensen-huang-tim-cook-f258002a?mod=bar_FV",
+              "source": "(Barrons.com)"
+            },
+            {
+              "time": "04:12PM",
+              "headline": "Even in Crisis, Nvidia Stock Is Still a Buy",
+              "url": "https://www.barrons.com/articles/jensen-huang-buy-nvidia-stock-ee276ed1?mod=bar_FV",
+              "source": "(Barrons.com)"
+            },
+            {
+              "time": "02:20PM",
+              "headline": "Trump floated Tim Cook as Nvidia's next CEO after Jensen Huang resigned",
+              "url": "https://qz.com/trump-tim-cook-nvidia-ceo-jensen-huang-resigned-111226",
+              "source": "(Quartz)"
+            },
+            {
+              "time": "02:16PM",
+              "headline": "Duolingo CEO on owl's guilt-trip reminders: 'Passive-aggressive works'",
+              "url": "https://finance.yahoo.com/markets/stocks/article/duolingo-ceo-on-owls-guilt-trip-reminders-passive-aggressive-works-191641543.html",
+              "source": "(Yahoo Finance)"
+            },
+            {
+              "time": "01:59PM",
+              "headline": "It's the End of the AI Trade as We Know It. Who's Feeling Fine?",
+              "url": "https://www.barrons.com/articles/ai-trade-nvidia-anthropic-winners-losers-f1fae417?mod=bar_FV",
+              "source": "(Barrons.com)"
+            },
+            {
+              "time": "01:21PM",
+              "headline": "You Don't Need Nvidia to Beat the S&P 500. These ETFs Prove It.",
+              "url": "https://www.barrons.com/articles/etfs-beating-sp500-without-nvidia-stock-97ea9f52?mod=bar_FV",
+              "source": "(Barrons.com)"
+            },
+            {
+              "time": "12:43PM",
+              "headline": "Nvidia Shareholders Won't Miss Jensen Huang for Long",
+              "url": "https://www.wsj.com/finance/stocks/nvidia-shareholders-wont-miss-jensen-huang-for-long-13429e31?mod=wsj_FV",
+              "source": "(The Wall Street Journal)"
+            },
+            {
+              "time": "12:22PM",
+              "headline": "Tom Lee Says Jensen Huang Exit Doesnt Change His Bullish Tech Outlook: AVGO, AMD Stocks Lead Chip Rally",
+              "url": "https://finance.yahoo.com/markets/stocks/articles/tom-lee-says-jensen-huang-172203681.html",
+              "source": "(Stocktwits)"
+            },
+            {
+              "time": "11:32AM",
+              "headline": "The Stock Market Has Weathered Nvidia's Slide. Jensen Huang's Exit Changes the Equation.",
+              "url": "https://www.barrons.com/articles/nvidia-jensen-huang-stock-market-ai-trade-outlook-25292506?mod=bar_FV",
+              "source": "(Barrons.com)"
+            },
+            {
+              "time": "11:16AM",
+              "headline": "Trump says Apple's Tim Cook should replace Jensen Huang as Nvidia CEO",
+              "url": "https://finance.yahoo.com/technology/ai/articles/trump-says-apples-tim-cook-161635758.html",
+              "source": "(USA TODAY)"
+            },
+            {
+              "time": "11:12AM",
+              "headline": "Trump floats Apple chairman Tim Cook as Jensen Huangs successor",
+              "url": "https://finance.yahoo.com/technology/articles/trump-floats-apple-chairman-tim-161244310.html",
+              "source": "(TechCrunch)"
+            },
+            {
+              "time": "11:11AM",
+              "headline": "Trump says ex Apple CEO Cook is 'a legend', should replace Huang at Nvidia",
+              "url": "https://finance.yahoo.com/markets/stocks/articles/trump-says-ex-apple-ceo-160314261.html",
+              "source": "(Reuters)"
+            },
+            {
+              "time": "10:51AM",
+              "headline": "Trump says Tim Cook should be Nvidia's next CEO",
+              "url": "https://www.marketwatch.com/livecoverage/nvidia-ceo-jensen-huang-stock-board/card/trump-says-tim-cook-should-be-nvidia-s-next-ceo-oFTnRV2R4km7BHXN3BF5?mod=mw_FV",
+              "source": "(MarketWatch)"
+            },
+            {
+              "time": "10:50AM",
+              "headline": "Trump says Tim Cook should replace Jensen Huang as Nvidia CEO",
+              "url": "https://www.youtube.com/shorts/WiuBMgr1D10",
+              "source": "(CNBC TV)"
+            },
+            {
+              "time": "10:36AM",
+              "headline": "Big Tech ETF dragged down by selloff in shares of Nvidia and Meta",
+              "url": "https://www.marketwatch.com/livecoverage/stock-market-today-nasdaq-sp500-down-nvidia-dive-huang-affair-ouster-dow-flat/card/big-tech-etf-dragged-down-by-selloff-in-shares-of-nvidia-and-meta-wyiWHUEW4iFSvkUqvJkA?mod=mw_FV",
+              "source": "(MarketWatch)"
+            },
+            {
+              "time": "09:48AM",
+              "headline": "Apple supplier Foxconn posts record profit, raises outlook",
+              "url": "https://finance.yahoo.com/technology/ai/articles/apple-supplier-foxconn-posts-record-144830266.html",
+              "source": "(Investing.com)"
+            },
+            {
+              "time": "09:28AM",
+              "headline": "Does Nvidia have its equivalent of Tim Cook lurking within?",
+              "url": "https://www.marketwatch.com/livecoverage/nvidia-ceo-jensen-huang-stock-board/card/does-nvidia-have-its-equivalent-of-tim-cook-lurking-within--koid3lQu0KzDGx6lgTse?mod=mw_FV",
+              "source": "(MarketWatch)"
+            }
+          ]
+        },
+        "target_requests": 1
+      }
+    }
+  ],
+  "expected": {
+    "result": {
+      "kind": "outcome",
+      "outcome_id": "list_ticker_news_result",
+      "outcome_class": "success",
+      "case_id": "list_ticker_news_ok",
+      "data": {
+        "queried_ticker": "AAPL",
+        "articles": [
+          {
+            "time": "Today 09:00AM",
+            "headline": "Trump admin circle the wagons in push for Nvidia to bring  back Jensen Huang",
+            "url": "https://finance.yahoo.com/technology/articles/trump-admin-circle-wagons-push-140026409.html",
+            "source": "(Investing.com)"
+          },
+          {
+            "time": "07:41AM",
+            "headline": "Chuck Shehadi named Unspun CEO as OneWeave enters global rollout",
+            "url": "https://finance.yahoo.com/news/chuck-shehadi-named-unspun-ceo-124120918.html",
+            "source": "(Just Style)"
+          },
+          {
+            "time": "06:41AM",
+            "headline": "Nvidia Stock Surges as Trump Urges Board to Rehire Huang. Is the Selling Finally Over?",
+            "url": "https://www.barrons.com/articles/nvidia-stock-price-trump-huang-return-bb303081?mod=bar_FV",
+            "source": "(Barrons.com)"
+          },
+          {
+            "time": "06:34AM",
+            "headline": "Nvidia stock jumps as Trump makes U-turn on Jensen Huang",
+            "url": "https://finance.yahoo.com/markets/stocks/article/nvidia-stock-jumps-as-trump-makes-u-turn-on-jensen-huang-133907693.html",
+            "source": "(Yahoo Finance)"
+          },
+          {
+            "time": "06:34AM",
+            "headline": "Nvidia stock jumps as DC makes stunning u-turn on Jensen Huang",
+            "url": "https://finance.yahoo.com/markets/stocks/article/nvidia-stock-jumps-as-dc-makes-stunning-u-turn-on-jensen-huang-113419437.html",
+            "source": "(Yahoo Finance)"
+          },
+          {
+            "time": "02:48AM",
+            "headline": "Michael Burry Names Apple, Costco And Walmart Early Crash Havens  The Generals Fell Months After 2000 And 2007 Peaks",
+            "url": "https://finance.yahoo.com/markets/stocks/articles/michael-burry-names-apple-costco-074858711.html",
+            "source": "(Stocktwits)"
+          },
+          {
+            "time": "Nov-22-26 11:29PM",
+            "headline": "Apple enters silicon photonics race with optical packaging hires for custom chips",
+            "url": "https://www.digitimes.com/news/a20261123PD222/apple-photonics-silicon-packaging-chips.html",
+            "source": "(DigiTimes)"
+          },
+          {
+            "time": "11:13PM",
+            "headline": "Trump Throws His Weight Behind Jensen Huangs Return As Nvidia CEO: It Would Be The Best Thing For The Company",
+            "url": "https://finance.yahoo.com/markets/stocks/articles/trump-throws-weight-behind-jensen-041337724.html",
+            "source": "(Stocktwits)"
+          },
+          {
+            "time": "11:00PM",
+            "headline": "BTIG's Krinsky Says S&P 500 Bottom Unlikely While Apple Holds Near Highs",
+            "url": "https://finance.yahoo.com/markets/stocks/articles/btigs-krinsky-says-p-500-040000193.html",
+            "source": "(BeInCrypto)"
+          },
+          {
+            "time": "07:25AM",
+            "headline": "Why is Apple Stock Holding Strong While the Rest of the Market Falls?",
+            "url": "https://finance.yahoo.com/markets/stocks/articles/why-apple-stock-holding-strong-122531842.html",
+            "source": "(BeInCrypto)"
+          },
+          {
+            "time": "Nov-21-26 07:47PM",
+            "headline": "5 big analyst AI moves: Nvidia downgrade, Anthropic seen as generational company",
+            "url": "https://finance.yahoo.com/technology/ai/articles/5-big-analyst-ai-moves-004732439.html",
+            "source": "(Investing.com)"
+          },
+          {
+            "time": "Nov-20-26 11:00PM",
+            "headline": "Startup sues Apple in India over tap-to-share contacts feature",
+            "url": "https://finance.yahoo.com/technology/articles/startup-sues-apple-india-over-040000799.html",
+            "source": "(TechCrunch)"
+          },
+          {
+            "time": "07:46PM",
+            "headline": "Has AI's honeymoon ended on Wall Street?",
+            "url": "https://finance.yahoo.com/markets/stocks/articles/ais-honeymoon-ended-wall-street-004604807.html",
+            "source": "(AFP)"
+          },
+          {
+            "time": "04:53PM",
+            "headline": "Apple's secret AI agent shows John Ternus is done sitting out the AI race",
+            "url": "https://finance.yahoo.com/markets/article/apples-secret-ai-agent-shows-john-ternus-is-done-sitting-out-the-ai-race-164226953.html",
+            "source": "(Yahoo Finance)"
+          },
+          {
+            "time": "04:46PM",
+            "headline": "Anthropic's IPO Is Triggering a Selloff. How to Play It Now.",
+            "url": "https://www.barrons.com/articles/anthropic-ipo-triggering-selloff-options-10cb0c08?mod=bar_FV",
+            "source": "(Barrons.com)"
+          },
+          {
+            "time": "03:21PM",
+            "headline": "Major Indexes Dragged as Tech Selloff Intensifies",
+            "url": "/news/425863/major-indexes-dragged-as-tech-selloff-intensifies",
+            "source": "(Schaeffer's Research)"
+          },
+          {
+            "time": "03:01PM",
+            "headline": "Would be unprecedented to see final bottom on S&P with Apple where it is: BTIG's Jonathan Krinsky",
+            "url": "https://www.youtube.com/watch?v=P-Aej5E1S0A",
+            "source": "(CNBC TV)"
+          },
+          {
+            "time": "12:21PM",
+            "headline": "One Potential Factor Weighing on Meta Shares Today: a Job Posting at Apple",
+            "url": "https://www.wsj.com/livecoverage/stock-market-today-dow-sp-500-nasdaq-11-20-2026/card/one-potential-factor-weighing-on-meta-shares-today-a-job-posting-at-apple-R0uFVdRzJuMw532CGiQe?mod=wsj_FV",
+            "source": "(The Wall Street Journal)"
+          },
+          {
+            "time": "11:18AM",
+            "headline": "Asia Offers Explosive Innovation at Bargain Prices. 16 Stock Picks From Our Roundtable Experts.",
+            "url": "https://www.barrons.com/articles/asia-offers-explosive-innovation-at-bargain-prices-16-stock-picks-from-our-roundtable-experts-e8151fb7?mod=bar_FV",
+            "source": "(Barrons.com)"
+          },
+          {
+            "time": "11:16AM",
+            "headline": "Anthropic shares slide towards IPO price as AI investors reassess valuation",
+            "url": "https://finance.yahoo.com/technology/ai/articles/anthropic-shares-slide-towards-ipo-161600119.html",
+            "source": "(Proactive)"
+          },
+          {
+            "time": "10:49AM",
+            "headline": "Bloomberg Report Signals Apple Has Joined the AI Agent Race",
+            "url": "/news/425828/bloomberg-report-signals-apple-has-joined-the-ai-agent-race",
+            "source": "(Schaeffer's Research)"
+          },
+          {
+            "time": "10:48AM",
+            "headline": "Banks race to patch vulnerabilities amid amplified tech outage risk",
+            "url": "https://finance.yahoo.com/technology/ai/articles/banks-race-patch-vulnerabilities-amid-154843210.html",
+            "source": "(Banking Dive)"
+          },
+          {
+            "time": "07:48AM",
+            "headline": "343 Companies Report $28.5 Billion In Trump Tariff Refunds. Here's Where The Money Is Going.",
+            "url": "https://finance.yahoo.com/economy/policy/articles/343-companies-report-28-5-124819208.html",
+            "source": "(International Business Times)"
+          },
+          {
+            "time": "06:30AM",
+            "headline": "Tokenized Stocks Are Weird. Regular Stocks May Be Weirder.",
+            "url": "https://www.barrons.com/articles/tokenized-stocks-are-weird-regular-stocks-may-be-weirder-33bb5066?mod=bar_FV",
+            "source": "(Barrons.com)"
+          },
+          {
+            "time": "03:58AM",
+            "headline": "Dean Of Valuation Says Nvidia Is 30% Below Fair Value, Waits For $140  Calls Jensen Huang Great CEO, But Human",
+            "url": "https://finance.yahoo.com/markets/stocks/articles/dean-valuation-says-nvidia-30-085810133.html",
+            "source": "(Stocktwits)"
+          },
+          {
+            "time": "03:29AM",
+            "headline": "Tech takes a beating as Anthropic surge fails to ease AI worries",
+            "url": "https://finance.yahoo.com/markets/stocks/articles/tech-takes-beating-ai-trade-030257717.html",
+            "source": "(AFP)"
+          },
+          {
+            "time": "Nov-19-26 06:51PM",
+            "headline": "Apple May Try to Challenge Meta for Personal Agent Supremacy",
+            "url": "https://www.barrons.com/articles/apple-meta-siri-muse-ai-82985299?mod=bar_FV",
+            "source": "(Barrons.com)"
+          },
+          {
+            "time": "06:01PM",
+            "headline": "S&P 500, Nasdaq, Dow End Lower As Anthropic Trading Debut Fails To Provide Adequate Confidence   ANT, META, AAPL, GME In Focus",
+            "url": "https://finance.yahoo.com/markets/stocks/articles/p-500-nasdaq-dow-end-230105109.html",
+            "source": "(Stocktwits)"
+          },
+          {
+            "time": "05:01PM",
+            "headline": "Anthropic Closes Up 17% While Nasdaq Falls; Mohamed El-Erian Calls It Making Room For AI",
+            "url": "https://finance.yahoo.com/markets/stocks/articles/anthropic-closes-17-while-nasdaq-220152540.html",
+            "source": "(Stocktwits)"
+          },
+          {
+            "time": "04:54PM",
+            "headline": "Intuit Stock Tumbles After Earnings Beat. It's Selling Mailchimp.",
+            "url": "https://www.barrons.com/articles/intuit-earnings-stock-price-50cb5c01?mod=bar_FV",
+            "source": "(Barrons.com)"
+          },
+          {
+            "time": "03:44PM",
+            "headline": "Nvidia Up 8.9% After a Strong Anthropic IPO? Thats What Tilts New Investing Tool Modeled",
+            "url": "https://finance.yahoo.com/markets/stocks/articles/nvidia-8-9-strong-anthropic-204406766.html",
+            "source": "(Benzinga Prediction Markets)"
+          },
+          {
+            "time": "02:19PM",
+            "headline": "Walmart, Costco see some panic-buying after tech outages",
+            "url": "https://finance.yahoo.com/markets/article/walmart-costco-see-some-panic-buying-after-tech-outages-191922568.html",
+            "source": "(Yahoo Finance)"
+          },
+          {
+            "time": "01:55PM",
+            "headline": "Apples head of iPhone camera software retires after eight years - Bloomberg",
+            "url": "https://finance.yahoo.com/technology/articles/apple-head-iphone-camera-software-185551906.html",
+            "source": "(Investing.com)"
+          }
+        ]
+      },
+      "retry_after_ms": null,
+      "attempts": 1
+    }
+  },
+  "caller_bounds": null,
+  "input_mode_id": null
+}

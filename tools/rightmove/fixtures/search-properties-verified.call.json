@@ -1,0 +1,447 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "call",
+  "version": "0.1.0",
+  "capability": "search_properties",
+  "input": {
+    "area": "London"
+  },
+  "responses": [
+    {
+      "strategy_id": "search_properties_v1",
+      "response": {
+        "status": 200,
+        "headers": {},
+        "media_type": "application/json",
+        "body_kind": "json_object",
+        "body": {
+          "total": "75,597",
+          "page": "1",
+          "next": "24",
+          "properties": [
+            {
+              "id": 169860527,
+              "price": 300000,
+              "currency": "GBP",
+              "bedrooms": 1,
+              "address": "Crescent Grove, LONDON",
+              "url": "/properties/169860527#/?channel=RES_BUY"
+            },
+            {
+              "id": 94619721,
+              "price": 50000000,
+              "currency": "GBP",
+              "bedrooms": 2,
+              "address": "Great Titchfield Street, London, W1W",
+              "url": "/properties/94619721#/?channel=RES_BUY"
+            },
+            {
+              "id": 155320229,
+              "price": 49950000,
+              "currency": "GBP",
+              "bedrooms": 10,
+              "address": "Avenue Road, St Johns Wood, London, NW8",
+              "url": "/properties/155320229#/?channel=RES_BUY"
+            },
+            {
+              "id": 171185315,
+              "price": 49500000,
+              "currency": "GBP",
+              "bedrooms": 7,
+              "address": "Balfour Place, Mayfair, London, W1K",
+              "url": "/properties/171185315#/?channel=RES_BUY"
+            },
+            {
+              "id": 152236991,
+              "price": 47000000,
+              "currency": "GBP",
+              "bedrooms": 7,
+              "address": "Whistler Square, London, SW1W",
+              "url": "/properties/152236991#/?channel=RES_BUY"
+            },
+            {
+              "id": 94402467,
+              "price": 47000000,
+              "currency": "GBP",
+              "bedrooms": 6,
+              "address": "Whistler Square, London, SW1W",
+              "url": "/properties/94402467#/?channel=RES_BUY"
+            },
+            {
+              "id": 152205953,
+              "price": 47000000,
+              "currency": "GBP",
+              "bedrooms": 6,
+              "address": "Whistler Square, Chelsea Barracks, London, SW1W, United Kingdom",
+              "url": "/properties/152205953#/?channel=RES_BUY"
+            },
+            {
+              "id": 173738432,
+              "price": 45000000,
+              "currency": "GBP",
+              "bedrooms": 14,
+              "address": "Cornwall Gardens, London, SW7",
+              "url": "/properties/173738432#/?channel=RES_BUY"
+            },
+            {
+              "id": 171587372,
+              "price": 42500000,
+              "currency": "GBP",
+              "bedrooms": 6,
+              "address": "Upper Brook Street, London, W1K",
+              "url": "/properties/171587372#/?channel=RES_BUY"
+            },
+            {
+              "id": 171790859,
+              "price": 42500000,
+              "currency": "GBP",
+              "bedrooms": 6,
+              "address": "Upper Brook Street, London, W1K",
+              "url": "/properties/171790859#/?channel=RES_BUY"
+            },
+            {
+              "id": 94044159,
+              "price": 42000000,
+              "currency": "GBP",
+              "bedrooms": 5,
+              "address": "Park Modern, 123 Bayswater Road, Hyde Park, London W2 3JH",
+              "url": "/properties/94044159#/?channel=RES_BUY"
+            },
+            {
+              "id": 88781454,
+              "price": 40000000,
+              "currency": "GBP",
+              "bedrooms": 6,
+              "address": "Hans Place, Knightsbridge, London",
+              "url": "/properties/88781454#/?channel=RES_BUY"
+            },
+            {
+              "id": 95413107,
+              "price": 37500000,
+              "currency": "GBP",
+              "bedrooms": 4,
+              "address": "The OWO Residences by Raffles, Whitehall, London, SW1A 2EU",
+              "url": "/properties/95413107#/?channel=RES_BUY"
+            },
+            {
+              "id": 93658149,
+              "price": 37500000,
+              "currency": "GBP",
+              "bedrooms": 4,
+              "address": "The Westminster Residence, The OWO, 6 Horse Guards Avenue, London, SW1A",
+              "url": "/properties/93658149#/?channel=RES_BUY"
+            },
+            {
+              "id": 95651679,
+              "price": 36500000,
+              "currency": "GBP",
+              "bedrooms": 0,
+              "address": "41 Upper Grosvenor Street & 41 Reeves Mews, London, W1K",
+              "url": "/properties/95651679#/?channel=COM_BUY"
+            },
+            {
+              "id": 92173206,
+              "price": 36000000,
+              "currency": "GBP",
+              "bedrooms": 9,
+              "address": "Holland Park, Holland Park, London, W11",
+              "url": "/properties/92173206#/?channel=RES_BUY"
+            },
+            {
+              "id": 92160417,
+              "price": 36000000,
+              "currency": "GBP",
+              "bedrooms": 10,
+              "address": "Holland Park, Kensington And Chelsea, London",
+              "url": "/properties/92160417#/?channel=RES_BUY"
+            },
+            {
+              "id": 170208926,
+              "price": 36000000,
+              "currency": "GBP",
+              "bedrooms": 5,
+              "address": "Grosvenor Square, Mayfair, London, W1K",
+              "url": "/properties/170208926#/?channel=RES_BUY"
+            },
+            {
+              "id": 89971125,
+              "price": 35000000,
+              "currency": "GBP",
+              "bedrooms": 7,
+              "address": "The Bishops Avenue, Highgate, London, N2",
+              "url": "/properties/89971125#/?channel=RES_BUY"
+            },
+            {
+              "id": 87604734,
+              "price": 35000000,
+              "currency": "GBP",
+              "bedrooms": 4,
+              "address": "One Hyde Park, London SW1X",
+              "url": "/properties/87604734#/?channel=RES_BUY"
+            },
+            {
+              "id": 92974734,
+              "price": 35000000,
+              "currency": "GBP",
+              "bedrooms": 5,
+              "address": "Holland Park Gate, 261 Kensington High Street, London, W8 6NA",
+              "url": "/properties/92974734#/?channel=RES_BUY"
+            },
+            {
+              "id": 90070020,
+              "price": 35000000,
+              "currency": "GBP",
+              "bedrooms": 11,
+              "address": "The Bishops Avenue, Highgate, N2",
+              "url": "/properties/90070020#/?channel=RES_BUY"
+            },
+            {
+              "id": 168516473,
+              "price": 35000000,
+              "currency": "GBP",
+              "bedrooms": 4,
+              "address": "1 Ashburton Place, Mayfair, London, W1J",
+              "url": "/properties/168516473#/?channel=RES_BUY"
+            },
+            {
+              "id": 168530276,
+              "price": 35000000,
+              "currency": "GBP",
+              "bedrooms": 4,
+              "address": "Ashburton Place, Mayfair",
+              "url": "/properties/168530276#/?channel=RES_BUY"
+            },
+            {
+              "id": 87665097,
+              "price": 34995000,
+              "currency": "GBP",
+              "bedrooms": 7,
+              "address": "Belgravia, London, SW1X",
+              "url": "/properties/87665097#/?channel=RES_BUY"
+            }
+          ]
+        },
+        "target_requests": 1
+      }
+    }
+  ],
+  "caller_bounds": null,
+  "input_mode_id": null,
+  "expected": {
+    "result": {
+      "kind": "outcome",
+      "outcome_id": "search_properties_result",
+      "outcome_class": "success",
+      "case_id": "search_properties_ok",
+      "data": {
+        "total": "75,597",
+        "page": "1",
+        "next": "24",
+        "properties": [
+          {
+            "id": 169860527,
+            "price": 300000,
+            "currency": "GBP",
+            "bedrooms": 1,
+            "address": "Crescent Grove, LONDON",
+            "url": "/properties/169860527#/?channel=RES_BUY"
+          },
+          {
+            "id": 94619721,
+            "price": 50000000,
+            "currency": "GBP",
+            "bedrooms": 2,
+            "address": "Great Titchfield Street, London, W1W",
+            "url": "/properties/94619721#/?channel=RES_BUY"
+          },
+          {
+            "id": 155320229,
+            "price": 49950000,
+            "currency": "GBP",
+            "bedrooms": 10,
+            "address": "Avenue Road, St Johns Wood, London, NW8",
+            "url": "/properties/155320229#/?channel=RES_BUY"
+          },
+          {
+            "id": 171185315,
+            "price": 49500000,
+            "currency": "GBP",
+            "bedrooms": 7,
+            "address": "Balfour Place, Mayfair, London, W1K",
+            "url": "/properties/171185315#/?channel=RES_BUY"
+          },
+          {
+            "id": 152236991,
+            "price": 47000000,
+            "currency": "GBP",
+            "bedrooms": 7,
+            "address": "Whistler Square, London, SW1W",
+            "url": "/properties/152236991#/?channel=RES_BUY"
+          },
+          {
+            "id": 94402467,
+            "price": 47000000,
+            "currency": "GBP",
+            "bedrooms": 6,
+            "address": "Whistler Square, London, SW1W",
+            "url": "/properties/94402467#/?channel=RES_BUY"
+          },
+          {
+            "id": 152205953,
+            "price": 47000000,
+            "currency": "GBP",
+            "bedrooms": 6,
+            "address": "Whistler Square, Chelsea Barracks, London, SW1W, United Kingdom",
+            "url": "/properties/152205953#/?channel=RES_BUY"
+          },
+          {
+            "id": 173738432,
+            "price": 45000000,
+            "currency": "GBP",
+            "bedrooms": 14,
+            "address": "Cornwall Gardens, London, SW7",
+            "url": "/properties/173738432#/?channel=RES_BUY"
+          },
+          {
+            "id": 171587372,
+            "price": 42500000,
+            "currency": "GBP",
+            "bedrooms": 6,
+            "address": "Upper Brook Street, London, W1K",
+            "url": "/properties/171587372#/?channel=RES_BUY"
+          },
+          {
+            "id": 171790859,
+            "price": 42500000,
+            "currency": "GBP",
+            "bedrooms": 6,
+            "address": "Upper Brook Street, London, W1K",
+            "url": "/properties/171790859#/?channel=RES_BUY"
+          },
+          {
+            "id": 94044159,
+            "price": 42000000,
+            "currency": "GBP",
+            "bedrooms": 5,
+            "address": "Park Modern, 123 Bayswater Road, Hyde Park, London W2 3JH",
+            "url": "/properties/94044159#/?channel=RES_BUY"
+          },
+          {
+            "id": 88781454,
+            "price": 40000000,
+            "currency": "GBP",
+            "bedrooms": 6,
+            "address": "Hans Place, Knightsbridge, London",
+            "url": "/properties/88781454#/?channel=RES_BUY"
+          },
+          {
+            "id": 95413107,
+            "price": 37500000,
+            "currency": "GBP",
+            "bedrooms": 4,
+            "address": "The OWO Residences by Raffles, Whitehall, London, SW1A 2EU",
+            "url": "/properties/95413107#/?channel=RES_BUY"
+          },
+          {
+            "id": 93658149,
+            "price": 37500000,
+            "currency": "GBP",
+            "bedrooms": 4,
+            "address": "The Westminster Residence, The OWO, 6 Horse Guards Avenue, London, SW1A",
+            "url": "/properties/93658149#/?channel=RES_BUY"
+          },
+          {
+            "id": 95651679,
+            "price": 36500000,
+            "currency": "GBP",
+            "bedrooms": 0,
+            "address": "41 Upper Grosvenor Street & 41 Reeves Mews, London, W1K",
+            "url": "/properties/95651679#/?channel=COM_BUY"
+          },
+          {
+            "id": 92173206,
+            "price": 36000000,
+            "currency": "GBP",
+            "bedrooms": 9,
+            "address": "Holland Park, Holland Park, London, W11",
+            "url": "/properties/92173206#/?channel=RES_BUY"
+          },
+          {
+            "id": 92160417,
+            "price": 36000000,
+            "currency": "GBP",
+            "bedrooms": 10,
+            "address": "Holland Park, Kensington And Chelsea, London",
+            "url": "/properties/92160417#/?channel=RES_BUY"
+          },
+          {
+            "id": 170208926,
+            "price": 36000000,
+            "currency": "GBP",
+            "bedrooms": 5,
+            "address": "Grosvenor Square, Mayfair, London, W1K",
+            "url": "/properties/170208926#/?channel=RES_BUY"
+          },
+          {
+            "id": 89971125,
+            "price": 35000000,
+            "currency": "GBP",
+            "bedrooms": 7,
+            "address": "The Bishops Avenue, Highgate, London, N2",
+            "url": "/properties/89971125#/?channel=RES_BUY"
+          },
+          {
+            "id": 87604734,
+            "price": 35000000,
+            "currency": "GBP",
+            "bedrooms": 4,
+            "address": "One Hyde Park, London SW1X",
+            "url": "/properties/87604734#/?channel=RES_BUY"
+          },
+          {
+            "id": 92974734,
+            "price": 35000000,
+            "currency": "GBP",
+            "bedrooms": 5,
+            "address": "Holland Park Gate, 261 Kensington High Street, London, W8 6NA",
+            "url": "/properties/92974734#/?channel=RES_BUY"
+          },
+          {
+            "id": 90070020,
+            "price": 35000000,
+            "currency": "GBP",
+            "bedrooms": 11,
+            "address": "The Bishops Avenue, Highgate, N2",
+            "url": "/properties/90070020#/?channel=RES_BUY"
+          },
+          {
+            "id": 168516473,
+            "price": 35000000,
+            "currency": "GBP",
+            "bedrooms": 4,
+            "address": "1 Ashburton Place, Mayfair, London, W1J",
+            "url": "/properties/168516473#/?channel=RES_BUY"
+          },
+          {
+            "id": 168530276,
+            "price": 35000000,
+            "currency": "GBP",
+            "bedrooms": 4,
+            "address": "Ashburton Place, Mayfair",
+            "url": "/properties/168530276#/?channel=RES_BUY"
+          },
+          {
+            "id": 87665097,
+            "price": 34995000,
+            "currency": "GBP",
+            "bedrooms": 7,
+            "address": "Belgravia, London, SW1X",
+            "url": "/properties/87665097#/?channel=RES_BUY"
+          }
+        ]
+      },
+      "retry_after_ms": null,
+      "attempts": 1
+    }
+  }
+}

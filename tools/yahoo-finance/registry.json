@@ -1,0 +1,25 @@
+{
+  "registry_catalog_schema_version": 1,
+  "display_name": "Yahoo Finance",
+  "description": "Read a ticker's quote, company profile and news from Yahoo Finance locally.",
+  "domains": [
+    "finance.yahoo.com",
+    "query2.finance.yahoo.com"
+  ],
+  "tags": [
+    "finance",
+    "stocks",
+    "news"
+  ],
+  "stable_version": "0.1.2",
+  "releases": [
+    {
+      "source": "package.source.json",
+      "state": "installable",
+      "runtime_range": {
+        "minimum_inclusive": "0.7.10",
+        "maximum_exclusive": "0.8.0"
+      }
+    }
+  ]
+}

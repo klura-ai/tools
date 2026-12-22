@@ -1,0 +1,24 @@
+{
+  "registry_catalog_schema_version": 1,
+  "display_name": "Letterboxd",
+  "description": "Search films on Letterboxd and read a film's details and member reviews locally.",
+  "domains": [
+    "letterboxd.com"
+  ],
+  "tags": [
+    "films",
+    "reviews",
+    "ratings"
+  ],
+  "stable_version": "0.1.3",
+  "releases": [
+    {
+      "source": "package.source.json",
+      "state": "installable",
+      "runtime_range": {
+        "minimum_inclusive": "0.7.10",
+        "maximum_exclusive": "0.8.0"
+      }
+    }
+  ]
+}

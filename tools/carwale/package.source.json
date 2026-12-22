@@ -1,0 +1,239 @@
+{
+  "package_source_schema_version": 1,
+  "package": {
+    "package_schema_version": 1,
+    "package_id": "carwale",
+    "version": "0.1.0",
+    "authentication_contracts": {},
+    "capabilities": {
+      "get_car_variants": {
+        "description": "Read variants and listed pricing from an Indian car model's public page.",
+        "visibility": "public",
+        "effect": "read",
+        "authentication": {
+          "mode": "none"
+        },
+        "request_origins": [],
+        "navigation_origins": [
+          "https://www.carwale.com"
+        ],
+        "origin_traffic_policies": [
+          {
+            "origin": "https://www.carwale.com",
+            "max_concurrency": 1,
+            "requests_per_second": 1,
+            "burst": 1,
+            "min_delay_ms": 1000,
+            "max_redirect_hops": 2,
+            "circuit_breaker": {
+              "transient_failure_threshold": 2,
+              "transient_window_ms": 30000,
+              "cooldown_ms": 60000
+            }
+          }
+        ],
+        "browser_resources": {
+          "egress_rules": [
+            {
+              "rule_id": "document",
+              "phase": "navigation",
+              "origin": "https://www.carwale.com",
+              "methods": [
+                "GET"
+              ],
+              "resource_types": [
+                "document"
+              ],
+              "route": {
+                "path": {
+                  "kind": "template",
+                  "value": "/:slug/:slug/"
+                },
+                "query": {
+                  "kind": "none"
+                }
+              },
+              "max_requests": 1,
+              "max_encoded_request_body_bytes": 0,
+              "max_encoded_response_bytes": 8388608
+            }
+          ],
+          "max_requests_per_browser_task": 1,
+          "max_encoded_request_body_bytes_per_browser_task": 0,
+          "max_encoded_response_bytes_per_browser_task": 8388608,
+          "max_proxy_wire_bytes_per_browser_task": 16777216,
+          "max_single_request_body_bytes": 0,
+          "max_single_response_bytes": 8388608,
+          "service_workers": "block",
+          "downloads": "block",
+          "popups": "block",
+          "websockets": "block",
+          "webtransport": "block",
+          "webrtc_direct_egress": "block",
+          "browser_cache": "block"
+        },
+        "max_target_requests_per_call": 1,
+        "max_encoded_outcome_bytes": 16384,
+        "call_timeouts": {
+          "per_request_timeout_ms": 30000,
+          "total_timeout_ms": 90000
+        },
+        "call_retry_policy": {
+          "max_retries": 0,
+          "on": [],
+          "base_delay_ms": 100,
+          "max_delay_ms": 100,
+          "jitter_ratio": 0,
+          "honor_structural_retry_after": false
+        },
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "url": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "url"
+          ],
+          "additionalProperties": false
+        },
+        "outcomes": [
+          {
+            "outcome_id": "get_car_variants_result",
+            "class": "success",
+            "output_schema": {
+              "type": "object",
+              "properties": {
+                "modelId": {
+                  "type": "number"
+                },
+                "modelName": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "makeId": {
+                  "type": "number"
+                },
+                "makeName": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "variants": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "versionId": {
+                        "type": "number",
+                        "nullable": true
+                      },
+                      "versionName": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "trimName": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "price": {
+                        "type": "number",
+                        "nullable": true
+                      },
+                      "formattedPrice": {
+                        "type": "string",
+                        "nullable": true
+                      }
+                    },
+                    "required": [],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "modelId",
+                "makeId",
+                "variants"
+              ],
+              "additionalProperties": false
+            },
+            "cases": [
+              {
+                "case_id": "get_car_variants_ok",
+                "strategy_ids": [
+                  "get_car_variants_v1"
+                ],
+                "matcher": {
+                  "op": "all",
+                  "items": [
+                    {
+                      "op": "status_in",
+                      "values": [
+                        200
+                      ]
+                    },
+                    {
+                      "op": "body_kind",
+                      "value": "json_object"
+                    }
+                  ]
+                },
+                "projection": {
+                  "kind": "body"
+                },
+                "assertions": [],
+                "retry_after": null
+              }
+            ]
+          }
+        ],
+        "control": null,
+        "collection": null,
+        "strategies": [
+          {
+            "kind": "browser_page_script",
+            "strategy_id": "get_car_variants_v1",
+            "url": {
+              "op": "input",
+              "pointer": "/url"
+            },
+            "canonical_document_url": true,
+            "wait": {
+              "kind": "dom_content_loaded"
+            },
+            "interaction": null,
+            "program": {
+              "source": "async (args) => await ((() => { const state = window.__INITIAL_STATE__; if (!state?.modelPage?.versions) return { error: 'No variants found' }; const modelDetails = state.modelPage.modelDetails; const versions = state.modelPage.versions; return { modelId: modelDetails.modelId, modelName: modelDetails.modelName, makeId: modelDetails.makeId, makeName: modelDetails.makeName, variants: versions.map(v => ({ versionId: v.versionId, versionName: v.versionName, trimName: v.trimName, price: v.priceOverview?.price, formattedPrice: v.priceOverview?.formattedPrice })) }; })())",
+              "source_digest": null,
+              "arguments": {
+                "op": "object",
+                "fields": {}
+              },
+              "result_shape": {
+                "kind": "object",
+                "required_keys": [
+                  "makeId",
+                  "modelId",
+                  "variants"
+                ]
+              },
+              "expect": {
+                "wait": null,
+                "egress_rule_ids": [],
+                "minimum_matching_requests": 0,
+                "maximum_matching_requests": 0
+              },
+              "request_body_limits": {
+                "max_encoded_request_body_bytes_per_script": 0,
+                "max_single_request_body_bytes": 0,
+                "max_encoded_request_body_bytes_by_rule": {}
+              }
+            },
+            "prerequisites": [],
+            "replay": "safe_read"
+          }
+        ]
+      }
+    }
+  }
+}

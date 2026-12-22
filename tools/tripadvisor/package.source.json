@@ -1,0 +1,487 @@
+{
+  "package_source_schema_version": 1,
+  "package": {
+    "package_schema_version": 1,
+    "package_id": "tripadvisor",
+    "version": "0.1.4",
+    "authentication_contracts": {},
+    "capabilities": {
+      "search_locations": {
+        "description": "Keyword or area search returning ranked hotels, restaurants and attractions.",
+        "visibility": "public",
+        "effect": "read",
+        "authentication": {
+          "mode": "none"
+        },
+        "request_origins": [],
+        "navigation_origins": [
+          "https://www.tripadvisor.com"
+        ],
+        "origin_traffic_policies": [
+          {
+            "origin": "https://www.tripadvisor.com",
+            "max_concurrency": 1,
+            "requests_per_second": 1,
+            "burst": 1,
+            "min_delay_ms": 1000,
+            "max_redirect_hops": 2,
+            "circuit_breaker": {
+              "transient_failure_threshold": 2,
+              "transient_window_ms": 30000,
+              "cooldown_ms": 60000
+            }
+          }
+        ],
+        "browser_resources": {
+          "egress_rules": [
+            {
+              "rule_id": "navigation_root",
+              "phase": "navigation",
+              "origin": "https://www.tripadvisor.com",
+              "methods": [
+                "GET"
+              ],
+              "route": {
+                "path": {
+                  "kind": "exact",
+                  "value": "/"
+                },
+                "query": {
+                  "kind": "none"
+                }
+              },
+              "resource_types": [
+                "document"
+              ],
+              "max_requests": 4,
+              "max_encoded_request_body_bytes": 0,
+              "max_encoded_response_bytes": 8388608
+            },
+            {
+              "rule_id": "page_script_data_graphql_ids",
+              "phase": "page_script",
+              "origin": "https://www.tripadvisor.com",
+              "methods": [
+                "POST"
+              ],
+              "route": {
+                "path": {
+                  "kind": "exact",
+                  "value": "/data/graphql/ids"
+                },
+                "query": {
+                  "kind": "none"
+                }
+              },
+              "resource_types": [
+                "fetch",
+                "xhr"
+              ],
+              "max_requests": 6,
+              "max_encoded_request_body_bytes": 16384,
+              "max_encoded_response_bytes": 8388608
+            }
+          ],
+          "max_requests_per_browser_task": 10,
+          "max_encoded_request_body_bytes_per_browser_task": 16384,
+          "max_encoded_response_bytes_per_browser_task": 33554432,
+          "max_proxy_wire_bytes_per_browser_task": 67108864,
+          "max_single_request_body_bytes": 16384,
+          "max_single_response_bytes": 8388608,
+          "service_workers": "block",
+          "downloads": "block",
+          "popups": "block",
+          "websockets": "block",
+          "webtransport": "block",
+          "webrtc_direct_egress": "block",
+          "browser_cache": "block"
+        },
+        "max_target_requests_per_call": 10,
+        "max_encoded_outcome_bytes": 4096,
+        "call_timeouts": {
+          "per_request_timeout_ms": 30000,
+          "total_timeout_ms": 90000
+        },
+        "call_retry_policy": {
+          "max_retries": 0,
+          "on": [],
+          "base_delay_ms": 100,
+          "max_delay_ms": 100,
+          "jitter_ratio": 0,
+          "honor_structural_retry_after": false
+        },
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "query": {
+              "type": "string"
+            },
+            "page": {
+              "type": "number"
+            },
+            "page_size": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "query",
+            "page",
+            "page_size"
+          ],
+          "additionalProperties": false
+        },
+        "outcomes": [
+          {
+            "outcome_id": "search_locations_result",
+            "class": "success",
+            "output_schema": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                },
+                "page": {
+                  "type": "number"
+                },
+                "page_size": {
+                  "type": "number"
+                },
+                "results": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "rank": {
+                        "type": "number"
+                      },
+                      "document_id": {
+                        "type": "string"
+                      },
+                      "location_id": {
+                        "type": "number"
+                      },
+                      "category": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "context": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "parent_hierarchy": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "url": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "rank",
+                      "document_id",
+                      "location_id",
+                      "name",
+                      "url"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "query",
+                "page",
+                "page_size",
+                "results"
+              ],
+              "additionalProperties": false
+            },
+            "cases": [
+              {
+                "case_id": "search_locations_ok",
+                "strategy_ids": [
+                  "search_locations_v1"
+                ],
+                "matcher": {
+                  "op": "all",
+                  "items": [
+                    {
+                      "op": "status_in",
+                      "values": [
+                        200
+                      ]
+                    },
+                    {
+                      "op": "body_kind",
+                      "value": "json_object"
+                    }
+                  ]
+                },
+                "projection": {
+                  "kind": "body"
+                },
+                "assertions": [],
+                "retry_after": null
+              }
+            ]
+          }
+        ],
+        "control": null,
+        "collection": null,
+        "strategies": [
+          {
+            "kind": "browser_page_script",
+            "strategy_id": "search_locations_v1",
+            "url": {
+              "op": "literal",
+              "value": "https://www.tripadvisor.com/"
+            },
+            "wait": {
+              "kind": "dom_content_loaded"
+            },
+            "interaction": null,
+            "program": {
+              "source": "async (args) => { const query=String(args.query), page=Math.max(1,Number(args.page)), pageSize=Math.max(1,Math.min(10,Number(args.page_size))), limit=Math.min(50,page*pageSize); const body=[{variables:{request:{query,limit,scope:\"WORLDWIDE\",locale:\"en-US\",scopeGeoId:1,searchCenter:null,types:[\"LOCATION\",\"QUERY_SUGGESTION\",\"RESCUE_RESULT\"],locationTypes:[\"GEO\",\"ACCOMMODATION\",\"ATTRACTION\",\"ATTRACTION_PRODUCT\",\"EATERY\"],userId:null,context:{searchSessionId:crypto.randomUUID()+\".ssid\",typeaheadId:String(Date.now()),uiOrigin:\"homepage_faceted_search_all\",routeUid:crypto.randomUUID()},enabledFeatures:[\"articles\"],includeRecent:false,includeNestedResults:true},locale:\"en-US\",linkType:\"\",includeGeoRoute:false,includeLegacyParentHierarchy:false,includeNaturalParentHierarchy:false},extensions:{preRegisteredQueryId:\"71f3f33f8bb7e4bc\"}}]; const r=await fetch(\"/data/graphql/ids\",{method:\"POST\",headers:{\"content-type\":\"application/json\"},body:JSON.stringify(body)}); if(!r.ok) throw new Error(\"HTTP \"+r.status); const j=await r.json(); const rows=(j?.[0]?.data?.Typeahead_autocomplete?.results||[]).filter(x=>x.locationId&&x.contentLocationNode?.detail?.info); return {query,page,page_size:pageSize,results:rows.slice((page-1)*pageSize,page*pageSize).map((x,i)=>{const d=x.contentLocationNode.detail.info; return {rank:(page-1)*pageSize+i+1,document_id:String(x.documentId),location_id:Number(x.locationId),category:String(d.placeType),name:String(d.localizedName||\"\"),context:String(d.contextualNameWithParent||\"\"),parent_hierarchy:String(d.contextualConciseParentHierarchy||\"\"),url:new URL(d.primaryRoute?.webLinkUrl||\"/\",location.origin).href};})}; }",
+              "source_digest": null,
+              "arguments": {
+                "op": "object",
+                "fields": {
+                  "query": {
+                    "op": "to_string",
+                    "value": {
+                      "op": "input",
+                      "pointer": "/query"
+                    }
+                  },
+                  "page": {
+                    "op": "input",
+                    "pointer": "/page"
+                  },
+                  "page_size": {
+                    "op": "input",
+                    "pointer": "/page_size"
+                  }
+                }
+              },
+              "result_shape": {
+                "kind": "object",
+                "required_keys": [
+                  "page",
+                  "page_size",
+                  "query",
+                  "results"
+                ]
+              },
+              "expect": {
+                "wait": null,
+                "egress_rule_ids": [
+                  "page_script_data_graphql_ids"
+                ],
+                "minimum_matching_requests": 0,
+                "maximum_matching_requests": 6
+              },
+              "request_body_limits": {
+                "max_encoded_request_body_bytes_per_script": 16384,
+                "max_single_request_body_bytes": 16384,
+                "max_encoded_request_body_bytes_by_rule": {
+                  "page_script_data_graphql_ids": 16384
+                }
+              }
+            },
+            "prerequisites": [],
+            "replay": "safe_read"
+          }
+        ]
+      },
+      "get_location_details": {
+        "description": "One location profile with address, category, rating, price band and contact links.",
+        "visibility": "public",
+        "effect": "read",
+        "authentication": {
+          "mode": "none"
+        },
+        "request_origins": [],
+        "navigation_origins": [
+          "https://www.tripadvisor.com"
+        ],
+        "origin_traffic_policies": [
+          {
+            "origin": "https://www.tripadvisor.com",
+            "max_concurrency": 1,
+            "requests_per_second": 1,
+            "burst": 1,
+            "min_delay_ms": 1000,
+            "max_redirect_hops": 2,
+            "circuit_breaker": {
+              "transient_failure_threshold": 2,
+              "transient_window_ms": 30000,
+              "cooldown_ms": 60000
+            }
+          }
+        ],
+        "browser_resources": {
+          "egress_rules": [
+            {
+              "rule_id": "document",
+              "phase": "navigation",
+              "origin": "https://www.tripadvisor.com",
+              "methods": [
+                "GET"
+              ],
+              "resource_types": [
+                "document"
+              ],
+              "route": {
+                "path": {
+                  "kind": "exact",
+                  "value": "/Tourism-g187147-Paris_Ile_de_France-Vacations.html"
+                },
+                "query": {
+                  "kind": "none"
+                }
+              },
+              "max_requests": 1,
+              "max_encoded_request_body_bytes": 0,
+              "max_encoded_response_bytes": 8388608
+            }
+          ],
+          "max_requests_per_browser_task": 1,
+          "max_encoded_request_body_bytes_per_browser_task": 0,
+          "max_encoded_response_bytes_per_browser_task": 8388608,
+          "max_proxy_wire_bytes_per_browser_task": 16777216,
+          "max_single_request_body_bytes": 0,
+          "max_single_response_bytes": 8388608,
+          "service_workers": "block",
+          "downloads": "block",
+          "popups": "block",
+          "websockets": "block",
+          "webtransport": "block",
+          "webrtc_direct_egress": "block",
+          "browser_cache": "block"
+        },
+        "max_target_requests_per_call": 1,
+        "max_encoded_outcome_bytes": 4096,
+        "call_timeouts": {
+          "per_request_timeout_ms": 30000,
+          "total_timeout_ms": 90000
+        },
+        "call_retry_policy": {
+          "max_retries": 0,
+          "on": [],
+          "base_delay_ms": 100,
+          "max_delay_ms": 100,
+          "jitter_ratio": 0,
+          "honor_structural_retry_after": false
+        },
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "url": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "url"
+          ],
+          "additionalProperties": false
+        },
+        "outcomes": [
+          {
+            "outcome_id": "get_location_details_result",
+            "class": "success",
+            "output_schema": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "url": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "url"
+              ],
+              "additionalProperties": false
+            },
+            "cases": [
+              {
+                "case_id": "get_location_details_ok",
+                "strategy_ids": [
+                  "get_location_details_v1"
+                ],
+                "matcher": {
+                  "op": "all",
+                  "items": [
+                    {
+                      "op": "status_in",
+                      "values": [
+                        200
+                      ]
+                    },
+                    {
+                      "op": "body_kind",
+                      "value": "json_object"
+                    }
+                  ]
+                },
+                "projection": {
+                  "kind": "body"
+                },
+                "assertions": [],
+                "retry_after": null
+              }
+            ]
+          }
+        ],
+        "control": null,
+        "collection": null,
+        "strategies": [
+          {
+            "kind": "browser_page_script",
+            "strategy_id": "get_location_details_v1",
+            "url": {
+              "op": "input",
+              "pointer": "/url"
+            },
+            "canonical_document_url": true,
+            "wait": {
+              "kind": "dom_content_loaded"
+            },
+            "interaction": null,
+            "program": {
+              "source": "async (args) => { const jsonLd = Array.from(document.querySelectorAll('script[type=\"application/ld+json\"]')).map(s => { try { return JSON.parse(s.textContent); } catch(e) { return null; } }).filter(x => x); const localBusiness = Array.isArray(jsonLd[0]?.['@graph']) ? jsonLd[0]['@graph'].find(g => g['@type'] === 'LocalBusiness' || g['@type'] === 'Place' || g['@type'] === 'TouristAttraction') : jsonLd.find(x => x['@type'] === 'LocalBusiness' || x['@type'] === 'Place' || x['@type'] === 'TouristAttraction'); const breadcrumb = jsonLd.find(x => x['@type'] === 'BreadcrumbList'); const name = localBusiness?.name || (breadcrumb?.itemListElement?.slice(-1)[0]?.name) || document.title; const address = localBusiness?.address ? { streetAddress: localBusiness.address.streetAddress, addressLocality: localBusiness.address.addressLocality, addressRegion: localBusiness.address.addressRegion, postalCode: localBusiness.address.postalCode, addressCountry: localBusiness.address.addressCountry } : null; const rating = localBusiness?.aggregateRating ? { ratingValue: localBusiness.aggregateRating.ratingValue, reviewCount: localBusiness.aggregateRating.reviewCount } : null; const category = localBusiness?.['@type'] || null; const url = localBusiness?.url || window.location.href; return { name, address, category, rating, url, priceBand: null }; }",
+              "source_digest": null,
+              "arguments": {
+                "op": "object",
+                "fields": {}
+              },
+              "result_shape": {
+                "kind": "object",
+                "required_keys": [
+                  "url"
+                ]
+              },
+              "expect": {
+                "wait": null,
+                "egress_rule_ids": [],
+                "minimum_matching_requests": 0,
+                "maximum_matching_requests": 0
+              },
+              "request_body_limits": {
+                "max_encoded_request_body_bytes_per_script": 0,
+                "max_single_request_body_bytes": 0,
+                "max_encoded_request_body_bytes_by_rule": {}
+              }
+            },
+            "prerequisites": [],
+            "replay": "safe_read"
+          }
+        ]
+      }
+    }
+  }
+}

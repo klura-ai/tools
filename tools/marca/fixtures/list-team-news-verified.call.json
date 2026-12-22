@@ -1,0 +1,289 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "call",
+  "version": "0.1.0",
+  "capability": "list_team_news",
+  "input": {
+    "team": "real-madrid"
+  },
+  "responses": [
+    {
+      "strategy_id": "list_team_news_v1",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "media_type": "application/json",
+        "body_kind": "json_array",
+        "body": [
+          {
+            "title": "Ettori disfruta en San Mamés",
+            "url": "https://www.marca.com/futbol/athletic/2026/12/06/ettori-disfruta-san-mames.html",
+            "date": "2026-12-06"
+          },
+          {
+            "title": "Uno a uno del Real Madrid ante el Athletic: valoración y comentarios",
+            "url": "https://www.marca.com/futbol/real-madrid/2026/12/06/real-madrid-athletic-valoracion-comentarios.html",
+            "date": "2026-12-06"
+          },
+          {
+            "title": "El palo de RMTV al Barça: \"Juegan los dos únicos equipos que nunca han descendido ni pagado al vicepresidente de los árbitros\"",
+            "url": "https://www.marca.com/futbol/real-madrid/2026/12/06/palo-rmtv-barca-juegan-dos-unicos-equipos-nunca-han-descendido-pagado-vicepresidente-arbitros-video.html",
+            "date": "2026-12-06"
+          },
+          {
+            "title": "Salta la sorpresa con Mbappé: primera suplencia por molestias... y el Madrid busca un '9'",
+            "url": "https://www.marca.com/futbol/real-madrid/2026/12/06/salta-sorpresa-mbappe-primera-suplencia-molestias-madrid-busca-9.html",
+            "date": "2026-12-06"
+          },
+          {
+            "title": "A qué hora es el Athletic Club - Real Madrid: horario y dónde ver hoy en TV el partido de la jornada 15 de LaLiga EA Sports",
+            "url": "https://www.marca.com/futbol/primera-division/2026/12/06/que-hora-athletic-club-real-madrid-horario-donde-ver-hoy-tv-partido-jornada-15-laliga-ea-sports.html",
+            "date": "2026-12-06"
+          },
+          {
+            "title": "El Castilla suma un punto de mérito ante el Jaén",
+            "url": "https://www.marca.com/futbol/primera-rfef/2026/12/06/castilla-suma-punto-merito-jaen.html",
+            "date": "2026-12-06"
+          },
+          {
+            "title": "Larrea, central del filial, suma en la convocatoria frente al Real Madrid",
+            "url": "https://www.marca.com/futbol/athletic/2026/12/06/larrea-central-filial-suma-convocatoria-frente-real-madrid.html",
+            "date": "2026-12-06"
+          },
+          {
+            "title": "300 millones de diferencia entre el tercero de LaLiga y el siguiente",
+            "url": "https://www.marca.com/futbol/primera-division/opinion/2026/12/06/300-millones-diferencia-tercero-laliga-siguiente.html",
+            "date": "2026-12-06"
+          },
+          {
+            "title": "Athletic - Real Madrid: Alineaciones probables",
+            "url": "https://www.marca.com/futbol/primera-division/2026/12/05/athletic-real-madrid-alineaciones-probables.html",
+            "date": "2026-12-05"
+          },
+          {
+            "title": "Mourinho explica qué son los 'gatos escondidos': \"Hay cosas que se intentan esconder, pero son demasiado obvias...\"",
+            "url": "https://www.marca.com/radio/2026/12/05/mourinho-explica-son-gatos-escondidos-hay-cosas-intentan-esconder-son-demasiado-obvias.html",
+            "date": "2026-12-05"
+          },
+          {
+            "title": "Gerenabarrena, un pitbull de estreno",
+            "url": "https://www.marca.com/futbol/athletic/2026/12/05/gerenabarrena-pitbull-estreno.html",
+            "date": "2026-12-05"
+          },
+          {
+            "title": "Terzic: \"Mourinho ha sido fantástico conmigo, le conozco y le respeto\"",
+            "url": "https://www.marca.com/futbol/athletic/2026/12/05/terzic-mourinho-sido-fantastico-le-conozco-le-respeto.html",
+            "date": "2026-12-05"
+          },
+          {
+            "title": "Bellingham y la batalla por 'Jude': el negocio de un nombre que no le pertenece en exclusiva",
+            "url": "https://www.marca.com/futbol/real-madrid/2026/12/05/bellingham-batalla-jude-negocio-nombre-le-pertenece-exclusiva.html",
+            "date": "2026-12-05"
+          },
+          {
+            "title": "Real Madrid TV replica a Deco por el caso Negreira con un “lo saben de sobra”",
+            "url": "https://www.marca.com/futbol/real-madrid/2026/12/05/real-madrid-tv-replica-deco-caso-negreira-sobra.html",
+            "date": "2026-12-05"
+          },
+          {
+            "title": "A vueltas con el realizador de TV: ¿Tiene alguna influencia en lo que se muestra en el VAR?",
+            "url": "https://www.marca.com/futbol/real-madrid/2026/12/05/vueltas-realizador-tv-influencia-muestra-var.html",
+            "date": "2026-12-05"
+          },
+          {
+            "title": "Ver un partido siguiendo sólo a Mbappé o Lamine Yamal: así será el fútbol del futuro",
+            "url": "https://www.marca.com/futbol/2026/12/04/ver-partido-siguiendo-mbappe-lamine-yamal-asi-sera-futbol-futuro.html",
+            "date": "2026-12-04"
+          },
+          {
+            "title": "El futuro de Endrick apunta a Milán; Macallister se cae como opción para el centro del campo",
+            "url": "https://www.marca.com/radio/dsf/2026/12/04/futuro-endrick-apunta-milan-macallister-cae-opcion-centro-campo.html",
+            "date": "2026-12-04"
+          },
+          {
+            "title": "Güler entra en el 'Big Three' junto a Mbappé y Bellingham",
+            "url": "https://www.marca.com/futbol/real-madrid/2026/12/04/gueler-entra-big-three-mbappe-bellingham.html",
+            "date": "2026-12-04"
+          },
+          {
+            "title": "Tebas: \"El Real Madrid ha creado un estilo de victimismo y egocentrismo\"",
+            "url": "https://www.marca.com/futbol/primera-division/2026/12/04/tebas-real-madrid-creado-estilo-victimismo-egocentrismo.html",
+            "date": "2026-12-04"
+          },
+          {
+            "title": "Sorteo Copa del Rey | Así quedan los cruces, partidos y emparejamientos de tercera ronda",
+            "url": "https://www.marca.com/futbol/copa-rey/2026/12/04/6b12994c5660fba9dd86cc65-directo.html",
+            "date": "2026-12-04"
+          },
+          {
+            "title": "Así queda el sorteo de Copa del Rey: los tres 'gordos' caen en Arosa, Ávila y Zaragoza",
+            "url": "https://www.marca.com/futbol/copa-rey/2026/12/04/avila-real-madrid-zaragoza-barca.html",
+            "date": "2026-12-04"
+          },
+          {
+            "title": "La dieta Jude: comer cuatro veces, picar tres... y algún pecadillo",
+            "url": "https://www.marca.com/futbol/real-madrid/2026/12/04/dieta-jude-comer-cuatro-veces-picar-tres-algun-pecadillo.html",
+            "date": "2026-12-04"
+          },
+          {
+            "title": "Güler eclipsa el recuerdo de Toni Kroos",
+            "url": "https://www.marca.com/futbol/real-madrid/opinion/2026/12/04/gueler-eclipsa-recuerdo-toni-kroos.html",
+            "date": "2026-12-04"
+          },
+          {
+            "title": "El poder de Mbappé: les pide a Güler y Vinicius que se levanten y le obedecen al instante",
+            "url": "https://www.marca.com/futbol/real-madrid/2026/12/04/mbappe-les-pide-gueler-vinicius-levanten-le-obedecen-instante.html",
+            "date": "2026-12-04"
+          },
+          {
+            "title": "Rayan, el 'Menino de Ouro' del Bournemouth: \"Queremos ganar la Europa League y pelear con el 'Big Six\"",
+            "url": "https://www.marca.com/futbol/premier-league/2026/12/04/rayan-menino-ouro-bournemouth-queremos-ganar-europa-league-pelear-big-six.html",
+            "date": "2026-12-04"
+          }
+        ],
+        "target_requests": 1
+      }
+    }
+  ],
+  "expected": {
+    "result": {
+      "kind": "outcome",
+      "outcome_id": "list_team_news_result",
+      "outcome_class": "success",
+      "case_id": "list_team_news_ok",
+      "data": [
+        {
+          "title": "Ettori disfruta en San Mamés",
+          "url": "https://www.marca.com/futbol/athletic/2026/12/06/ettori-disfruta-san-mames.html",
+          "date": "2026-12-06"
+        },
+        {
+          "title": "Uno a uno del Real Madrid ante el Athletic: valoración y comentarios",
+          "url": "https://www.marca.com/futbol/real-madrid/2026/12/06/real-madrid-athletic-valoracion-comentarios.html",
+          "date": "2026-12-06"
+        },
+        {
+          "title": "El palo de RMTV al Barça: \"Juegan los dos únicos equipos que nunca han descendido ni pagado al vicepresidente de los árbitros\"",
+          "url": "https://www.marca.com/futbol/real-madrid/2026/12/06/palo-rmtv-barca-juegan-dos-unicos-equipos-nunca-han-descendido-pagado-vicepresidente-arbitros-video.html",
+          "date": "2026-12-06"
+        },
+        {
+          "title": "Salta la sorpresa con Mbappé: primera suplencia por molestias... y el Madrid busca un '9'",
+          "url": "https://www.marca.com/futbol/real-madrid/2026/12/06/salta-sorpresa-mbappe-primera-suplencia-molestias-madrid-busca-9.html",
+          "date": "2026-12-06"
+        },
+        {
+          "title": "A qué hora es el Athletic Club - Real Madrid: horario y dónde ver hoy en TV el partido de la jornada 15 de LaLiga EA Sports",
+          "url": "https://www.marca.com/futbol/primera-division/2026/12/06/que-hora-athletic-club-real-madrid-horario-donde-ver-hoy-tv-partido-jornada-15-laliga-ea-sports.html",
+          "date": "2026-12-06"
+        },
+        {
+          "title": "El Castilla suma un punto de mérito ante el Jaén",
+          "url": "https://www.marca.com/futbol/primera-rfef/2026/12/06/castilla-suma-punto-merito-jaen.html",
+          "date": "2026-12-06"
+        },
+        {
+          "title": "Larrea, central del filial, suma en la convocatoria frente al Real Madrid",
+          "url": "https://www.marca.com/futbol/athletic/2026/12/06/larrea-central-filial-suma-convocatoria-frente-real-madrid.html",
+          "date": "2026-12-06"
+        },
+        {
+          "title": "300 millones de diferencia entre el tercero de LaLiga y el siguiente",
+          "url": "https://www.marca.com/futbol/primera-division/opinion/2026/12/06/300-millones-diferencia-tercero-laliga-siguiente.html",
+          "date": "2026-12-06"
+        },
+        {
+          "title": "Athletic - Real Madrid: Alineaciones probables",
+          "url": "https://www.marca.com/futbol/primera-division/2026/12/05/athletic-real-madrid-alineaciones-probables.html",
+          "date": "2026-12-05"
+        },
+        {
+          "title": "Mourinho explica qué son los 'gatos escondidos': \"Hay cosas que se intentan esconder, pero son demasiado obvias...\"",
+          "url": "https://www.marca.com/radio/2026/12/05/mourinho-explica-son-gatos-escondidos-hay-cosas-intentan-esconder-son-demasiado-obvias.html",
+          "date": "2026-12-05"
+        },
+        {
+          "title": "Gerenabarrena, un pitbull de estreno",
+          "url": "https://www.marca.com/futbol/athletic/2026/12/05/gerenabarrena-pitbull-estreno.html",
+          "date": "2026-12-05"
+        },
+        {
+          "title": "Terzic: \"Mourinho ha sido fantástico conmigo, le conozco y le respeto\"",
+          "url": "https://www.marca.com/futbol/athletic/2026/12/05/terzic-mourinho-sido-fantastico-le-conozco-le-respeto.html",
+          "date": "2026-12-05"
+        },
+        {
+          "title": "Bellingham y la batalla por 'Jude': el negocio de un nombre que no le pertenece en exclusiva",
+          "url": "https://www.marca.com/futbol/real-madrid/2026/12/05/bellingham-batalla-jude-negocio-nombre-le-pertenece-exclusiva.html",
+          "date": "2026-12-05"
+        },
+        {
+          "title": "Real Madrid TV replica a Deco por el caso Negreira con un “lo saben de sobra”",
+          "url": "https://www.marca.com/futbol/real-madrid/2026/12/05/real-madrid-tv-replica-deco-caso-negreira-sobra.html",
+          "date": "2026-12-05"
+        },
+        {
+          "title": "A vueltas con el realizador de TV: ¿Tiene alguna influencia en lo que se muestra en el VAR?",
+          "url": "https://www.marca.com/futbol/real-madrid/2026/12/05/vueltas-realizador-tv-influencia-muestra-var.html",
+          "date": "2026-12-05"
+        },
+        {
+          "title": "Ver un partido siguiendo sólo a Mbappé o Lamine Yamal: así será el fútbol del futuro",
+          "url": "https://www.marca.com/futbol/2026/12/04/ver-partido-siguiendo-mbappe-lamine-yamal-asi-sera-futbol-futuro.html",
+          "date": "2026-12-04"
+        },
+        {
+          "title": "El futuro de Endrick apunta a Milán; Macallister se cae como opción para el centro del campo",
+          "url": "https://www.marca.com/radio/dsf/2026/12/04/futuro-endrick-apunta-milan-macallister-cae-opcion-centro-campo.html",
+          "date": "2026-12-04"
+        },
+        {
+          "title": "Güler entra en el 'Big Three' junto a Mbappé y Bellingham",
+          "url": "https://www.marca.com/futbol/real-madrid/2026/12/04/gueler-entra-big-three-mbappe-bellingham.html",
+          "date": "2026-12-04"
+        },
+        {
+          "title": "Tebas: \"El Real Madrid ha creado un estilo de victimismo y egocentrismo\"",
+          "url": "https://www.marca.com/futbol/primera-division/2026/12/04/tebas-real-madrid-creado-estilo-victimismo-egocentrismo.html",
+          "date": "2026-12-04"
+        },
+        {
+          "title": "Sorteo Copa del Rey | Así quedan los cruces, partidos y emparejamientos de tercera ronda",
+          "url": "https://www.marca.com/futbol/copa-rey/2026/12/04/6b12994c5660fba9dd86cc65-directo.html",
+          "date": "2026-12-04"
+        },
+        {
+          "title": "Así queda el sorteo de Copa del Rey: los tres 'gordos' caen en Arosa, Ávila y Zaragoza",
+          "url": "https://www.marca.com/futbol/copa-rey/2026/12/04/avila-real-madrid-zaragoza-barca.html",
+          "date": "2026-12-04"
+        },
+        {
+          "title": "La dieta Jude: comer cuatro veces, picar tres... y algún pecadillo",
+          "url": "https://www.marca.com/futbol/real-madrid/2026/12/04/dieta-jude-comer-cuatro-veces-picar-tres-algun-pecadillo.html",
+          "date": "2026-12-04"
+        },
+        {
+          "title": "Güler eclipsa el recuerdo de Toni Kroos",
+          "url": "https://www.marca.com/futbol/real-madrid/opinion/2026/12/04/gueler-eclipsa-recuerdo-toni-kroos.html",
+          "date": "2026-12-04"
+        },
+        {
+          "title": "El poder de Mbappé: les pide a Güler y Vinicius que se levanten y le obedecen al instante",
+          "url": "https://www.marca.com/futbol/real-madrid/2026/12/04/mbappe-les-pide-gueler-vinicius-levanten-le-obedecen-instante.html",
+          "date": "2026-12-04"
+        },
+        {
+          "title": "Rayan, el 'Menino de Ouro' del Bournemouth: \"Queremos ganar la Europa League y pelear con el 'Big Six\"",
+          "url": "https://www.marca.com/futbol/premier-league/2026/12/04/rayan-menino-ouro-bournemouth-queremos-ganar-europa-league-pelear-big-six.html",
+          "date": "2026-12-04"
+        }
+      ],
+      "retry_after_ms": null,
+      "attempts": 1
+    }
+  },
+  "caller_bounds": null,
+  "input_mode_id": null
+}

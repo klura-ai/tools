@@ -1,0 +1,67 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "call",
+  "version": "0.1.5",
+  "capability": "get_player_profile",
+  "input": {
+    "player_id": "27992"
+  },
+  "responses": [
+    {
+      "strategy_id": "get_player_profile_v1",
+      "response": {
+        "status": 200,
+        "headers": {},
+        "media_type": "application/json",
+        "body_kind": "json_object",
+        "body": {
+          "player_id": "27992",
+          "name": "Luka Modrić",
+          "club": {
+            "id": "5",
+            "name": "AC Milan"
+          },
+          "contract_expires": "30/06/2027",
+          "position": "Midfield - Central Midfield",
+          "height_m": 1.72,
+          "foot": "right",
+          "market_value": {
+            "currency": "EUR",
+            "amount": 3500000,
+            "display": "€3.50M"
+          }
+        },
+        "target_requests": 2
+      }
+    }
+  ],
+  "expected": {
+    "result": {
+      "kind": "outcome",
+      "outcome_id": "get_player_profile_result",
+      "outcome_class": "success",
+      "case_id": "get_player_profile_ok",
+      "data": {
+        "player_id": "27992",
+        "name": "Luka Modrić",
+        "club": {
+          "id": "5",
+          "name": "AC Milan"
+        },
+        "contract_expires": "30/06/2027",
+        "position": "Midfield - Central Midfield",
+        "height_m": 1.72,
+        "foot": "right",
+        "market_value": {
+          "currency": "EUR",
+          "amount": 3500000,
+          "display": "€3.50M"
+        }
+      },
+      "retry_after_ms": null,
+      "attempts": 2
+    }
+  },
+  "caller_bounds": null,
+  "input_mode_id": null
+}

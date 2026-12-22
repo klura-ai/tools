@@ -1,0 +1,217 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "call",
+  "version": "0.1.2",
+  "capability": "get_product_details",
+  "input": {
+    "product_slug": "fender_player_ii_strat_rw_bcg"
+  },
+  "responses": [
+    {
+      "strategy_id": "get_product_details_v1",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "text/html; charset=UTF-8"
+        },
+        "media_type": "text/html",
+        "body_kind": "json_object",
+        "body": {
+          "name": "Fender Player II Strat RW BCG",
+          "brand": "Fender",
+          "sku": "595247",
+          "price": "769",
+          "price_currency": "EUR",
+          "availability": "https://schema.org/OutOfStock",
+          "rating_value": "4.7",
+          "rating_count": "15",
+          "review_count": "12",
+          "canonical_path": "fender_player_ii_strat_rw_bcg.htm",
+          "description_highlights": [
+            "Korpus: Erle",
+            "geschraubter Hals: Ahorn",
+            "Griffbrett: Palisander",
+            "weiße Dot Griffbretteinlagen",
+            "Griffbrettradius: 241 mm (9,5\")",
+            "Mensur: 648 mm (25,5\")",
+            "Sattelbreite: 42 mm (1,650\")",
+            "synthetischer Knochensattel",
+            "Halsprofil: Modern \"C\"",
+            "22 Medium Jumbo Bünde",
+            "Tonabnehmer: 3 Player Serie Alnico 5 Strat Single Coils",
+            "1 Master Volume- und 2 Tonregler",
+            "5-Wege Schalter",
+            "3-lagiges Parchment Schlagbrett",
+            "2-Point Synchronized Tremolo mit gebogenen Stahl-Saitenreitern",
+            "Fender ClassicGear Mechaniken",
+            "Nickel / Chrom Hardware",
+            "Originalbesaitung: Fender USA 250L Nickel Plated Steel .009 - .042",
+            "Farbe: Birch Green"
+          ],
+          "specifications": [
+            {
+              "label": "Erhältlich seit",
+              "value": "Juli 2024"
+            },
+            {
+              "label": "Artikelnummer",
+              "value": "595247"
+            },
+            {
+              "label": "Verkaufseinheit",
+              "value": "1 Stück"
+            },
+            {
+              "label": "Farbe",
+              "value": "Grün"
+            },
+            {
+              "label": "Korpus",
+              "value": "Erle"
+            },
+            {
+              "label": "Decke",
+              "value": "Keine"
+            },
+            {
+              "label": "Hals",
+              "value": "Ahorn"
+            },
+            {
+              "label": "Griffbrett",
+              "value": "Palisander"
+            },
+            {
+              "label": "Bünde",
+              "value": "22"
+            },
+            {
+              "label": "Mensur",
+              "value": "648 mm"
+            },
+            {
+              "label": "Tonabnehmerbestückung",
+              "value": "SSS"
+            },
+            {
+              "label": "Tremolo",
+              "value": "2-Point Deluxe Synchronized Tremolo"
+            },
+            {
+              "label": "Inkl. Gigbag",
+              "value": "Nein"
+            },
+            {
+              "label": "Inkl. Koffer",
+              "value": "Nein"
+            }
+          ]
+        },
+        "target_requests": 1
+      }
+    }
+  ],
+  "expected": {
+    "result": {
+      "kind": "outcome",
+      "outcome_id": "get_product_details_result",
+      "outcome_class": "success",
+      "case_id": "get_product_details_ok",
+      "data": {
+        "name": "Fender Player II Strat RW BCG",
+        "brand": "Fender",
+        "sku": "595247",
+        "price": "769",
+        "price_currency": "EUR",
+        "availability": "https://schema.org/OutOfStock",
+        "rating_value": "4.7",
+        "rating_count": "15",
+        "review_count": "12",
+        "canonical_path": "fender_player_ii_strat_rw_bcg.htm",
+        "description_highlights": [
+          "Korpus: Erle",
+          "geschraubter Hals: Ahorn",
+          "Griffbrett: Palisander",
+          "weiße Dot Griffbretteinlagen",
+          "Griffbrettradius: 241 mm (9,5\")",
+          "Mensur: 648 mm (25,5\")",
+          "Sattelbreite: 42 mm (1,650\")",
+          "synthetischer Knochensattel",
+          "Halsprofil: Modern \"C\"",
+          "22 Medium Jumbo Bünde",
+          "Tonabnehmer: 3 Player Serie Alnico 5 Strat Single Coils",
+          "1 Master Volume- und 2 Tonregler",
+          "5-Wege Schalter",
+          "3-lagiges Parchment Schlagbrett",
+          "2-Point Synchronized Tremolo mit gebogenen Stahl-Saitenreitern",
+          "Fender ClassicGear Mechaniken",
+          "Nickel / Chrom Hardware",
+          "Originalbesaitung: Fender USA 250L Nickel Plated Steel .009 - .042",
+          "Farbe: Birch Green"
+        ],
+        "specifications": [
+          {
+            "label": "Erhältlich seit",
+            "value": "Juli 2024"
+          },
+          {
+            "label": "Artikelnummer",
+            "value": "595247"
+          },
+          {
+            "label": "Verkaufseinheit",
+            "value": "1 Stück"
+          },
+          {
+            "label": "Farbe",
+            "value": "Grün"
+          },
+          {
+            "label": "Korpus",
+            "value": "Erle"
+          },
+          {
+            "label": "Decke",
+            "value": "Keine"
+          },
+          {
+            "label": "Hals",
+            "value": "Ahorn"
+          },
+          {
+            "label": "Griffbrett",
+            "value": "Palisander"
+          },
+          {
+            "label": "Bünde",
+            "value": "22"
+          },
+          {
+            "label": "Mensur",
+            "value": "648 mm"
+          },
+          {
+            "label": "Tonabnehmerbestückung",
+            "value": "SSS"
+          },
+          {
+            "label": "Tremolo",
+            "value": "2-Point Deluxe Synchronized Tremolo"
+          },
+          {
+            "label": "Inkl. Gigbag",
+            "value": "Nein"
+          },
+          {
+            "label": "Inkl. Koffer",
+            "value": "Nein"
+          }
+        ]
+      },
+      "retry_after_ms": null,
+      "attempts": 1
+    }
+  },
+  "caller_bounds": null,
+  "input_mode_id": null
+}

@@ -1,0 +1,24 @@
+{
+  "registry_catalog_schema_version": 1,
+  "display_name": "Sofascore",
+  "description": "Read live matches, one match's details and a team's fixtures from Sofascore locally.",
+  "domains": [
+    "www.sofascore.com"
+  ],
+  "tags": [
+    "sports",
+    "scores",
+    "football"
+  ],
+  "stable_version": "0.1.7",
+  "releases": [
+    {
+      "source": "package.source.json",
+      "state": "installable",
+      "runtime_range": {
+        "minimum_inclusive": "0.7.10",
+        "maximum_exclusive": "0.8.0"
+      }
+    }
+  ]
+}

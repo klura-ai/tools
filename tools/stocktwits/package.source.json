@@ -1,0 +1,282 @@
+{
+  "package_source_schema_version": 1,
+  "package": {
+    "package_schema_version": 1,
+    "package_id": "stocktwits",
+    "version": "0.1.0",
+    "authentication_contracts": {},
+    "capabilities": {
+      "list_trending_symbols": {
+        "description": "List currently trending symbols with symbol, company name and trending rank.",
+        "visibility": "public",
+        "effect": "read",
+        "authentication": {
+          "mode": "none"
+        },
+        "request_origins": [],
+        "navigation_origins": [
+          "https://stocktwits.com"
+        ],
+        "origin_traffic_policies": [
+          {
+            "origin": "https://api.stocktwits.com",
+            "max_concurrency": 4,
+            "requests_per_second": 5,
+            "burst": 4,
+            "min_delay_ms": 0,
+            "max_redirect_hops": 2,
+            "circuit_breaker": {
+              "transient_failure_threshold": 2,
+              "transient_window_ms": 30000,
+              "cooldown_ms": 60000
+            }
+          },
+          {
+            "origin": "https://stocktwits.com",
+            "max_concurrency": 4,
+            "requests_per_second": 5,
+            "burst": 4,
+            "min_delay_ms": 0,
+            "max_redirect_hops": 2,
+            "circuit_breaker": {
+              "transient_failure_threshold": 2,
+              "transient_window_ms": 30000,
+              "cooldown_ms": 60000
+            }
+          }
+        ],
+        "browser_resources": {
+          "egress_rules": [
+            {
+              "rule_id": "navigation_sentiment_trending",
+              "phase": "navigation",
+              "origin": "https://stocktwits.com",
+              "methods": [
+                "GET"
+              ],
+              "route": {
+                "path": {
+                  "kind": "exact",
+                  "value": "/sentiment/trending"
+                },
+                "query": {
+                  "kind": "none"
+                }
+              },
+              "resource_types": [
+                "document"
+              ],
+              "max_requests": 4,
+              "max_encoded_request_body_bytes": 0,
+              "max_encoded_response_bytes": 8388608
+            },
+            {
+              "rule_id": "resource_api_2_trending",
+              "phase": "resource",
+              "origin": "https://api.stocktwits.com",
+              "methods": [
+                "GET"
+              ],
+              "route": {
+                "path": {
+                  "kind": "prefix",
+                  "value": "/api/2/trending/"
+                },
+                "query": {
+                  "kind": "keys",
+                  "required": [],
+                  "allowed": [
+                    "class",
+                    "enable_price_v2",
+                    "limit",
+                    "page_num",
+                    "payloads"
+                  ]
+                }
+              },
+              "resource_types": [
+                "fetch",
+                "xhr"
+              ],
+              "max_requests": 12,
+              "max_encoded_request_body_bytes": 0,
+              "max_encoded_response_bytes": 8388608
+            },
+            {
+              "rule_id": "resource_code_stocktwits_com",
+              "phase": "resource",
+              "origin": "https://stocktwits.com",
+              "methods": [
+                "GET"
+              ],
+              "route": {
+                "path": {
+                  "kind": "prefix",
+                  "value": "/"
+                },
+                "query": {
+                  "kind": "keys",
+                  "required": [],
+                  "allowed": [
+                    "ray"
+                  ]
+                }
+              },
+              "resource_types": [
+                "script",
+                "stylesheet"
+              ],
+              "max_requests": 64,
+              "max_encoded_request_body_bytes": 0,
+              "max_encoded_response_bytes": 8388608
+            }
+          ],
+          "max_requests_per_browser_task": 80,
+          "max_encoded_request_body_bytes_per_browser_task": 0,
+          "max_encoded_response_bytes_per_browser_task": 33554432,
+          "max_proxy_wire_bytes_per_browser_task": 67108864,
+          "max_single_request_body_bytes": 0,
+          "max_single_response_bytes": 8388608,
+          "service_workers": "block",
+          "downloads": "block",
+          "popups": "block",
+          "websockets": "block",
+          "webtransport": "block",
+          "webrtc_direct_egress": "block",
+          "browser_cache": "block"
+        },
+        "max_target_requests_per_call": 80,
+        "max_encoded_outcome_bytes": 4096,
+        "call_timeouts": {
+          "per_request_timeout_ms": 30000,
+          "total_timeout_ms": 90000
+        },
+        "call_retry_policy": {
+          "max_retries": 0,
+          "on": [],
+          "base_delay_ms": 100,
+          "max_delay_ms": 100,
+          "jitter_ratio": 0,
+          "honor_structural_retry_after": false
+        },
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "limit": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "limit"
+          ],
+          "additionalProperties": false
+        },
+        "outcomes": [
+          {
+            "outcome_id": "list_trending_symbols_result",
+            "class": "success",
+            "output_schema": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "symbol": {
+                    "type": "string",
+                    "nullable": true
+                  },
+                  "company_name": {
+                    "type": "string",
+                    "nullable": true
+                  },
+                  "rank": {
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "rank"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "cases": [
+              {
+                "case_id": "list_trending_symbols_ok",
+                "strategy_ids": [
+                  "list_trending_symbols_v1"
+                ],
+                "matcher": {
+                  "op": "all",
+                  "items": [
+                    {
+                      "op": "status_in",
+                      "values": [
+                        200
+                      ]
+                    },
+                    {
+                      "op": "body_kind",
+                      "value": "json_array"
+                    }
+                  ]
+                },
+                "projection": {
+                  "kind": "body"
+                },
+                "assertions": [],
+                "retry_after": null
+              }
+            ]
+          }
+        ],
+        "control": null,
+        "collection": null,
+        "strategies": [
+          {
+            "kind": "browser_page_script",
+            "strategy_id": "list_trending_symbols_v1",
+            "url": {
+              "op": "literal",
+              "value": "https://stocktwits.com/sentiment/trending"
+            },
+            "wait": {
+              "kind": "network_quiet",
+              "quiet_ms": 500,
+              "maximum_in_flight": 0
+            },
+            "interaction": null,
+            "program": {
+              "source": "async (args) => await (fetch('https://api.stocktwits.com/api/2/trending/symbols_enhanced.json?class=all&limit=' + args.limit + '&page_num=1&payloads=qprices&enable_price_v2=true', {headers: {'Referer': 'https://stocktwits.com/'}}).then(r => r.json()).then(d => d.symbols.map(s => ({symbol: s.symbol, company_name: s.title, rank: s.rank}))))",
+              "source_digest": null,
+              "arguments": {
+                "op": "object",
+                "fields": {
+                  "limit": {
+                    "op": "input",
+                    "pointer": "/limit"
+                  }
+                }
+              },
+              "result_shape": {
+                "kind": "array",
+                "required_keys": []
+              },
+              "expect": {
+                "wait": null,
+                "egress_rule_ids": [],
+                "minimum_matching_requests": 0,
+                "maximum_matching_requests": 0
+              },
+              "request_body_limits": {
+                "max_encoded_request_body_bytes_per_script": 0,
+                "max_single_request_body_bytes": 0,
+                "max_encoded_request_body_bytes_by_rule": {}
+              }
+            },
+            "prerequisites": [],
+            "replay": "safe_read"
+          }
+        ]
+      }
+    }
+  }
+}

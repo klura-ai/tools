@@ -1,0 +1,583 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "call",
+  "version": "0.1.7",
+  "capability": "get_team_fixtures",
+  "input": {
+    "team_id": 42,
+    "page": 0,
+    "page_size": 5
+  },
+  "responses": [
+    {
+      "strategy_id": "get_team_fixtures_v1",
+      "response": {
+        "status": 200,
+        "headers": {},
+        "media_type": "application/json",
+        "body_kind": "json_object",
+        "body": {
+          "team": {
+            "id": 42,
+            "name": "Arsenal"
+          },
+          "page": 0,
+          "page_size": 5,
+          "past": [
+            {
+              "event_id": 15632635,
+              "start_timestamp": 1778007600,
+              "start_time": "2026-05-05T19:00:00.000Z",
+              "home_team": {
+                "id": 42,
+                "name": "Arsenal"
+              },
+              "away_team": {
+                "id": 2836,
+                "name": "Atlético Madrid"
+              },
+              "opponent": {
+                "id": 2836,
+                "name": "Atlético Madrid"
+              },
+              "tournament": {
+                "id": 23,
+                "name": "UEFA Champions League, Knockout stage"
+              },
+              "status": {
+                "type": "finished",
+                "description": "Ended"
+              },
+              "home_score": 1,
+              "away_score": 0
+            },
+            {
+              "event_id": 14023942,
+              "start_timestamp": 1778427000,
+              "start_time": "2026-05-10T15:30:00.000Z",
+              "home_team": {
+                "id": 37,
+                "name": "West Ham United"
+              },
+              "away_team": {
+                "id": 42,
+                "name": "Arsenal"
+              },
+              "opponent": {
+                "id": 37,
+                "name": "West Ham United"
+              },
+              "tournament": {
+                "id": 1,
+                "name": "Premier League"
+              },
+              "status": {
+                "type": "finished",
+                "description": "Ended"
+              },
+              "home_score": 0,
+              "away_score": 1
+            },
+            {
+              "event_id": 14023950,
+              "start_timestamp": 1779130800,
+              "start_time": "2026-05-18T19:00:00.000Z",
+              "home_team": {
+                "id": 42,
+                "name": "Arsenal"
+              },
+              "away_team": {
+                "id": 6,
+                "name": "Burnley"
+              },
+              "opponent": {
+                "id": 6,
+                "name": "Burnley"
+              },
+              "tournament": {
+                "id": 1,
+                "name": "Premier League"
+              },
+              "status": {
+                "type": "finished",
+                "description": "Ended"
+              },
+              "home_score": 1,
+              "away_score": 0
+            },
+            {
+              "event_id": 14023963,
+              "start_timestamp": 1779634800,
+              "start_time": "2026-05-24T15:00:00.000Z",
+              "home_team": {
+                "id": 7,
+                "name": "Crystal Palace"
+              },
+              "away_team": {
+                "id": 42,
+                "name": "Arsenal"
+              },
+              "opponent": {
+                "id": 7,
+                "name": "Crystal Palace"
+              },
+              "tournament": {
+                "id": 1,
+                "name": "Premier League"
+              },
+              "status": {
+                "type": "finished",
+                "description": "Ended"
+              },
+              "home_score": 1,
+              "away_score": 2
+            },
+            {
+              "event_id": 15632636,
+              "start_timestamp": 1780156800,
+              "start_time": "2026-05-30T16:00:00.000Z",
+              "home_team": {
+                "id": 1644,
+                "name": "Paris Saint-Germain"
+              },
+              "away_team": {
+                "id": 42,
+                "name": "Arsenal"
+              },
+              "opponent": {
+                "id": 1644,
+                "name": "Paris Saint-Germain"
+              },
+              "tournament": {
+                "id": 23,
+                "name": "UEFA Champions League, Knockout stage"
+              },
+              "status": {
+                "type": "finished",
+                "description": "AP"
+              },
+              "home_score": 5,
+              "away_score": 4
+            }
+          ],
+          "upcoming": [
+            {
+              "event_id": 16363708,
+              "start_timestamp": 1796574600,
+              "start_time": "2026-12-06T16:30:00.000Z",
+              "home_team": {
+                "id": 33,
+                "name": "Tottenham Hotspur"
+              },
+              "away_team": {
+                "id": 42,
+                "name": "Arsenal"
+              },
+              "opponent": {
+                "id": 33,
+                "name": "Tottenham Hotspur"
+              },
+              "tournament": {
+                "id": 1,
+                "name": "Premier League"
+              },
+              "status": {
+                "type": "notstarted",
+                "description": "Not started"
+              }
+            },
+            {
+              "event_id": 16938805,
+              "start_timestamp": 1796846400,
+              "start_time": "2026-12-09T20:00:00.000Z",
+              "home_team": {
+                "id": 42,
+                "name": "Arsenal"
+              },
+              "away_team": {
+                "id": 2829,
+                "name": "Real Madrid"
+              },
+              "opponent": {
+                "id": 2829,
+                "name": "Real Madrid"
+              },
+              "tournament": {
+                "id": 138314,
+                "name": "UEFA Champions League"
+              },
+              "status": {
+                "type": "notstarted",
+                "description": "Not started"
+              }
+            },
+            {
+              "event_id": 16363709,
+              "start_timestamp": 1797170400,
+              "start_time": "2026-12-13T14:00:00.000Z",
+              "home_team": {
+                "id": 42,
+                "name": "Arsenal"
+              },
+              "away_team": {
+                "id": 60,
+                "name": "Bournemouth"
+              },
+              "opponent": {
+                "id": 60,
+                "name": "Bournemouth"
+              },
+              "tournament": {
+                "id": 1,
+                "name": "Premier League"
+              },
+              "status": {
+                "type": "notstarted",
+                "description": "Not started"
+              }
+            },
+            {
+              "event_id": 16363721,
+              "start_timestamp": 1797784200,
+              "start_time": "2026-12-20T16:30:00.000Z",
+              "home_team": {
+                "id": 42,
+                "name": "Arsenal"
+              },
+              "away_team": {
+                "id": 35,
+                "name": "Manchester United"
+              },
+              "opponent": {
+                "id": 35,
+                "name": "Manchester United"
+              },
+              "tournament": {
+                "id": 1,
+                "name": "Premier League"
+              },
+              "status": {
+                "type": "notstarted",
+                "description": "Not started"
+              }
+            },
+            {
+              "event_id": 16363735,
+              "start_timestamp": 1798398000,
+              "start_time": "2026-12-27T19:00:00.000Z",
+              "home_team": {
+                "id": 7,
+                "name": "Crystal Palace"
+              },
+              "away_team": {
+                "id": 42,
+                "name": "Arsenal"
+              },
+              "opponent": {
+                "id": 7,
+                "name": "Crystal Palace"
+              },
+              "tournament": {
+                "id": 1,
+                "name": "Premier League"
+              },
+              "status": {
+                "type": "notstarted",
+                "description": "Not started"
+              }
+            }
+          ],
+          "has_previous": false,
+          "has_next": false
+        },
+        "target_requests": 4
+      }
+    }
+  ],
+  "expected": {
+    "result": {
+      "kind": "outcome",
+      "outcome_id": "get_team_fixtures_result",
+      "outcome_class": "success",
+      "case_id": "get_team_fixtures_ok",
+      "data": {
+        "team": {
+          "id": 42,
+          "name": "Arsenal"
+        },
+        "page": 0,
+        "page_size": 5,
+        "past": [
+          {
+            "event_id": 15632635,
+            "start_timestamp": 1778007600,
+            "start_time": "2026-05-05T19:00:00.000Z",
+            "home_team": {
+              "id": 42,
+              "name": "Arsenal"
+            },
+            "away_team": {
+              "id": 2836,
+              "name": "Atlético Madrid"
+            },
+            "opponent": {
+              "id": 2836,
+              "name": "Atlético Madrid"
+            },
+            "tournament": {
+              "id": 23,
+              "name": "UEFA Champions League, Knockout stage"
+            },
+            "status": {
+              "type": "finished",
+              "description": "Ended"
+            },
+            "home_score": 1,
+            "away_score": 0
+          },
+          {
+            "event_id": 14023942,
+            "start_timestamp": 1778427000,
+            "start_time": "2026-05-10T15:30:00.000Z",
+            "home_team": {
+              "id": 37,
+              "name": "West Ham United"
+            },
+            "away_team": {
+              "id": 42,
+              "name": "Arsenal"
+            },
+            "opponent": {
+              "id": 37,
+              "name": "West Ham United"
+            },
+            "tournament": {
+              "id": 1,
+              "name": "Premier League"
+            },
+            "status": {
+              "type": "finished",
+              "description": "Ended"
+            },
+            "home_score": 0,
+            "away_score": 1
+          },
+          {
+            "event_id": 14023950,
+            "start_timestamp": 1779130800,
+            "start_time": "2026-05-18T19:00:00.000Z",
+            "home_team": {
+              "id": 42,
+              "name": "Arsenal"
+            },
+            "away_team": {
+              "id": 6,
+              "name": "Burnley"
+            },
+            "opponent": {
+              "id": 6,
+              "name": "Burnley"
+            },
+            "tournament": {
+              "id": 1,
+              "name": "Premier League"
+            },
+            "status": {
+              "type": "finished",
+              "description": "Ended"
+            },
+            "home_score": 1,
+            "away_score": 0
+          },
+          {
+            "event_id": 14023963,
+            "start_timestamp": 1779634800,
+            "start_time": "2026-05-24T15:00:00.000Z",
+            "home_team": {
+              "id": 7,
+              "name": "Crystal Palace"
+            },
+            "away_team": {
+              "id": 42,
+              "name": "Arsenal"
+            },
+            "opponent": {
+              "id": 7,
+              "name": "Crystal Palace"
+            },
+            "tournament": {
+              "id": 1,
+              "name": "Premier League"
+            },
+            "status": {
+              "type": "finished",
+              "description": "Ended"
+            },
+            "home_score": 1,
+            "away_score": 2
+          },
+          {
+            "event_id": 15632636,
+            "start_timestamp": 1780156800,
+            "start_time": "2026-05-30T16:00:00.000Z",
+            "home_team": {
+              "id": 1644,
+              "name": "Paris Saint-Germain"
+            },
+            "away_team": {
+              "id": 42,
+              "name": "Arsenal"
+            },
+            "opponent": {
+              "id": 1644,
+              "name": "Paris Saint-Germain"
+            },
+            "tournament": {
+              "id": 23,
+              "name": "UEFA Champions League, Knockout stage"
+            },
+            "status": {
+              "type": "finished",
+              "description": "AP"
+            },
+            "home_score": 5,
+            "away_score": 4
+          }
+        ],
+        "upcoming": [
+          {
+            "event_id": 16363708,
+            "start_timestamp": 1796574600,
+            "start_time": "2026-12-06T16:30:00.000Z",
+            "home_team": {
+              "id": 33,
+              "name": "Tottenham Hotspur"
+            },
+            "away_team": {
+              "id": 42,
+              "name": "Arsenal"
+            },
+            "opponent": {
+              "id": 33,
+              "name": "Tottenham Hotspur"
+            },
+            "tournament": {
+              "id": 1,
+              "name": "Premier League"
+            },
+            "status": {
+              "type": "notstarted",
+              "description": "Not started"
+            }
+          },
+          {
+            "event_id": 16938805,
+            "start_timestamp": 1796846400,
+            "start_time": "2026-12-09T20:00:00.000Z",
+            "home_team": {
+              "id": 42,
+              "name": "Arsenal"
+            },
+            "away_team": {
+              "id": 2829,
+              "name": "Real Madrid"
+            },
+            "opponent": {
+              "id": 2829,
+              "name": "Real Madrid"
+            },
+            "tournament": {
+              "id": 138314,
+              "name": "UEFA Champions League"
+            },
+            "status": {
+              "type": "notstarted",
+              "description": "Not started"
+            }
+          },
+          {
+            "event_id": 16363709,
+            "start_timestamp": 1797170400,
+            "start_time": "2026-12-13T14:00:00.000Z",
+            "home_team": {
+              "id": 42,
+              "name": "Arsenal"
+            },
+            "away_team": {
+              "id": 60,
+              "name": "Bournemouth"
+            },
+            "opponent": {
+              "id": 60,
+              "name": "Bournemouth"
+            },
+            "tournament": {
+              "id": 1,
+              "name": "Premier League"
+            },
+            "status": {
+              "type": "notstarted",
+              "description": "Not started"
+            }
+          },
+          {
+            "event_id": 16363721,
+            "start_timestamp": 1797784200,
+            "start_time": "2026-12-20T16:30:00.000Z",
+            "home_team": {
+              "id": 42,
+              "name": "Arsenal"
+            },
+            "away_team": {
+              "id": 35,
+              "name": "Manchester United"
+            },
+            "opponent": {
+              "id": 35,
+              "name": "Manchester United"
+            },
+            "tournament": {
+              "id": 1,
+              "name": "Premier League"
+            },
+            "status": {
+              "type": "notstarted",
+              "description": "Not started"
+            }
+          },
+          {
+            "event_id": 16363735,
+            "start_timestamp": 1798398000,
+            "start_time": "2026-12-27T19:00:00.000Z",
+            "home_team": {
+              "id": 7,
+              "name": "Crystal Palace"
+            },
+            "away_team": {
+              "id": 42,
+              "name": "Arsenal"
+            },
+            "opponent": {
+              "id": 7,
+              "name": "Crystal Palace"
+            },
+            "tournament": {
+              "id": 1,
+              "name": "Premier League"
+            },
+            "status": {
+              "type": "notstarted",
+              "description": "Not started"
+            }
+          }
+        ],
+        "has_previous": false,
+        "has_next": false
+      },
+      "retry_after_ms": null,
+      "attempts": 4
+    }
+  },
+  "caller_bounds": null,
+  "input_mode_id": null
+}
