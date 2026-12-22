@@ -1,0 +1,895 @@
+{
+  "package_source_schema_version": 1,
+  "package": {
+    "package_schema_version": 1,
+    "package_id": "nvd-nist",
+    "version": "0.1.0",
+    "authentication_contracts": {},
+    "capabilities": {
+      "search_vulnerabilities": {
+        "description": "Keyword search returning CVE records with identifier, severity and published date.",
+        "visibility": "public",
+        "effect": "read",
+        "authentication": {
+          "mode": "none"
+        },
+        "request_origins": [],
+        "navigation_origins": [
+          "https://nvd.nist.gov"
+        ],
+        "origin_traffic_policies": [
+          {
+            "origin": "https://nvd.nist.gov",
+            "max_concurrency": 1,
+            "requests_per_second": 1,
+            "burst": 1,
+            "min_delay_ms": 1000,
+            "max_redirect_hops": 2,
+            "circuit_breaker": {
+              "transient_failure_threshold": 2,
+              "transient_window_ms": 30000,
+              "cooldown_ms": 60000
+            }
+          }
+        ],
+        "browser_resources": {
+          "egress_rules": [
+            {
+              "rule_id": "navigation_root",
+              "phase": "navigation",
+              "origin": "https://nvd.nist.gov",
+              "methods": [
+                "GET"
+              ],
+              "route": {
+                "path": {
+                  "kind": "exact",
+                  "value": "/"
+                },
+                "query": {
+                  "kind": "none"
+                }
+              },
+              "resource_types": [
+                "document"
+              ],
+              "max_requests": 4,
+              "max_encoded_request_body_bytes": 0,
+              "max_encoded_response_bytes": 8388608
+            },
+            {
+              "rule_id": "page_script_public_service_rest_json_nvd_cve_search_",
+              "phase": "page_script",
+              "origin": "https://nvd.nist.gov",
+              "methods": [
+                "GET"
+              ],
+              "route": {
+                "path": {
+                  "kind": "exact",
+                  "value": "/public/service/rest/json/nvd/cve/search/results"
+                },
+                "query": {
+                  "kind": "keys",
+                  "required": [],
+                  "allowed": [
+                    "keyword",
+                    "resultType",
+                    "rowCount",
+                    "startIndex"
+                  ]
+                }
+              },
+              "resource_types": [
+                "fetch",
+                "xhr"
+              ],
+              "max_requests": 6,
+              "max_encoded_request_body_bytes": 0,
+              "max_encoded_response_bytes": 8388608
+            }
+          ],
+          "max_requests_per_browser_task": 10,
+          "max_encoded_request_body_bytes_per_browser_task": 0,
+          "max_encoded_response_bytes_per_browser_task": 33554432,
+          "max_proxy_wire_bytes_per_browser_task": 67108864,
+          "max_single_request_body_bytes": 0,
+          "max_single_response_bytes": 8388608,
+          "service_workers": "block",
+          "downloads": "block",
+          "popups": "block",
+          "websockets": "block",
+          "webtransport": "block",
+          "webrtc_direct_egress": "block",
+          "browser_cache": "block"
+        },
+        "max_target_requests_per_call": 10,
+        "max_encoded_outcome_bytes": 8192,
+        "call_timeouts": {
+          "per_request_timeout_ms": 30000,
+          "total_timeout_ms": 90000
+        },
+        "call_retry_policy": {
+          "max_retries": 0,
+          "on": [],
+          "base_delay_ms": 100,
+          "max_delay_ms": 100,
+          "jitter_ratio": 0,
+          "honor_structural_retry_after": false
+        },
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "keyword": {
+              "type": "string"
+            },
+            "rowCount": {
+              "type": "string"
+            },
+            "startIndex": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "keyword",
+            "rowCount",
+            "startIndex"
+          ],
+          "additionalProperties": false
+        },
+        "outcomes": [
+          {
+            "outcome_id": "search_vulnerabilities_result",
+            "class": "success",
+            "output_schema": {
+              "type": "object",
+              "properties": {
+                "totalResults": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "startIndex": {
+                  "type": "number"
+                },
+                "resultsPerPage": {
+                  "type": "number"
+                },
+                "vulnerabilities": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "published": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "severity": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "baseScore": {
+                        "type": "number",
+                        "nullable": true
+                      }
+                    },
+                    "required": [
+                      "id"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "startIndex",
+                "resultsPerPage",
+                "vulnerabilities"
+              ],
+              "additionalProperties": false
+            },
+            "cases": [
+              {
+                "case_id": "search_vulnerabilities_ok",
+                "strategy_ids": [
+                  "search_vulnerabilities_v1"
+                ],
+                "matcher": {
+                  "op": "all",
+                  "items": [
+                    {
+                      "op": "status_in",
+                      "values": [
+                        200
+                      ]
+                    },
+                    {
+                      "op": "body_kind",
+                      "value": "json_object"
+                    }
+                  ]
+                },
+                "projection": {
+                  "kind": "body"
+                },
+                "assertions": [],
+                "retry_after": null
+              }
+            ]
+          }
+        ],
+        "control": null,
+        "collection": null,
+        "strategies": [
+          {
+            "kind": "browser_page_script",
+            "strategy_id": "search_vulnerabilities_v1",
+            "url": {
+              "op": "literal",
+              "value": "https://nvd.nist.gov/"
+            },
+            "wait": {
+              "kind": "dom_content_loaded"
+            },
+            "interaction": null,
+            "program": {
+              "source": "async (args) => JSON.parse(await (async (args) => { const kw = args.keyword; const rc = (args.rowCount != null && args.rowCount !== '') ? args.rowCount : '25'; const si = (args.startIndex != null && args.startIndex !== '') ? args.startIndex : '0'; const url = 'https://nvd.nist.gov/public/service/rest/json/nvd/cve/search/results?keyword=' + encodeURIComponent(kw) + '&resultType=records&rowCount=' + encodeURIComponent(rc) + '&startIndex=' + encodeURIComponent(si); const res = await fetch(url, { headers: { Accept: 'application/json' }, credentials: 'omit' }); const data = await res.json(); const grid = (data.response && data.response[0] && data.response[0].grid) || {}; function pick(arr){ return (arr && arr[0]) || null; } const vulnerabilities = (grid.vulnerabilities || []).map(function(v){ const cve = v.cve || {}; const m = cve.metrics || {}; const entry = pick(m.cvssMetricV40) || pick(m.cvssMetricV31) || pick(m.cvssMetricV30) || pick(m.cvssMetricV2); let severity = null, baseScore = null; if (entry) { severity = (entry.cvssData && entry.cvssData.baseSeverity) || entry.baseSeverity || null; baseScore = (entry.cvssData && typeof entry.cvssData.baseScore === 'number') ? entry.cvssData.baseScore : null; } return { id: cve.id || null, published: cve.published || null, severity: severity, baseScore: baseScore }; }); return JSON.stringify({ totalResults: (grid.totalResults != null ? grid.totalResults : null), startIndex: (grid.startIndex != null ? grid.startIndex : null), resultsPerPage: (grid.resultsPerPage != null ? grid.resultsPerPage : null), vulnerabilities: vulnerabilities }); })(args))",
+              "source_digest": null,
+              "arguments": {
+                "op": "object",
+                "fields": {
+                  "keyword": {
+                    "op": "to_string",
+                    "value": {
+                      "op": "input",
+                      "pointer": "/keyword"
+                    }
+                  },
+                  "rowCount": {
+                    "op": "to_string",
+                    "value": {
+                      "op": "input",
+                      "pointer": "/rowCount"
+                    }
+                  },
+                  "startIndex": {
+                    "op": "to_string",
+                    "value": {
+                      "op": "input",
+                      "pointer": "/startIndex"
+                    }
+                  }
+                }
+              },
+              "result_shape": {
+                "kind": "object",
+                "required_keys": []
+              },
+              "expect": {
+                "wait": null,
+                "egress_rule_ids": [
+                  "page_script_public_service_rest_json_nvd_cve_search_"
+                ],
+                "minimum_matching_requests": 0,
+                "maximum_matching_requests": 6
+              },
+              "request_body_limits": {
+                "max_encoded_request_body_bytes_per_script": 0,
+                "max_single_request_body_bytes": 0,
+                "max_encoded_request_body_bytes_by_rule": {
+                  "page_script_public_service_rest_json_nvd_cve_search_": 0
+                }
+              }
+            },
+            "prerequisites": [],
+            "replay": "safe_read"
+          }
+        ]
+      },
+      "get_vulnerability_details": {
+        "description": "One CVE with description, CVSS score, references and affected configurations.",
+        "visibility": "public",
+        "effect": "read",
+        "authentication": {
+          "mode": "none"
+        },
+        "request_origins": [],
+        "navigation_origins": [
+          "https://nvd.nist.gov"
+        ],
+        "origin_traffic_policies": [
+          {
+            "origin": "https://nvd.nist.gov",
+            "max_concurrency": 1,
+            "requests_per_second": 1,
+            "burst": 1,
+            "min_delay_ms": 1000,
+            "max_redirect_hops": 2,
+            "circuit_breaker": {
+              "transient_failure_threshold": 2,
+              "transient_window_ms": 30000,
+              "cooldown_ms": 60000
+            }
+          }
+        ],
+        "browser_resources": {
+          "egress_rules": [
+            {
+              "rule_id": "navigation_root",
+              "phase": "navigation",
+              "origin": "https://nvd.nist.gov",
+              "methods": [
+                "GET"
+              ],
+              "route": {
+                "path": {
+                  "kind": "exact",
+                  "value": "/"
+                },
+                "query": {
+                  "kind": "none"
+                }
+              },
+              "resource_types": [
+                "document"
+              ],
+              "max_requests": 4,
+              "max_encoded_request_body_bytes": 0,
+              "max_encoded_response_bytes": 8388608
+            },
+            {
+              "rule_id": "page_script_public_service_rest_json_nvd_cve_search_",
+              "phase": "page_script",
+              "origin": "https://nvd.nist.gov",
+              "methods": [
+                "GET"
+              ],
+              "route": {
+                "path": {
+                  "kind": "exact",
+                  "value": "/public/service/rest/json/nvd/cve/search/results"
+                },
+                "query": {
+                  "kind": "keys",
+                  "required": [],
+                  "allowed": [
+                    "cveId"
+                  ]
+                }
+              },
+              "resource_types": [
+                "fetch",
+                "xhr"
+              ],
+              "max_requests": 6,
+              "max_encoded_request_body_bytes": 0,
+              "max_encoded_response_bytes": 8388608
+            }
+          ],
+          "max_requests_per_browser_task": 10,
+          "max_encoded_request_body_bytes_per_browser_task": 0,
+          "max_encoded_response_bytes_per_browser_task": 33554432,
+          "max_proxy_wire_bytes_per_browser_task": 67108864,
+          "max_single_request_body_bytes": 0,
+          "max_single_response_bytes": 8388608,
+          "service_workers": "block",
+          "downloads": "block",
+          "popups": "block",
+          "websockets": "block",
+          "webtransport": "block",
+          "webrtc_direct_egress": "block",
+          "browser_cache": "block"
+        },
+        "max_target_requests_per_call": 10,
+        "max_encoded_outcome_bytes": 16384,
+        "call_timeouts": {
+          "per_request_timeout_ms": 30000,
+          "total_timeout_ms": 90000
+        },
+        "call_retry_policy": {
+          "max_retries": 0,
+          "on": [],
+          "base_delay_ms": 100,
+          "max_delay_ms": 100,
+          "jitter_ratio": 0,
+          "honor_structural_retry_after": false
+        },
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "cveId": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "cveId"
+          ],
+          "additionalProperties": false
+        },
+        "outcomes": [
+          {
+            "outcome_id": "get_vulnerability_details_result",
+            "class": "success",
+            "output_schema": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "published": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "lastModified": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "vulnStatus": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "description": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "cvss": {
+                  "type": "object",
+                  "properties": {
+                    "version": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "baseScore": {
+                      "type": "number",
+                      "nullable": true
+                    },
+                    "baseSeverity": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "vectorString": {
+                      "type": "string",
+                      "nullable": true
+                    }
+                  },
+                  "required": [],
+                  "additionalProperties": false
+                },
+                "totalConfigurationMatches": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "totalReferences": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "configurationMatches": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "configOperator": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "nodeOperator": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "negate": {
+                        "type": "boolean",
+                        "nullable": true
+                      },
+                      "vulnerable": {
+                        "type": "boolean",
+                        "nullable": true
+                      },
+                      "criteria": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "matchCriteriaId": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "versionStartIncluding": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "versionEndExcluding": {
+                        "type": "string",
+                        "nullable": true
+                      }
+                    },
+                    "required": [],
+                    "additionalProperties": false
+                  }
+                },
+                "references": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "url": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "source": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "tags": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        },
+                        "nullable": true
+                      }
+                    },
+                    "required": [],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "id",
+                "cvss",
+                "configurationMatches",
+                "references"
+              ],
+              "additionalProperties": false
+            },
+            "cases": [
+              {
+                "case_id": "get_vulnerability_details_ok",
+                "strategy_ids": [
+                  "get_vulnerability_details_v1"
+                ],
+                "matcher": {
+                  "op": "all",
+                  "items": [
+                    {
+                      "op": "status_in",
+                      "values": [
+                        200
+                      ]
+                    },
+                    {
+                      "op": "body_kind",
+                      "value": "json_object"
+                    }
+                  ]
+                },
+                "projection": {
+                  "kind": "body"
+                },
+                "assertions": [],
+                "retry_after": null
+              }
+            ]
+          }
+        ],
+        "control": null,
+        "collection": null,
+        "strategies": [
+          {
+            "kind": "browser_page_script",
+            "strategy_id": "get_vulnerability_details_v1",
+            "url": {
+              "op": "literal",
+              "value": "https://nvd.nist.gov/"
+            },
+            "wait": {
+              "kind": "dom_content_loaded"
+            },
+            "interaction": null,
+            "program": {
+              "source": "async (args) => JSON.parse(await (async (args) => { const id = args.cveId; const url = 'https://nvd.nist.gov/public/service/rest/json/nvd/cve/search/results?cveId=' + encodeURIComponent(id); const res = await fetch(url, { headers: { Accept: 'application/json' }, credentials: 'omit' }); const data = await res.json(); const grid = (data.response && data.response[0] && data.response[0].grid) || {}; const vuln = (grid.vulnerabilities && grid.vulnerabilities[0]) || {}; const cve = vuln.cve || {}; function pick(arr){ return (arr && arr[0]) || null; } const m = cve.metrics || {}; const entry = pick(m.cvssMetricV40) || pick(m.cvssMetricV31) || pick(m.cvssMetricV30) || pick(m.cvssMetricV2); let cvss = null; if (entry) { cvss = { version: (entry.cvssData && entry.cvssData.version) || null, baseScore: (entry.cvssData && typeof entry.cvssData.baseScore === 'number') ? entry.cvssData.baseScore : null, baseSeverity: (entry.cvssData && entry.cvssData.baseSeverity) || entry.baseSeverity || null, vectorString: (entry.cvssData && entry.cvssData.vectorString) || null }; } const descObj = (cve.descriptions||[]).find(function(d){return d.lang === 'en';}) || (cve.descriptions||[])[0] || null; const allMatches = []; (cve.configurations||[]).forEach(function(c){ (c.nodes||[]).forEach(function(n){ (n.cpeMatch||[]).forEach(function(cm){ allMatches.push({ configOperator: c.operator || null, nodeOperator: n.operator || null, negate: n.negate || false, vulnerable: cm.vulnerable, criteria: cm.criteria, matchCriteriaId: cm.matchCriteriaId, versionStartIncluding: cm.versionStartIncluding || null, versionStartExcluding: cm.versionStartExcluding || null, versionEndIncluding: cm.versionEndIncluding || null, versionEndExcluding: cm.versionEndExcluding || null }); }); }); }); const refs = (cve.references||[]).map(function(r){ return { url: r.url, source: r.source || null, tags: r.tags || [] }; }); return JSON.stringify({ id: cve.id || null, published: cve.published || null, lastModified: cve.lastModified || null, vulnStatus: cve.vulnStatus || null, description: descObj ? descObj.value : null, cvss: cvss, totalConfigurationMatches: allMatches.length, totalReferences: refs.length, configurationMatches: allMatches.slice(0,20), references: refs.slice(0,20) }); })(args))",
+              "source_digest": null,
+              "arguments": {
+                "op": "object",
+                "fields": {
+                  "cveId": {
+                    "op": "to_string",
+                    "value": {
+                      "op": "input",
+                      "pointer": "/cveId"
+                    }
+                  }
+                }
+              },
+              "result_shape": {
+                "kind": "object",
+                "required_keys": []
+              },
+              "expect": {
+                "wait": null,
+                "egress_rule_ids": [
+                  "page_script_public_service_rest_json_nvd_cve_search_"
+                ],
+                "minimum_matching_requests": 0,
+                "maximum_matching_requests": 6
+              },
+              "request_body_limits": {
+                "max_encoded_request_body_bytes_per_script": 0,
+                "max_single_request_body_bytes": 0,
+                "max_encoded_request_body_bytes_by_rule": {
+                  "page_script_public_service_rest_json_nvd_cve_search_": 0
+                }
+              }
+            },
+            "prerequisites": [],
+            "replay": "safe_read"
+          }
+        ]
+      },
+      "list_recent_vulnerabilities": {
+        "description": "Recently published CVEs with identifier and severity.",
+        "visibility": "public",
+        "effect": "read",
+        "authentication": {
+          "mode": "none"
+        },
+        "request_origins": [],
+        "navigation_origins": [
+          "https://nvd.nist.gov"
+        ],
+        "origin_traffic_policies": [
+          {
+            "origin": "https://nvd.nist.gov",
+            "max_concurrency": 1,
+            "requests_per_second": 1,
+            "burst": 1,
+            "min_delay_ms": 1000,
+            "max_redirect_hops": 2,
+            "circuit_breaker": {
+              "transient_failure_threshold": 2,
+              "transient_window_ms": 30000,
+              "cooldown_ms": 60000
+            }
+          }
+        ],
+        "browser_resources": {
+          "egress_rules": [
+            {
+              "rule_id": "navigation_root",
+              "phase": "navigation",
+              "origin": "https://nvd.nist.gov",
+              "methods": [
+                "GET"
+              ],
+              "route": {
+                "path": {
+                  "kind": "exact",
+                  "value": "/"
+                },
+                "query": {
+                  "kind": "none"
+                }
+              },
+              "resource_types": [
+                "document"
+              ],
+              "max_requests": 4,
+              "max_encoded_request_body_bytes": 0,
+              "max_encoded_response_bytes": 8388608
+            },
+            {
+              "rule_id": "page_script_public_service_rest_json_nvd_cve_search_",
+              "phase": "page_script",
+              "origin": "https://nvd.nist.gov",
+              "methods": [
+                "GET"
+              ],
+              "route": {
+                "path": {
+                  "kind": "exact",
+                  "value": "/public/service/rest/json/nvd/cve/search/results"
+                },
+                "query": {
+                  "kind": "keys",
+                  "required": [],
+                  "allowed": [
+                    "resultType",
+                    "rowCount",
+                    "vulnRevisionStatusList"
+                  ]
+                }
+              },
+              "resource_types": [
+                "fetch",
+                "xhr"
+              ],
+              "max_requests": 6,
+              "max_encoded_request_body_bytes": 0,
+              "max_encoded_response_bytes": 8388608
+            }
+          ],
+          "max_requests_per_browser_task": 10,
+          "max_encoded_request_body_bytes_per_browser_task": 0,
+          "max_encoded_response_bytes_per_browser_task": 33554432,
+          "max_proxy_wire_bytes_per_browser_task": 67108864,
+          "max_single_request_body_bytes": 0,
+          "max_single_response_bytes": 8388608,
+          "service_workers": "block",
+          "downloads": "block",
+          "popups": "block",
+          "websockets": "block",
+          "webtransport": "block",
+          "webrtc_direct_egress": "block",
+          "browser_cache": "block"
+        },
+        "max_target_requests_per_call": 10,
+        "max_encoded_outcome_bytes": 16384,
+        "call_timeouts": {
+          "per_request_timeout_ms": 30000,
+          "total_timeout_ms": 90000
+        },
+        "call_retry_policy": {
+          "max_retries": 0,
+          "on": [],
+          "base_delay_ms": 100,
+          "max_delay_ms": 100,
+          "jitter_ratio": 0,
+          "honor_structural_retry_after": false
+        },
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "limit": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "limit"
+          ],
+          "additionalProperties": false
+        },
+        "outcomes": [
+          {
+            "outcome_id": "list_recent_vulnerabilities_result",
+            "class": "success",
+            "output_schema": {
+              "type": "object",
+              "properties": {
+                "totalResults": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "vulnerabilities": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "published": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "lastModified": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "vulnStatus": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "cvssVersion": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "baseScore": {
+                        "type": "number",
+                        "nullable": true
+                      },
+                      "baseSeverity": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "description": {
+                        "type": "string",
+                        "nullable": true
+                      }
+                    },
+                    "required": [
+                      "id"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "vulnerabilities"
+              ],
+              "additionalProperties": false
+            },
+            "cases": [
+              {
+                "case_id": "list_recent_vulnerabilities_ok",
+                "strategy_ids": [
+                  "list_recent_vulnerabilities_v1"
+                ],
+                "matcher": {
+                  "op": "all",
+                  "items": [
+                    {
+                      "op": "status_in",
+                      "values": [
+                        200
+                      ]
+                    },
+                    {
+                      "op": "body_kind",
+                      "value": "json_object"
+                    }
+                  ]
+                },
+                "projection": {
+                  "kind": "body"
+                },
+                "assertions": [],
+                "retry_after": null
+              }
+            ]
+          }
+        ],
+        "control": null,
+        "collection": null,
+        "strategies": [
+          {
+            "kind": "browser_page_script",
+            "strategy_id": "list_recent_vulnerabilities_v1",
+            "url": {
+              "op": "literal",
+              "value": "https://nvd.nist.gov/"
+            },
+            "wait": {
+              "kind": "dom_content_loaded"
+            },
+            "interaction": null,
+            "program": {
+              "source": "async (args) => JSON.parse(await (async (args) => await ((async () => { const limit = Number(args.limit) || 20; const url = 'https://nvd.nist.gov/public/service/rest/json/nvd/cve/search/results?resultType=records&vulnRevisionStatusList=enriched&rowCount=' + encodeURIComponent(limit); const r = await fetch(url, {headers:{Accept:'application/json'}, credentials:'omit'}); const data = await r.json(); const grid = data.response[0].grid; const pickMetric = (cve) => { const m = cve.metrics || {}; const order = ['cvssMetricV40','cvssMetricV31','cvssMetricV30','cvssMetricV2']; for (const key of order) { const arr = m[key]; if (arr && arr.length) { const cd = arr[0].cvssData || {}; return {cvssVersion: cd.version || null, baseScore: cd.baseScore ?? null, baseSeverity: cd.baseSeverity ?? null}; } } return {cvssVersion: null, baseScore: null, baseSeverity: null}; }; const vulnerabilities = grid.vulnerabilities.map(v => { const cve = v.cve; const metric = pickMetric(cve); const desc = (cve.descriptions || []).find(d => d.lang === 'en'); return {id: cve.id, published: cve.published, lastModified: cve.lastModified, vulnStatus: cve.vulnStatus, cvssVersion: metric.cvssVersion, baseScore: metric.baseScore, baseSeverity: metric.baseSeverity, description: desc ? desc.value : null}; }); return JSON.stringify({totalResults: grid.totalResults, vulnerabilities}); })()))(args))",
+              "source_digest": null,
+              "arguments": {
+                "op": "object",
+                "fields": {
+                  "limit": {
+                    "op": "to_string",
+                    "value": {
+                      "op": "input",
+                      "pointer": "/limit"
+                    }
+                  }
+                }
+              },
+              "result_shape": {
+                "kind": "object",
+                "required_keys": []
+              },
+              "expect": {
+                "wait": null,
+                "egress_rule_ids": [
+                  "page_script_public_service_rest_json_nvd_cve_search_"
+                ],
+                "minimum_matching_requests": 0,
+                "maximum_matching_requests": 6
+              },
+              "request_body_limits": {
+                "max_encoded_request_body_bytes_per_script": 0,
+                "max_single_request_body_bytes": 0,
+                "max_encoded_request_body_bytes_by_rule": {
+                  "page_script_public_service_rest_json_nvd_cve_search_": 0
+                }
+              }
+            },
+            "prerequisites": [],
+            "replay": "safe_read"
+          }
+        ]
+      }
+    }
+  }
+}

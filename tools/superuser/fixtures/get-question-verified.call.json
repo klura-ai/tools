@@ -1,0 +1,99 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "call",
+  "version": "0.1.3",
+  "capability": "get_question",
+  "input": {
+    "question_id": "660513"
+  },
+  "responses": [
+    {
+      "strategy_id": "get_question_v1",
+      "response": {
+        "status": 200,
+        "headers": {},
+        "media_type": "application/json",
+        "body_kind": "json_object",
+        "body": {
+          "question_id": 660513,
+          "body": "<p>For some reason, despite having an internet connection that should easily handle it, I seem to be unable to stream HD videos from beginning to end.</p>\n\n<p>Specifically, I usually attempt to stream videos from <a href=\"http://crunchyroll.com\" rel=\"nofollow noreferrer\">Crunchyroll</a>, but have had some (although fewer) problems with YouTube/Hulu as well. I can usually get through about 8 minutes of a video before it freezes and requires me to refresh the page. It’ll then play another ~8 minutes before another refresh. I’ve also had problems (although once again, fewer) attempting to stream 480p or even 360p videos.</p>\n\n<p>I know my Internet connection is capable of it, because while I had a WUBI (Windows-based Ubuntu Installer) installation of Ubuntu, everything streamed perfectly. I also have the same problem over a wired connection, which is much faster. Hardware shouldn’t be an issue either.</p>\n\n<p>Wireless <a href=\"http://www.speedtest.net/my-result/3036342747\" rel=\"nofollow noreferrer\">SpeedTest</a>:   </p>\n\n<ul>\n<li><strong>Download:</strong> 70.32Mb/s</li>\n<li><strong>Upload:</strong> 38.82Mb/s</li>\n<li><strong>Ping:</strong> 13 ms</li>\n</ul>\n\n<p>Wired <a href=\"http://www.speedtest.net/my-result/2956013524\" rel=\"nofollow noreferrer\">SpeedTest</a>:</p>\n\n<ul>\n<li><strong>Download:</strong> 854.15Mb/s</li>\n<li><strong>Upload:</strong> 199.43Mb/s</li>\n<li><strong>Ping:</strong> 3 ms</li>\n</ul>\n\n<p>Specs:</p>\n\n<ul>\n<li><strong>CPU:</strong> Intel Core i7 2760QM 2.4GHz  </li>\n<li><strong>GPU:</strong> AMD Radeon 6990M  </li>\n<li><strong>RAM:</strong> 4 GB DDR3 RAM   </li>\n</ul>\n\n<p>Problem presents itself using either integrated or discrete graphics. </p>\n",
+          "tags": [
+            "networking",
+            "video",
+            "streaming"
+          ],
+          "score": 2,
+          "answers": [
+            {
+              "answer_id": 660517,
+              "question_id": 660513,
+              "body": "<p>Shots in the dark but hey!</p>\n\n<p>Could try using a different browser. FireFox vs Chrome vs Opera. </p>\n\n<p>What version of windows are you running? Assuming windows. Maybe a windows update will do the trick?</p>\n\n<p>The only other things I can thing: Video Card, Memory or maybe the hard drive. You would have to get a diagnostics program to verify those.</p>\n\n<p>Are you doing any sort of overclocking? If so, that would be the first thing I would roll back.</p>\n\n<p>Good luck! Sorry I didn't have anything like 'replace file A and you will be fine'</p>\n",
+              "score": 0,
+              "is_accepted": false
+            },
+            {
+              "answer_id": 1235404,
+              "question_id": 660513,
+              "body": "<p>You could try looking at the network adapter power settings in <strong>Network and Sharing Center</strong>.</p>\n\n<ol>\n<li>Open <strong>Network and Sharing Center</strong></li>\n<li>Click <strong>Change adapter settings</strong> down the left</li>\n<li>Right click your network adapter</li>\n<li>Click <strong>Properties</strong></li>\n<li>Click <strong>Configure</strong> button</li>\n<li>Click the <strong>Power Management</strong> tab</li>\n<li>Untick all the configurable power options</li>\n<li>Click <strong>OK</strong></li>\n<li>Close <strong>Network and Sharing Center</strong></li>\n<li>I'd recommend restarting the computer</li>\n<li>Test</li>\n</ol>\n\n<p>Sample image of screen to amend:</p>\n\n<p><a href=\"https://i.sstatic.net/u6MGB.jpg\" rel=\"nofollow noreferrer\"><img src=\"https://i.sstatic.net/u6MGB.jpg\" alt=\"enter image description here\"></a></p>\n",
+              "score": 0,
+              "is_accepted": false
+            },
+            {
+              "answer_id": 1146629,
+              "question_id": 660513,
+              "body": "<p>To answer the codec question :\nBack when all sorts of dodgy movie websites each used slightly different codecs to try for best compression (seems more standardised now) the answer was k-lite  codecs as they didn't have all the adware and junk of most codec packs. </p>\n\n<p>They seem to still exist. <a href=\"https://www.codecguide.com/download_kl.htm\" rel=\"nofollow noreferrer\">https://www.codecguide.com/download_kl.htm</a>\nStill, be cautious and check for adware and viruses before installing. </p>\n",
+              "score": -1,
+              "is_accepted": false
+            }
+          ]
+        },
+        "target_requests": 3
+      }
+    }
+  ],
+  "expected": {
+    "result": {
+      "kind": "outcome",
+      "outcome_id": "get_question_result",
+      "outcome_class": "success",
+      "case_id": "get_question_ok",
+      "data": {
+        "question_id": 660513,
+        "body": "<p>For some reason, despite having an internet connection that should easily handle it, I seem to be unable to stream HD videos from beginning to end.</p>\n\n<p>Specifically, I usually attempt to stream videos from <a href=\"http://crunchyroll.com\" rel=\"nofollow noreferrer\">Crunchyroll</a>, but have had some (although fewer) problems with YouTube/Hulu as well. I can usually get through about 8 minutes of a video before it freezes and requires me to refresh the page. It’ll then play another ~8 minutes before another refresh. I’ve also had problems (although once again, fewer) attempting to stream 480p or even 360p videos.</p>\n\n<p>I know my Internet connection is capable of it, because while I had a WUBI (Windows-based Ubuntu Installer) installation of Ubuntu, everything streamed perfectly. I also have the same problem over a wired connection, which is much faster. Hardware shouldn’t be an issue either.</p>\n\n<p>Wireless <a href=\"http://www.speedtest.net/my-result/3036342747\" rel=\"nofollow noreferrer\">SpeedTest</a>:   </p>\n\n<ul>\n<li><strong>Download:</strong> 70.32Mb/s</li>\n<li><strong>Upload:</strong> 38.82Mb/s</li>\n<li><strong>Ping:</strong> 13 ms</li>\n</ul>\n\n<p>Wired <a href=\"http://www.speedtest.net/my-result/2956013524\" rel=\"nofollow noreferrer\">SpeedTest</a>:</p>\n\n<ul>\n<li><strong>Download:</strong> 854.15Mb/s</li>\n<li><strong>Upload:</strong> 199.43Mb/s</li>\n<li><strong>Ping:</strong> 3 ms</li>\n</ul>\n\n<p>Specs:</p>\n\n<ul>\n<li><strong>CPU:</strong> Intel Core i7 2760QM 2.4GHz  </li>\n<li><strong>GPU:</strong> AMD Radeon 6990M  </li>\n<li><strong>RAM:</strong> 4 GB DDR3 RAM   </li>\n</ul>\n\n<p>Problem presents itself using either integrated or discrete graphics. </p>\n",
+        "tags": [
+          "networking",
+          "video",
+          "streaming"
+        ],
+        "score": 2,
+        "answers": [
+          {
+            "answer_id": 660517,
+            "question_id": 660513,
+            "body": "<p>Shots in the dark but hey!</p>\n\n<p>Could try using a different browser. FireFox vs Chrome vs Opera. </p>\n\n<p>What version of windows are you running? Assuming windows. Maybe a windows update will do the trick?</p>\n\n<p>The only other things I can thing: Video Card, Memory or maybe the hard drive. You would have to get a diagnostics program to verify those.</p>\n\n<p>Are you doing any sort of overclocking? If so, that would be the first thing I would roll back.</p>\n\n<p>Good luck! Sorry I didn't have anything like 'replace file A and you will be fine'</p>\n",
+            "score": 0,
+            "is_accepted": false
+          },
+          {
+            "answer_id": 1235404,
+            "question_id": 660513,
+            "body": "<p>You could try looking at the network adapter power settings in <strong>Network and Sharing Center</strong>.</p>\n\n<ol>\n<li>Open <strong>Network and Sharing Center</strong></li>\n<li>Click <strong>Change adapter settings</strong> down the left</li>\n<li>Right click your network adapter</li>\n<li>Click <strong>Properties</strong></li>\n<li>Click <strong>Configure</strong> button</li>\n<li>Click the <strong>Power Management</strong> tab</li>\n<li>Untick all the configurable power options</li>\n<li>Click <strong>OK</strong></li>\n<li>Close <strong>Network and Sharing Center</strong></li>\n<li>I'd recommend restarting the computer</li>\n<li>Test</li>\n</ol>\n\n<p>Sample image of screen to amend:</p>\n\n<p><a href=\"https://i.sstatic.net/u6MGB.jpg\" rel=\"nofollow noreferrer\"><img src=\"https://i.sstatic.net/u6MGB.jpg\" alt=\"enter image description here\"></a></p>\n",
+            "score": 0,
+            "is_accepted": false
+          },
+          {
+            "answer_id": 1146629,
+            "question_id": 660513,
+            "body": "<p>To answer the codec question :\nBack when all sorts of dodgy movie websites each used slightly different codecs to try for best compression (seems more standardised now) the answer was k-lite  codecs as they didn't have all the adware and junk of most codec packs. </p>\n\n<p>They seem to still exist. <a href=\"https://www.codecguide.com/download_kl.htm\" rel=\"nofollow noreferrer\">https://www.codecguide.com/download_kl.htm</a>\nStill, be cautious and check for adware and viruses before installing. </p>\n",
+            "score": -1,
+            "is_accepted": false
+          }
+        ]
+      },
+      "retry_after_ms": null,
+      "attempts": 3
+    }
+  },
+  "caller_bounds": null,
+  "input_mode_id": null
+}

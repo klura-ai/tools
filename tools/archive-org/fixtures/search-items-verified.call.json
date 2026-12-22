@@ -1,0 +1,142 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "call",
+  "version": "0.1.1",
+  "capability": "search_items",
+  "input": {
+    "query": "solar eclipse",
+    "page": 1,
+    "page_size": 5
+  },
+  "responses": [
+    {
+      "strategy_id": "search_items_v1",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "media_type": "application/json",
+        "body_kind": "json_object",
+        "body": {
+          "responseHeader": {
+            "status": 0,
+            "QTime": 2726,
+            "params": {
+              "query": "((text:solar OR text:solar OR text__reviews:solar)(text:eclipse OR text:eclipse OR text__reviews:eclipse)) OR (text:&quot;solar eclipse&quot; OR text:&quot;solar eclipse&quot; OR text__reviews:&quot;solar eclipse&quot;)",
+              "qin": "solar eclipse",
+              "fields": "identifier,title,creator,date,mediatype",
+              "wt": "json",
+              "rows": 5,
+              "start": 0
+            }
+          },
+          "response": {
+            "numFound": 4923,
+            "start": 0,
+            "docs": [
+              {
+                "creator": "DianeDi",
+                "date": "2024-04-08T00:00:00Z",
+                "identifier": "youtube-SSBZVCYWRGY",
+                "mediatype": "movies",
+                "title": "CTV News April 7, 2024 ~ Solar Eclipse ~ Niagara Regional Chair Jim Bradley comments ODD ??"
+              },
+              {
+                "creator": "NASA's Curious Universe",
+                "date": "2024-03-26T00:00:00Z",
+                "identifier": "sdprqoxelhyep78yiibb9kko8f0u5yyxbofeb1jm",
+                "mediatype": "audio",
+                "title": "Sun Series: How to Experience a Total Solar Eclipse"
+              },
+              {
+                "creator": "EXTV",
+                "date": "2024-04-12T00:00:00Z",
+                "identifier": "Exeter_Experiences_Eclipse_The_Exeter_Biweekly_Report_-_04_12_24",
+                "mediatype": "movies",
+                "title": "Exeter Experiences Eclipse -- The Exeter Biweekly Report - 04/12/24"
+              },
+              {
+                "creator": "CCT",
+                "date": "2024-04-05T00:00:00Z",
+                "identifier": "cctv15mi-Solar_Eclipse_Connects_Greater_West_Bloomfield_from_Ohio_to_Outer_Space_Dave_Scott",
+                "mediatype": "movies",
+                "title": "Solar Eclipse Connects Greater West Bloomfield from Ohio to Outer Space - Dave Scott"
+              },
+              {
+                "creator": "The Clean Energy Show",
+                "date": "2022-11-09T00:00:00Z",
+                "identifier": "0uavjwajmxopw2d0ynfixiito0jrxzu8rphxy3mj",
+                "mediatype": "audio",
+                "title": "138. Highway to Climate Hell; Autonomous Driving Delayed"
+              }
+            ]
+          }
+        },
+        "target_requests": 1
+      }
+    }
+  ],
+  "expected": {
+    "result": {
+      "kind": "outcome",
+      "outcome_id": "search_items_result",
+      "outcome_class": "success",
+      "case_id": "search_items_ok",
+      "data": {
+        "responseHeader": {
+          "status": 0,
+          "QTime": 2726,
+          "params": {
+            "query": "((text:solar OR text:solar OR text__reviews:solar)(text:eclipse OR text:eclipse OR text__reviews:eclipse)) OR (text:&quot;solar eclipse&quot; OR text:&quot;solar eclipse&quot; OR text__reviews:&quot;solar eclipse&quot;)",
+            "qin": "solar eclipse",
+            "fields": "identifier,title,creator,date,mediatype",
+            "wt": "json",
+            "rows": 5,
+            "start": 0
+          }
+        },
+        "response": {
+          "numFound": 4923,
+          "start": 0,
+          "docs": [
+            {
+              "date": "2024-04-08T00:00:00Z",
+              "identifier": "youtube-SSBZVCYWRGY",
+              "mediatype": "movies",
+              "title": "CTV News April 7, 2024 ~ Solar Eclipse ~ Niagara Regional Chair Jim Bradley comments ODD ??"
+            },
+            {
+              "date": "2024-03-26T00:00:00Z",
+              "identifier": "sdprqoxelhyep78yiibb9kko8f0u5yyxbofeb1jm",
+              "mediatype": "audio",
+              "title": "Sun Series: How to Experience a Total Solar Eclipse"
+            },
+            {
+              "date": "2024-04-12T00:00:00Z",
+              "identifier": "Exeter_Experiences_Eclipse_The_Exeter_Biweekly_Report_-_04_12_24",
+              "mediatype": "movies",
+              "title": "Exeter Experiences Eclipse -- The Exeter Biweekly Report - 04/12/24"
+            },
+            {
+              "date": "2024-04-05T00:00:00Z",
+              "identifier": "cctv15mi-Solar_Eclipse_Connects_Greater_West_Bloomfield_from_Ohio_to_Outer_Space_Dave_Scott",
+              "mediatype": "movies",
+              "title": "Solar Eclipse Connects Greater West Bloomfield from Ohio to Outer Space - Dave Scott"
+            },
+            {
+              "date": "2022-11-09T00:00:00Z",
+              "identifier": "0uavjwajmxopw2d0ynfixiito0jrxzu8rphxy3mj",
+              "mediatype": "audio",
+              "title": "138. Highway to Climate Hell; Autonomous Driving Delayed"
+            }
+          ]
+        }
+      },
+      "retry_after_ms": null,
+      "attempts": 1
+    }
+  },
+  "caller_bounds": null,
+  "input_mode_id": null
+}

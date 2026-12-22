@@ -1,0 +1,113 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "call",
+  "version": "0.1.2",
+  "capability": "get_package_details",
+  "input": {
+    "package_name": "ecto"
+  },
+  "responses": [
+    {
+      "strategy_id": "get_package_details_v1",
+      "response": {
+        "status": 200,
+        "headers": {},
+        "media_type": "application/json",
+        "body_kind": "json_object",
+        "body": {
+          "name": "ecto",
+          "url": "https://hex.pm/api/packages/ecto",
+          "description": "A toolkit for data mapping and language integrated query for Elixir",
+          "licenses": [
+            "Apache-2.0"
+          ],
+          "links": {
+            "Changelog": "https://hexdocs.pm/ecto/changelog.html",
+            "GitHub": "https://github.com/elixir-ecto/ecto"
+          },
+          "owners": [
+            {
+              "username": "ericmj",
+              "url": "https://hex.pm/api/users/ericmj",
+              "email": "person@example.com"
+            },
+            {
+              "username": "greg-rychlewski",
+              "url": "https://hex.pm/api/users/greg-rychlewski",
+              "email": "person@example.com"
+            },
+            {
+              "username": "josevalim",
+              "url": "https://hex.pm/api/users/josevalim",
+              "email": "person@example.com"
+            },
+            {
+              "username": "michalmuskala",
+              "url": "https://hex.pm/api/users/michalmuskala",
+              "email": "person@example.com"
+            },
+            {
+              "username": "wojtekmach",
+              "url": "https://hex.pm/api/users/wojtekmach",
+              "email": "person@example.com"
+            }
+          ],
+          "latest_version": "3.14.2"
+        },
+        "target_requests": 2
+      }
+    }
+  ],
+  "expected": {
+    "result": {
+      "kind": "outcome",
+      "outcome_id": "get_package_details_result",
+      "outcome_class": "success",
+      "case_id": "get_package_details_ok",
+      "data": {
+        "name": "ecto",
+        "url": "https://hex.pm/api/packages/ecto",
+        "description": "A toolkit for data mapping and language integrated query for Elixir",
+        "licenses": [
+          "Apache-2.0"
+        ],
+        "links": {
+          "Changelog": "https://hexdocs.pm/ecto/changelog.html",
+          "GitHub": "https://github.com/elixir-ecto/ecto"
+        },
+        "owners": [
+          {
+            "username": "ericmj",
+            "url": "https://hex.pm/api/users/ericmj",
+            "email": "person@example.com"
+          },
+          {
+            "username": "greg-rychlewski",
+            "url": "https://hex.pm/api/users/greg-rychlewski",
+            "email": "person@example.com"
+          },
+          {
+            "username": "josevalim",
+            "url": "https://hex.pm/api/users/josevalim",
+            "email": "person@example.com"
+          },
+          {
+            "username": "michalmuskala",
+            "url": "https://hex.pm/api/users/michalmuskala",
+            "email": "person@example.com"
+          },
+          {
+            "username": "wojtekmach",
+            "url": "https://hex.pm/api/users/wojtekmach",
+            "email": "person@example.com"
+          }
+        ],
+        "latest_version": "3.14.2"
+      },
+      "retry_after_ms": null,
+      "attempts": 2
+    }
+  },
+  "caller_bounds": null,
+  "input_mode_id": null
+}

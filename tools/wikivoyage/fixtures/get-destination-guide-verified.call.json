@@ -1,0 +1,367 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "call",
+  "version": "0.1.5",
+  "capability": "get_destination_guide",
+  "input": {
+    "destination": "Uppsala"
+  },
+  "responses": [
+    {
+      "strategy_id": "get_destination_guide_v1",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "media_type": "application/json",
+        "body_kind": "json_object",
+        "body": {
+          "id": "37332",
+          "title": "Uppsala",
+          "sections": [
+            {
+              "id": "See",
+              "index": "15",
+              "title": "See",
+              "listings": [
+                {
+                  "id": "Uppsala_Castle",
+                  "name": "Uppsala Castle",
+                  "url": "http://uppsalaslott.com/en/index.asp",
+                  "address": "",
+                  "directions": "",
+                  "hours": "",
+                  "description": "This major Uppsala landmark is stocked with large halls, paintings, and older remnants of the 16th-century castle built by the Vasa dynasty as a royal residence and a military fortification. As the castle was damaged in the 1702 city fire, the current building is smaller than it was in the 17th century, but is nevertheless built in the same style. It is the official residence of the governor of Uppsala county, and houses several museums. Due to its location on the top of Uppsalaåsen the Castle area offer some of the best views of Uppsala.",
+                  "latitude": "59.85344",
+                  "longitude": "17.63564"
+                },
+                {
+                  "id": "Fredens_Hus",
+                  "name": "Fredens Hus",
+                  "url": "http://www.fredenshus.se/",
+                  "address": "Entrance A2",
+                  "directions": "",
+                  "hours": "Wed–Fri 15:00–18:00, Sat Sun 12:00–16:00",
+                  "description": "A museum housing exhibitions concerning peace, conflict and human rights. Has a permanent exhibition about the life of the former secretary-general of the UN, Dag Hammarskjöld, who grew up in the castle. While the permanent exhibition feature information in English, some temporary exhibitions only feature information in Swedish.",
+                  "latitude": "",
+                  "longitude": ""
+                },
+                {
+                  "id": "Uppsala_Konstmuseum",
+                  "name": "Uppsala Konstmuseum",
+                  "url": "https://konstmuseum.uppsala.se/en",
+                  "address": "Entrance E",
+                  "directions": "",
+                  "hours": "Fri–Wed 12:00–16:00, Thu 12:00–20:00",
+                  "description": "A local art museum with contemporary Swedish and international art. Has plenty of Uppsala ceramics and temporary exhibitions.",
+                  "latitude": "",
+                  "longitude": ""
+                }
+              ]
+            },
+            {
+              "id": "Do",
+              "index": "20",
+              "title": "Do",
+              "listings": [
+                {
+                  "id": "Boat-trip",
+                  "name": "Boat-trip",
+                  "url": "",
+                  "address": "",
+                  "directions": "the ships set off from Islandsfallet in Fyris River just south of the city centre",
+                  "hours": "",
+                  "description": "Go on a boat-trip on the river Fyrisån that takes you to the lake Ekoln, a part of Mälaren. Continue to the castle Skokloster or Sigtuna. The main shipping companies are:.",
+                  "latitude": "59.854503",
+                  "longitude": "17.64242"
+                },
+                {
+                  "id": "M/S_Kung_Carl_Gustaf",
+                  "name": "M/S Kung Carl Gustaf",
+                  "url": "https://royalshipping.se/",
+                  "address": "Hamnplan Kajplats 1",
+                  "directions": "",
+                  "hours": "Skokloster cruises depart at 11:00 and return to Uppsala at 16:30, weekends in May and September and Thu–Sun Jun–Aug. Evening cruises depart at 18:30 and return at 22:30, Wed–Sat May–Sep",
+                  "description": "The ship M/S Kung Carl Gustaf was constructed in 1892.",
+                  "latitude": "",
+                  "longitude": ""
+                },
+                {
+                  "id": "Strömma",
+                  "name": "Strömma",
+                  "url": "https://www.stromma.se/en/stockholm/landing-pages/uppsala/",
+                  "address": "",
+                  "directions": "",
+                  "hours": "Cruises are held in July and the first half of August. Skokloster cruises depart at 11:30 and Shrimp cruises at 19:00",
+                  "description": "The ship, M/S Enköping, was constructed in 1868 making her the oldest operating passenger ship in the world, according to Lloyds Register.",
+                  "latitude": "",
+                  "longitude": ""
+                }
+              ]
+            },
+            {
+              "id": "Eat",
+              "index": "38",
+              "title": "Eat",
+              "listings": [
+                {
+                  "id": "Saluhallen",
+                  "name": "Saluhallen",
+                  "url": "",
+                  "address": "",
+                  "directions": "",
+                  "hours": "",
+                  "description": "",
+                  "latitude": "59.85914",
+                  "longitude": "17.63337"
+                },
+                {
+                  "id": "Légume",
+                  "name": "Légume",
+                  "url": "http://www.legume.se/",
+                  "address": "",
+                  "directions": "",
+                  "hours": "",
+                  "description": "",
+                  "latitude": "59.856639",
+                  "longitude": "17.635117"
+                },
+                {
+                  "id": "Ahaan_Thai",
+                  "name": "Ahaan Thai",
+                  "url": "http://www.ahaanthai.com/",
+                  "address": "Hjalmar Brantingsgatan 23",
+                  "directions": "1 km (0.62 mi) east of the city centre",
+                  "hours": "Mon–Thu 16:00–21:00, Fri 16:00–22:00 Sat 14:00–22:00, Sun 14:00–21:00",
+                  "description": "Serves delicious, genuine, inexpensive, Thai food. Also offers takeaway. Has vegan options.",
+                  "latitude": "59.86326",
+                  "longitude": "17.65657"
+                }
+              ]
+            },
+            {
+              "id": "Sleep",
+              "index": "46",
+              "title": "Sleep",
+              "listings": [
+                {
+                  "id": "Fyrishov_Stugby_och_Camping",
+                  "name": "Fyrishov Stugby och Camping",
+                  "url": "http://www.fyrishov.se/infor-besoket/boende/",
+                  "address": "Idrottsgatan 2",
+                  "directions": "2 km N on riverbank just beyond Fyrishov stadium",
+                  "hours": "",
+                  "description": "The only camping site within walking distance of Uppsala offer sites for RVs and trailers, plots for tents, and chalets with four beds, a small kitchen and a shower. The camping area offers boule, beach volleyball, mini-golf, football and rental canoes. The max stay duration is seven days.",
+                  "latitude": "59.871314",
+                  "longitude": "17.619396"
+                },
+                {
+                  "id": "CityStay_Hotell_Uppsala",
+                  "name": "CityStay Hotell Uppsala",
+                  "url": "http://citystayuppsala.se/en/",
+                  "address": "Trädgårdsgatan 5A",
+                  "directions": "",
+                  "hours": "",
+                  "description": "Offer free wi-fi, guest computers, laundry facilities, self-catering kitchen, and lighter meals. Breakfast is available for purchase for budget rooms and included in standard rooms.",
+                  "latitude": "59.85692",
+                  "longitude": "17.63559"
+                },
+                {
+                  "id": "Hotell_Centralstation",
+                  "name": "Hotell Centralstation",
+                  "url": "http://www.vandrarhemuppsalacentralstation.wallmountproperties.co/",
+                  "address": "Bangårdsgatan 13",
+                  "directions": "in front of the station",
+                  "hours": "",
+                  "description": "Hostel with 24-hour open front desk, a great breakfast buffet and free Wi-Fi. Shared kitchen and bathroom.",
+                  "latitude": "59.857856",
+                  "longitude": "17.644179"
+                }
+              ]
+            }
+          ]
+        },
+        "target_requests": 2
+      }
+    }
+  ],
+  "expected": {
+    "result": {
+      "kind": "outcome",
+      "outcome_id": "get_destination_guide_result",
+      "outcome_class": "success",
+      "case_id": "get_destination_guide_ok",
+      "data": {
+        "id": "37332",
+        "title": "Uppsala",
+        "sections": [
+          {
+            "id": "See",
+            "index": "15",
+            "title": "See",
+            "listings": [
+              {
+                "id": "Uppsala_Castle",
+                "name": "Uppsala Castle",
+                "url": "http://uppsalaslott.com/en/index.asp",
+                "address": "",
+                "directions": "",
+                "hours": "",
+                "description": "This major Uppsala landmark is stocked with large halls, paintings, and older remnants of the 16th-century castle built by the Vasa dynasty as a royal residence and a military fortification. As the castle was damaged in the 1702 city fire, the current building is smaller than it was in the 17th century, but is nevertheless built in the same style. It is the official residence of the governor of Uppsala county, and houses several museums. Due to its location on the top of Uppsalaåsen the Castle area offer some of the best views of Uppsala.",
+                "latitude": "59.85344",
+                "longitude": "17.63564"
+              },
+              {
+                "id": "Fredens_Hus",
+                "name": "Fredens Hus",
+                "url": "http://www.fredenshus.se/",
+                "address": "Entrance A2",
+                "directions": "",
+                "hours": "Wed–Fri 15:00–18:00, Sat Sun 12:00–16:00",
+                "description": "A museum housing exhibitions concerning peace, conflict and human rights. Has a permanent exhibition about the life of the former secretary-general of the UN, Dag Hammarskjöld, who grew up in the castle. While the permanent exhibition feature information in English, some temporary exhibitions only feature information in Swedish.",
+                "latitude": "",
+                "longitude": ""
+              },
+              {
+                "id": "Uppsala_Konstmuseum",
+                "name": "Uppsala Konstmuseum",
+                "url": "https://konstmuseum.uppsala.se/en",
+                "address": "Entrance E",
+                "directions": "",
+                "hours": "Fri–Wed 12:00–16:00, Thu 12:00–20:00",
+                "description": "A local art museum with contemporary Swedish and international art. Has plenty of Uppsala ceramics and temporary exhibitions.",
+                "latitude": "",
+                "longitude": ""
+              }
+            ]
+          },
+          {
+            "id": "Do",
+            "index": "20",
+            "title": "Do",
+            "listings": [
+              {
+                "id": "Boat-trip",
+                "name": "Boat-trip",
+                "url": "",
+                "address": "",
+                "directions": "the ships set off from Islandsfallet in Fyris River just south of the city centre",
+                "hours": "",
+                "description": "Go on a boat-trip on the river Fyrisån that takes you to the lake Ekoln, a part of Mälaren. Continue to the castle Skokloster or Sigtuna. The main shipping companies are:.",
+                "latitude": "59.854503",
+                "longitude": "17.64242"
+              },
+              {
+                "id": "M/S_Kung_Carl_Gustaf",
+                "name": "M/S Kung Carl Gustaf",
+                "url": "https://royalshipping.se/",
+                "address": "Hamnplan Kajplats 1",
+                "directions": "",
+                "hours": "Skokloster cruises depart at 11:00 and return to Uppsala at 16:30, weekends in May and September and Thu–Sun Jun–Aug. Evening cruises depart at 18:30 and return at 22:30, Wed–Sat May–Sep",
+                "description": "The ship M/S Kung Carl Gustaf was constructed in 1892.",
+                "latitude": "",
+                "longitude": ""
+              },
+              {
+                "id": "Strömma",
+                "name": "Strömma",
+                "url": "https://www.stromma.se/en/stockholm/landing-pages/uppsala/",
+                "address": "",
+                "directions": "",
+                "hours": "Cruises are held in July and the first half of August. Skokloster cruises depart at 11:30 and Shrimp cruises at 19:00",
+                "description": "The ship, M/S Enköping, was constructed in 1868 making her the oldest operating passenger ship in the world, according to Lloyds Register.",
+                "latitude": "",
+                "longitude": ""
+              }
+            ]
+          },
+          {
+            "id": "Eat",
+            "index": "38",
+            "title": "Eat",
+            "listings": [
+              {
+                "id": "Saluhallen",
+                "name": "Saluhallen",
+                "url": "",
+                "address": "",
+                "directions": "",
+                "hours": "",
+                "description": "",
+                "latitude": "59.85914",
+                "longitude": "17.63337"
+              },
+              {
+                "id": "Légume",
+                "name": "Légume",
+                "url": "http://www.legume.se/",
+                "address": "",
+                "directions": "",
+                "hours": "",
+                "description": "",
+                "latitude": "59.856639",
+                "longitude": "17.635117"
+              },
+              {
+                "id": "Ahaan_Thai",
+                "name": "Ahaan Thai",
+                "url": "http://www.ahaanthai.com/",
+                "address": "Hjalmar Brantingsgatan 23",
+                "directions": "1 km (0.62 mi) east of the city centre",
+                "hours": "Mon–Thu 16:00–21:00, Fri 16:00–22:00 Sat 14:00–22:00, Sun 14:00–21:00",
+                "description": "Serves delicious, genuine, inexpensive, Thai food. Also offers takeaway. Has vegan options.",
+                "latitude": "59.86326",
+                "longitude": "17.65657"
+              }
+            ]
+          },
+          {
+            "id": "Sleep",
+            "index": "46",
+            "title": "Sleep",
+            "listings": [
+              {
+                "id": "Fyrishov_Stugby_och_Camping",
+                "name": "Fyrishov Stugby och Camping",
+                "url": "http://www.fyrishov.se/infor-besoket/boende/",
+                "address": "Idrottsgatan 2",
+                "directions": "2 km N on riverbank just beyond Fyrishov stadium",
+                "hours": "",
+                "description": "The only camping site within walking distance of Uppsala offer sites for RVs and trailers, plots for tents, and chalets with four beds, a small kitchen and a shower. The camping area offers boule, beach volleyball, mini-golf, football and rental canoes. The max stay duration is seven days.",
+                "latitude": "59.871314",
+                "longitude": "17.619396"
+              },
+              {
+                "id": "CityStay_Hotell_Uppsala",
+                "name": "CityStay Hotell Uppsala",
+                "url": "http://citystayuppsala.se/en/",
+                "address": "Trädgårdsgatan 5A",
+                "directions": "",
+                "hours": "",
+                "description": "Offer free wi-fi, guest computers, laundry facilities, self-catering kitchen, and lighter meals. Breakfast is available for purchase for budget rooms and included in standard rooms.",
+                "latitude": "59.85692",
+                "longitude": "17.63559"
+              },
+              {
+                "id": "Hotell_Centralstation",
+                "name": "Hotell Centralstation",
+                "url": "http://www.vandrarhemuppsalacentralstation.wallmountproperties.co/",
+                "address": "Bangårdsgatan 13",
+                "directions": "in front of the station",
+                "hours": "",
+                "description": "Hostel with 24-hour open front desk, a great breakfast buffet and free Wi-Fi. Shared kitchen and bathroom.",
+                "latitude": "59.857856",
+                "longitude": "17.644179"
+              }
+            ]
+          }
+        ]
+      },
+      "retry_after_ms": null,
+      "attempts": 2
+    }
+  },
+  "caller_bounds": null,
+  "input_mode_id": null
+}

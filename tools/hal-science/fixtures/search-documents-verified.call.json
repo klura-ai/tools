@@ -1,0 +1,858 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "call",
+  "version": "0.1.1",
+  "capability": "search_documents",
+  "input": {
+    "query": "renewable energy",
+    "rows": "30"
+  },
+  "responses": [
+    {
+      "strategy_id": "search_documents_v1",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json; charset=utf-8"
+        },
+        "media_type": "application/json",
+        "body_kind": "json_object",
+        "body": {
+          "response": {
+            "numFound": 11759,
+            "start": 0,
+            "maxScore": 8.2592745,
+            "numFoundExact": true,
+            "docs": [
+              {
+                "docid": "5436032",
+                "title_s": [
+                  "Reviewing Applications and Challenges of Artificial Intelligence in Renewable Energy Production"
+                ],
+                "authFullName_s": [
+                  "Anjum Qureshi"
+                ],
+                "halId_s": "hal-05436032",
+                "submittedDate_s": "2025-12-31 08:17:21"
+              },
+              {
+                "docid": "5178347",
+                "title_s": [
+                  "Renewable Energy Integration in Agriculture, Food Security and Allied Sectors"
+                ],
+                "authFullName_s": [
+                  ". Naman",
+                  ". Yashabh",
+                  "Munish Kaundal"
+                ],
+                "halId_s": "hal-05178347",
+                "submittedDate_s": "2025-07-23 09:54:33"
+              },
+              {
+                "docid": "5216221",
+                "title_s": [
+                  "Overview of Smart Grid Technology as a Renewable Energy Source"
+                ],
+                "authFullName_s": [
+                  "Tochi Andrew Owunna",
+                  "Emmanuel Ifeanyi Obeagu"
+                ],
+                "halId_s": "hal-05216221",
+                "submittedDate_s": "2025-08-20 12:43:31"
+              },
+              {
+                "docid": "4177960",
+                "title_s": [
+                  "Evaluation of optimal absorption of solar energy to supply electric energy to urban settlements in line with the sustainable development of Shiraz city"
+                ],
+                "authFullName_s": [
+                  "Mahsa Mokhtari"
+                ],
+                "halId_s": "hal-04177960",
+                "submittedDate_s": "2023-08-07 08:09:24"
+              },
+              {
+                "docid": "4147814",
+                "title_s": [
+                  "Investigating the Potential of Wind Energy Exploitation in Iran"
+                ],
+                "authFullName_s": [
+                  "Mahsa Mokhtari",
+                  "Zahra Shojaee"
+                ],
+                "halId_s": "hal-04147814",
+                "submittedDate_s": "2023-07-07 13:42:15"
+              },
+              {
+                "docid": "5216227",
+                "title_s": [
+                  "Energy Resources of Southern Africa: Potentials and Sustainable Energy Delivery"
+                ],
+                "authFullName_s": [
+                  "Yekeen A. Sanusi",
+                  "Chukwudi B. Ohadugha",
+                  "Valda I. Martins",
+                  "Sheriffdeen A. Olaide"
+                ],
+                "halId_s": "hal-05216227",
+                "submittedDate_s": "2025-08-20 12:48:39"
+              },
+              {
+                "docid": "5747115",
+                "title_s": [
+                  "Renewable Energy Consumption across Income Groups: A World Bank Data Analysis"
+                ],
+                "authFullName_s": [
+                  "E. Priyavadhana",
+                  "R. Arunachalam",
+                  "T. Balakrishnan"
+                ],
+                "halId_s": "hal-05747115",
+                "submittedDate_s": "2026-09-11 14:53:52"
+              },
+              {
+                "docid": "5087336",
+                "title_s": [
+                  "Blockchain Integration and Its Impact on Renewable Energy"
+                ],
+                "authFullName_s": [
+                  "Hamed Taherdoost"
+                ],
+                "halId_s": "hal-05087336",
+                "submittedDate_s": "2025-05-27 18:19:18"
+              },
+              {
+                "docid": "5424758",
+                "title_s": [
+                  "Coastal Property Value Dynamics and Offshore Wind Development: A Hedonic Analysis of Market Responses in New Jersey"
+                ],
+                "authFullName_s": [
+                  "Laszlo Pokorny"
+                ],
+                "halId_s": "hal-05424758",
+                "submittedDate_s": "2025-12-19 04:33:00"
+              },
+              {
+                "docid": "5503837",
+                "title_s": [
+                  "Assessing the Impact of Cultural Globalization on Renewable Energy in the Era of Environmental Pressures"
+                ],
+                "authFullName_s": [
+                  "Abdelgadir Abuelgasim",
+                  "Mohamed Kayal",
+                  "Mohamed F. Abouelenein",
+                  "Sana Ullah"
+                ],
+                "halId_s": "hal-05503837",
+                "submittedDate_s": "2026-02-10 17:35:21"
+              },
+              {
+                "docid": "3584884",
+                "title_s": [
+                  "A review on Africa energy supply through renewable energy production: Nigeria, Cameroon, Ghana and South Africa as a case study"
+                ],
+                "authFullName_s": [
+                  "Idowu David Ibrahim",
+                  "Yskandar M. Hamam",
+                  "Yasser Alayli",
+                  "Tamba Jamiru",
+                  "Emmanuel Rotimi Sadiku",
+                  "Williams Kehinde Kupolati",
+                  "Julius Musyoka Ndambuki",
+                  "Azunna Agwo Eze"
+                ],
+                "halId_s": "hal-03434917",
+                "submittedDate_s": "2022-02-22 16:46:11"
+              },
+              {
+                "docid": "5082880",
+                "title_s": [
+                  "Renewable Energy Development in Nigeria: Prospects, Problems and Solutions"
+                ],
+                "authFullName_s": [
+                  "Okore O Okorafor",
+                  "Nnaemeka R Nwakuba",
+                  "Maxwell I Chikwue",
+                  "Venatius K Anyanwu",
+                  "Collins U Ukaoha"
+                ],
+                "halId_s": "hal-05082880",
+                "submittedDate_s": "2025-05-24 07:20:03"
+              },
+              {
+                "docid": "5568595",
+                "title_s": [
+                  "Financial development and renewable energy technology: The heterogeneous role of energy endowment, market environment and policy support in Chinese provinces"
+                ],
+                "authFullName_s": [
+                  "Danqi Wei",
+                  "Fayyaz Ahmad",
+                  "Nabila Abid",
+                  "Amber Gul"
+                ],
+                "halId_s": "hal-05568595",
+                "submittedDate_s": "2026-03-26 15:21:28"
+              },
+              {
+                "docid": "4314747",
+                "title_s": [
+                  "Energy management strategies in hybrid renewable energy systems: A review"
+                ],
+                "authFullName_s": [
+                  "Lanre Olatomiwa",
+                  "Saad Mekhilef",
+                  "M.S. Ismail",
+                  "Mahmoud Moghavvemi"
+                ],
+                "halId_s": "hal-04314747",
+                "submittedDate_s": "2023-11-29 18:40:35"
+              },
+              {
+                "docid": "5118901",
+                "title_s": [
+                  "Revisiting the Nexus between Renewable Energy Consumption and Economic Growth in Nigeria: The VECM Approach"
+                ],
+                "authFullName_s": [
+                  "Rebecca Folake Bank Ola",
+                  "Olamide Micheal Adediwura",
+                  "Ifeoluwa Alao Owunna",
+                  "Victoria Christian Udofia"
+                ],
+                "halId_s": "hal-05118901",
+                "submittedDate_s": "2025-06-18 13:37:57"
+              },
+              {
+                "docid": "5169950",
+                "title_s": [
+                  "Growth and Pattern of Renewable Energy in India: A Way for Sustainable Development"
+                ],
+                "authFullName_s": [
+                  ". Devender"
+                ],
+                "halId_s": "hal-05169950",
+                "submittedDate_s": "2025-07-18 14:55:54"
+              },
+              {
+                "docid": "5053148",
+                "title_s": [
+                  "Renewable Energy Policy and Sustainable Development in Nigeria: A Systematic Scoping Review"
+                ],
+                "authFullName_s": [
+                  "Aisha Tokunbo Ajia"
+                ],
+                "halId_s": "hal-05053148",
+                "submittedDate_s": "2025-05-01 12:26:36"
+              },
+              {
+                "docid": "5422560",
+                "title_s": [
+                  "Grid Integration of Renewable Energy for Reliable and Efficient Power Supply in Nigeria"
+                ],
+                "authFullName_s": [
+                  "Ubong J Joseph",
+                  "Emmanuel C Obuah",
+                  "Kingsley B Clement",
+                  "Wisdom A Ekwere",
+                  "Imo S Akang",
+                  "Emmanuel U Edet"
+                ],
+                "halId_s": "hal-05422560",
+                "submittedDate_s": "2025-12-18 06:48:16"
+              },
+              {
+                "docid": "5684900",
+                "title_s": [
+                  "Renewable Energy-Institution-Environment Trilogy: Time-Series Insights from Nigeria"
+                ],
+                "authFullName_s": [
+                  "Olamide Micheal Adediwura",
+                  "Ifeoluwa Alao-Owunna",
+                  "Sharon Oluwaseun Adeyeye"
+                ],
+                "halId_s": "hal-05684900",
+                "submittedDate_s": "2026-07-08 09:22:16"
+              },
+              {
+                "docid": "5756467",
+                "title_s": [
+                  "Climate Finance and Renewable Energy: A Bibliometric and Systematic Review, 2000–2026"
+                ],
+                "authFullName_s": [
+                  "Nazim Ullah"
+                ],
+                "halId_s": "hal-05756467",
+                "submittedDate_s": "2026-09-21 09:07:45"
+              },
+              {
+                "docid": "5280871",
+                "title_s": [
+                  "Modeling Renewable Electricity Generation for Northern Cyprus (TRNC)"
+                ],
+                "authFullName_s": [
+                  "Oluwatosin Uthman Zubair"
+                ],
+                "halId_s": "hal-05280871",
+                "submittedDate_s": "2025-09-24 13:08:48"
+              },
+              {
+                "docid": "5113856",
+                "title_s": [
+                  "Renewable Energy in India: An Overview and the Path towards Sustainable Development"
+                ],
+                "authFullName_s": [
+                  "Kumar Aditendra Nath Shahdeo",
+                  "Shweta Kumari"
+                ],
+                "halId_s": "hal-05113856",
+                "submittedDate_s": "2025-06-16 09:31:34"
+              },
+              {
+                "docid": "1158819",
+                "title_s": [
+                  "A Global Renewable Energy Roadmap: Comparing Energy Systems Models with IRENA’s REmap 2030 Project"
+                ],
+                "authFullName_s": [
+                  "Ruud Kempener",
+                  "Edi Assoumou",
+                  "Alessandro Chiodi",
+                  "Umberto Ciorba",
+                  "Maria Gaeta",
+                  "Dolf Gielen",
+                  "Hiroshi Hamasaki",
+                  "Amit Kanudia",
+                  "Tom Kober",
+                  "Maryse Labriet",
+                  "Nadia Maïzi",
+                  "O Gallachóir Brian",
+                  "Deger Saygin",
+                  "Júlia Seixas",
+                  "Nicholas Wagner",
+                  "Evelyn Wright"
+                ],
+                "halId_s": "hal-01158819",
+                "submittedDate_s": "2015-06-02 09:30:09"
+              },
+              {
+                "docid": "4656706",
+                "title_s": [
+                  "Renewable energy deployment in the MENA region: Does innovation matter?"
+                ],
+                "authFullName_s": [
+                  "Haithem Awijen",
+                  "Fateh Belaïd",
+                  "Younes Ben Zaied",
+                  "Nazim Hussain",
+                  "Béchir Ben Lahouel"
+                ],
+                "halId_s": "hal-04542347",
+                "submittedDate_s": "2024-07-22 11:39:10"
+              },
+              {
+                "docid": "5110461",
+                "title_s": [
+                  "The Future of Solar Energy in Developing Countries"
+                ],
+                "authFullName_s": [
+                  "Matthew Sieh Wisseh",
+                  "Ma Limin"
+                ],
+                "halId_s": "hal-05110461",
+                "submittedDate_s": "2025-06-13 06:18:31"
+              },
+              {
+                "docid": "5436303",
+                "title_s": [
+                  "Energy Integration to Ensure Effective Generation Supply and Distribution in Ghana Corporation Perspective"
+                ],
+                "authFullName_s": [
+                  "Francois Mahama",
+                  "Carlos Ankora",
+                  "Noble Kuadey",
+                  "Lily Bensah"
+                ],
+                "halId_s": "hal-05436303",
+                "submittedDate_s": "2025-12-31 11:41:54"
+              },
+              {
+                "docid": "1597757",
+                "title_s": [
+                  "GreenWare: Greening Cloud-Scale Data Centers to Maximize the Use of Renewable Energy"
+                ],
+                "authFullName_s": [
+                  "Yanwei Zhang",
+                  "Yefu Wang",
+                  "Xiaorui Wang"
+                ],
+                "halId_s": "hal-01597757",
+                "submittedDate_s": "2017-09-28 17:11:10"
+              },
+              {
+                "docid": "4670056",
+                "title_s": [
+                  "Integrating Gene Expression Regulation into Sustainable Urban Planning for Renewable Energy Development"
+                ],
+                "authFullName_s": [
+                  "Thongchai Santatiwong"
+                ],
+                "halId_s": "hal-04670056",
+                "submittedDate_s": "2024-08-10 21:35:52"
+              },
+              {
+                "docid": "4318634",
+                "title_s": [
+                  "Effective utilization of excess energy in standalone hybrid renewable energy systems for improving comfort ability and reducing cost of energy: A review and analysis",
+                  "Utilisation efficace de l'énergie excédentaire dans les systèmes hybrides d'énergie renouvelable autonomes pour améliorer le confort et réduire le coût de l'énergie : examen et analyse"
+                ],
+                "authFullName_s": [
+                  "M.S. Ismail",
+                  "Mahmoud Moghavvemi",
+                  "T.M.I. Mahlia",
+                  "K.M. Muttaqi",
+                  "S. Moghavvemi"
+                ],
+                "halId_s": "hal-04318634",
+                "submittedDate_s": "2023-12-01 18:04:35"
+              },
+              {
+                "docid": "5386380",
+                "title_s": [
+                  "Fuzzy Logic Based Controller with Dedicated Safety Function for Hybrid Renewable Energy System"
+                ],
+                "authFullName_s": [
+                  "Nnadozie Emmanuel Chibuikem",
+                  "Oparaku Ogbonna Ukachukwu"
+                ],
+                "halId_s": "hal-05386380",
+                "submittedDate_s": "2025-11-28 05:57:24"
+              }
+            ]
+          }
+        },
+        "target_requests": 1
+      }
+    }
+  ],
+  "expected": {
+    "result": {
+      "kind": "outcome",
+      "outcome_id": "search_documents_result",
+      "outcome_class": "success",
+      "case_id": "search_documents_ok",
+      "data": {
+        "response": {
+          "numFound": 11759,
+          "start": 0,
+          "maxScore": 8.2592745,
+          "numFoundExact": true,
+          "docs": [
+            {
+              "docid": "5436032",
+              "title_s": [
+                "Reviewing Applications and Challenges of Artificial Intelligence in Renewable Energy Production"
+              ],
+              "authFullName_s": [
+                "Anjum Qureshi"
+              ],
+              "halId_s": "hal-05436032",
+              "submittedDate_s": "2025-12-31 08:17:21"
+            },
+            {
+              "docid": "5178347",
+              "title_s": [
+                "Renewable Energy Integration in Agriculture, Food Security and Allied Sectors"
+              ],
+              "authFullName_s": [
+                ". Naman",
+                ". Yashabh",
+                "Munish Kaundal"
+              ],
+              "halId_s": "hal-05178347",
+              "submittedDate_s": "2025-07-23 09:54:33"
+            },
+            {
+              "docid": "5216221",
+              "title_s": [
+                "Overview of Smart Grid Technology as a Renewable Energy Source"
+              ],
+              "authFullName_s": [
+                "Tochi Andrew Owunna",
+                "Emmanuel Ifeanyi Obeagu"
+              ],
+              "halId_s": "hal-05216221",
+              "submittedDate_s": "2025-08-20 12:43:31"
+            },
+            {
+              "docid": "4177960",
+              "title_s": [
+                "Evaluation of optimal absorption of solar energy to supply electric energy to urban settlements in line with the sustainable development of Shiraz city"
+              ],
+              "authFullName_s": [
+                "Mahsa Mokhtari"
+              ],
+              "halId_s": "hal-04177960",
+              "submittedDate_s": "2023-08-07 08:09:24"
+            },
+            {
+              "docid": "4147814",
+              "title_s": [
+                "Investigating the Potential of Wind Energy Exploitation in Iran"
+              ],
+              "authFullName_s": [
+                "Mahsa Mokhtari",
+                "Zahra Shojaee"
+              ],
+              "halId_s": "hal-04147814",
+              "submittedDate_s": "2023-07-07 13:42:15"
+            },
+            {
+              "docid": "5216227",
+              "title_s": [
+                "Energy Resources of Southern Africa: Potentials and Sustainable Energy Delivery"
+              ],
+              "authFullName_s": [
+                "Yekeen A. Sanusi",
+                "Chukwudi B. Ohadugha",
+                "Valda I. Martins",
+                "Sheriffdeen A. Olaide"
+              ],
+              "halId_s": "hal-05216227",
+              "submittedDate_s": "2025-08-20 12:48:39"
+            },
+            {
+              "docid": "5747115",
+              "title_s": [
+                "Renewable Energy Consumption across Income Groups: A World Bank Data Analysis"
+              ],
+              "authFullName_s": [
+                "E. Priyavadhana",
+                "R. Arunachalam",
+                "T. Balakrishnan"
+              ],
+              "halId_s": "hal-05747115",
+              "submittedDate_s": "2026-09-11 14:53:52"
+            },
+            {
+              "docid": "5087336",
+              "title_s": [
+                "Blockchain Integration and Its Impact on Renewable Energy"
+              ],
+              "authFullName_s": [
+                "Hamed Taherdoost"
+              ],
+              "halId_s": "hal-05087336",
+              "submittedDate_s": "2025-05-27 18:19:18"
+            },
+            {
+              "docid": "5424758",
+              "title_s": [
+                "Coastal Property Value Dynamics and Offshore Wind Development: A Hedonic Analysis of Market Responses in New Jersey"
+              ],
+              "authFullName_s": [
+                "Laszlo Pokorny"
+              ],
+              "halId_s": "hal-05424758",
+              "submittedDate_s": "2025-12-19 04:33:00"
+            },
+            {
+              "docid": "5503837",
+              "title_s": [
+                "Assessing the Impact of Cultural Globalization on Renewable Energy in the Era of Environmental Pressures"
+              ],
+              "authFullName_s": [
+                "Abdelgadir Abuelgasim",
+                "Mohamed Kayal",
+                "Mohamed F. Abouelenein",
+                "Sana Ullah"
+              ],
+              "halId_s": "hal-05503837",
+              "submittedDate_s": "2026-02-10 17:35:21"
+            },
+            {
+              "docid": "3584884",
+              "title_s": [
+                "A review on Africa energy supply through renewable energy production: Nigeria, Cameroon, Ghana and South Africa as a case study"
+              ],
+              "authFullName_s": [
+                "Idowu David Ibrahim",
+                "Yskandar M. Hamam",
+                "Yasser Alayli",
+                "Tamba Jamiru",
+                "Emmanuel Rotimi Sadiku",
+                "Williams Kehinde Kupolati",
+                "Julius Musyoka Ndambuki",
+                "Azunna Agwo Eze"
+              ],
+              "halId_s": "hal-03434917",
+              "submittedDate_s": "2022-02-22 16:46:11"
+            },
+            {
+              "docid": "5082880",
+              "title_s": [
+                "Renewable Energy Development in Nigeria: Prospects, Problems and Solutions"
+              ],
+              "authFullName_s": [
+                "Okore O Okorafor",
+                "Nnaemeka R Nwakuba",
+                "Maxwell I Chikwue",
+                "Venatius K Anyanwu",
+                "Collins U Ukaoha"
+              ],
+              "halId_s": "hal-05082880",
+              "submittedDate_s": "2025-05-24 07:20:03"
+            },
+            {
+              "docid": "5568595",
+              "title_s": [
+                "Financial development and renewable energy technology: The heterogeneous role of energy endowment, market environment and policy support in Chinese provinces"
+              ],
+              "authFullName_s": [
+                "Danqi Wei",
+                "Fayyaz Ahmad",
+                "Nabila Abid",
+                "Amber Gul"
+              ],
+              "halId_s": "hal-05568595",
+              "submittedDate_s": "2026-03-26 15:21:28"
+            },
+            {
+              "docid": "4314747",
+              "title_s": [
+                "Energy management strategies in hybrid renewable energy systems: A review"
+              ],
+              "authFullName_s": [
+                "Lanre Olatomiwa",
+                "Saad Mekhilef",
+                "M.S. Ismail",
+                "Mahmoud Moghavvemi"
+              ],
+              "halId_s": "hal-04314747",
+              "submittedDate_s": "2023-11-29 18:40:35"
+            },
+            {
+              "docid": "5118901",
+              "title_s": [
+                "Revisiting the Nexus between Renewable Energy Consumption and Economic Growth in Nigeria: The VECM Approach"
+              ],
+              "authFullName_s": [
+                "Rebecca Folake Bank Ola",
+                "Olamide Micheal Adediwura",
+                "Ifeoluwa Alao Owunna",
+                "Victoria Christian Udofia"
+              ],
+              "halId_s": "hal-05118901",
+              "submittedDate_s": "2025-06-18 13:37:57"
+            },
+            {
+              "docid": "5169950",
+              "title_s": [
+                "Growth and Pattern of Renewable Energy in India: A Way for Sustainable Development"
+              ],
+              "authFullName_s": [
+                ". Devender"
+              ],
+              "halId_s": "hal-05169950",
+              "submittedDate_s": "2025-07-18 14:55:54"
+            },
+            {
+              "docid": "5053148",
+              "title_s": [
+                "Renewable Energy Policy and Sustainable Development in Nigeria: A Systematic Scoping Review"
+              ],
+              "authFullName_s": [
+                "Aisha Tokunbo Ajia"
+              ],
+              "halId_s": "hal-05053148",
+              "submittedDate_s": "2025-05-01 12:26:36"
+            },
+            {
+              "docid": "5422560",
+              "title_s": [
+                "Grid Integration of Renewable Energy for Reliable and Efficient Power Supply in Nigeria"
+              ],
+              "authFullName_s": [
+                "Ubong J Joseph",
+                "Emmanuel C Obuah",
+                "Kingsley B Clement",
+                "Wisdom A Ekwere",
+                "Imo S Akang",
+                "Emmanuel U Edet"
+              ],
+              "halId_s": "hal-05422560",
+              "submittedDate_s": "2025-12-18 06:48:16"
+            },
+            {
+              "docid": "5684900",
+              "title_s": [
+                "Renewable Energy-Institution-Environment Trilogy: Time-Series Insights from Nigeria"
+              ],
+              "authFullName_s": [
+                "Olamide Micheal Adediwura",
+                "Ifeoluwa Alao-Owunna",
+                "Sharon Oluwaseun Adeyeye"
+              ],
+              "halId_s": "hal-05684900",
+              "submittedDate_s": "2026-07-08 09:22:16"
+            },
+            {
+              "docid": "5756467",
+              "title_s": [
+                "Climate Finance and Renewable Energy: A Bibliometric and Systematic Review, 2000–2026"
+              ],
+              "authFullName_s": [
+                "Nazim Ullah"
+              ],
+              "halId_s": "hal-05756467",
+              "submittedDate_s": "2026-09-21 09:07:45"
+            },
+            {
+              "docid": "5280871",
+              "title_s": [
+                "Modeling Renewable Electricity Generation for Northern Cyprus (TRNC)"
+              ],
+              "authFullName_s": [
+                "Oluwatosin Uthman Zubair"
+              ],
+              "halId_s": "hal-05280871",
+              "submittedDate_s": "2025-09-24 13:08:48"
+            },
+            {
+              "docid": "5113856",
+              "title_s": [
+                "Renewable Energy in India: An Overview and the Path towards Sustainable Development"
+              ],
+              "authFullName_s": [
+                "Kumar Aditendra Nath Shahdeo",
+                "Shweta Kumari"
+              ],
+              "halId_s": "hal-05113856",
+              "submittedDate_s": "2025-06-16 09:31:34"
+            },
+            {
+              "docid": "1158819",
+              "title_s": [
+                "A Global Renewable Energy Roadmap: Comparing Energy Systems Models with IRENA’s REmap 2030 Project"
+              ],
+              "authFullName_s": [
+                "Ruud Kempener",
+                "Edi Assoumou",
+                "Alessandro Chiodi",
+                "Umberto Ciorba",
+                "Maria Gaeta",
+                "Dolf Gielen",
+                "Hiroshi Hamasaki",
+                "Amit Kanudia",
+                "Tom Kober",
+                "Maryse Labriet",
+                "Nadia Maïzi",
+                "O Gallachóir Brian",
+                "Deger Saygin",
+                "Júlia Seixas",
+                "Nicholas Wagner",
+                "Evelyn Wright"
+              ],
+              "halId_s": "hal-01158819",
+              "submittedDate_s": "2015-06-02 09:30:09"
+            },
+            {
+              "docid": "4656706",
+              "title_s": [
+                "Renewable energy deployment in the MENA region: Does innovation matter?"
+              ],
+              "authFullName_s": [
+                "Haithem Awijen",
+                "Fateh Belaïd",
+                "Younes Ben Zaied",
+                "Nazim Hussain",
+                "Béchir Ben Lahouel"
+              ],
+              "halId_s": "hal-04542347",
+              "submittedDate_s": "2024-07-22 11:39:10"
+            },
+            {
+              "docid": "5110461",
+              "title_s": [
+                "The Future of Solar Energy in Developing Countries"
+              ],
+              "authFullName_s": [
+                "Matthew Sieh Wisseh",
+                "Ma Limin"
+              ],
+              "halId_s": "hal-05110461",
+              "submittedDate_s": "2025-06-13 06:18:31"
+            },
+            {
+              "docid": "5436303",
+              "title_s": [
+                "Energy Integration to Ensure Effective Generation Supply and Distribution in Ghana Corporation Perspective"
+              ],
+              "authFullName_s": [
+                "Francois Mahama",
+                "Carlos Ankora",
+                "Noble Kuadey",
+                "Lily Bensah"
+              ],
+              "halId_s": "hal-05436303",
+              "submittedDate_s": "2025-12-31 11:41:54"
+            },
+            {
+              "docid": "1597757",
+              "title_s": [
+                "GreenWare: Greening Cloud-Scale Data Centers to Maximize the Use of Renewable Energy"
+              ],
+              "authFullName_s": [
+                "Yanwei Zhang",
+                "Yefu Wang",
+                "Xiaorui Wang"
+              ],
+              "halId_s": "hal-01597757",
+              "submittedDate_s": "2017-09-28 17:11:10"
+            },
+            {
+              "docid": "4670056",
+              "title_s": [
+                "Integrating Gene Expression Regulation into Sustainable Urban Planning for Renewable Energy Development"
+              ],
+              "authFullName_s": [
+                "Thongchai Santatiwong"
+              ],
+              "halId_s": "hal-04670056",
+              "submittedDate_s": "2024-08-10 21:35:52"
+            },
+            {
+              "docid": "4318634",
+              "title_s": [
+                "Effective utilization of excess energy in standalone hybrid renewable energy systems for improving comfort ability and reducing cost of energy: A review and analysis",
+                "Utilisation efficace de l'énergie excédentaire dans les systèmes hybrides d'énergie renouvelable autonomes pour améliorer le confort et réduire le coût de l'énergie : examen et analyse"
+              ],
+              "authFullName_s": [
+                "M.S. Ismail",
+                "Mahmoud Moghavvemi",
+                "T.M.I. Mahlia",
+                "K.M. Muttaqi",
+                "S. Moghavvemi"
+              ],
+              "halId_s": "hal-04318634",
+              "submittedDate_s": "2023-12-01 18:04:35"
+            },
+            {
+              "docid": "5386380",
+              "title_s": [
+                "Fuzzy Logic Based Controller with Dedicated Safety Function for Hybrid Renewable Energy System"
+              ],
+              "authFullName_s": [
+                "Nnadozie Emmanuel Chibuikem",
+                "Oparaku Ogbonna Ukachukwu"
+              ],
+              "halId_s": "hal-05386380",
+              "submittedDate_s": "2025-11-28 05:57:24"
+            }
+          ]
+        }
+      },
+      "retry_after_ms": null,
+      "attempts": 1
+    }
+  },
+  "caller_bounds": null,
+  "input_mode_id": null
+}

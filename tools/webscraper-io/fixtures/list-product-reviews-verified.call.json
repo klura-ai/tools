@@ -1,0 +1,47 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "call",
+  "version": "0.1.1",
+  "capability": "list_product_reviews",
+  "input": {
+    "category": "computers"
+  },
+  "responses": [
+    {
+      "strategy_id": "list_product_reviews_v1",
+      "response": {
+        "status": 200,
+        "headers": {},
+        "media_type": "application/json",
+        "body_kind": "json_object",
+        "body": {
+          "product_id": "25",
+          "product_title": "MeMo PAD FHD 10",
+          "review_count": 7,
+          "rating_stars": 2,
+          "canonical_url": "https://webscraper.io/test-sites/e-commerce/allinone/product/25"
+        },
+        "target_requests": 3
+      }
+    }
+  ],
+  "expected": {
+    "result": {
+      "kind": "outcome",
+      "outcome_id": "list_product_reviews_result",
+      "outcome_class": "success",
+      "case_id": "list_product_reviews_ok",
+      "data": {
+        "product_id": "25",
+        "product_title": "MeMo PAD FHD 10",
+        "review_count": 7,
+        "rating_stars": 2,
+        "canonical_url": "https://webscraper.io/test-sites/e-commerce/allinone/product/25"
+      },
+      "retry_after_ms": null,
+      "attempts": 3
+    }
+  },
+  "caller_bounds": null,
+  "input_mode_id": null
+}

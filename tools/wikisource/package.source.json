@@ -1,0 +1,791 @@
+{
+  "package_source_schema_version": 1,
+  "package": {
+    "package_schema_version": 1,
+    "package_id": "wikisource",
+    "version": "0.1.5",
+    "authentication_contracts": {},
+    "capabilities": {
+      "search_texts": {
+        "description": "Keyword search returning source texts with title and snippet.",
+        "visibility": "public",
+        "effect": "read",
+        "authentication": {
+          "mode": "none"
+        },
+        "request_origins": [
+          "https://en.wikisource.org"
+        ],
+        "navigation_origins": [],
+        "origin_traffic_policies": [
+          {
+            "origin": "https://en.wikisource.org",
+            "max_concurrency": 1,
+            "requests_per_second": 1,
+            "burst": 1,
+            "min_delay_ms": 1000,
+            "max_redirect_hops": 2,
+            "circuit_breaker": {
+              "transient_failure_threshold": 2,
+              "transient_window_ms": 30000,
+              "cooldown_ms": 60000
+            }
+          }
+        ],
+        "browser_resources": null,
+        "max_target_requests_per_call": 2,
+        "max_encoded_outcome_bytes": 16384,
+        "call_timeouts": {
+          "per_request_timeout_ms": 15000,
+          "total_timeout_ms": 30000
+        },
+        "call_retry_policy": {
+          "max_retries": 1,
+          "on": [
+            "transport_failure"
+          ],
+          "base_delay_ms": 1000,
+          "max_delay_ms": 5000,
+          "jitter_ratio": 0.2,
+          "honor_structural_retry_after": true
+        },
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "query": {
+              "type": "string"
+            },
+            "limit": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "query"
+          ],
+          "additionalProperties": false
+        },
+        "outcomes": [
+          {
+            "outcome_id": "search_texts_result",
+            "class": "success",
+            "output_schema": {
+              "type": "object",
+              "properties": {
+                "batchcomplete": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "continue": {
+                  "type": "object",
+                  "properties": {
+                    "sroffset": {
+                      "type": "number",
+                      "nullable": true
+                    },
+                    "continue": {
+                      "type": "string",
+                      "nullable": true
+                    }
+                  },
+                  "required": [],
+                  "additionalProperties": false
+                },
+                "query": {
+                  "type": "object",
+                  "properties": {
+                    "searchinfo": {
+                      "type": "object",
+                      "properties": {
+                        "totalhits": {
+                          "type": "number",
+                          "nullable": true
+                        }
+                      },
+                      "required": [],
+                      "additionalProperties": false
+                    },
+                    "search": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "ns": {
+                            "type": "number",
+                            "nullable": true
+                          },
+                          "title": {
+                            "type": "string",
+                            "nullable": true
+                          },
+                          "pageid": {
+                            "type": "number",
+                            "nullable": true
+                          },
+                          "size": {
+                            "type": "number",
+                            "nullable": true
+                          },
+                          "wordcount": {
+                            "type": "number",
+                            "nullable": true
+                          },
+                          "snippet": {
+                            "type": "string",
+                            "nullable": true
+                          },
+                          "timestamp": {
+                            "type": "string",
+                            "nullable": true
+                          },
+                          "titlesnippet": {
+                            "type": "string",
+                            "nullable": true
+                          }
+                        },
+                        "required": [],
+                        "additionalProperties": false
+                      }
+                    }
+                  },
+                  "required": [
+                    "searchinfo",
+                    "search"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "continue",
+                "query"
+              ],
+              "additionalProperties": false
+            },
+            "cases": [
+              {
+                "case_id": "search_texts_ok",
+                "strategy_ids": [
+                  "search_texts_v1"
+                ],
+                "matcher": {
+                  "op": "all",
+                  "items": [
+                    {
+                      "op": "status_in",
+                      "values": [
+                        200
+                      ]
+                    },
+                    {
+                      "op": "body_kind",
+                      "value": "json_object"
+                    }
+                  ]
+                },
+                "projection": {
+                  "kind": "body"
+                },
+                "assertions": [],
+                "retry_after": null
+              }
+            ]
+          }
+        ],
+        "control": null,
+        "collection": null,
+        "strategies": [
+          {
+            "kind": "http_request",
+            "context": "node",
+            "request": {
+              "strategy_id": "search_texts_v1",
+              "method": "GET",
+              "base_url": "https://en.wikisource.org",
+              "endpoint": {
+                "op": "concat",
+                "values": [
+                  {
+                    "op": "literal",
+                    "value": "/w/api.php?action=query&format=json&list=search&srsearch="
+                  },
+                  {
+                    "op": "to_string",
+                    "value": {
+                      "op": "input",
+                      "pointer": "/query"
+                    }
+                  },
+                  {
+                    "op": "literal",
+                    "value": "&srprop=snippet%7Ctitlesnippet%7Csize%7Cwordcount%7Ctimestamp"
+                  }
+                ]
+              },
+              "headers": {
+                "accept": {
+                  "op": "literal",
+                  "value": "application/json"
+                }
+              },
+              "query": {
+                "srlimit": {
+                  "op": "optional_input",
+                  "pointer": "/limit"
+                }
+              },
+              "body": null,
+              "response_body_limit_bytes": 1000000
+            },
+            "projection": {
+              "kind": "json"
+            },
+            "prerequisites": [],
+            "replay": "safe_read"
+          }
+        ]
+      },
+      "get_text_content": {
+        "description": "One text with title, author, body and transcription status.",
+        "visibility": "public",
+        "effect": "read",
+        "authentication": {
+          "mode": "none"
+        },
+        "request_origins": [],
+        "navigation_origins": [
+          "https://en.wikisource.org"
+        ],
+        "origin_traffic_policies": [
+          {
+            "origin": "https://en.wikisource.org",
+            "max_concurrency": 1,
+            "requests_per_second": 1,
+            "burst": 1,
+            "min_delay_ms": 1000,
+            "max_redirect_hops": 2,
+            "circuit_breaker": {
+              "transient_failure_threshold": 2,
+              "transient_window_ms": 30000,
+              "cooldown_ms": 60000
+            }
+          }
+        ],
+        "browser_resources": {
+          "egress_rules": [
+            {
+              "rule_id": "navigation_wiki_main_page",
+              "phase": "navigation",
+              "origin": "https://en.wikisource.org",
+              "methods": [
+                "GET"
+              ],
+              "route": {
+                "path": {
+                  "kind": "exact",
+                  "value": "/wiki/Main_Page"
+                },
+                "query": {
+                  "kind": "none"
+                }
+              },
+              "resource_types": [
+                "document"
+              ],
+              "max_requests": 4,
+              "max_encoded_request_body_bytes": 0,
+              "max_encoded_response_bytes": 8388608
+            },
+            {
+              "rule_id": "page_script_w_api_php",
+              "phase": "page_script",
+              "origin": "https://en.wikisource.org",
+              "methods": [
+                "GET"
+              ],
+              "route": {
+                "path": {
+                  "kind": "exact",
+                  "value": "/w/api.php"
+                },
+                "query": {
+                  "kind": "keys",
+                  "required": [],
+                  "allowed": [
+                    "action",
+                    "cllimit",
+                    "format",
+                    "formatversion",
+                    "pageid",
+                    "prop",
+                    "redirects",
+                    "titles"
+                  ]
+                }
+              },
+              "resource_types": [
+                "fetch",
+                "xhr"
+              ],
+              "max_requests": 6,
+              "max_encoded_request_body_bytes": 0,
+              "max_encoded_response_bytes": 8388608
+            }
+          ],
+          "max_requests_per_browser_task": 10,
+          "max_encoded_request_body_bytes_per_browser_task": 0,
+          "max_encoded_response_bytes_per_browser_task": 33554432,
+          "max_proxy_wire_bytes_per_browser_task": 67108864,
+          "max_single_request_body_bytes": 0,
+          "max_single_response_bytes": 8388608,
+          "service_workers": "block",
+          "downloads": "block",
+          "popups": "block",
+          "websockets": "block",
+          "webtransport": "block",
+          "webrtc_direct_egress": "block",
+          "browser_cache": "block"
+        },
+        "max_target_requests_per_call": 10,
+        "max_encoded_outcome_bytes": 16384,
+        "call_timeouts": {
+          "per_request_timeout_ms": 30000,
+          "total_timeout_ms": 90000
+        },
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "title": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "title"
+          ],
+          "additionalProperties": false
+        },
+        "call_retry_policy": {
+          "max_retries": 0,
+          "on": [],
+          "base_delay_ms": 100,
+          "max_delay_ms": 100,
+          "jitter_ratio": 0,
+          "honor_structural_retry_after": false
+        },
+        "outcomes": [
+          {
+            "outcome_id": "get_text_content_result",
+            "class": "success",
+            "output_schema": {
+              "type": "object",
+              "properties": {
+                "pageid": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "title": {
+                  "type": "string"
+                },
+                "display_title": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "revision_id": {
+                  "type": "number"
+                },
+                "wikibase_item": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "author": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "page_title": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "url": {
+                      "type": "string",
+                      "nullable": true
+                    }
+                  },
+                  "required": [],
+                  "additionalProperties": false
+                },
+                "body": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "transcription_status": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "categories": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "nullable": true
+                }
+              },
+              "required": [
+                "title",
+                "revision_id",
+                "author"
+              ],
+              "additionalProperties": false
+            },
+            "cases": [
+              {
+                "case_id": "get_text_content_ok",
+                "strategy_ids": [
+                  "get_text_content_v1"
+                ],
+                "matcher": {
+                  "op": "all",
+                  "items": [
+                    {
+                      "op": "status_in",
+                      "values": [
+                        200
+                      ]
+                    },
+                    {
+                      "op": "body_kind",
+                      "value": "json_object"
+                    }
+                  ]
+                },
+                "projection": {
+                  "kind": "body"
+                },
+                "assertions": [],
+                "retry_after": null
+              }
+            ]
+          }
+        ],
+        "control": null,
+        "collection": null,
+        "strategies": [
+          {
+            "kind": "browser_page_script",
+            "strategy_id": "get_text_content_v1",
+            "url": {
+              "op": "literal",
+              "value": "https://en.wikisource.org/wiki/Main_Page"
+            },
+            "wait": {
+              "kind": "dom_content_loaded"
+            },
+            "interaction": null,
+            "program": {
+              "source": "async (args) => { const title = args.title;\nconst qUrl = '/w/api.php?action=query&titles=' + encodeURIComponent(title) + '&prop=info|categories|pageprops&cllimit=200&redirects=1&format=json&formatversion=2';\nconst queryResponse = await fetch(qUrl);\nif (!queryResponse.ok) throw new Error('Wikisource query returned HTTP ' + queryResponse.status);\nconst qJson = await queryResponse.json();\nconst page = (qJson.query && qJson.query.pages && qJson.query.pages[0]) || null;\nif (!page || page.missing) { return { error: 'page_not_found', title }; }\nconst categories = (page.categories || []).map(c => c.title);\nconst qualityMap = [['Category:Validated texts','validated'],['Category:Proofread texts','proofread'],['Category:Problematic texts','problematic']];\nlet transcription_status = null, transcription_status_category = null;\nfor (const [cat,label] of qualityMap) { if (categories.includes(cat)) { transcription_status = label; transcription_status_category = cat; break; } }\nconst pUrl = '/w/api.php?action=parse&pageid=' + page.pageid + '&prop=text&format=json&formatversion=2';\nconst parseResponse = await fetch(pUrl);\nif (!parseResponse.ok) throw new Error('Wikisource parse returned HTTP ' + parseResponse.status);\nconst pJson = await parseResponse.json();\nconst html = pJson.parse.text;\nconst doc = new DOMParser().parseFromString(html, 'text/html');\nconst titleText = doc.querySelector('.wst-header-title-text')?.textContent.trim() || page.title;\nlet author = null;\ndoc.querySelectorAll('.contributor-text').forEach(span => {\n  if (author) return;\n  const clone = span.cloneNode(true);\n  const fn = clone.querySelector('.fn');\n  let roleText = '';\n  if (fn) { fn.remove(); roleText = clone.textContent.trim().toLowerCase(); }\n  if (roleText === 'by') {\n    const link = span.querySelector('.fn a');\n    if (link) {\n      const href = link.getAttribute('href') || '';\n      const m = href.match(/\\/wiki\\/(.+)$/);\n      author = { name: link.textContent.trim(), page_title: m ? decodeURIComponent(m[1]).replace(/_/g,' ') : null, url: href };\n    }\n  }\n});\nconst isScanBacked = html.includes('prp-pages-output');\nif (!transcription_status) { transcription_status = isScanBacked ? 'not_proofread' : 'not_applicable'; }\nlet body = null;\nconst bodyRoot = doc.querySelector('.mw-parser-output');\nif (bodyRoot) {\n  const clone = bodyRoot.cloneNode(true);\n  clone.querySelectorAll('.ws-noexport, .noprint, .mw-editsection, sup.reference, style, #catlinks, .catlinks, .licensetpl, .navbox, [style*=\"display:none\"], [style*=\"display: none\"]').forEach(e=>e.remove());\n  body = clone.textContent.replace(/[ \\t]+\\n/g,'\\n').replace(/\\n{3,}/g,'\\n\\n').trim();\n}\nreturn { pageid: page.pageid, title: page.title, display_title: titleText, revision_id: page.lastrevid || null, wikibase_item: (page.pageprops && page.pageprops.wikibase_item) || null, author, body, transcription_status, transcription_status_category, categories }; }",
+              "source_digest": null,
+              "arguments": {
+                "op": "object",
+                "fields": {
+                  "title": {
+                    "op": "to_string",
+                    "value": {
+                      "op": "input",
+                      "pointer": "/title"
+                    }
+                  }
+                }
+              },
+              "result_shape": {
+                "kind": "object",
+                "required_keys": [
+                  "title"
+                ]
+              },
+              "expect": {
+                "wait": null,
+                "egress_rule_ids": [
+                  "page_script_w_api_php"
+                ],
+                "minimum_matching_requests": 2,
+                "maximum_matching_requests": 6
+              },
+              "request_body_limits": {
+                "max_encoded_request_body_bytes_per_script": 0,
+                "max_single_request_body_bytes": 0,
+                "max_encoded_request_body_bytes_by_rule": {
+                  "page_script_w_api_php": 0
+                }
+              }
+            },
+            "prerequisites": [],
+            "replay": "safe_read"
+          }
+        ]
+      },
+      "list_author_texts": {
+        "description": "Texts attributed to one author with title and year.",
+        "visibility": "public",
+        "effect": "read",
+        "authentication": {
+          "mode": "none"
+        },
+        "request_origins": [],
+        "navigation_origins": [
+          "https://en.wikisource.org"
+        ],
+        "origin_traffic_policies": [
+          {
+            "origin": "https://en.wikisource.org",
+            "max_concurrency": 1,
+            "requests_per_second": 1,
+            "burst": 1,
+            "min_delay_ms": 1000,
+            "max_redirect_hops": 2,
+            "circuit_breaker": {
+              "transient_failure_threshold": 2,
+              "transient_window_ms": 30000,
+              "cooldown_ms": 60000
+            }
+          }
+        ],
+        "browser_resources": {
+          "egress_rules": [
+            {
+              "rule_id": "navigation_wiki_author_id",
+              "phase": "navigation",
+              "origin": "https://en.wikisource.org",
+              "methods": [
+                "GET"
+              ],
+              "route": {
+                "path": {
+                  "kind": "prefix",
+                  "value": "/wiki/"
+                },
+                "query": {
+                  "kind": "none"
+                }
+              },
+              "resource_types": [
+                "document"
+              ],
+              "max_requests": 4,
+              "max_encoded_request_body_bytes": 0,
+              "max_encoded_response_bytes": 8388608
+            }
+          ],
+          "max_requests_per_browser_task": 4,
+          "max_encoded_request_body_bytes_per_browser_task": 0,
+          "max_encoded_response_bytes_per_browser_task": 16777216,
+          "max_proxy_wire_bytes_per_browser_task": 33554432,
+          "max_single_request_body_bytes": 0,
+          "max_single_response_bytes": 8388608,
+          "service_workers": "block",
+          "downloads": "block",
+          "popups": "block",
+          "websockets": "block",
+          "webtransport": "block",
+          "webrtc_direct_egress": "block",
+          "browser_cache": "block"
+        },
+        "max_target_requests_per_call": 4,
+        "max_encoded_outcome_bytes": 4096,
+        "call_timeouts": {
+          "per_request_timeout_ms": 30000,
+          "total_timeout_ms": 90000
+        },
+        "call_retry_policy": {
+          "max_retries": 0,
+          "on": [],
+          "base_delay_ms": 100,
+          "max_delay_ms": 100,
+          "jitter_ratio": 0,
+          "honor_structural_retry_after": false
+        },
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "author_id": {
+              "type": "string"
+            },
+            "page": {
+              "type": "number"
+            },
+            "page_size": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "author_id",
+            "page",
+            "page_size"
+          ],
+          "additionalProperties": false
+        },
+        "outcomes": [
+          {
+            "outcome_id": "list_author_texts_result",
+            "class": "success",
+            "output_schema": {
+              "type": "object",
+              "properties": {
+                "author": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "title": {
+                      "type": "string",
+                      "nullable": true
+                    }
+                  },
+                  "required": [
+                    "id"
+                  ],
+                  "additionalProperties": false
+                },
+                "page": {
+                  "type": "number"
+                },
+                "page_size": {
+                  "type": "number"
+                },
+                "total": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "texts": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "title": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "year": {
+                        "type": "number",
+                        "nullable": true
+                      }
+                    },
+                    "required": [
+                      "id"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "author",
+                "page",
+                "page_size",
+                "texts"
+              ],
+              "additionalProperties": false
+            },
+            "cases": [
+              {
+                "case_id": "list_author_texts_ok",
+                "strategy_ids": [
+                  "list_author_texts_v1"
+                ],
+                "matcher": {
+                  "op": "all",
+                  "items": [
+                    {
+                      "op": "status_in",
+                      "values": [
+                        200
+                      ]
+                    },
+                    {
+                      "op": "body_kind",
+                      "value": "json_object"
+                    }
+                  ]
+                },
+                "projection": {
+                  "kind": "body"
+                },
+                "assertions": [],
+                "retry_after": null
+              }
+            ]
+          }
+        ],
+        "control": null,
+        "collection": null,
+        "strategies": [
+          {
+            "kind": "browser_page_script",
+            "strategy_id": "list_author_texts_v1",
+            "url": {
+              "op": "concat",
+              "values": [
+                {
+                  "op": "literal",
+                  "value": "https://en.wikisource.org/wiki/"
+                },
+                {
+                  "op": "to_string",
+                  "value": {
+                    "op": "input",
+                    "pointer": "/author_id"
+                  }
+                }
+              ]
+            },
+            "wait": {
+              "kind": "dom_content_loaded"
+            },
+            "interaction": null,
+            "program": {
+              "source": "async (args) => await ((async()=>{const page=Math.max(1,Number(args.page));const pageSize=Math.max(1,Math.min(50,Number(args.page_size)));let doc=document;let sourceUrl=location.href;let section=[...doc.querySelectorAll('#mw-content-text .mw-parser-output>section')].find(s=>s.querySelector('h2#Works'));if(!section){const candidate=[...doc.querySelectorAll('a[href*=\"/wiki/Author:\"]')].find(a=>a.href.includes('Author:')&&a.href.includes('('));if(!candidate)throw new Error('Works section not found');sourceUrl=candidate.href;const response=await fetch(sourceUrl,{credentials:'same-origin'});if(!response.ok)throw new Error('Author page read failed');const html=await response.text();doc=new DOMParser().parseFromString(html,'text/html');section=[...doc.querySelectorAll('#mw-content-text .mw-parser-output>section')].find(s=>s.querySelector('h2#Works'));if(!section)throw new Error('Works section not found')}const rows=[...section.querySelectorAll('li')].map(li=>{const a=li.querySelector('a[rel=\"mw:WikiLink\"]');const m=li.textContent.match(/(?:–|—)\\s*(\\d{3,4})(?!\\d)/);if(!a||!m)return null;const u=new URL(a.href,sourceUrl);return {id:decodeURIComponent(u.pathname.slice(6)),title:a.textContent.trim(),year:Number(m[1])}}).filter(Boolean);const source=new URL(sourceUrl);const authorId=decodeURIComponent(source.pathname.slice(6));const heading=doc.querySelector('h1')?.textContent.trim()||authorId;const start=(page-1)*pageSize;return {author:{id:authorId,title:heading.replace(/^Author:/,'').trim()},page:page,page_size:pageSize,total:rows.length,texts:rows.slice(start,start+pageSize)}})())",
+              "source_digest": null,
+              "arguments": {
+                "op": "object",
+                "fields": {
+                  "page": {
+                    "op": "input",
+                    "pointer": "/page"
+                  },
+                  "page_size": {
+                    "op": "input",
+                    "pointer": "/page_size"
+                  }
+                }
+              },
+              "result_shape": {
+                "kind": "object",
+                "required_keys": [
+                  "author",
+                  "page",
+                  "page_size",
+                  "texts"
+                ]
+              },
+              "expect": {
+                "wait": null,
+                "egress_rule_ids": [],
+                "minimum_matching_requests": 0,
+                "maximum_matching_requests": 0
+              },
+              "request_body_limits": {
+                "max_encoded_request_body_bytes_per_script": 0,
+                "max_single_request_body_bytes": 0,
+                "max_encoded_request_body_bytes_by_rule": {}
+              }
+            },
+            "prerequisites": [],
+            "replay": "safe_read"
+          }
+        ]
+      }
+    }
+  }
+}

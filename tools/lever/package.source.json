@@ -1,0 +1,807 @@
+{
+  "package_source_schema_version": 1,
+  "package": {
+    "package_schema_version": 1,
+    "package_id": "lever",
+    "version": "0.1.1",
+    "authentication_contracts": {},
+    "capabilities": {
+      "list_company_jobs": {
+        "description": "Open roles on one company board with title, team, location and commitment.",
+        "visibility": "public",
+        "effect": "read",
+        "authentication": {
+          "mode": "none"
+        },
+        "request_origins": [],
+        "navigation_origins": [
+          "https://jobs.lever.co"
+        ],
+        "origin_traffic_policies": [
+          {
+            "origin": "https://jobs.lever.co",
+            "max_concurrency": 1,
+            "requests_per_second": 1,
+            "burst": 1,
+            "min_delay_ms": 1000,
+            "max_redirect_hops": 2,
+            "circuit_breaker": {
+              "transient_failure_threshold": 2,
+              "transient_window_ms": 30000,
+              "cooldown_ms": 60000
+            }
+          }
+        ],
+        "browser_resources": {
+          "egress_rules": [
+            {
+              "rule_id": "navigation_company",
+              "phase": "navigation",
+              "origin": "https://jobs.lever.co",
+              "methods": [
+                "GET"
+              ],
+              "route": {
+                "path": {
+                  "kind": "prefix",
+                  "value": "/"
+                },
+                "query": {
+                  "kind": "none"
+                }
+              },
+              "resource_types": [
+                "document"
+              ],
+              "max_requests": 4,
+              "max_encoded_request_body_bytes": 0,
+              "max_encoded_response_bytes": 8388608
+            }
+          ],
+          "max_requests_per_browser_task": 4,
+          "max_encoded_request_body_bytes_per_browser_task": 0,
+          "max_encoded_response_bytes_per_browser_task": 16777216,
+          "max_proxy_wire_bytes_per_browser_task": 33554432,
+          "max_single_request_body_bytes": 0,
+          "max_single_response_bytes": 8388608,
+          "service_workers": "block",
+          "downloads": "block",
+          "popups": "block",
+          "websockets": "block",
+          "webtransport": "block",
+          "webrtc_direct_egress": "block",
+          "browser_cache": "block"
+        },
+        "max_target_requests_per_call": 4,
+        "max_encoded_outcome_bytes": 8192,
+        "call_timeouts": {
+          "per_request_timeout_ms": 30000,
+          "total_timeout_ms": 90000
+        },
+        "call_retry_policy": {
+          "max_retries": 0,
+          "on": [],
+          "base_delay_ms": 100,
+          "max_delay_ms": 100,
+          "jitter_ratio": 0,
+          "honor_structural_retry_after": false
+        },
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "company": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "company"
+          ],
+          "additionalProperties": false
+        },
+        "outcomes": [
+          {
+            "outcome_id": "list_company_jobs_result",
+            "class": "success",
+            "output_schema": {
+              "type": "object",
+              "properties": {
+                "groups": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "department": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "team": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "postingIds": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        },
+                        "nullable": true
+                      }
+                    },
+                    "required": [],
+                    "additionalProperties": false
+                  }
+                },
+                "postings": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "title": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "location": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "commitment": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "workplaceType": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "applyUrl": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "applyUrl"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "groups",
+                "postings"
+              ],
+              "additionalProperties": false
+            },
+            "cases": [
+              {
+                "case_id": "list_company_jobs_ok",
+                "strategy_ids": [
+                  "list_company_jobs_v1"
+                ],
+                "matcher": {
+                  "op": "all",
+                  "items": [
+                    {
+                      "op": "status_in",
+                      "values": [
+                        200
+                      ]
+                    },
+                    {
+                      "op": "body_kind",
+                      "value": "json_object"
+                    }
+                  ]
+                },
+                "projection": {
+                  "kind": "body"
+                },
+                "assertions": [],
+                "retry_after": null
+              }
+            ]
+          }
+        ],
+        "control": null,
+        "collection": null,
+        "strategies": [
+          {
+            "kind": "browser_page_script",
+            "strategy_id": "list_company_jobs_v1",
+            "url": {
+              "op": "concat",
+              "values": [
+                {
+                  "op": "literal",
+                  "value": "https://jobs.lever.co/"
+                },
+                {
+                  "op": "to_string",
+                  "value": {
+                    "op": "input",
+                    "pointer": "/company"
+                  }
+                }
+              ]
+            },
+            "wait": {
+              "kind": "dom_content_loaded"
+            },
+            "interaction": null,
+            "program": {
+              "source": "async (args) => await ((() => { const groups = Array.from(document.querySelectorAll('.postings-group')).map(g => ({ department: (g.querySelector('.large-category-header')||{}).textContent ? g.querySelector('.large-category-header').textContent.trim() : null, team: (g.querySelector('.posting-category-title')||{}).textContent ? g.querySelector('.posting-category-title').textContent.trim() : null, postingIds: Array.from(g.querySelectorAll('.posting')).map(p => p.getAttribute('data-qa-posting-id')) })); const postings = Array.from(document.querySelectorAll('.posting')).map(p => { const name = p.querySelector('[data-qa=\"posting-name\"]'); const loc = p.querySelector('.posting-categories .location'); const com = p.querySelector('.posting-categories .commitment'); const wt = p.querySelector('.posting-categories .workplaceTypes'); const a = p.querySelector('a.posting-title'); return { id: p.getAttribute('data-qa-posting-id'), title: name ? name.textContent.trim() : null, location: loc ? loc.textContent.trim() : null, commitment: com ? com.textContent.trim() : null, workplaceType: wt ? wt.textContent.trim() : null, applyUrl: a ? a.getAttribute('href') : null }; }); return { groups, postings }; })())",
+              "source_digest": null,
+              "arguments": {
+                "op": "object",
+                "fields": {}
+              },
+              "result_shape": {
+                "kind": "object",
+                "required_keys": [
+                  "groups",
+                  "postings"
+                ]
+              },
+              "expect": {
+                "wait": null,
+                "egress_rule_ids": [],
+                "minimum_matching_requests": 0,
+                "maximum_matching_requests": 0
+              },
+              "request_body_limits": {
+                "max_encoded_request_body_bytes_per_script": 0,
+                "max_single_request_body_bytes": 0,
+                "max_encoded_request_body_bytes_by_rule": {}
+              }
+            },
+            "prerequisites": [],
+            "replay": "safe_read"
+          }
+        ]
+      },
+      "get_job_details": {
+        "description": "One posting with description, requirements, location and apply url.",
+        "visibility": "public",
+        "effect": "read",
+        "authentication": {
+          "mode": "none"
+        },
+        "request_origins": [],
+        "navigation_origins": [
+          "https://api.lever.co"
+        ],
+        "origin_traffic_policies": [
+          {
+            "origin": "https://api.lever.co",
+            "max_concurrency": 1,
+            "requests_per_second": 1,
+            "burst": 1,
+            "min_delay_ms": 1000,
+            "max_redirect_hops": 2,
+            "circuit_breaker": {
+              "transient_failure_threshold": 2,
+              "transient_window_ms": 30000,
+              "cooldown_ms": 60000
+            }
+          }
+        ],
+        "browser_resources": {
+          "egress_rules": [
+            {
+              "rule_id": "navigation_v0_postings_company",
+              "phase": "navigation",
+              "origin": "https://api.lever.co",
+              "methods": [
+                "GET"
+              ],
+              "route": {
+                "path": {
+                  "kind": "prefix",
+                  "value": "/v0/postings/"
+                },
+                "query": {
+                  "kind": "keys",
+                  "required": [
+                    "mode"
+                  ],
+                  "allowed": [
+                    "mode"
+                  ]
+                }
+              },
+              "resource_types": [
+                "document"
+              ],
+              "max_requests": 4,
+              "max_encoded_request_body_bytes": 0,
+              "max_encoded_response_bytes": 8388608
+            }
+          ],
+          "max_requests_per_browser_task": 4,
+          "max_encoded_request_body_bytes_per_browser_task": 0,
+          "max_encoded_response_bytes_per_browser_task": 16777216,
+          "max_proxy_wire_bytes_per_browser_task": 33554432,
+          "max_single_request_body_bytes": 0,
+          "max_single_response_bytes": 8388608,
+          "service_workers": "block",
+          "downloads": "block",
+          "popups": "block",
+          "websockets": "block",
+          "webtransport": "block",
+          "webrtc_direct_egress": "block",
+          "browser_cache": "block"
+        },
+        "max_target_requests_per_call": 4,
+        "max_encoded_outcome_bytes": 16384,
+        "call_timeouts": {
+          "per_request_timeout_ms": 30000,
+          "total_timeout_ms": 90000
+        },
+        "call_retry_policy": {
+          "max_retries": 0,
+          "on": [],
+          "base_delay_ms": 100,
+          "max_delay_ms": 100,
+          "jitter_ratio": 0,
+          "honor_structural_retry_after": false
+        },
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "company": {
+              "type": "string"
+            },
+            "title": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "company",
+            "title"
+          ],
+          "additionalProperties": false
+        },
+        "outcomes": [
+          {
+            "outcome_id": "get_job_details_result",
+            "class": "success",
+            "output_schema": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "requirements": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "title": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "content": {
+                        "type": "string",
+                        "nullable": true
+                      }
+                    },
+                    "required": [],
+                    "additionalProperties": false
+                  }
+                },
+                "location": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "allLocations": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "nullable": true
+                },
+                "department": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "team": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "commitment": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "workplaceType": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "country": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "createdAt": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "salaryRange": {
+                  "type": "object",
+                  "properties": {
+                    "min": {
+                      "type": "number",
+                      "nullable": true
+                    },
+                    "max": {
+                      "type": "number",
+                      "nullable": true
+                    },
+                    "currency": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "interval": {
+                      "type": "string",
+                      "nullable": true
+                    }
+                  },
+                  "required": [],
+                  "additionalProperties": false
+                },
+                "hostedUrl": {
+                  "type": "string"
+                },
+                "applyUrl": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "title",
+                "requirements",
+                "salaryRange",
+                "hostedUrl",
+                "applyUrl"
+              ],
+              "additionalProperties": false
+            },
+            "cases": [
+              {
+                "case_id": "get_job_details_ok",
+                "strategy_ids": [
+                  "get_job_details_v1"
+                ],
+                "matcher": {
+                  "op": "all",
+                  "items": [
+                    {
+                      "op": "status_in",
+                      "values": [
+                        200
+                      ]
+                    },
+                    {
+                      "op": "body_kind",
+                      "value": "json_object"
+                    }
+                  ]
+                },
+                "projection": {
+                  "kind": "body"
+                },
+                "assertions": [],
+                "retry_after": null
+              }
+            ]
+          }
+        ],
+        "control": null,
+        "collection": null,
+        "strategies": [
+          {
+            "kind": "browser_page_script",
+            "strategy_id": "get_job_details_v1",
+            "url": {
+              "op": "concat",
+              "values": [
+                {
+                  "op": "literal",
+                  "value": "https://api.lever.co/v0/postings/"
+                },
+                {
+                  "op": "to_string",
+                  "value": {
+                    "op": "input",
+                    "pointer": "/company"
+                  }
+                },
+                {
+                  "op": "literal",
+                  "value": "?mode=json"
+                }
+              ]
+            },
+            "wait": {
+              "kind": "dom_content_loaded"
+            },
+            "interaction": null,
+            "program": {
+              "source": "async (args) => JSON.parse(await (async (args) => await ((() => { const data = JSON.parse(document.body.textContent); const wanted = String(args.title).trim().toLowerCase(); let match = data.find(p => String(p.text).trim().toLowerCase() === wanted); if (!match) match = data.find(p => String(p.text).trim().toLowerCase().includes(wanted)); if (!match) throw new Error('No posting found with that title for this company'); const out = { id: match.id, title: match.text, description: match.descriptionPlain, requirements: (match.lists||[]).map(l => ({ title: l.text, content: l.content })), location: match.categories.location, allLocations: match.categories.allLocations, department: match.categories.department, team: match.categories.team, commitment: match.categories.commitment, workplaceType: match.workplaceType, country: match.country, createdAt: match.createdAt, salaryRange: match.salaryRange || null, hostedUrl: match.hostedUrl, applyUrl: match.applyUrl }; return JSON.stringify(out); })()))(args))",
+              "source_digest": null,
+              "arguments": {
+                "op": "object",
+                "fields": {
+                  "title": {
+                    "op": "to_string",
+                    "value": {
+                      "op": "input",
+                      "pointer": "/title"
+                    }
+                  }
+                }
+              },
+              "result_shape": {
+                "kind": "object",
+                "required_keys": []
+              },
+              "expect": {
+                "wait": null,
+                "egress_rule_ids": [],
+                "minimum_matching_requests": 0,
+                "maximum_matching_requests": 0
+              },
+              "request_body_limits": {
+                "max_encoded_request_body_bytes_per_script": 0,
+                "max_single_request_body_bytes": 0,
+                "max_encoded_request_body_bytes_by_rule": {}
+              }
+            },
+            "prerequisites": [],
+            "replay": "safe_read"
+          }
+        ]
+      },
+      "list_jobs_by_team": {
+        "description": "Roles in one team on one board with title and location.",
+        "visibility": "public",
+        "effect": "read",
+        "authentication": {
+          "mode": "none"
+        },
+        "request_origins": [],
+        "navigation_origins": [
+          "https://jobs.lever.co"
+        ],
+        "origin_traffic_policies": [
+          {
+            "origin": "https://jobs.lever.co",
+            "max_concurrency": 1,
+            "requests_per_second": 1,
+            "burst": 1,
+            "min_delay_ms": 1000,
+            "max_redirect_hops": 2,
+            "circuit_breaker": {
+              "transient_failure_threshold": 2,
+              "transient_window_ms": 30000,
+              "cooldown_ms": 60000
+            }
+          }
+        ],
+        "browser_resources": {
+          "egress_rules": [
+            {
+              "rule_id": "navigation_company",
+              "phase": "navigation",
+              "origin": "https://jobs.lever.co",
+              "methods": [
+                "GET"
+              ],
+              "route": {
+                "path": {
+                  "kind": "prefix",
+                  "value": "/"
+                },
+                "query": {
+                  "kind": "keys",
+                  "required": [
+                    "team"
+                  ],
+                  "allowed": [
+                    "team"
+                  ]
+                }
+              },
+              "resource_types": [
+                "document"
+              ],
+              "max_requests": 4,
+              "max_encoded_request_body_bytes": 0,
+              "max_encoded_response_bytes": 8388608
+            }
+          ],
+          "max_requests_per_browser_task": 4,
+          "max_encoded_request_body_bytes_per_browser_task": 0,
+          "max_encoded_response_bytes_per_browser_task": 16777216,
+          "max_proxy_wire_bytes_per_browser_task": 33554432,
+          "max_single_request_body_bytes": 0,
+          "max_single_response_bytes": 8388608,
+          "service_workers": "block",
+          "downloads": "block",
+          "popups": "block",
+          "websockets": "block",
+          "webtransport": "block",
+          "webrtc_direct_egress": "block",
+          "browser_cache": "block"
+        },
+        "max_target_requests_per_call": 4,
+        "max_encoded_outcome_bytes": 4096,
+        "call_timeouts": {
+          "per_request_timeout_ms": 30000,
+          "total_timeout_ms": 90000
+        },
+        "call_retry_policy": {
+          "max_retries": 0,
+          "on": [],
+          "base_delay_ms": 100,
+          "max_delay_ms": 100,
+          "jitter_ratio": 0,
+          "honor_structural_retry_after": false
+        },
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "company": {
+              "type": "string"
+            },
+            "team": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "company",
+            "team"
+          ],
+          "additionalProperties": false
+        },
+        "outcomes": [
+          {
+            "outcome_id": "list_jobs_by_team_result",
+            "class": "success",
+            "output_schema": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "title": {
+                    "type": "string",
+                    "nullable": true
+                  },
+                  "location": {
+                    "type": "string",
+                    "nullable": true
+                  },
+                  "hostedUrl": {
+                    "type": "string"
+                  },
+                  "applyUrl": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "id",
+                  "hostedUrl",
+                  "applyUrl"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "cases": [
+              {
+                "case_id": "list_jobs_by_team_ok",
+                "strategy_ids": [
+                  "list_jobs_by_team_v1"
+                ],
+                "matcher": {
+                  "op": "all",
+                  "items": [
+                    {
+                      "op": "status_in",
+                      "values": [
+                        200
+                      ]
+                    },
+                    {
+                      "op": "body_kind",
+                      "value": "json_array"
+                    }
+                  ]
+                },
+                "projection": {
+                  "kind": "body"
+                },
+                "assertions": [],
+                "retry_after": null
+              }
+            ]
+          }
+        ],
+        "control": null,
+        "collection": null,
+        "strategies": [
+          {
+            "kind": "browser_page_script",
+            "strategy_id": "list_jobs_by_team_v1",
+            "url": {
+              "op": "concat",
+              "values": [
+                {
+                  "op": "literal",
+                  "value": "https://jobs.lever.co/"
+                },
+                {
+                  "op": "to_string",
+                  "value": {
+                    "op": "input",
+                    "pointer": "/company"
+                  }
+                },
+                {
+                  "op": "literal",
+                  "value": "?team="
+                },
+                {
+                  "op": "url_encode",
+                  "value": {
+                    "op": "to_string",
+                    "value": {
+                      "op": "input",
+                      "pointer": "/team"
+                    }
+                  }
+                }
+              ]
+            },
+            "wait": {
+              "kind": "dom_content_loaded"
+            },
+            "interaction": null,
+            "program": {
+              "source": "async (args) => await ((() => { const nodes = Array.from(document.querySelectorAll('.posting')); return nodes.map(p => { const id = p.getAttribute('data-qa-posting-id'); const title = (p.querySelector('[data-qa=\"posting-name\"]')||{}).textContent || ''; const hostedUrl = (p.querySelector('a.posting-title')||{}).getAttribute ? p.querySelector('a.posting-title').getAttribute('href') : ''; const spans = Array.from(p.querySelectorAll('.posting-categories span')).map(s => s.textContent.trim()); const location = spans.length ? spans[spans.length - 1] : ''; return { id, title, location, hostedUrl: hostedUrl || '', applyUrl: hostedUrl ? hostedUrl + '/apply' : '' }; }); })())",
+              "source_digest": null,
+              "arguments": {
+                "op": "object",
+                "fields": {}
+              },
+              "result_shape": {
+                "kind": "array",
+                "required_keys": []
+              },
+              "expect": {
+                "wait": null,
+                "egress_rule_ids": [],
+                "minimum_matching_requests": 0,
+                "maximum_matching_requests": 0
+              },
+              "request_body_limits": {
+                "max_encoded_request_body_bytes_per_script": 0,
+                "max_single_request_body_bytes": 0,
+                "max_encoded_request_body_bytes_by_rule": {}
+              }
+            },
+            "prerequisites": [],
+            "replay": "safe_read"
+          }
+        ]
+      }
+    }
+  }
+}

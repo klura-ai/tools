@@ -1,0 +1,55 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "call",
+  "version": "0.1.1",
+  "capability": "get_product",
+  "input": {
+    "category": "computers"
+  },
+  "responses": [
+    {
+      "strategy_id": "get_product_v1",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "text/html; charset=utf-8"
+        },
+        "media_type": "text/html",
+        "body_kind": "json_object",
+        "body": {
+          "product_name": "IdeaTab A3500L",
+          "product_url": "/test-sites/e-commerce/allinone/product/15",
+          "price": "$88.99",
+          "currency": "USD",
+          "description": "Black, 7\" IPS, Quad-Core 1.2GHz, 8GB, Android 4.2",
+          "rating": "4",
+          "review_count": "7",
+          "canonical_url": "https://webscraper.io/test-sites/e-commerce/allinone/computers"
+        },
+        "target_requests": 1
+      }
+    }
+  ],
+  "expected": {
+    "result": {
+      "kind": "outcome",
+      "outcome_id": "get_product_result",
+      "outcome_class": "success",
+      "case_id": "get_product_ok",
+      "data": {
+        "product_name": "IdeaTab A3500L",
+        "product_url": "/test-sites/e-commerce/allinone/product/15",
+        "price": "$88.99",
+        "currency": "USD",
+        "description": "Black, 7\" IPS, Quad-Core 1.2GHz, 8GB, Android 4.2",
+        "rating": "4",
+        "review_count": "7",
+        "canonical_url": "https://webscraper.io/test-sites/e-commerce/allinone/computers"
+      },
+      "retry_after_ms": null,
+      "attempts": 1
+    }
+  },
+  "caller_bounds": null,
+  "input_mode_id": null
+}

@@ -1,0 +1,242 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "call",
+  "version": "0.1.2",
+  "capability": "get_story",
+  "input": {
+    "short_id": "a9kwzv",
+    "max_comments": 10
+  },
+  "responses": [
+    {
+      "strategy_id": "get_story_v1",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "media_type": "application/json",
+        "body_kind": "json_object",
+        "body": {
+          "short_id": "a9kwzv",
+          "title": "Friendship ended with Deno, now Node is my best friend",
+          "url": "https://dbushell.com/2026/10/03/deno-to-node/",
+          "text": "",
+          "score": 63,
+          "comment_count": 50,
+          "tags": [
+            "nodejs"
+          ],
+          "comments": [
+            {
+              "short_id": "lfeqxh",
+              "author": "gcollazo",
+              "score": 44,
+              "depth": 0,
+              "parent_short_id": null,
+              "created_at": "2026-10-05T07:48:09.166-05:00",
+              "text": "I recently moved a Bun project to Node. When I picked Bun I was convinced by their built-in support for TypeScript, modern standard library including a testing framework, better performance and compatibility with the NPM ecosystem.\r\n\r\nIn practice we had multiple issues with Playwright, our main dependency. Their test coverage data is just wrong. And what finally lost all my faith in the project was the infamous overnight port to Rust. No problems with Rust, I'm a huge fan, the problem is their l…"
+            },
+            {
+              "short_id": "pebb74",
+              "author": "Relax",
+              "score": 8,
+              "depth": 1,
+              "parent_short_id": "lfeqxh",
+              "created_at": "2026-10-05T12:13:23.040-05:00",
+              "text": "As someone completely outside of the JavaScript ecosystem, what's the challenging part of changing runtimes?"
+            },
+            {
+              "short_id": "8w8val",
+              "author": "abrambleninja",
+              "score": 13,
+              "depth": 2,
+              "parent_short_id": "pebb74",
+              "created_at": "2026-10-05T12:34:21.054-05:00",
+              "text": "I'm also not in the JS ecosystem but it seems like the issue is that there are different standards for the parts of JavaScript that are outside the browser ecosystem. For example, the main article here talks about the Deno filesystem access API and Dino's http serve functionality.\r\n\r\nNode and Deno both use V8 for the browser-compatible JS execution, and then they add their own APIs on top for using it as a backend language. It seems that Bun uses JavaScriptCore (from Safari) instead of V8 (from …"
+            },
+            {
+              "short_id": "hb7ew6",
+              "author": "Johz",
+              "score": 5,
+              "depth": 2,
+              "parent_short_id": "pebb74",
+              "created_at": "2026-10-06T01:27:50.101-05:00",
+              "text": "There's basically two sides two it.  The first is that different runtimes can have different APIs for doing the same thing.  NodeJS's APIs and built-in modules are often used as a baseline, with all runtimes trying to support them (to differing degrees), and most also support different browser APIs that still make sense for a server-side runtime (e.g. `fetch`, which is part of browser standards rather than the JavaScript standard).  Mostly, if you stick to standard NodeJS modules and don't try t…"
+            },
+            {
+              "short_id": "bfmi62",
+              "author": "pcaisse",
+              "score": 1,
+              "depth": 1,
+              "parent_short_id": "lfeqxh",
+              "created_at": "2026-10-05T12:05:57.745-05:00",
+              "text": "I did the exact same thing!\r\n\r\nMine was just a learning project but I ported it away from Bun and back to Node to get the bad taste out of my mouth and it was surprisingly smooth."
+            },
+            {
+              "short_id": "v0ixoy",
+              "author": "kv",
+              "score": 1,
+              "depth": 1,
+              "parent_short_id": "lfeqxh",
+              "created_at": "2026-10-05T18:49:16.857-05:00",
+              "text": "I believe bun only recently fixed their playwright issues. I was struggling with that too before"
+            },
+            {
+              "short_id": "ckbytg",
+              "author": "wrs",
+              "score": 37,
+              "depth": 0,
+              "parent_short_id": null,
+              "created_at": "2026-10-05T11:12:03.374-05:00",
+              "text": ">…one does not simply publish TypeScript packages to NPM. … TypeScript is a Microsoft product. … Nobody wants more Microsoft.\r\n\r\nBut…NPM is also a Microsoft product."
+            },
+            {
+              "short_id": "m6hkev",
+              "author": "mort",
+              "score": 6,
+              "depth": 1,
+              "parent_short_id": "ckbytg",
+              "created_at": "2026-10-06T11:19:03.921-05:00",
+              "text": "I'm not even sure Microsoft wants more Microsoft at this point"
+            },
+            {
+              "short_id": "kkav6r",
+              "author": "brn",
+              "score": 1,
+              "depth": 2,
+              "parent_short_id": "m6hkev",
+              "created_at": "2026-10-06T13:10:02.536-05:00",
+              "text": "Ha! Good one."
+            },
+            {
+              "short_id": "xwiwlt",
+              "author": "alper",
+              "score": 1,
+              "depth": 1,
+              "parent_short_id": "ckbytg",
+              "created_at": "2026-10-07T08:55:05.489-05:00",
+              "text": "Isn't it all a subdivision of Copilot these days?"
+            }
+          ]
+        },
+        "target_requests": 1
+      }
+    }
+  ],
+  "expected": {
+    "result": {
+      "kind": "outcome",
+      "outcome_id": "get_story_result",
+      "outcome_class": "success",
+      "case_id": "get_story_ok",
+      "data": {
+        "short_id": "a9kwzv",
+        "title": "Friendship ended with Deno, now Node is my best friend",
+        "url": "https://dbushell.com/2026/10/03/deno-to-node/",
+        "text": "",
+        "score": 63,
+        "comment_count": 50,
+        "tags": [
+          "nodejs"
+        ],
+        "comments": [
+          {
+            "short_id": "lfeqxh",
+            "author": "gcollazo",
+            "score": 44,
+            "depth": 0,
+            "parent_short_id": null,
+            "created_at": "2026-10-05T07:48:09.166-05:00",
+            "text": "I recently moved a Bun project to Node. When I picked Bun I was convinced by their built-in support for TypeScript, modern standard library including a testing framework, better performance and compatibility with the NPM ecosystem.\r\n\r\nIn practice we had multiple issues with Playwright, our main dependency. Their test coverage data is just wrong. And what finally lost all my faith in the project was the infamous overnight port to Rust. No problems with Rust, I'm a huge fan, the problem is their l…"
+          },
+          {
+            "short_id": "pebb74",
+            "author": "Relax",
+            "score": 8,
+            "depth": 1,
+            "parent_short_id": "lfeqxh",
+            "created_at": "2026-10-05T12:13:23.040-05:00",
+            "text": "As someone completely outside of the JavaScript ecosystem, what's the challenging part of changing runtimes?"
+          },
+          {
+            "short_id": "8w8val",
+            "author": "abrambleninja",
+            "score": 13,
+            "depth": 2,
+            "parent_short_id": "pebb74",
+            "created_at": "2026-10-05T12:34:21.054-05:00",
+            "text": "I'm also not in the JS ecosystem but it seems like the issue is that there are different standards for the parts of JavaScript that are outside the browser ecosystem. For example, the main article here talks about the Deno filesystem access API and Dino's http serve functionality.\r\n\r\nNode and Deno both use V8 for the browser-compatible JS execution, and then they add their own APIs on top for using it as a backend language. It seems that Bun uses JavaScriptCore (from Safari) instead of V8 (from …"
+          },
+          {
+            "short_id": "hb7ew6",
+            "author": "Johz",
+            "score": 5,
+            "depth": 2,
+            "parent_short_id": "pebb74",
+            "created_at": "2026-10-06T01:27:50.101-05:00",
+            "text": "There's basically two sides two it.  The first is that different runtimes can have different APIs for doing the same thing.  NodeJS's APIs and built-in modules are often used as a baseline, with all runtimes trying to support them (to differing degrees), and most also support different browser APIs that still make sense for a server-side runtime (e.g. `fetch`, which is part of browser standards rather than the JavaScript standard).  Mostly, if you stick to standard NodeJS modules and don't try t…"
+          },
+          {
+            "short_id": "bfmi62",
+            "author": "pcaisse",
+            "score": 1,
+            "depth": 1,
+            "parent_short_id": "lfeqxh",
+            "created_at": "2026-10-05T12:05:57.745-05:00",
+            "text": "I did the exact same thing!\r\n\r\nMine was just a learning project but I ported it away from Bun and back to Node to get the bad taste out of my mouth and it was surprisingly smooth."
+          },
+          {
+            "short_id": "v0ixoy",
+            "author": "kv",
+            "score": 1,
+            "depth": 1,
+            "parent_short_id": "lfeqxh",
+            "created_at": "2026-10-05T18:49:16.857-05:00",
+            "text": "I believe bun only recently fixed their playwright issues. I was struggling with that too before"
+          },
+          {
+            "short_id": "ckbytg",
+            "author": "wrs",
+            "score": 37,
+            "depth": 0,
+            "parent_short_id": null,
+            "created_at": "2026-10-05T11:12:03.374-05:00",
+            "text": ">…one does not simply publish TypeScript packages to NPM. … TypeScript is a Microsoft product. … Nobody wants more Microsoft.\r\n\r\nBut…NPM is also a Microsoft product."
+          },
+          {
+            "short_id": "m6hkev",
+            "author": "mort",
+            "score": 6,
+            "depth": 1,
+            "parent_short_id": "ckbytg",
+            "created_at": "2026-10-06T11:19:03.921-05:00",
+            "text": "I'm not even sure Microsoft wants more Microsoft at this point"
+          },
+          {
+            "short_id": "kkav6r",
+            "author": "brn",
+            "score": 1,
+            "depth": 2,
+            "parent_short_id": "m6hkev",
+            "created_at": "2026-10-06T13:10:02.536-05:00",
+            "text": "Ha! Good one."
+          },
+          {
+            "short_id": "xwiwlt",
+            "author": "alper",
+            "score": 1,
+            "depth": 1,
+            "parent_short_id": "ckbytg",
+            "created_at": "2026-10-07T08:55:05.489-05:00",
+            "text": "Isn't it all a subdivision of Copilot these days?"
+          }
+        ]
+      },
+      "retry_after_ms": null,
+      "attempts": 1
+    }
+  },
+  "caller_bounds": null,
+  "input_mode_id": null
+}

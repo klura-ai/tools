@@ -1,0 +1,152 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "call",
+  "version": "0.1.2",
+  "capability": "list_package_versions",
+  "input": {
+    "vendor": "symfony",
+    "package": "console",
+    "page": 1,
+    "page_size": 10
+  },
+  "responses": [
+    {
+      "strategy_id": "list_package_versions_v1",
+      "response": {
+        "status": 200,
+        "headers": {},
+        "media_type": "application/json",
+        "body_kind": "json_object",
+        "body": {
+          "package": "symfony/console",
+          "total": 836,
+          "page": 1,
+          "page_size": 10,
+          "versions": [
+            {
+              "version": "8.3.x-dev",
+              "version_normalized": "8.3.9999999.9999999-dev",
+              "time": "2026-11-30T21:09:34+00:00"
+            },
+            {
+              "version": "8.2.x-dev",
+              "version_normalized": "8.2.9999999.9999999-dev",
+              "time": "2026-11-30T21:09:34+00:00"
+            },
+            {
+              "version": "8.1.x-dev",
+              "version_normalized": "8.1.9999999.9999999-dev",
+              "time": "2026-11-30T21:09:32+00:00"
+            },
+            {
+              "version": "8.0.x-dev",
+              "version_normalized": "8.0.9999999.9999999-dev",
+              "time": "2026-08-02T21:50:27+00:00"
+            },
+            {
+              "version": "7.4.x-dev",
+              "version_normalized": "7.4.9999999.9999999-dev",
+              "time": "2026-11-30T20:44:44+00:00"
+            },
+            {
+              "version": "7.3.x-dev",
+              "version_normalized": "7.3.9999999.9999999-dev",
+              "time": "2026-01-13T10:52:14+00:00"
+            },
+            {
+              "version": "7.2.x-dev",
+              "version_normalized": "7.2.9999999.9999999-dev",
+              "time": "2025-07-30T17:03:27+00:00"
+            },
+            {
+              "version": "7.1.x-dev",
+              "version_normalized": "7.1.9999999.9999999-dev",
+              "time": "2024-12-09T07:30:10+00:00"
+            },
+            {
+              "version": "7.0.x-dev",
+              "version_normalized": "7.0.9999999.9999999-dev",
+              "time": "2024-07-26T12:31:22+00:00"
+            },
+            {
+              "version": "6.4.x-dev",
+              "version_normalized": "6.4.9999999.9999999-dev",
+              "time": "2026-11-06T16:06:30+00:00"
+            }
+          ]
+        },
+        "target_requests": 2
+      }
+    }
+  ],
+  "expected": {
+    "result": {
+      "kind": "outcome",
+      "outcome_id": "list_package_versions_result",
+      "outcome_class": "success",
+      "case_id": "list_package_versions_ok",
+      "data": {
+        "package": "symfony/console",
+        "total": 836,
+        "page": 1,
+        "page_size": 10,
+        "versions": [
+          {
+            "version": "8.3.x-dev",
+            "version_normalized": "8.3.9999999.9999999-dev",
+            "time": "2026-11-30T21:09:34+00:00"
+          },
+          {
+            "version": "8.2.x-dev",
+            "version_normalized": "8.2.9999999.9999999-dev",
+            "time": "2026-11-30T21:09:34+00:00"
+          },
+          {
+            "version": "8.1.x-dev",
+            "version_normalized": "8.1.9999999.9999999-dev",
+            "time": "2026-11-30T21:09:32+00:00"
+          },
+          {
+            "version": "8.0.x-dev",
+            "version_normalized": "8.0.9999999.9999999-dev",
+            "time": "2026-08-02T21:50:27+00:00"
+          },
+          {
+            "version": "7.4.x-dev",
+            "version_normalized": "7.4.9999999.9999999-dev",
+            "time": "2026-11-30T20:44:44+00:00"
+          },
+          {
+            "version": "7.3.x-dev",
+            "version_normalized": "7.3.9999999.9999999-dev",
+            "time": "2026-01-13T10:52:14+00:00"
+          },
+          {
+            "version": "7.2.x-dev",
+            "version_normalized": "7.2.9999999.9999999-dev",
+            "time": "2025-07-30T17:03:27+00:00"
+          },
+          {
+            "version": "7.1.x-dev",
+            "version_normalized": "7.1.9999999.9999999-dev",
+            "time": "2024-12-09T07:30:10+00:00"
+          },
+          {
+            "version": "7.0.x-dev",
+            "version_normalized": "7.0.9999999.9999999-dev",
+            "time": "2024-07-26T12:31:22+00:00"
+          },
+          {
+            "version": "6.4.x-dev",
+            "version_normalized": "6.4.9999999.9999999-dev",
+            "time": "2026-11-06T16:06:30+00:00"
+          }
+        ]
+      },
+      "retry_after_ms": null,
+      "attempts": 2
+    }
+  },
+  "caller_bounds": null,
+  "input_mode_id": null
+}

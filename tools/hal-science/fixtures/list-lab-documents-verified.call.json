@@ -1,0 +1,535 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "call",
+  "version": "0.1.1",
+  "capability": "list_lab_documents",
+  "input": {
+    "laboratory": "Laboratoire Jean Kuntzmann"
+  },
+  "responses": [
+    {
+      "strategy_id": "list_lab_documents_v1",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "media_type": "application/json",
+        "body_kind": "json_object",
+        "body": {
+          "response": {
+            "numFound": 7750,
+            "start": 0,
+            "numFoundExact": true,
+            "docs": [
+              {
+                "docid": "5752165",
+                "title_s": [
+                  "Time integration of nonsmooth dynamical systems"
+                ],
+                "halId_s": "hal-05752165",
+                "producedDateY_i": 2027
+              },
+              {
+                "docid": "5565781",
+                "title_s": [
+                  "Quantile oriented sensitivity analysis with random forest based on pinball loss"
+                ],
+                "halId_s": "hal-04606380",
+                "producedDateY_i": 2027
+              },
+              {
+                "docid": "5781868",
+                "title_s": [
+                  "CLIVeg: Contrastive Image-Vegetation Alignment for Botany-Aware Earth Observation Representations"
+                ],
+                "halId_s": "hal-05781868",
+                "producedDateY_i": 2027
+              },
+              {
+                "docid": "5734251",
+                "title_s": [
+                  "The semi-explicit nonsmooth Newmark-β time integrator for robust unilateral contact in dynamic fragmentation simulations"
+                ],
+                "halId_s": "hal-05734251",
+                "producedDateY_i": 2027
+              },
+              {
+                "docid": "5758345",
+                "title_s": [
+                  "Leaning vs optimization approaches for inverse problems in high dimension"
+                ],
+                "halId_s": "hal-05758345",
+                "producedDateY_i": 2027
+              },
+              {
+                "docid": "5493900",
+                "title_s": [
+                  "Dual Perspectives on Non-Contrastive Self-Supervised Learning"
+                ],
+                "halId_s": "hal-05117110",
+                "producedDateY_i": 2026
+              },
+              {
+                "docid": "5874432",
+                "title_s": [
+                  "Mathematical analysis of a one dimensional turbulent ocean-atmosphere coupling problem"
+                ],
+                "halId_s": "hal-05874432",
+                "producedDateY_i": 2026
+              },
+              {
+                "docid": "5865881",
+                "title_s": [
+                  "How Do Uncertainty Estimators Align with Hallucination Occurrence in LLMs?"
+                ],
+                "halId_s": "hal-05865881",
+                "producedDateY_i": 2026
+              },
+              {
+                "docid": "5865819",
+                "title_s": [
+                  "PuzzleMate: Benchmarking MLLMs for Egocentric Puzzle Assistance"
+                ],
+                "halId_s": "hal-05865819",
+                "producedDateY_i": 2026
+              },
+              {
+                "docid": "5625243",
+                "title_s": [
+                  "Numerics-driven uplifting, Automatic Parallelization, and Performance Optimizations with Deep Kernel Fusion for Ocean Models on Heterogeneous Architectures"
+                ],
+                "halId_s": "hal-05061001",
+                "producedDateY_i": 2026
+              },
+              {
+                "docid": "5840255",
+                "title_s": [
+                  "Amortized Localized Posterior Inference for Model Calibration with Application to an Ocean Turbulence Closure"
+                ],
+                "halId_s": "hal-05840255",
+                "producedDateY_i": 2026
+              },
+              {
+                "docid": "5863431",
+                "title_s": [
+                  "Forward modelling of gravity and magnetic data in the presence of topography using a numerical integration scheme with deformable elements"
+                ],
+                "halId_s": "hal-05852970",
+                "producedDateY_i": 2026
+              },
+              {
+                "docid": "5499984",
+                "title_s": [
+                  "Guix-HPC Activity Report 2025"
+                ],
+                "halId_s": "hal-05499984",
+                "producedDateY_i": 2026
+              },
+              {
+                "docid": "5326666",
+                "title_s": [
+                  "On design, analysis, and hybrid manufacturing of microstructured blade-like geometries"
+                ],
+                "halId_s": "hal-05244227",
+                "producedDateY_i": 2026
+              },
+              {
+                "docid": "5861441",
+                "title_s": [
+                  "Generative Modelling using Space Filling Curve"
+                ],
+                "halId_s": "hal-05861441",
+                "producedDateY_i": 2026
+              },
+              {
+                "docid": "5652339",
+                "title_s": [
+                  "Multi-fidelity Preconditioner for Ocean Variational Data Assimilation"
+                ],
+                "halId_s": "hal-05652339",
+                "producedDateY_i": 2026
+              },
+              {
+                "docid": "5263770",
+                "title_s": [
+                  "Diffusion asymptotics of a kinetic model for gas-particle mixtures with energy exchanges"
+                ],
+                "halId_s": "hal-05004987",
+                "producedDateY_i": 2026
+              },
+              {
+                "docid": "5549355",
+                "title_s": [
+                  "Inexact subgradient methods for semialgebraic functions"
+                ],
+                "halId_s": "hal-04562371",
+                "producedDateY_i": 2026
+              },
+              {
+                "docid": "5501053",
+                "title_s": [
+                  "Computational Explorations on the Tensor Rank and the Additive Complexity of Semifields"
+                ],
+                "halId_s": "hal-05501053",
+                "producedDateY_i": 2026
+              },
+              {
+                "docid": "5419817",
+                "title_s": [
+                  "Cognitive Flexibility and Brain Network Energy in Healthy Aging: an Allostatic Perspective from the SENECA model"
+                ],
+                "halId_s": "hal-05419817",
+                "producedDateY_i": 2026
+              },
+              {
+                "docid": "5710282",
+                "title_s": [
+                  "Using Energy Flow Analyses (EFA) in a local participatory process for energy policy-making: lessons learned",
+                  "Utiliser des analyses des flux énergétiques (AFE) dans le cadre d'un processus de concertation local pour élaborer une politique énergétique : enseignements tirés"
+                ],
+                "halId_s": "hal-05710282",
+                "producedDateY_i": 2026
+              },
+              {
+                "docid": "5552137",
+                "title_s": [
+                  "Mixed Super-Circles"
+                ],
+                "halId_s": "hal-05551923",
+                "producedDateY_i": 2026
+              },
+              {
+                "docid": "5525818",
+                "title_s": [
+                  "Granular flow past a wall down an incline: cross-comparison between smooth and non-smooth discrete element methods"
+                ],
+                "halId_s": "hal-05525818",
+                "producedDateY_i": 2026
+              },
+              {
+                "docid": "5839794",
+                "title_s": [
+                  "Intermolecular Pose Exploration using Subdivided Spheres"
+                ],
+                "halId_s": "hal-05337856",
+                "producedDateY_i": 2026
+              },
+              {
+                "docid": "5768678",
+                "title_s": [
+                  "Active Learning under Simulated Class Imbalance and Label Shift in Binary Semantic Segmentation"
+                ],
+                "halId_s": "hal-05447941",
+                "producedDateY_i": 2026
+              },
+              {
+                "docid": "5857962",
+                "title_s": [
+                  "Challenges in Non-Polymeric Crystal Structure Prediction: Why a Geometric, Permutation-Invariant Loss is Needed"
+                ],
+                "halId_s": "hal-05285098",
+                "producedDateY_i": 2026
+              },
+              {
+                "docid": "5876984",
+                "title_s": [
+                  "Sketch-Oriented Databases"
+                ],
+                "halId_s": "hal-05876984",
+                "producedDateY_i": 2026
+              },
+              {
+                "docid": "5851816",
+                "title_s": [
+                  "Foreword to the Special Section on Shape Modeling International 2026 (SMI 2026)"
+                ],
+                "halId_s": "hal-05851313",
+                "producedDateY_i": 2026
+              },
+              {
+                "docid": "5820796",
+                "title_s": [
+                  "Theoretical guidelines for annealed Langevin dynamics in compositional simulation-based inference"
+                ],
+                "halId_s": "hal-05820796",
+                "producedDateY_i": 2026
+              },
+              {
+                "docid": "5825082",
+                "title_s": [
+                  "Macro Mondrian Conformal Risk Control"
+                ],
+                "halId_s": "hal-05825082",
+                "producedDateY_i": 2026
+              }
+            ]
+          }
+        },
+        "target_requests": 1
+      }
+    }
+  ],
+  "expected": {
+    "result": {
+      "kind": "outcome",
+      "outcome_id": "list_lab_documents_result",
+      "outcome_class": "success",
+      "case_id": "list_lab_documents_ok",
+      "data": {
+        "response": {
+          "numFound": 7750,
+          "start": 0,
+          "numFoundExact": true,
+          "docs": [
+            {
+              "docid": "5752165",
+              "title_s": [
+                "Time integration of nonsmooth dynamical systems"
+              ],
+              "halId_s": "hal-05752165",
+              "producedDateY_i": 2027
+            },
+            {
+              "docid": "5565781",
+              "title_s": [
+                "Quantile oriented sensitivity analysis with random forest based on pinball loss"
+              ],
+              "halId_s": "hal-04606380",
+              "producedDateY_i": 2027
+            },
+            {
+              "docid": "5781868",
+              "title_s": [
+                "CLIVeg: Contrastive Image-Vegetation Alignment for Botany-Aware Earth Observation Representations"
+              ],
+              "halId_s": "hal-05781868",
+              "producedDateY_i": 2027
+            },
+            {
+              "docid": "5734251",
+              "title_s": [
+                "The semi-explicit nonsmooth Newmark-β time integrator for robust unilateral contact in dynamic fragmentation simulations"
+              ],
+              "halId_s": "hal-05734251",
+              "producedDateY_i": 2027
+            },
+            {
+              "docid": "5758345",
+              "title_s": [
+                "Leaning vs optimization approaches for inverse problems in high dimension"
+              ],
+              "halId_s": "hal-05758345",
+              "producedDateY_i": 2027
+            },
+            {
+              "docid": "5493900",
+              "title_s": [
+                "Dual Perspectives on Non-Contrastive Self-Supervised Learning"
+              ],
+              "halId_s": "hal-05117110",
+              "producedDateY_i": 2026
+            },
+            {
+              "docid": "5874432",
+              "title_s": [
+                "Mathematical analysis of a one dimensional turbulent ocean-atmosphere coupling problem"
+              ],
+              "halId_s": "hal-05874432",
+              "producedDateY_i": 2026
+            },
+            {
+              "docid": "5865881",
+              "title_s": [
+                "How Do Uncertainty Estimators Align with Hallucination Occurrence in LLMs?"
+              ],
+              "halId_s": "hal-05865881",
+              "producedDateY_i": 2026
+            },
+            {
+              "docid": "5865819",
+              "title_s": [
+                "PuzzleMate: Benchmarking MLLMs for Egocentric Puzzle Assistance"
+              ],
+              "halId_s": "hal-05865819",
+              "producedDateY_i": 2026
+            },
+            {
+              "docid": "5625243",
+              "title_s": [
+                "Numerics-driven uplifting, Automatic Parallelization, and Performance Optimizations with Deep Kernel Fusion for Ocean Models on Heterogeneous Architectures"
+              ],
+              "halId_s": "hal-05061001",
+              "producedDateY_i": 2026
+            },
+            {
+              "docid": "5840255",
+              "title_s": [
+                "Amortized Localized Posterior Inference for Model Calibration with Application to an Ocean Turbulence Closure"
+              ],
+              "halId_s": "hal-05840255",
+              "producedDateY_i": 2026
+            },
+            {
+              "docid": "5863431",
+              "title_s": [
+                "Forward modelling of gravity and magnetic data in the presence of topography using a numerical integration scheme with deformable elements"
+              ],
+              "halId_s": "hal-05852970",
+              "producedDateY_i": 2026
+            },
+            {
+              "docid": "5499984",
+              "title_s": [
+                "Guix-HPC Activity Report 2025"
+              ],
+              "halId_s": "hal-05499984",
+              "producedDateY_i": 2026
+            },
+            {
+              "docid": "5326666",
+              "title_s": [
+                "On design, analysis, and hybrid manufacturing of microstructured blade-like geometries"
+              ],
+              "halId_s": "hal-05244227",
+              "producedDateY_i": 2026
+            },
+            {
+              "docid": "5861441",
+              "title_s": [
+                "Generative Modelling using Space Filling Curve"
+              ],
+              "halId_s": "hal-05861441",
+              "producedDateY_i": 2026
+            },
+            {
+              "docid": "5652339",
+              "title_s": [
+                "Multi-fidelity Preconditioner for Ocean Variational Data Assimilation"
+              ],
+              "halId_s": "hal-05652339",
+              "producedDateY_i": 2026
+            },
+            {
+              "docid": "5263770",
+              "title_s": [
+                "Diffusion asymptotics of a kinetic model for gas-particle mixtures with energy exchanges"
+              ],
+              "halId_s": "hal-05004987",
+              "producedDateY_i": 2026
+            },
+            {
+              "docid": "5549355",
+              "title_s": [
+                "Inexact subgradient methods for semialgebraic functions"
+              ],
+              "halId_s": "hal-04562371",
+              "producedDateY_i": 2026
+            },
+            {
+              "docid": "5501053",
+              "title_s": [
+                "Computational Explorations on the Tensor Rank and the Additive Complexity of Semifields"
+              ],
+              "halId_s": "hal-05501053",
+              "producedDateY_i": 2026
+            },
+            {
+              "docid": "5419817",
+              "title_s": [
+                "Cognitive Flexibility and Brain Network Energy in Healthy Aging: an Allostatic Perspective from the SENECA model"
+              ],
+              "halId_s": "hal-05419817",
+              "producedDateY_i": 2026
+            },
+            {
+              "docid": "5710282",
+              "title_s": [
+                "Using Energy Flow Analyses (EFA) in a local participatory process for energy policy-making: lessons learned",
+                "Utiliser des analyses des flux énergétiques (AFE) dans le cadre d'un processus de concertation local pour élaborer une politique énergétique : enseignements tirés"
+              ],
+              "halId_s": "hal-05710282",
+              "producedDateY_i": 2026
+            },
+            {
+              "docid": "5552137",
+              "title_s": [
+                "Mixed Super-Circles"
+              ],
+              "halId_s": "hal-05551923",
+              "producedDateY_i": 2026
+            },
+            {
+              "docid": "5525818",
+              "title_s": [
+                "Granular flow past a wall down an incline: cross-comparison between smooth and non-smooth discrete element methods"
+              ],
+              "halId_s": "hal-05525818",
+              "producedDateY_i": 2026
+            },
+            {
+              "docid": "5839794",
+              "title_s": [
+                "Intermolecular Pose Exploration using Subdivided Spheres"
+              ],
+              "halId_s": "hal-05337856",
+              "producedDateY_i": 2026
+            },
+            {
+              "docid": "5768678",
+              "title_s": [
+                "Active Learning under Simulated Class Imbalance and Label Shift in Binary Semantic Segmentation"
+              ],
+              "halId_s": "hal-05447941",
+              "producedDateY_i": 2026
+            },
+            {
+              "docid": "5857962",
+              "title_s": [
+                "Challenges in Non-Polymeric Crystal Structure Prediction: Why a Geometric, Permutation-Invariant Loss is Needed"
+              ],
+              "halId_s": "hal-05285098",
+              "producedDateY_i": 2026
+            },
+            {
+              "docid": "5876984",
+              "title_s": [
+                "Sketch-Oriented Databases"
+              ],
+              "halId_s": "hal-05876984",
+              "producedDateY_i": 2026
+            },
+            {
+              "docid": "5851816",
+              "title_s": [
+                "Foreword to the Special Section on Shape Modeling International 2026 (SMI 2026)"
+              ],
+              "halId_s": "hal-05851313",
+              "producedDateY_i": 2026
+            },
+            {
+              "docid": "5820796",
+              "title_s": [
+                "Theoretical guidelines for annealed Langevin dynamics in compositional simulation-based inference"
+              ],
+              "halId_s": "hal-05820796",
+              "producedDateY_i": 2026
+            },
+            {
+              "docid": "5825082",
+              "title_s": [
+                "Macro Mondrian Conformal Risk Control"
+              ],
+              "halId_s": "hal-05825082",
+              "producedDateY_i": 2026
+            }
+          ]
+        }
+      },
+      "retry_after_ms": null,
+      "attempts": 1
+    }
+  },
+  "caller_bounds": null,
+  "input_mode_id": null
+}

@@ -1,0 +1,263 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "call",
+  "version": "0.1.5",
+  "capability": "search_texts",
+  "input": {
+    "query": "lighthouse"
+  },
+  "responses": [
+    {
+      "strategy_id": "search_texts_v1",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "media_type": "application/json",
+        "body_kind": "json_object",
+        "body": {
+          "batchcomplete": "",
+          "continue": {
+            "sroffset": 10,
+            "continue": "-||"
+          },
+          "query": {
+            "searchinfo": {
+              "totalhits": 2607
+            },
+            "search": [
+              {
+                "ns": 0,
+                "title": "Lighthouse",
+                "pageid": 2902713,
+                "size": 442,
+                "wordcount": 49,
+                "snippet": "Works entitled <span class=\"searchmatch\">Lighthouse</span> 2902713Lighthouse <span class=\"searchmatch\">Lighthouse</span> may refer to: The <span class=\"searchmatch\">Lighthouse</span>, a poem by Henry Wadsworth Longfellow The <span class=\"searchmatch\">Lighthouse</span> (1865), a novel",
+                "timestamp": "2023-01-06T02:43:58Z",
+                "titlesnippet": "<span class=\"searchmatch\">Lighthouse</span>"
+              },
+              {
+                "ns": 0,
+                "title": "The Seaside and the Fireside/The Lighthouse",
+                "pageid": 11219,
+                "size": 101,
+                "wordcount": 461,
+                "snippet": "see The <span class=\"searchmatch\">Lighthouse</span>. The Seaside and the Fireside by Henry Wadsworth Longfellow The <span class=\"searchmatch\">Lighthouse</span> 11219The Seaside and the Fireside — The <span class=\"searchmatch\">Lighthouse</span> ​ The Lighthouse",
+                "timestamp": "2021-04-18T10:28:48Z",
+                "titlesnippet": "The Seaside and the Fireside/The <span class=\"searchmatch\">Lighthouse</span>"
+              },
+              {
+                "ns": 0,
+                "title": "1911 Encyclopædia Britannica/Lighthouse",
+                "pageid": 2585669,
+                "size": 486,
+                "wordcount": 24466,
+                "snippet": "Volume 16 <span class=\"searchmatch\">Lighthouse</span> by William Tregarthen Douglass and Nicholas George Gedye 25856691911 Encyclopædia Britannica, Volume 16 — <span class=\"searchmatch\">Lighthouse</span>William Tregarthen",
+                "timestamp": "2018-10-22T22:04:46Z",
+                "titlesnippet": "1911 Encyclopædia Britannica/<span class=\"searchmatch\">Lighthouse</span>"
+              },
+              {
+                "ns": 0,
+                "title": "The New Student's Reference Work/Eddystone Lighthouse",
+                "pageid": 86673,
+                "size": 1164,
+                "wordcount": 189,
+                "snippet": "Student&#039;s Reference Work Eddystone <span class=\"searchmatch\">Lighthouse</span> 86673The New Student&#039;s Reference Work — Eddystone <span class=\"searchmatch\">Lighthouse</span> Ed′dystone <span class=\"searchmatch\">Lighthouse</span> was first built in 1696–1700",
+                "timestamp": "2007-02-13T20:49:20Z",
+                "titlesnippet": "The New Student&#039;s Reference Work/Eddystone <span class=\"searchmatch\">Lighthouse</span>"
+              },
+              {
+                "ns": 0,
+                "title": "The Strand Magazine/Volume 4/Issue 22/A Visit to the Eddystone Lighthouse",
+                "pageid": 4201250,
+                "size": 519,
+                "wordcount": 5614,
+                "snippet": "Visit to the Eddystone <span class=\"searchmatch\">Lighthouse</span> by F. G. Kitton 4201250The Strand Magazine, Volume 4, Issue 22 — A Visit to the Eddystone <span class=\"searchmatch\">Lighthouse</span>George NewnesF. G. Kitton",
+                "timestamp": "2023-07-25T19:59:36Z",
+                "titlesnippet": "The Strand Magazine/Volume 4/Issue 22/A Visit to the Eddystone <span class=\"searchmatch\">Lighthouse</span>"
+              },
+              {
+                "ns": 0,
+                "title": "On the Lighthouse at Antibes",
+                "pageid": 4565345,
+                "size": 327,
+                "wordcount": 47,
+                "snippet": "Versions of On the <span class=\"searchmatch\">Lighthouse</span> at Antibes by Mathilde Blind 4565345On the <span class=\"searchmatch\">Lighthouse</span> at AntibesMathilde Blind Versions of On the <span class=\"searchmatch\">Lighthouse</span> at Antibes include:",
+                "timestamp": "2024-07-22T17:06:06Z",
+                "titlesnippet": "On the <span class=\"searchmatch\">Lighthouse</span> at Antibes"
+              },
+              {
+                "ns": 0,
+                "title": "To the Lighthouse",
+                "pageid": 4120729,
+                "size": 470,
+                "wordcount": 137,
+                "snippet": "To the <span class=\"searchmatch\">Lighthouse</span> (1927) by Virginia Woolf 4120729To the Lighthouse1927Virginia Woolf ​ To THE <span class=\"searchmatch\">LIGHTHOUSE</span>   by VIRGINIA WOOLF     New York HARCOURT, BRACE",
+                "timestamp": "2023-02-28T09:38:11Z",
+                "titlesnippet": "To the <span class=\"searchmatch\">Lighthouse</span>"
+              },
+              {
+                "ns": 0,
+                "title": "Fairview Boys at Lighthouse Cove",
+                "pageid": 4446008,
+                "size": 751,
+                "wordcount": 206,
+                "snippet": "Fairview Boys at <span class=\"searchmatch\">Lighthouse</span> Cove (1914) by Frederick Gordon 4446008Fairview Boys at <span class=\"searchmatch\">Lighthouse</span> Cove1914Frederick Gordon ​ FAIRVIEW BOYS AT LIGHT- HOUSE",
+                "timestamp": "2024-03-09T18:16:00Z",
+                "titlesnippet": "Fairview Boys at <span class=\"searchmatch\">Lighthouse</span> Cove"
+              },
+              {
+                "ns": 0,
+                "title": "Ruth Fielding at Lighthouse Point",
+                "pageid": 4132272,
+                "size": 761,
+                "wordcount": 203,
+                "snippet": "Fielding at <span class=\"searchmatch\">Lighthouse</span> Point (1913) by Alice B. Emerson 4132272Ruth Fielding at <span class=\"searchmatch\">Lighthouse</span> Point1913Alice B. Emerson ​ Ruth Fielding at <span class=\"searchmatch\">Lighthouse</span> Point OR",
+                "timestamp": "2025-10-05T07:17:38Z",
+                "titlesnippet": "Ruth Fielding at <span class=\"searchmatch\">Lighthouse</span> Point"
+              },
+              {
+                "ns": 0,
+                "title": "Intellectual Reserve v. Utah Lighthouse Ministry 1999",
+                "pageid": 75794,
+                "size": 22364,
+                "wordcount": 3044,
+                "snippet": "Intellectual Reserve v. Utah <span class=\"searchmatch\">Lighthouse</span> Ministry (2000) 75794Intellectual Reserve v. Utah <span class=\"searchmatch\">Lighthouse</span> Ministry2000 United States District Court for the",
+                "timestamp": "2026-04-09T08:31:17Z",
+                "titlesnippet": "Intellectual Reserve v. Utah <span class=\"searchmatch\">Lighthouse</span> Ministry 1999"
+              }
+            ]
+          }
+        },
+        "target_requests": 1
+      }
+    }
+  ],
+  "expected": {
+    "result": {
+      "kind": "outcome",
+      "outcome_id": "search_texts_result",
+      "outcome_class": "success",
+      "case_id": "search_texts_ok",
+      "data": {
+        "batchcomplete": "",
+        "continue": {
+          "sroffset": 10,
+          "continue": "-||"
+        },
+        "query": {
+          "searchinfo": {
+            "totalhits": 2607
+          },
+          "search": [
+            {
+              "ns": 0,
+              "title": "Lighthouse",
+              "pageid": 2902713,
+              "size": 442,
+              "wordcount": 49,
+              "snippet": "Works entitled <span class=\"searchmatch\">Lighthouse</span> 2902713Lighthouse <span class=\"searchmatch\">Lighthouse</span> may refer to: The <span class=\"searchmatch\">Lighthouse</span>, a poem by Henry Wadsworth Longfellow The <span class=\"searchmatch\">Lighthouse</span> (1865), a novel",
+              "timestamp": "2023-01-06T02:43:58Z",
+              "titlesnippet": "<span class=\"searchmatch\">Lighthouse</span>"
+            },
+            {
+              "ns": 0,
+              "title": "The Seaside and the Fireside/The Lighthouse",
+              "pageid": 11219,
+              "size": 101,
+              "wordcount": 461,
+              "snippet": "see The <span class=\"searchmatch\">Lighthouse</span>. The Seaside and the Fireside by Henry Wadsworth Longfellow The <span class=\"searchmatch\">Lighthouse</span> 11219The Seaside and the Fireside — The <span class=\"searchmatch\">Lighthouse</span> ​ The Lighthouse",
+              "timestamp": "2021-04-18T10:28:48Z",
+              "titlesnippet": "The Seaside and the Fireside/The <span class=\"searchmatch\">Lighthouse</span>"
+            },
+            {
+              "ns": 0,
+              "title": "1911 Encyclopædia Britannica/Lighthouse",
+              "pageid": 2585669,
+              "size": 486,
+              "wordcount": 24466,
+              "snippet": "Volume 16 <span class=\"searchmatch\">Lighthouse</span> by William Tregarthen Douglass and Nicholas George Gedye 25856691911 Encyclopædia Britannica, Volume 16 — <span class=\"searchmatch\">Lighthouse</span>William Tregarthen",
+              "timestamp": "2018-10-22T22:04:46Z",
+              "titlesnippet": "1911 Encyclopædia Britannica/<span class=\"searchmatch\">Lighthouse</span>"
+            },
+            {
+              "ns": 0,
+              "title": "The New Student's Reference Work/Eddystone Lighthouse",
+              "pageid": 86673,
+              "size": 1164,
+              "wordcount": 189,
+              "snippet": "Student&#039;s Reference Work Eddystone <span class=\"searchmatch\">Lighthouse</span> 86673The New Student&#039;s Reference Work — Eddystone <span class=\"searchmatch\">Lighthouse</span> Ed′dystone <span class=\"searchmatch\">Lighthouse</span> was first built in 1696–1700",
+              "timestamp": "2007-02-13T20:49:20Z",
+              "titlesnippet": "The New Student&#039;s Reference Work/Eddystone <span class=\"searchmatch\">Lighthouse</span>"
+            },
+            {
+              "ns": 0,
+              "title": "The Strand Magazine/Volume 4/Issue 22/A Visit to the Eddystone Lighthouse",
+              "pageid": 4201250,
+              "size": 519,
+              "wordcount": 5614,
+              "snippet": "Visit to the Eddystone <span class=\"searchmatch\">Lighthouse</span> by F. G. Kitton 4201250The Strand Magazine, Volume 4, Issue 22 — A Visit to the Eddystone <span class=\"searchmatch\">Lighthouse</span>George NewnesF. G. Kitton",
+              "timestamp": "2023-07-25T19:59:36Z",
+              "titlesnippet": "The Strand Magazine/Volume 4/Issue 22/A Visit to the Eddystone <span class=\"searchmatch\">Lighthouse</span>"
+            },
+            {
+              "ns": 0,
+              "title": "On the Lighthouse at Antibes",
+              "pageid": 4565345,
+              "size": 327,
+              "wordcount": 47,
+              "snippet": "Versions of On the <span class=\"searchmatch\">Lighthouse</span> at Antibes by Mathilde Blind 4565345On the <span class=\"searchmatch\">Lighthouse</span> at AntibesMathilde Blind Versions of On the <span class=\"searchmatch\">Lighthouse</span> at Antibes include:",
+              "timestamp": "2024-07-22T17:06:06Z",
+              "titlesnippet": "On the <span class=\"searchmatch\">Lighthouse</span> at Antibes"
+            },
+            {
+              "ns": 0,
+              "title": "To the Lighthouse",
+              "pageid": 4120729,
+              "size": 470,
+              "wordcount": 137,
+              "snippet": "To the <span class=\"searchmatch\">Lighthouse</span> (1927) by Virginia Woolf 4120729To the Lighthouse1927Virginia Woolf ​ To THE <span class=\"searchmatch\">LIGHTHOUSE</span>   by VIRGINIA WOOLF     New York HARCOURT, BRACE",
+              "timestamp": "2023-02-28T09:38:11Z",
+              "titlesnippet": "To the <span class=\"searchmatch\">Lighthouse</span>"
+            },
+            {
+              "ns": 0,
+              "title": "Fairview Boys at Lighthouse Cove",
+              "pageid": 4446008,
+              "size": 751,
+              "wordcount": 206,
+              "snippet": "Fairview Boys at <span class=\"searchmatch\">Lighthouse</span> Cove (1914) by Frederick Gordon 4446008Fairview Boys at <span class=\"searchmatch\">Lighthouse</span> Cove1914Frederick Gordon ​ FAIRVIEW BOYS AT LIGHT- HOUSE",
+              "timestamp": "2024-03-09T18:16:00Z",
+              "titlesnippet": "Fairview Boys at <span class=\"searchmatch\">Lighthouse</span> Cove"
+            },
+            {
+              "ns": 0,
+              "title": "Ruth Fielding at Lighthouse Point",
+              "pageid": 4132272,
+              "size": 761,
+              "wordcount": 203,
+              "snippet": "Fielding at <span class=\"searchmatch\">Lighthouse</span> Point (1913) by Alice B. Emerson 4132272Ruth Fielding at <span class=\"searchmatch\">Lighthouse</span> Point1913Alice B. Emerson ​ Ruth Fielding at <span class=\"searchmatch\">Lighthouse</span> Point OR",
+              "timestamp": "2025-10-05T07:17:38Z",
+              "titlesnippet": "Ruth Fielding at <span class=\"searchmatch\">Lighthouse</span> Point"
+            },
+            {
+              "ns": 0,
+              "title": "Intellectual Reserve v. Utah Lighthouse Ministry 1999",
+              "pageid": 75794,
+              "size": 22364,
+              "wordcount": 3044,
+              "snippet": "Intellectual Reserve v. Utah <span class=\"searchmatch\">Lighthouse</span> Ministry (2000) 75794Intellectual Reserve v. Utah <span class=\"searchmatch\">Lighthouse</span> Ministry2000 United States District Court for the",
+              "timestamp": "2026-04-09T08:31:17Z",
+              "titlesnippet": "Intellectual Reserve v. Utah <span class=\"searchmatch\">Lighthouse</span> Ministry 1999"
+            }
+          ]
+        }
+      },
+      "retry_after_ms": null,
+      "attempts": 1
+    }
+  },
+  "caller_bounds": null,
+  "input_mode_id": null
+}

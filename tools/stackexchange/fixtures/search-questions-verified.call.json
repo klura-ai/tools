@@ -1,0 +1,1373 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "call",
+  "version": "0.1.4",
+  "capability": "search_questions",
+  "input": {
+    "q": "python generators",
+    "site": "stackoverflow"
+  },
+  "responses": [
+    {
+      "strategy_id": "search_questions_v1",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json; charset=utf-8"
+        },
+        "media_type": "application/json",
+        "body_kind": "json_object",
+        "body": {
+          "items": [
+            {
+              "tags": [
+                "python",
+                "performance",
+                "python-3.x",
+                "range",
+                "python-internals"
+              ],
+              "owner": {
+                "account_id": 2837118,
+                "reputation": 45759,
+                "user_id": 2437514,
+                "user_type": "registered",
+                "accept_rate": 69,
+                "profile_image": "https://i.sstatic.net/8QN0K.jpg?s=256",
+                "display_name": "Rick",
+                "link": "https://stackoverflow.com/users/2437514/rick"
+              },
+              "is_answered": true,
+              "view_count": 386131,
+              "protected_date": 1506854658,
+              "accepted_answer_id": 30081318,
+              "answer_count": 12,
+              "score": 3069,
+              "last_activity_date": 1684485824,
+              "creation_date": 1430926363,
+              "last_edit_date": 1663591139,
+              "question_id": 30081275,
+              "content_license": "CC BY-SA 4.0",
+              "link": "https://stackoverflow.com/questions/30081275/why-is-1000000000000000-in-range1000000000000001-so-fast-in-python-3",
+              "title": "Why is &quot;1000000000000000 in range(1000000000000001)&quot; so fast in Python 3?"
+            },
+            {
+              "tags": [
+                "python",
+                "iterator",
+                "generator"
+              ],
+              "owner": {
+                "account_id": 131641,
+                "reputation": 8475,
+                "user_id": 331787,
+                "user_type": "registered",
+                "accept_rate": 38,
+                "profile_image": "https://www.gravatar.com/avatar/5c67535bc8192c2c6ad6e4d7d13f7a8d?s=256&d=identicon&r=PG",
+                "display_name": "newToProgramming",
+                "link": "https://stackoverflow.com/users/331787/newtoprogramming"
+              },
+              "is_answered": true,
+              "view_count": 316808,
+              "protected_date": 1513283406,
+              "answer_count": 17,
+              "score": 833,
+              "last_activity_date": 1777960392,
+              "creation_date": 1273094048,
+              "last_edit_date": 1423167241,
+              "question_id": 2776829,
+              "content_license": "CC BY-SA 3.0",
+              "link": "https://stackoverflow.com/questions/2776829/difference-between-pythons-generators-and-iterators",
+              "title": "Difference between Python&#39;s Generators and Iterators"
+            },
+            {
+              "tags": [
+                "python",
+                "hidden-features"
+              ],
+              "owner": {
+                "account_id": 1947,
+                "reputation": 5896,
+                "user_id": 2679,
+                "user_type": "registered",
+                "accept_rate": 80,
+                "profile_image": "https://www.gravatar.com/avatar/703f10be721a80be8971a9d92257e7c3?s=256&d=identicon&r=PG",
+                "display_name": "jelovirt",
+                "link": "https://stackoverflow.com/users/2679/jelovirt"
+              },
+              "is_answered": true,
+              "view_count": 735033,
+              "closed_date": 1329768589,
+              "answer_count": 191,
+              "community_owned_date": 1221825036,
+              "score": 1414,
+              "locked_date": 1331337287,
+              "last_activity_date": 1344045294,
+              "creation_date": 1221825036,
+              "last_edit_date": 1592644375,
+              "question_id": 101268,
+              "link": "https://stackoverflow.com/questions/101268/hidden-features-of-python",
+              "closed_reason": "not constructive",
+              "title": "Hidden features of Python"
+            },
+            {
+              "tags": [
+                "python",
+                "random",
+                "integer"
+              ],
+              "owner": {
+                "account_id": 94058,
+                "reputation": 65162,
+                "user_id": 257022,
+                "user_type": "registered",
+                "accept_rate": 98,
+                "profile_image": "https://www.gravatar.com/avatar/e6260b6943182933dffdca8d3a4697b6?s=256&d=identicon&r=PG",
+                "display_name": "aneuryzm",
+                "link": "https://stackoverflow.com/users/257022/aneuryzm"
+              },
+              "is_answered": true,
+              "view_count": 3011354,
+              "protected_date": 1441788197,
+              "accepted_answer_id": 3996930,
+              "answer_count": 24,
+              "score": 1932,
+              "last_activity_date": 1742835955,
+              "creation_date": 1287751709,
+              "last_edit_date": 1723352811,
+              "question_id": 3996904,
+              "content_license": "CC BY-SA 4.0",
+              "link": "https://stackoverflow.com/questions/3996904/generate-random-integers-between-0-and-9",
+              "title": "Generate random integers between 0 and 9"
+            },
+            {
+              "tags": [
+                "python",
+                "yield"
+              ],
+              "owner": {
+                "account_id": 199019,
+                "reputation": 78589,
+                "user_id": 444036,
+                "user_type": "registered",
+                "accept_rate": 97,
+                "profile_image": "https://i.sstatic.net/My2AZ.jpg?s=256",
+                "display_name": "Paulo Scardine",
+                "link": "https://stackoverflow.com/users/444036/paulo-scardine"
+              },
+              "is_answered": true,
+              "view_count": 360155,
+              "accepted_answer_id": 26109157,
+              "answer_count": 13,
+              "score": 761,
+              "last_activity_date": 1787769514,
+              "creation_date": 1331753621,
+              "last_edit_date": 1787762955,
+              "question_id": 9708902,
+              "content_license": "CC BY-SA 4.0",
+              "link": "https://stackoverflow.com/questions/9708902/in-practice-what-are-the-main-uses-for-the-yield-from-syntax-in-python-3-3",
+              "title": "In practice, what are the main uses for the &quot;yield from&quot; syntax in Python 3.3?"
+            },
+            {
+              "tags": [
+                "python",
+                "generator"
+              ],
+              "owner": {
+                "account_id": 51624,
+                "reputation": 35151,
+                "user_id": 154280,
+                "user_type": "registered",
+                "accept_rate": 100,
+                "profile_image": "https://i.sstatic.net/i895E.jpg?s=256",
+                "display_name": "Federer",
+                "link": "https://stackoverflow.com/users/154280/federer"
+              },
+              "is_answered": true,
+              "view_count": 217473,
+              "protected_date": 1368655000,
+              "accepted_answer_id": 1756156,
+              "answer_count": 13,
+              "score": 274,
+              "last_activity_date": 1707941768,
+              "creation_date": 1258552011,
+              "last_edit_date": 1526805887,
+              "question_id": 1756096,
+              "content_license": "CC BY-SA 4.0",
+              "link": "https://stackoverflow.com/questions/1756096/understanding-generators-in-python",
+              "title": "Understanding generators in Python"
+            },
+            {
+              "tags": [
+                "java",
+                "foreach",
+                "syntactic-sugar"
+              ],
+              "owner": {
+                "account_id": 3517,
+                "reputation": 32209,
+                "user_id": 5074,
+                "user_type": "registered",
+                "accept_rate": 78,
+                "profile_image": "https://www.gravatar.com/avatar/5ed19e00dca9ce442f9d057337a5634f?s=256&d=identicon&r=PG",
+                "display_name": "Jay R.",
+                "link": "https://stackoverflow.com/users/5074/jay-r"
+              },
+              "is_answered": true,
+              "view_count": 2950083,
+              "protected_date": 1406360427,
+              "accepted_answer_id": 85206,
+              "answer_count": 29,
+              "score": 1732,
+              "last_activity_date": 1712332760,
+              "creation_date": 1221669872,
+              "last_edit_date": 1697225111,
+              "question_id": 85190,
+              "content_license": "CC BY-SA 4.0",
+              "link": "https://stackoverflow.com/questions/85190/in-detail-how-does-the-for-each-loop-work-in-java",
+              "title": "In detail, how does the &#39;for each&#39; loop work in Java?"
+            },
+            {
+              "tags": [
+                "python",
+                "generator"
+              ],
+              "owner": {
+                "account_id": 164637,
+                "reputation": 2971,
+                "user_id": 387523,
+                "user_type": "registered",
+                "profile_image": "https://www.gravatar.com/avatar/feefaaf63567f32c29902153d1d731bc?s=256&d=identicon&r=PG",
+                "display_name": "Homer Xing",
+                "link": "https://stackoverflow.com/users/387523/homer-xing"
+              },
+              "is_answered": true,
+              "view_count": 166497,
+              "answer_count": 15,
+              "score": 297,
+              "last_activity_date": 1695292429,
+              "creation_date": 1278664145,
+              "last_edit_date": 1673069339,
+              "question_id": 3211041,
+              "content_license": "CC BY-SA 4.0",
+              "link": "https://stackoverflow.com/questions/3211041/how-to-join-two-generators-or-other-iterables-in-python",
+              "title": "How to join two generators (or other iterables) in Python?"
+            },
+            {
+              "tags": [
+                "javascript",
+                "node.js",
+                "web-applications"
+              ],
+              "owner": {
+                "account_id": 61821,
+                "reputation": 117848,
+                "user_id": 184046,
+                "user_type": "registered",
+                "accept_rate": 84,
+                "profile_image": "https://www.gravatar.com/avatar/3d480969cbace51e179e5e4928e81603?s=256&d=identicon&r=PG",
+                "display_name": "Legend",
+                "link": "https://stackoverflow.com/users/184046/legend"
+              },
+              "is_answered": true,
+              "view_count": 590356,
+              "accepted_answer_id": 5062670,
+              "answer_count": 17,
+              "score": 2190,
+              "locked_date": 1471533961,
+              "last_activity_date": 1783359002,
+              "creation_date": 1298265651,
+              "last_edit_date": 1783359002,
+              "question_id": 5062614,
+              "content_license": "CC BY-SA 4.0",
+              "link": "https://stackoverflow.com/questions/5062614/how-to-decide-when-to-use-node-js",
+              "title": "How to decide when to use Node.js?"
+            },
+            {
+              "tags": [
+                "python",
+                "directory-structure",
+                "organization",
+                "project-structure"
+              ],
+              "owner": {
+                "account_id": 7680,
+                "reputation": 12050,
+                "user_id": 13402,
+                "user_type": "registered",
+                "accept_rate": 75,
+                "profile_image": "https://www.gravatar.com/avatar/3f598964c52b161d1a743eba43c8c35b?s=256&d=identicon&r=PG",
+                "display_name": "kbluck",
+                "link": "https://stackoverflow.com/users/13402/kbluck"
+              },
+              "is_answered": true,
+              "view_count": 799406,
+              "protected_date": 1457177550,
+              "closed_date": 1484594768,
+              "accepted_answer_id": 193181,
+              "answer_count": 8,
+              "score": 990,
+              "last_activity_date": 1738441914,
+              "creation_date": 1223675434,
+              "last_edit_date": 1489415964,
+              "question_id": 193161,
+              "link": "https://stackoverflow.com/questions/193161/what-is-the-best-project-structure-for-a-python-application",
+              "closed_reason": "Needs more focus",
+              "title": "What is the best project structure for a Python application?"
+            },
+            {
+              "tags": [
+                "python",
+                "oop",
+                "methods",
+                "monkeypatching"
+              ],
+              "owner": {
+                "account_id": 117,
+                "reputation": 33609,
+                "user_id": 145,
+                "user_type": "registered",
+                "accept_rate": 33,
+                "profile_image": "https://www.gravatar.com/avatar/112fa979b32463e3b54e098d1b3b0324?s=256&d=identicon&r=PG",
+                "display_name": "akdom",
+                "link": "https://stackoverflow.com/users/145/akdom"
+              },
+              "is_answered": true,
+              "view_count": 416721,
+              "protected_date": 1451667217,
+              "accepted_answer_id": 2982,
+              "answer_count": 19,
+              "score": 872,
+              "last_activity_date": 1687061431,
+              "creation_date": 1217816271,
+              "last_edit_date": 1687061431,
+              "question_id": 972,
+              "content_license": "CC BY-SA 4.0",
+              "link": "https://stackoverflow.com/questions/972/adding-a-method-to-an-existing-object-instance-in-python",
+              "title": "Adding a method to an existing object instance in Python"
+            },
+            {
+              "tags": [
+                "python",
+                "md5",
+                "checksum",
+                "hashlib"
+              ],
+              "owner": {
+                "account_id": 177064,
+                "reputation": 5911,
+                "user_id": 408168,
+                "user_type": "registered",
+                "accept_rate": 90,
+                "profile_image": "https://www.gravatar.com/avatar/5e81af9a78e50d10204ce1f2abb8bd00?s=256&d=identicon&r=PG",
+                "display_name": "Alexander",
+                "link": "https://stackoverflow.com/users/408168/alexander"
+              },
+              "is_answered": true,
+              "view_count": 467574,
+              "accepted_answer_id": 3431838,
+              "answer_count": 9,
+              "score": 486,
+              "last_activity_date": 1760558870,
+              "creation_date": 1281210652,
+              "last_edit_date": 1760558870,
+              "question_id": 3431825,
+              "content_license": "CC BY-SA 4.0",
+              "link": "https://stackoverflow.com/questions/3431825/how-to-generate-an-md5-checksum-of-a-file-in-python",
+              "title": "How to generate an MD5 checksum of a file in Python?"
+            },
+            {
+              "tags": [
+                "python",
+                "generator"
+              ],
+              "owner": {
+                "account_id": 385805,
+                "reputation": 13882,
+                "user_id": 743188,
+                "user_type": "registered",
+                "accept_rate": 64,
+                "profile_image": "https://i.sstatic.net/LhreS.jpg?s=256",
+                "display_name": "Tommy",
+                "link": "https://stackoverflow.com/users/743188/tommy"
+              },
+              "is_answered": true,
+              "view_count": 162347,
+              "accepted_answer_id": 19302694,
+              "answer_count": 11,
+              "score": 287,
+              "last_activity_date": 1763120774,
+              "creation_date": 1381426699,
+              "last_edit_date": 1663287614,
+              "question_id": 19302530,
+              "content_license": "CC BY-SA 4.0",
+              "link": "https://stackoverflow.com/questions/19302530/what-is-the-purpose-of-the-send-function-on-python-generators",
+              "title": "What is the purpose of the &quot;send&quot; function on Python generators?"
+            },
+            {
+              "tags": [
+                "python",
+                "optimization",
+                "iterator",
+                "generator"
+              ],
+              "owner": {
+                "account_id": 10114,
+                "reputation": 12719,
+                "user_id": 18950,
+                "user_type": "registered",
+                "accept_rate": 87,
+                "profile_image": "https://www.gravatar.com/avatar/686ec45fbd9e3c29e48dd3c6d1dd2120?s=256&d=identicon&r=PG",
+                "display_name": "David Eyk",
+                "link": "https://stackoverflow.com/users/18950/david-eyk"
+              },
+              "is_answered": true,
+              "view_count": 22774,
+              "accepted_answer_id": 26635939,
+              "answer_count": 11,
+              "score": 93,
+              "last_activity_date": 1713260470,
+              "creation_date": 1225254302,
+              "last_edit_date": 1495542370,
+              "question_id": 245792,
+              "content_license": "CC BY-SA 3.0",
+              "link": "https://stackoverflow.com/questions/245792/when-is-not-a-good-time-to-use-python-generators",
+              "title": "When is not a good time to use python generators?"
+            },
+            {
+              "tags": [
+                "python",
+                "ruby",
+                "generator",
+                "enumerator"
+              ],
+              "owner": {
+                "account_id": 25839,
+                "reputation": 30071,
+                "user_id": 66725,
+                "user_type": "registered",
+                "accept_rate": 74,
+                "profile_image": "https://www.gravatar.com/avatar/d75b2602c9eae6f190f0b098e0ef16f6?s=256&d=identicon&r=PG&f=y&so-version=2",
+                "display_name": "horseyguy",
+                "link": "https://stackoverflow.com/users/66725/horseyguy"
+              },
+              "is_answered": true,
+              "view_count": 4928,
+              "answer_count": 3,
+              "score": 20,
+              "last_activity_date": 1340906522,
+              "creation_date": 1285435540,
+              "last_edit_date": 1285450839,
+              "question_id": 3794762,
+              "content_license": "CC BY-SA 2.5",
+              "link": "https://stackoverflow.com/questions/3794762/ruby-generators-vs-python-generators",
+              "title": "Ruby generators vs Python generators"
+            },
+            {
+              "tags": [
+                "python",
+                "exception",
+                "logging",
+                "python-logging"
+              ],
+              "owner": {
+                "account_id": 55908,
+                "reputation": 15317,
+                "user_id": 167516,
+                "user_type": "registered",
+                "accept_rate": 87,
+                "profile_image": "https://www.gravatar.com/avatar/82c0c809731a1cfbe4d3fe6a0fe3ed3c?s=256&d=identicon&r=PG&f=y&so-version=2",
+                "display_name": "probably at the beach",
+                "link": "https://stackoverflow.com/users/167516/probably-at-the-beach"
+              },
+              "is_answered": true,
+              "view_count": 780152,
+              "protected_date": 1563182871,
+              "accepted_answer_id": 5191885,
+              "answer_count": 17,
+              "score": 798,
+              "last_activity_date": 1752328498,
+              "creation_date": 1299230480,
+              "last_edit_date": 1679476100,
+              "question_id": 5191830,
+              "content_license": "CC BY-SA 4.0",
+              "link": "https://stackoverflow.com/questions/5191830/how-do-i-log-a-python-error-with-debug-information",
+              "title": "How do I log a Python error with debug information?"
+            },
+            {
+              "tags": [
+                "python",
+                "generator",
+                "yield"
+              ],
+              "owner": {
+                "account_id": 50244,
+                "reputation": 23762,
+                "user_id": 149818,
+                "user_type": "registered",
+                "accept_rate": 74,
+                "profile_image": "https://www.gravatar.com/avatar/2a2cc0bea23b5e604a252f0f3f0456aa?s=256&d=identicon&r=PG",
+                "display_name": "Dewfy",
+                "link": "https://stackoverflow.com/users/149818/dewfy"
+              },
+              "is_answered": true,
+              "view_count": 137865,
+              "accepted_answer_id": 1271481,
+              "answer_count": 19,
+              "score": 226,
+              "last_activity_date": 1750800357,
+              "creation_date": 1250161848,
+              "last_edit_date": 1673217580,
+              "question_id": 1271320,
+              "content_license": "CC BY-SA 4.0",
+              "link": "https://stackoverflow.com/questions/1271320/resetting-generator-object-in-python",
+              "title": "Resetting generator object in Python"
+            },
+            {
+              "tags": [
+                "python",
+                "generator"
+              ],
+              "owner": {
+                "account_id": 159676,
+                "reputation": 93221,
+                "user_id": 379235,
+                "user_type": "registered",
+                "accept_rate": 62,
+                "profile_image": "https://i.sstatic.net/qSUBs.png?s=256",
+                "display_name": "daydreamer",
+                "link": "https://stackoverflow.com/users/379235/daydreamer"
+              },
+              "is_answered": true,
+              "view_count": 2285,
+              "closed_date": 1285451035,
+              "accepted_answer_id": 3795680,
+              "answer_count": 4,
+              "score": 2,
+              "last_activity_date": 1285450860,
+              "creation_date": 1285450474,
+              "last_edit_date": 1495540355,
+              "question_id": 3795656,
+              "link": "https://stackoverflow.com/questions/3795656/what-are-python-generators",
+              "closed_reason": "exact duplicate",
+              "title": "What are python generators?"
+            },
+            {
+              "tags": [
+                "python",
+                "date",
+                "datetime",
+                "timedelta"
+              ],
+              "owner": {
+                "account_id": 457739,
+                "reputation": 7243,
+                "user_id": 857223,
+                "user_type": "registered",
+                "accept_rate": 33,
+                "profile_image": "https://www.gravatar.com/avatar/4c8856df590c0f0a1b7574d3cd37f7e9?s=256&d=identicon&r=PG",
+                "display_name": "MuraliKrishna",
+                "link": "https://stackoverflow.com/users/857223/muralikrishna"
+              },
+              "is_answered": true,
+              "view_count": 1108323,
+              "accepted_answer_id": 6871482,
+              "answer_count": 19,
+              "score": 700,
+              "last_activity_date": 1760715207,
+              "creation_date": 1311931039,
+              "last_edit_date": 1700762404,
+              "question_id": 6871016,
+              "content_license": "CC BY-SA 4.0",
+              "link": "https://stackoverflow.com/questions/6871016/adding-days-to-a-date-in-python",
+              "title": "Adding days to a date in Python"
+            },
+            {
+              "tags": [
+                "python",
+                "uml",
+                "diagram"
+              ],
+              "owner": {
+                "account_id": 8826,
+                "reputation": 4111,
+                "user_id": 16056,
+                "user_type": "registered",
+                "profile_image": "https://www.gravatar.com/avatar/e4c5e3c69566ff80db62a4ab521b6e5a?s=256&d=identicon&r=PG",
+                "display_name": "Mike Pirnat",
+                "link": "https://stackoverflow.com/users/16056/mike-pirnat"
+              },
+              "is_answered": true,
+              "view_count": 378541,
+              "closed_date": 1364836791,
+              "answer_count": 9,
+              "score": 410,
+              "last_activity_date": 1682121258,
+              "creation_date": 1225750090,
+              "last_edit_date": 1430620827,
+              "question_id": 260165,
+              "link": "https://stackoverflow.com/questions/260165/whats-the-best-way-to-generate-a-uml-diagram-from-python-source-code",
+              "closed_reason": "not constructive",
+              "title": "What&#39;s the best way to generate a UML diagram from Python source code?"
+            },
+            {
+              "tags": [
+                "python",
+                "generator"
+              ],
+              "owner": {
+                "account_id": 273771,
+                "reputation": 6500,
+                "user_id": 565595,
+                "user_type": "registered",
+                "accept_rate": 65,
+                "profile_image": "https://i.sstatic.net/IMv3L.jpg?s=256",
+                "display_name": "Pushpak Dagade",
+                "link": "https://stackoverflow.com/users/565595/pushpak-dagade"
+              },
+              "is_answered": true,
+              "view_count": 86220,
+              "accepted_answer_id": 6416585,
+              "answer_count": 10,
+              "score": 225,
+              "last_activity_date": 1694503885,
+              "creation_date": 1308598948,
+              "last_edit_date": 1694503447,
+              "question_id": 6416538,
+              "content_license": "CC BY-SA 4.0",
+              "link": "https://stackoverflow.com/questions/6416538/how-to-check-if-an-object-is-a-generator-object-in-python",
+              "title": "How to check if an object is a generator object in Python?"
+            },
+            {
+              "tags": [
+                "python",
+                "module"
+              ],
+              "owner": {
+                "account_id": 3306,
+                "reputation": 151332,
+                "user_id": 4766,
+                "user_type": "registered",
+                "accept_rate": 96,
+                "profile_image": "https://www.gravatar.com/avatar/56dbb3799dd6358c3bee3468d0328046?s=256&d=identicon&r=PG",
+                "display_name": "Daryl Spitzer",
+                "link": "https://stackoverflow.com/users/4766/daryl-spitzer"
+              },
+              "is_answered": true,
+              "view_count": 940933,
+              "closed_date": 1719682333,
+              "accepted_answer_id": 269825,
+              "answer_count": 22,
+              "score": 629,
+              "last_activity_date": 1702505874,
+              "creation_date": 1225996612,
+              "last_edit_date": 1456352058,
+              "question_id": 269795,
+              "link": "https://stackoverflow.com/questions/269795/how-do-i-find-the-location-of-python-module-sources",
+              "closed_reason": "Duplicate",
+              "title": "How do I find the location of Python module sources?"
+            },
+            {
+              "tags": [
+                "python",
+                "printing",
+                "flush",
+                "output-buffering"
+              ],
+              "owner": {
+                "account_id": 5481,
+                "reputation": 17247,
+                "user_id": 8835,
+                "user_type": "registered",
+                "accept_rate": 64,
+                "profile_image": "https://www.gravatar.com/avatar/2e719deca00d05162018ff4c3b94294b?s=256&d=identicon&r=PG",
+                "display_name": "Walter Nissen",
+                "link": "https://stackoverflow.com/users/8835/walter-nissen"
+              },
+              "is_answered": true,
+              "view_count": 1211134,
+              "protected_date": 1545287834,
+              "accepted_answer_id": 230774,
+              "answer_count": 14,
+              "score": 1647,
+              "last_activity_date": 1711012394,
+              "creation_date": 1224784779,
+              "last_edit_date": 1672615848,
+              "question_id": 230751,
+              "content_license": "CC BY-SA 4.0",
+              "link": "https://stackoverflow.com/questions/230751/how-can-i-flush-the-output-of-the-print-function",
+              "title": "How can I flush the output of the print function?"
+            },
+            {
+              "tags": [
+                "python",
+                "python-2.7"
+              ],
+              "owner": {
+                "account_id": 4571783,
+                "reputation": 23,
+                "user_id": 3711303,
+                "user_type": "registered",
+                "profile_image": "https://www.gravatar.com/avatar/5bdf94174ba8603546251d0df0187386?s=256&d=identicon&r=PG&f=y&so-version=2",
+                "display_name": "user3711303",
+                "link": "https://stackoverflow.com/users/3711303/user3711303"
+              },
+              "is_answered": true,
+              "view_count": 2156,
+              "accepted_answer_id": 24705295,
+              "answer_count": 3,
+              "score": 0,
+              "last_activity_date": 1405108240,
+              "creation_date": 1405107178,
+              "question_id": 24705197,
+              "content_license": "CC BY-SA 3.0",
+              "link": "https://stackoverflow.com/questions/24705197/python-generators-timeit",
+              "title": "Python generators timeit"
+            },
+            {
+              "tags": [
+                "python",
+                "video",
+                "wxpython",
+                "animated-gif"
+              ],
+              "owner": {
+                "account_id": 32514,
+                "reputation": 77580,
+                "user_id": 90308,
+                "user_type": "registered",
+                "accept_rate": 93,
+                "profile_image": "https://www.gravatar.com/avatar/7b7aefbc459629eb4c864b825894c9c4?s=256&d=identicon&r=PG",
+                "display_name": "FogleBird",
+                "link": "https://stackoverflow.com/users/90308/foglebird"
+              },
+              "is_answered": true,
+              "view_count": 508984,
+              "protected_date": 1617549527,
+              "accepted_answer_id": 753832,
+              "answer_count": 24,
+              "score": 368,
+              "last_activity_date": 1733229012,
+              "creation_date": 1239821834,
+              "last_edit_date": 1239825581,
+              "question_id": 753190,
+              "content_license": "CC BY-SA 2.5",
+              "link": "https://stackoverflow.com/questions/753190/programmatically-generate-video-or-animated-gif-in-python",
+              "title": "Programmatically generate video or animated GIF in Python?"
+            },
+            {
+              "tags": [
+                "python",
+                "python-3.x"
+              ],
+              "owner": {
+                "account_id": 1680610,
+                "reputation": 8063,
+                "user_id": 1544915,
+                "user_type": "registered",
+                "accept_rate": 81,
+                "profile_image": "https://www.gravatar.com/avatar/49d0682bc23bba509cddc75901860fd5?s=256&d=identicon&r=PG",
+                "display_name": "Max",
+                "link": "https://stackoverflow.com/users/1544915/max"
+              },
+              "is_answered": true,
+              "view_count": 44310,
+              "accepted_answer_id": 12274637,
+              "answer_count": 2,
+              "score": 90,
+              "last_activity_date": 1495384438,
+              "creation_date": 1346820321,
+              "last_edit_date": 1495540049,
+              "question_id": 12274606,
+              "content_license": "CC BY-SA 3.0",
+              "link": "https://stackoverflow.com/questions/12274606/theres-no-next-function-in-a-yield-generator-in-python-3",
+              "title": "there&#39;s no next() function in a yield generator in python 3"
+            },
+            {
+              "tags": [
+                "python",
+                "list-comprehension",
+                "map-function"
+              ],
+              "owner": {
+                "account_id": 18909,
+                "reputation": 15023,
+                "user_id": 43818,
+                "user_type": "registered",
+                "accept_rate": 100,
+                "profile_image": "https://www.gravatar.com/avatar/a96bf04878e16651296550632196053d?s=256&d=identicon&r=PG",
+                "display_name": "TimothyAWiseman",
+                "link": "https://stackoverflow.com/users/43818/timothyawiseman"
+              },
+              "is_answered": true,
+              "view_count": 362741,
+              "accepted_answer_id": 1247490,
+              "answer_count": 14,
+              "score": 1000,
+              "last_activity_date": 1673829537,
+              "creation_date": 1249688611,
+              "last_edit_date": 1673828473,
+              "question_id": 1247486,
+              "content_license": "CC BY-SA 4.0",
+              "link": "https://stackoverflow.com/questions/1247486/list-comprehension-vs-map",
+              "title": "List comprehension vs map"
+            },
+            {
+              "tags": [
+                "python",
+                "parallel-processing",
+                "generator"
+              ],
+              "owner": {
+                "account_id": 5147351,
+                "reputation": 93,
+                "user_id": 4122938,
+                "user_type": "registered",
+                "accept_rate": 50,
+                "profile_image": "https://www.gravatar.com/avatar/53a9bb53dbec08265d447bb6f34f48e4?s=256&d=identicon&r=PG&f=y&so-version=2",
+                "display_name": "Senthil",
+                "link": "https://stackoverflow.com/users/4122938/senthil"
+              },
+              "is_answered": true,
+              "view_count": 1900,
+              "accepted_answer_id": 26898024,
+              "answer_count": 1,
+              "score": 2,
+              "last_activity_date": 1422031653,
+              "creation_date": 1415831425,
+              "last_edit_date": 1422031653,
+              "question_id": 26897922,
+              "content_license": "CC BY-SA 3.0",
+              "link": "https://stackoverflow.com/questions/26897922/accessing-python-generators-in-parallel-using-multiprocessing-module",
+              "title": "Accessing python generators in parallel using multiprocessing module"
+            },
+            {
+              "tags": [
+                "python",
+                "generator"
+              ],
+              "owner": {
+                "account_id": 130433,
+                "reputation": 66053,
+                "user_id": 329700,
+                "user_type": "registered",
+                "accept_rate": 74,
+                "profile_image": "https://www.gravatar.com/avatar/41910a452554b187d044c00c576866b1?s=256&d=identicon&r=PG",
+                "display_name": "Kevin Burke",
+                "link": "https://stackoverflow.com/users/329700/kevin-burke"
+              },
+              "is_answered": true,
+              "view_count": 658,
+              "accepted_answer_id": 9025487,
+              "answer_count": 1,
+              "score": 2,
+              "last_activity_date": 1327613225,
+              "creation_date": 1327612377,
+              "last_edit_date": 1327613195,
+              "question_id": 9025419,
+              "content_license": "CC BY-SA 3.0",
+              "link": "https://stackoverflow.com/questions/9025419/common-items-in-two-python-generators",
+              "title": "Common items in two Python generators"
+            },
+            {
+              "tags": [
+                "python",
+                "generator",
+                "peek"
+              ],
+              "owner": {
+                "account_id": 94479,
+                "reputation": 80767,
+                "user_id": 257942,
+                "user_type": "registered",
+                "accept_rate": 69,
+                "profile_image": "https://www.gravatar.com/avatar/f9c4e8634440f91d54c93003878b89b4?s=256&d=identicon&r=PG",
+                "display_name": "bodacydo",
+                "link": "https://stackoverflow.com/users/257942/bodacydo"
+              },
+              "is_answered": true,
+              "view_count": 70489,
+              "accepted_answer_id": 2425347,
+              "answer_count": 20,
+              "score": 113,
+              "last_activity_date": 1722591885,
+              "creation_date": 1268314498,
+              "last_edit_date": 1673217532,
+              "question_id": 2425270,
+              "content_license": "CC BY-SA 4.0",
+              "link": "https://stackoverflow.com/questions/2425270/how-to-look-ahead-one-element-peek-in-a-python-generator",
+              "title": "How to look ahead one element (peek) in a Python generator?"
+            }
+          ],
+          "has_more": true,
+          "quota_max": 300,
+          "quota_remaining": 277
+        },
+        "target_requests": 1
+      }
+    }
+  ],
+  "expected": {
+    "result": {
+      "kind": "outcome",
+      "outcome_id": "search_questions_result",
+      "outcome_class": "success",
+      "case_id": "search_questions_ok",
+      "data": {
+        "items": [
+          {
+            "tags": [
+              "python",
+              "performance",
+              "python-3.x",
+              "range",
+              "python-internals"
+            ],
+            "owner": {
+              "account_id": 2837118,
+              "reputation": 45759,
+              "user_id": 2437514,
+              "user_type": "registered",
+              "accept_rate": 69,
+              "profile_image": "https://i.sstatic.net/8QN0K.jpg?s=256",
+              "display_name": "Rick",
+              "link": "https://stackoverflow.com/users/2437514/rick"
+            },
+            "is_answered": true,
+            "view_count": 386131,
+            "protected_date": 1506854658,
+            "accepted_answer_id": 30081318,
+            "answer_count": 12,
+            "score": 3069,
+            "last_activity_date": 1684485824,
+            "creation_date": 1430926363,
+            "last_edit_date": 1663591139,
+            "question_id": 30081275,
+            "content_license": "CC BY-SA 4.0",
+            "link": "https://stackoverflow.com/questions/30081275/why-is-1000000000000000-in-range1000000000000001-so-fast-in-python-3",
+            "title": "Why is &quot;1000000000000000 in range(1000000000000001)&quot; so fast in Python 3?"
+          },
+          {
+            "tags": [
+              "python",
+              "iterator",
+              "generator"
+            ],
+            "owner": {
+              "account_id": 131641,
+              "reputation": 8475,
+              "user_id": 331787,
+              "user_type": "registered",
+              "accept_rate": 38,
+              "profile_image": "https://www.gravatar.com/avatar/5c67535bc8192c2c6ad6e4d7d13f7a8d?s=256&d=identicon&r=PG",
+              "display_name": "newToProgramming",
+              "link": "https://stackoverflow.com/users/331787/newtoprogramming"
+            },
+            "is_answered": true,
+            "view_count": 316808,
+            "protected_date": 1513283406,
+            "answer_count": 17,
+            "score": 833,
+            "last_activity_date": 1777960392,
+            "creation_date": 1273094048,
+            "last_edit_date": 1423167241,
+            "question_id": 2776829,
+            "content_license": "CC BY-SA 3.0",
+            "link": "https://stackoverflow.com/questions/2776829/difference-between-pythons-generators-and-iterators",
+            "title": "Difference between Python&#39;s Generators and Iterators"
+          },
+          {
+            "tags": [
+              "python",
+              "hidden-features"
+            ],
+            "owner": {
+              "account_id": 1947,
+              "reputation": 5896,
+              "user_id": 2679,
+              "user_type": "registered",
+              "accept_rate": 80,
+              "profile_image": "https://www.gravatar.com/avatar/703f10be721a80be8971a9d92257e7c3?s=256&d=identicon&r=PG",
+              "display_name": "jelovirt",
+              "link": "https://stackoverflow.com/users/2679/jelovirt"
+            },
+            "is_answered": true,
+            "view_count": 735033,
+            "closed_date": 1329768589,
+            "answer_count": 191,
+            "community_owned_date": 1221825036,
+            "score": 1414,
+            "locked_date": 1331337287,
+            "last_activity_date": 1344045294,
+            "creation_date": 1221825036,
+            "last_edit_date": 1592644375,
+            "question_id": 101268,
+            "link": "https://stackoverflow.com/questions/101268/hidden-features-of-python",
+            "closed_reason": "not constructive",
+            "title": "Hidden features of Python"
+          },
+          {
+            "tags": [
+              "python",
+              "random",
+              "integer"
+            ],
+            "owner": {
+              "account_id": 94058,
+              "reputation": 65162,
+              "user_id": 257022,
+              "user_type": "registered",
+              "accept_rate": 98,
+              "profile_image": "https://www.gravatar.com/avatar/e6260b6943182933dffdca8d3a4697b6?s=256&d=identicon&r=PG",
+              "display_name": "aneuryzm",
+              "link": "https://stackoverflow.com/users/257022/aneuryzm"
+            },
+            "is_answered": true,
+            "view_count": 3011354,
+            "protected_date": 1441788197,
+            "accepted_answer_id": 3996930,
+            "answer_count": 24,
+            "score": 1932,
+            "last_activity_date": 1742835955,
+            "creation_date": 1287751709,
+            "last_edit_date": 1723352811,
+            "question_id": 3996904,
+            "content_license": "CC BY-SA 4.0",
+            "link": "https://stackoverflow.com/questions/3996904/generate-random-integers-between-0-and-9",
+            "title": "Generate random integers between 0 and 9"
+          },
+          {
+            "tags": [
+              "python",
+              "yield"
+            ],
+            "owner": {
+              "account_id": 199019,
+              "reputation": 78589,
+              "user_id": 444036,
+              "user_type": "registered",
+              "accept_rate": 97,
+              "profile_image": "https://i.sstatic.net/My2AZ.jpg?s=256",
+              "display_name": "Paulo Scardine",
+              "link": "https://stackoverflow.com/users/444036/paulo-scardine"
+            },
+            "is_answered": true,
+            "view_count": 360155,
+            "accepted_answer_id": 26109157,
+            "answer_count": 13,
+            "score": 761,
+            "last_activity_date": 1787769514,
+            "creation_date": 1331753621,
+            "last_edit_date": 1787762955,
+            "question_id": 9708902,
+            "content_license": "CC BY-SA 4.0",
+            "link": "https://stackoverflow.com/questions/9708902/in-practice-what-are-the-main-uses-for-the-yield-from-syntax-in-python-3-3",
+            "title": "In practice, what are the main uses for the &quot;yield from&quot; syntax in Python 3.3?"
+          },
+          {
+            "tags": [
+              "python",
+              "generator"
+            ],
+            "owner": {
+              "account_id": 51624,
+              "reputation": 35151,
+              "user_id": 154280,
+              "user_type": "registered",
+              "accept_rate": 100,
+              "profile_image": "https://i.sstatic.net/i895E.jpg?s=256",
+              "display_name": "Federer",
+              "link": "https://stackoverflow.com/users/154280/federer"
+            },
+            "is_answered": true,
+            "view_count": 217473,
+            "protected_date": 1368655000,
+            "accepted_answer_id": 1756156,
+            "answer_count": 13,
+            "score": 274,
+            "last_activity_date": 1707941768,
+            "creation_date": 1258552011,
+            "last_edit_date": 1526805887,
+            "question_id": 1756096,
+            "content_license": "CC BY-SA 4.0",
+            "link": "https://stackoverflow.com/questions/1756096/understanding-generators-in-python",
+            "title": "Understanding generators in Python"
+          },
+          {
+            "tags": [
+              "java",
+              "foreach",
+              "syntactic-sugar"
+            ],
+            "owner": {
+              "account_id": 3517,
+              "reputation": 32209,
+              "user_id": 5074,
+              "user_type": "registered",
+              "accept_rate": 78,
+              "profile_image": "https://www.gravatar.com/avatar/5ed19e00dca9ce442f9d057337a5634f?s=256&d=identicon&r=PG",
+              "display_name": "Jay R.",
+              "link": "https://stackoverflow.com/users/5074/jay-r"
+            },
+            "is_answered": true,
+            "view_count": 2950083,
+            "protected_date": 1406360427,
+            "accepted_answer_id": 85206,
+            "answer_count": 29,
+            "score": 1732,
+            "last_activity_date": 1712332760,
+            "creation_date": 1221669872,
+            "last_edit_date": 1697225111,
+            "question_id": 85190,
+            "content_license": "CC BY-SA 4.0",
+            "link": "https://stackoverflow.com/questions/85190/in-detail-how-does-the-for-each-loop-work-in-java",
+            "title": "In detail, how does the &#39;for each&#39; loop work in Java?"
+          },
+          {
+            "tags": [
+              "python",
+              "generator"
+            ],
+            "owner": {
+              "account_id": 164637,
+              "reputation": 2971,
+              "user_id": 387523,
+              "user_type": "registered",
+              "profile_image": "https://www.gravatar.com/avatar/feefaaf63567f32c29902153d1d731bc?s=256&d=identicon&r=PG",
+              "display_name": "Homer Xing",
+              "link": "https://stackoverflow.com/users/387523/homer-xing"
+            },
+            "is_answered": true,
+            "view_count": 166497,
+            "answer_count": 15,
+            "score": 297,
+            "last_activity_date": 1695292429,
+            "creation_date": 1278664145,
+            "last_edit_date": 1673069339,
+            "question_id": 3211041,
+            "content_license": "CC BY-SA 4.0",
+            "link": "https://stackoverflow.com/questions/3211041/how-to-join-two-generators-or-other-iterables-in-python",
+            "title": "How to join two generators (or other iterables) in Python?"
+          },
+          {
+            "tags": [
+              "javascript",
+              "node.js",
+              "web-applications"
+            ],
+            "owner": {
+              "account_id": 61821,
+              "reputation": 117848,
+              "user_id": 184046,
+              "user_type": "registered",
+              "accept_rate": 84,
+              "profile_image": "https://www.gravatar.com/avatar/3d480969cbace51e179e5e4928e81603?s=256&d=identicon&r=PG",
+              "display_name": "Legend",
+              "link": "https://stackoverflow.com/users/184046/legend"
+            },
+            "is_answered": true,
+            "view_count": 590356,
+            "accepted_answer_id": 5062670,
+            "answer_count": 17,
+            "score": 2190,
+            "locked_date": 1471533961,
+            "last_activity_date": 1783359002,
+            "creation_date": 1298265651,
+            "last_edit_date": 1783359002,
+            "question_id": 5062614,
+            "content_license": "CC BY-SA 4.0",
+            "link": "https://stackoverflow.com/questions/5062614/how-to-decide-when-to-use-node-js",
+            "title": "How to decide when to use Node.js?"
+          },
+          {
+            "tags": [
+              "python",
+              "directory-structure",
+              "organization",
+              "project-structure"
+            ],
+            "owner": {
+              "account_id": 7680,
+              "reputation": 12050,
+              "user_id": 13402,
+              "user_type": "registered",
+              "accept_rate": 75,
+              "profile_image": "https://www.gravatar.com/avatar/3f598964c52b161d1a743eba43c8c35b?s=256&d=identicon&r=PG",
+              "display_name": "kbluck",
+              "link": "https://stackoverflow.com/users/13402/kbluck"
+            },
+            "is_answered": true,
+            "view_count": 799406,
+            "protected_date": 1457177550,
+            "closed_date": 1484594768,
+            "accepted_answer_id": 193181,
+            "answer_count": 8,
+            "score": 990,
+            "last_activity_date": 1738441914,
+            "creation_date": 1223675434,
+            "last_edit_date": 1489415964,
+            "question_id": 193161,
+            "link": "https://stackoverflow.com/questions/193161/what-is-the-best-project-structure-for-a-python-application",
+            "closed_reason": "Needs more focus",
+            "title": "What is the best project structure for a Python application?"
+          },
+          {
+            "tags": [
+              "python",
+              "oop",
+              "methods",
+              "monkeypatching"
+            ],
+            "owner": {
+              "account_id": 117,
+              "reputation": 33609,
+              "user_id": 145,
+              "user_type": "registered",
+              "accept_rate": 33,
+              "profile_image": "https://www.gravatar.com/avatar/112fa979b32463e3b54e098d1b3b0324?s=256&d=identicon&r=PG",
+              "display_name": "akdom",
+              "link": "https://stackoverflow.com/users/145/akdom"
+            },
+            "is_answered": true,
+            "view_count": 416721,
+            "protected_date": 1451667217,
+            "accepted_answer_id": 2982,
+            "answer_count": 19,
+            "score": 872,
+            "last_activity_date": 1687061431,
+            "creation_date": 1217816271,
+            "last_edit_date": 1687061431,
+            "question_id": 972,
+            "content_license": "CC BY-SA 4.0",
+            "link": "https://stackoverflow.com/questions/972/adding-a-method-to-an-existing-object-instance-in-python",
+            "title": "Adding a method to an existing object instance in Python"
+          },
+          {
+            "tags": [
+              "python",
+              "md5",
+              "checksum",
+              "hashlib"
+            ],
+            "owner": {
+              "account_id": 177064,
+              "reputation": 5911,
+              "user_id": 408168,
+              "user_type": "registered",
+              "accept_rate": 90,
+              "profile_image": "https://www.gravatar.com/avatar/5e81af9a78e50d10204ce1f2abb8bd00?s=256&d=identicon&r=PG",
+              "display_name": "Alexander",
+              "link": "https://stackoverflow.com/users/408168/alexander"
+            },
+            "is_answered": true,
+            "view_count": 467574,
+            "accepted_answer_id": 3431838,
+            "answer_count": 9,
+            "score": 486,
+            "last_activity_date": 1760558870,
+            "creation_date": 1281210652,
+            "last_edit_date": 1760558870,
+            "question_id": 3431825,
+            "content_license": "CC BY-SA 4.0",
+            "link": "https://stackoverflow.com/questions/3431825/how-to-generate-an-md5-checksum-of-a-file-in-python",
+            "title": "How to generate an MD5 checksum of a file in Python?"
+          },
+          {
+            "tags": [
+              "python",
+              "generator"
+            ],
+            "owner": {
+              "account_id": 385805,
+              "reputation": 13882,
+              "user_id": 743188,
+              "user_type": "registered",
+              "accept_rate": 64,
+              "profile_image": "https://i.sstatic.net/LhreS.jpg?s=256",
+              "display_name": "Tommy",
+              "link": "https://stackoverflow.com/users/743188/tommy"
+            },
+            "is_answered": true,
+            "view_count": 162347,
+            "accepted_answer_id": 19302694,
+            "answer_count": 11,
+            "score": 287,
+            "last_activity_date": 1763120774,
+            "creation_date": 1381426699,
+            "last_edit_date": 1663287614,
+            "question_id": 19302530,
+            "content_license": "CC BY-SA 4.0",
+            "link": "https://stackoverflow.com/questions/19302530/what-is-the-purpose-of-the-send-function-on-python-generators",
+            "title": "What is the purpose of the &quot;send&quot; function on Python generators?"
+          },
+          {
+            "tags": [
+              "python",
+              "optimization",
+              "iterator",
+              "generator"
+            ],
+            "owner": {
+              "account_id": 10114,
+              "reputation": 12719,
+              "user_id": 18950,
+              "user_type": "registered",
+              "accept_rate": 87,
+              "profile_image": "https://www.gravatar.com/avatar/686ec45fbd9e3c29e48dd3c6d1dd2120?s=256&d=identicon&r=PG",
+              "display_name": "David Eyk",
+              "link": "https://stackoverflow.com/users/18950/david-eyk"
+            },
+            "is_answered": true,
+            "view_count": 22774,
+            "accepted_answer_id": 26635939,
+            "answer_count": 11,
+            "score": 93,
+            "last_activity_date": 1713260470,
+            "creation_date": 1225254302,
+            "last_edit_date": 1495542370,
+            "question_id": 245792,
+            "content_license": "CC BY-SA 3.0",
+            "link": "https://stackoverflow.com/questions/245792/when-is-not-a-good-time-to-use-python-generators",
+            "title": "When is not a good time to use python generators?"
+          },
+          {
+            "tags": [
+              "python",
+              "ruby",
+              "generator",
+              "enumerator"
+            ],
+            "owner": {
+              "account_id": 25839,
+              "reputation": 30071,
+              "user_id": 66725,
+              "user_type": "registered",
+              "accept_rate": 74,
+              "profile_image": "https://www.gravatar.com/avatar/d75b2602c9eae6f190f0b098e0ef16f6?s=256&d=identicon&r=PG&f=y&so-version=2",
+              "display_name": "horseyguy",
+              "link": "https://stackoverflow.com/users/66725/horseyguy"
+            },
+            "is_answered": true,
+            "view_count": 4928,
+            "answer_count": 3,
+            "score": 20,
+            "last_activity_date": 1340906522,
+            "creation_date": 1285435540,
+            "last_edit_date": 1285450839,
+            "question_id": 3794762,
+            "content_license": "CC BY-SA 2.5",
+            "link": "https://stackoverflow.com/questions/3794762/ruby-generators-vs-python-generators",
+            "title": "Ruby generators vs Python generators"
+          }
+        ],
+        "has_more": true,
+        "quota_max": 300,
+        "quota_remaining": 277
+      },
+      "retry_after_ms": null,
+      "attempts": 1
+    }
+  },
+  "caller_bounds": null,
+  "input_mode_id": null
+}

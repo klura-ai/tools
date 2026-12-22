@@ -1,0 +1,143 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "call",
+  "version": "0.1.5",
+  "capability": "list_category_items",
+  "input": {
+    "category_id": 24130
+  },
+  "responses": [
+    {
+      "strategy_id": "list_category_items_v1",
+      "response": {
+        "status": 200,
+        "headers": {},
+        "media_type": "application/json",
+        "body_kind": "json_object",
+        "body": {
+          "items": [
+            {
+              "id": 87899,
+              "title": "The survivals of the three genotypes used in this simulation are shown in the lower part of graph at the intersections with vertical lines which point to the results in the upper part of graph",
+              "published_date": "2012-01-16T13:17:40Z"
+            },
+            {
+              "id": 87899,
+              "title": "The survivals of the three genotypes used in this simulation are shown in the lower part of graph at the intersections with vertical lines which point to the results in the upper part of graph",
+              "published_date": "2012-01-16T13:17:40Z"
+            },
+            {
+              "id": 83089,
+              "title": "Immunoblot showing TSC1 and TSC2 in 97-1 Neo control and FLAG-tagged wild-type and mutant TSC1 cell line lysates immunoprecipitated with anti-TSC1 and non-specific mouse IgM antibodies",
+              "published_date": "2012-01-16T12:25:32Z"
+            },
+            {
+              "id": 83089,
+              "title": "Immunoblot showing TSC1 and TSC2 in 97-1 Neo control and FLAG-tagged wild-type and mutant TSC1 cell line lysates immunoprecipitated with anti-TSC1 and non-specific mouse IgM antibodies",
+              "published_date": "2012-01-16T12:25:32Z"
+            },
+            {
+              "id": 89588,
+              "title": "Multitest1",
+              "published_date": "2012-01-06T10:27:16Z"
+            },
+            {
+              "id": 89588,
+              "title": "Multitest1",
+              "published_date": "2012-01-06T10:27:16Z"
+            },
+            {
+              "id": 89584,
+              "title": "India Africa Asia HGDP HapMap Xing",
+              "published_date": "2012-01-06T10:18:35Z"
+            },
+            {
+              "id": 89584,
+              "title": "India Africa Asia HGDP HapMap Xing",
+              "published_date": "2012-01-06T10:18:35Z"
+            },
+            {
+              "id": 89459,
+              "title": "Dexamethasone inhibits the HSV-/ ganciclovir bystander effect in malignant glioma cells-2",
+              "published_date": "2011-12-31T22:09:44Z"
+            },
+            {
+              "id": 89459,
+              "title": "Dexamethasone inhibits the HSV-/ ganciclovir bystander effect in malignant glioma cells-2",
+              "published_date": "2011-12-31T22:09:44Z"
+            }
+          ],
+          "errors": {}
+        },
+        "target_requests": 2
+      }
+    }
+  ],
+  "expected": {
+    "result": {
+      "kind": "outcome",
+      "outcome_id": "list_category_items_result",
+      "outcome_class": "success",
+      "case_id": "list_category_items_ok",
+      "data": {
+        "items": [
+          {
+            "id": 87899,
+            "title": "The survivals of the three genotypes used in this simulation are shown in the lower part of graph at the intersections with vertical lines which point to the results in the upper part of graph",
+            "published_date": "2012-01-16T13:17:40Z"
+          },
+          {
+            "id": 87899,
+            "title": "The survivals of the three genotypes used in this simulation are shown in the lower part of graph at the intersections with vertical lines which point to the results in the upper part of graph",
+            "published_date": "2012-01-16T13:17:40Z"
+          },
+          {
+            "id": 83089,
+            "title": "Immunoblot showing TSC1 and TSC2 in 97-1 Neo control and FLAG-tagged wild-type and mutant TSC1 cell line lysates immunoprecipitated with anti-TSC1 and non-specific mouse IgM antibodies",
+            "published_date": "2012-01-16T12:25:32Z"
+          },
+          {
+            "id": 83089,
+            "title": "Immunoblot showing TSC1 and TSC2 in 97-1 Neo control and FLAG-tagged wild-type and mutant TSC1 cell line lysates immunoprecipitated with anti-TSC1 and non-specific mouse IgM antibodies",
+            "published_date": "2012-01-16T12:25:32Z"
+          },
+          {
+            "id": 89588,
+            "title": "Multitest1",
+            "published_date": "2012-01-06T10:27:16Z"
+          },
+          {
+            "id": 89588,
+            "title": "Multitest1",
+            "published_date": "2012-01-06T10:27:16Z"
+          },
+          {
+            "id": 89584,
+            "title": "India Africa Asia HGDP HapMap Xing",
+            "published_date": "2012-01-06T10:18:35Z"
+          },
+          {
+            "id": 89584,
+            "title": "India Africa Asia HGDP HapMap Xing",
+            "published_date": "2012-01-06T10:18:35Z"
+          },
+          {
+            "id": 89459,
+            "title": "Dexamethasone inhibits the HSV-/ ganciclovir bystander effect in malignant glioma cells-2",
+            "published_date": "2011-12-31T22:09:44Z"
+          },
+          {
+            "id": 89459,
+            "title": "Dexamethasone inhibits the HSV-/ ganciclovir bystander effect in malignant glioma cells-2",
+            "published_date": "2011-12-31T22:09:44Z"
+          }
+        ],
+        "errors": {}
+      },
+      "retry_after_ms": null,
+      "attempts": 2
+    }
+  },
+  "caller_bounds": null,
+  "input_mode_id": null
+}

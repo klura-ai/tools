@@ -1,0 +1,223 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "call",
+  "version": "0.1.4",
+  "capability": "list_recent_preprints",
+  "input": {},
+  "responses": [
+    {
+      "strategy_id": "list_recent_preprints_v1",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "media_type": "application/json",
+        "body_kind": "json_object",
+        "body": {
+          "preprints": [
+            {
+              "node_id": "5986582",
+              "accession": "biorxiv;2026.11.20.767538",
+              "listed_under_path": "/biorxiv/early/2026/11/23/2026.11.20.767538.atom",
+              "title": "Social information use promotes breeding synchrony but constrains adaptation to rapid environmental changes",
+              "url": "/content/10.64898/2026.11.20.767538v1",
+              "authors": "Jia Zheng, Bram Kuijper, Lucy M Aplin, Ben Sheldon, Damien Farine",
+              "citation": "bioRxiv 2026.11.20.767538; doi: https://doi.org/10.64898/2026.11.20.767538"
+            },
+            {
+              "node_id": "5986580",
+              "accession": "biorxiv;2026.11.20.768070",
+              "listed_under_path": "/biorxiv/early/2026/11/23/2026.11.20.768070.atom",
+              "title": "Investigating Motor Skill Acquisition in Mice and Humans: Towards A Cross-Species Paradigm",
+              "url": "/content/10.64898/2026.11.20.768070v1",
+              "authors": "Maike Hille, Lena C. Justus, Sara Zocher, Tibor Stark, Moritz Bonhoeffer, Jason P. Lerch, Michael Czisch, Simone Kühn, Ulman Lindenberger, Tobias Bonhoeffer",
+              "citation": "bioRxiv 2026.11.20.768070; doi: https://doi.org/10.64898/2026.11.20.768070"
+            },
+            {
+              "node_id": "5986579",
+              "accession": "biorxiv;2026.11.20.768126",
+              "listed_under_path": "/biorxiv/early/2026/11/23/2026.11.20.768126.atom",
+              "title": "Free-edge mechanics and hydrodynamic coupling shape membrane remodeling after pore opening",
+              "url": "/content/10.64898/2026.11.20.768126v1",
+              "authors": "Han Zhou, Yi-Wei Chang, Yoichiro Mori",
+              "citation": "bioRxiv 2026.11.20.768126; doi: https://doi.org/10.64898/2026.11.20.768126"
+            },
+            {
+              "node_id": "5986577",
+              "accession": "biorxiv;2026.11.19.767933",
+              "listed_under_path": "/biorxiv/early/2026/11/23/2026.11.19.767933.atom",
+              "title": "Rho family GTPase crosstalk through shared positive and negative feedback mechanisms underlies cytokinetic F-actin waves",
+              "url": "/content/10.64898/2026.11.19.767933v1",
+              "authors": "Aamani Thulluru, Jennifer Landino",
+              "citation": "bioRxiv 2026.11.19.767933; doi: https://doi.org/10.64898/2026.11.19.767933"
+            },
+            {
+              "node_id": "5986576",
+              "accession": "biorxiv;2026.11.20.768203",
+              "listed_under_path": "/biorxiv/early/2026/11/23/2026.11.20.768203.atom",
+              "title": "Dependence-Aware Conformal Prediction for 3D Uncertainty Quantification in Molecular Docking",
+              "url": "/content/10.64898/2026.11.20.768203v1",
+              "authors": "Guanyu Lyu, Haochang Hao, Yihang Wang, Lu Cheng",
+              "citation": "bioRxiv 2026.11.20.768203; doi: https://doi.org/10.64898/2026.11.20.768203"
+            },
+            {
+              "node_id": "5986575",
+              "accession": "biorxiv;2026.11.19.767784",
+              "listed_under_path": "/biorxiv/early/2026/11/23/2026.11.19.767784.atom",
+              "title": "TXNDC17 and glutathione cooperate to prevent cystine-induced cell death",
+              "url": "/content/10.64898/2026.11.19.767784v1",
+              "authors": "Caroline Coelho de Faria, Mami Sato, Shibo Sun, Thamara Nishida Xavier da Silva, Qidong Li, Sebastian Bothe, Gereon Poschmann, Seiryo Ogata, Uladzimir Barayeu, Takaaki Akaike, Gholamreza Fazeli, Elias S.J. Arner, Carsten Berndt, Boyi Gan, Jose Pedro Friedmann Angeli",
+              "citation": "bioRxiv 2026.11.19.767784; doi: https://doi.org/10.64898/2026.11.19.767784"
+            },
+            {
+              "node_id": "5986574",
+              "accession": "biorxiv;2026.11.20.767394",
+              "listed_under_path": "/biorxiv/early/2026/11/23/2026.11.20.767394.atom",
+              "title": "Avibactam dose-escalation augments aztreonam-avibactam activity against extensively drug-resistant Klebsiella pneumoniae persisters",
+              "url": "/content/10.64898/2026.11.20.767394v1",
+              "authors": "Jack F Klem, Jan Naseer Kaur, Yang Liu, Lu Han, Sarah J DiNardo, Shivali Kapoor, Patricia N Holden, Rae Zhu, Jimmy Tangchittsumran, Brian T Tsuji",
+              "citation": "bioRxiv 2026.11.20.767394; doi: https://doi.org/10.64898/2026.11.20.767394"
+            },
+            {
+              "node_id": "5986570",
+              "accession": "biorxiv;2026.11.20.768188",
+              "listed_under_path": "/biorxiv/early/2026/11/23/2026.11.20.768188.atom",
+              "title": "The mechanism of regulation of prokaryotic Na+ channels by their C-terminal domain",
+              "url": "/content/10.64898/2026.11.20.768188v1",
+              "authors": "Angel Zavala-Custodio, Carlos Gonzalez, Vikram Khipple Mulligan, S. Mahsa Mofidi, Ashley Vazhavilla, Gerhard Hummer, Sonya M Hanson, Andres Jara-Oseguera",
+              "citation": "bioRxiv 2026.11.20.768188; doi: https://doi.org/10.64898/2026.11.20.768188"
+            },
+            {
+              "node_id": "5986569",
+              "accession": "biorxiv;2026.06.19.732250",
+              "listed_under_path": "/biorxiv/early/2026/11/23/2026.06.19.732250.atom",
+              "title": "Statistical tests for bivariate spatial association across multi-omics data with disjoint coordinates",
+              "url": "/content/10.64898/2026.06.19.732250v3",
+              "authors": "Stijn Hawinkel, Wangjun Hu, Britta Velten, Steven Maere",
+              "citation": "bioRxiv 2026.06.19.732250; doi: https://doi.org/10.64898/2026.06.19.732250"
+            },
+            {
+              "node_id": "5986568",
+              "accession": "biorxiv;2026.11.19.767835",
+              "listed_under_path": "/biorxiv/early/2026/11/23/2026.11.19.767835.atom",
+              "title": "The ACDC domains of AP2-O3 and FD3 contribute to protein interactions and ookinete development",
+              "url": "/content/10.64898/2026.11.19.767835v1",
+              "authors": "Jingjing Tang, Bing Liu, Aniko Verbrugge, Yangxin Xie, Isadora Oliveira Prata, Manuel Llinas, Zhenkui Li",
+              "citation": "bioRxiv 2026.11.19.767835; doi: https://doi.org/10.64898/2026.11.19.767835"
+            }
+          ],
+          "listing_date_heading": "November 23, 2026"
+        },
+        "target_requests": 1
+      }
+    }
+  ],
+  "expected": {
+    "result": {
+      "kind": "outcome",
+      "outcome_id": "list_recent_preprints_result",
+      "outcome_class": "success",
+      "case_id": "list_recent_preprints_ok",
+      "data": {
+        "preprints": [
+          {
+            "node_id": "5986582",
+            "accession": "biorxiv;2026.11.20.767538",
+            "listed_under_path": "/biorxiv/early/2026/11/23/2026.11.20.767538.atom",
+            "title": "Social information use promotes breeding synchrony but constrains adaptation to rapid environmental changes",
+            "url": "/content/10.64898/2026.11.20.767538v1",
+            "authors": "Jia Zheng, Bram Kuijper, Lucy M Aplin, Ben Sheldon, Damien Farine",
+            "citation": "bioRxiv 2026.11.20.767538; doi: https://doi.org/10.64898/2026.11.20.767538"
+          },
+          {
+            "node_id": "5986580",
+            "accession": "biorxiv;2026.11.20.768070",
+            "listed_under_path": "/biorxiv/early/2026/11/23/2026.11.20.768070.atom",
+            "title": "Investigating Motor Skill Acquisition in Mice and Humans: Towards A Cross-Species Paradigm",
+            "url": "/content/10.64898/2026.11.20.768070v1",
+            "authors": "Maike Hille, Lena C. Justus, Sara Zocher, Tibor Stark, Moritz Bonhoeffer, Jason P. Lerch, Michael Czisch, Simone Kühn, Ulman Lindenberger, Tobias Bonhoeffer",
+            "citation": "bioRxiv 2026.11.20.768070; doi: https://doi.org/10.64898/2026.11.20.768070"
+          },
+          {
+            "node_id": "5986579",
+            "accession": "biorxiv;2026.11.20.768126",
+            "listed_under_path": "/biorxiv/early/2026/11/23/2026.11.20.768126.atom",
+            "title": "Free-edge mechanics and hydrodynamic coupling shape membrane remodeling after pore opening",
+            "url": "/content/10.64898/2026.11.20.768126v1",
+            "authors": "Han Zhou, Yi-Wei Chang, Yoichiro Mori",
+            "citation": "bioRxiv 2026.11.20.768126; doi: https://doi.org/10.64898/2026.11.20.768126"
+          },
+          {
+            "node_id": "5986577",
+            "accession": "biorxiv;2026.11.19.767933",
+            "listed_under_path": "/biorxiv/early/2026/11/23/2026.11.19.767933.atom",
+            "title": "Rho family GTPase crosstalk through shared positive and negative feedback mechanisms underlies cytokinetic F-actin waves",
+            "url": "/content/10.64898/2026.11.19.767933v1",
+            "authors": "Aamani Thulluru, Jennifer Landino",
+            "citation": "bioRxiv 2026.11.19.767933; doi: https://doi.org/10.64898/2026.11.19.767933"
+          },
+          {
+            "node_id": "5986576",
+            "accession": "biorxiv;2026.11.20.768203",
+            "listed_under_path": "/biorxiv/early/2026/11/23/2026.11.20.768203.atom",
+            "title": "Dependence-Aware Conformal Prediction for 3D Uncertainty Quantification in Molecular Docking",
+            "url": "/content/10.64898/2026.11.20.768203v1",
+            "authors": "Guanyu Lyu, Haochang Hao, Yihang Wang, Lu Cheng",
+            "citation": "bioRxiv 2026.11.20.768203; doi: https://doi.org/10.64898/2026.11.20.768203"
+          },
+          {
+            "node_id": "5986575",
+            "accession": "biorxiv;2026.11.19.767784",
+            "listed_under_path": "/biorxiv/early/2026/11/23/2026.11.19.767784.atom",
+            "title": "TXNDC17 and glutathione cooperate to prevent cystine-induced cell death",
+            "url": "/content/10.64898/2026.11.19.767784v1",
+            "authors": "Caroline Coelho de Faria, Mami Sato, Shibo Sun, Thamara Nishida Xavier da Silva, Qidong Li, Sebastian Bothe, Gereon Poschmann, Seiryo Ogata, Uladzimir Barayeu, Takaaki Akaike, Gholamreza Fazeli, Elias S.J. Arner, Carsten Berndt, Boyi Gan, Jose Pedro Friedmann Angeli",
+            "citation": "bioRxiv 2026.11.19.767784; doi: https://doi.org/10.64898/2026.11.19.767784"
+          },
+          {
+            "node_id": "5986574",
+            "accession": "biorxiv;2026.11.20.767394",
+            "listed_under_path": "/biorxiv/early/2026/11/23/2026.11.20.767394.atom",
+            "title": "Avibactam dose-escalation augments aztreonam-avibactam activity against extensively drug-resistant Klebsiella pneumoniae persisters",
+            "url": "/content/10.64898/2026.11.20.767394v1",
+            "authors": "Jack F Klem, Jan Naseer Kaur, Yang Liu, Lu Han, Sarah J DiNardo, Shivali Kapoor, Patricia N Holden, Rae Zhu, Jimmy Tangchittsumran, Brian T Tsuji",
+            "citation": "bioRxiv 2026.11.20.767394; doi: https://doi.org/10.64898/2026.11.20.767394"
+          },
+          {
+            "node_id": "5986570",
+            "accession": "biorxiv;2026.11.20.768188",
+            "listed_under_path": "/biorxiv/early/2026/11/23/2026.11.20.768188.atom",
+            "title": "The mechanism of regulation of prokaryotic Na+ channels by their C-terminal domain",
+            "url": "/content/10.64898/2026.11.20.768188v1",
+            "authors": "Angel Zavala-Custodio, Carlos Gonzalez, Vikram Khipple Mulligan, S. Mahsa Mofidi, Ashley Vazhavilla, Gerhard Hummer, Sonya M Hanson, Andres Jara-Oseguera",
+            "citation": "bioRxiv 2026.11.20.768188; doi: https://doi.org/10.64898/2026.11.20.768188"
+          },
+          {
+            "node_id": "5986569",
+            "accession": "biorxiv;2026.06.19.732250",
+            "listed_under_path": "/biorxiv/early/2026/11/23/2026.06.19.732250.atom",
+            "title": "Statistical tests for bivariate spatial association across multi-omics data with disjoint coordinates",
+            "url": "/content/10.64898/2026.06.19.732250v3",
+            "authors": "Stijn Hawinkel, Wangjun Hu, Britta Velten, Steven Maere",
+            "citation": "bioRxiv 2026.06.19.732250; doi: https://doi.org/10.64898/2026.06.19.732250"
+          },
+          {
+            "node_id": "5986568",
+            "accession": "biorxiv;2026.11.19.767835",
+            "listed_under_path": "/biorxiv/early/2026/11/23/2026.11.19.767835.atom",
+            "title": "The ACDC domains of AP2-O3 and FD3 contribute to protein interactions and ookinete development",
+            "url": "/content/10.64898/2026.11.19.767835v1",
+            "authors": "Jingjing Tang, Bing Liu, Aniko Verbrugge, Yangxin Xie, Isadora Oliveira Prata, Manuel Llinas, Zhenkui Li",
+            "citation": "bioRxiv 2026.11.19.767835; doi: https://doi.org/10.64898/2026.11.19.767835"
+          }
+        ],
+        "listing_date_heading": "November 23, 2026"
+      },
+      "retry_after_ms": null,
+      "attempts": 1
+    }
+  },
+  "caller_bounds": null,
+  "input_mode_id": null
+}

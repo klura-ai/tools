@@ -1,0 +1,73 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "call",
+  "version": "0.1.1",
+  "capability": "get_brewery_details",
+  "input": {
+    "name": "Maine"
+  },
+  "responses": [
+    {
+      "strategy_id": "get_brewery_details_v1",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "media_type": "application/json",
+        "body_kind": "json_array",
+        "body": [
+          {
+            "id": "db792297-5556-4f59-8132-e5b877c9da2e",
+            "name": "Jack Russell's Steakhouse and Brewery / Maine Coast Brewing Co.",
+            "brewery_type": "brewpub",
+            "address_1": "102 Eden St",
+            "address_2": null,
+            "address_3": null,
+            "city": "Bar Harbor",
+            "state_province": "Maine",
+            "postal_code": "04609-1106",
+            "country": "United States",
+            "longitude": -68.2231868,
+            "latitude": 44.3946497,
+            "phone": "2072885214",
+            "website_url": "http://www.jackrussellssteakhouse.com",
+            "state": "Maine",
+            "street": "102 Eden St"
+          }
+        ],
+        "target_requests": 1
+      }
+    }
+  ],
+  "expected": {
+    "result": {
+      "kind": "outcome",
+      "outcome_id": "get_brewery_details_result",
+      "outcome_class": "success",
+      "case_id": "get_brewery_details_ok",
+      "data": [
+        {
+          "id": "db792297-5556-4f59-8132-e5b877c9da2e",
+          "name": "Jack Russell's Steakhouse and Brewery / Maine Coast Brewing Co.",
+          "brewery_type": "brewpub",
+          "address_1": "102 Eden St",
+          "city": "Bar Harbor",
+          "state_province": "Maine",
+          "postal_code": "04609-1106",
+          "country": "United States",
+          "longitude": -68.2231868,
+          "latitude": 44.3946497,
+          "phone": "2072885214",
+          "website_url": "http://www.jackrussellssteakhouse.com",
+          "state": "Maine",
+          "street": "102 Eden St"
+        }
+      ],
+      "retry_after_ms": null,
+      "attempts": 1
+    }
+  },
+  "caller_bounds": null,
+  "input_mode_id": null
+}

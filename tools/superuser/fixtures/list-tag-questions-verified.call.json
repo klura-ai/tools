@@ -1,0 +1,97 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "call",
+  "version": "0.1.3",
+  "capability": "list_tag_questions",
+  "input": {
+    "tag": "windows-11",
+    "page": 1,
+    "page_size": 5
+  },
+  "responses": [
+    {
+      "strategy_id": "list_tag_questions_v1",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "media_type": "application/json",
+        "body_kind": "json_object",
+        "body": {
+          "questions": [
+            {
+              "question_id": 1941697,
+              "title": "Why does FFmpeg x264 encoder crashes on an otherwise stable machine?",
+              "score": 2
+            },
+            {
+              "question_id": 1941945,
+              "title": "Why does Windows 11 fail to upgrade from 25H2 to 26H2 with error 0x80246019?",
+              "score": 2
+            },
+            {
+              "question_id": 1934851,
+              "title": "Why does my laptop throttle very often since last BIOS/Windows update?",
+              "score": 1
+            },
+            {
+              "question_id": 1545566,
+              "title": "Is there any way to replace Segoe UI emoji that comes with Windows with a font that supports flag emojis in Chrome?",
+              "score": 5
+            },
+            {
+              "question_id": 1939983,
+              "title": "Why are broadband speeds different on Windows 11 laptops compared to Android phones?",
+              "score": 1
+            }
+          ],
+          "has_more": true
+        },
+        "target_requests": 1
+      }
+    }
+  ],
+  "expected": {
+    "result": {
+      "kind": "outcome",
+      "outcome_id": "list_tag_questions_result",
+      "outcome_class": "success",
+      "case_id": "list_tag_questions_ok",
+      "data": {
+        "questions": [
+          {
+            "question_id": 1941697,
+            "title": "Why does FFmpeg x264 encoder crashes on an otherwise stable machine?",
+            "score": 2
+          },
+          {
+            "question_id": 1941945,
+            "title": "Why does Windows 11 fail to upgrade from 25H2 to 26H2 with error 0x80246019?",
+            "score": 2
+          },
+          {
+            "question_id": 1934851,
+            "title": "Why does my laptop throttle very often since last BIOS/Windows update?",
+            "score": 1
+          },
+          {
+            "question_id": 1545566,
+            "title": "Is there any way to replace Segoe UI emoji that comes with Windows with a font that supports flag emojis in Chrome?",
+            "score": 5
+          },
+          {
+            "question_id": 1939983,
+            "title": "Why are broadband speeds different on Windows 11 laptops compared to Android phones?",
+            "score": 1
+          }
+        ],
+        "has_more": true
+      },
+      "retry_after_ms": null,
+      "attempts": 1
+    }
+  },
+  "caller_bounds": null,
+  "input_mode_id": null
+}

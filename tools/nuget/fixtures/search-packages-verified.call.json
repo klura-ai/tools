@@ -1,0 +1,119 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "call",
+  "version": "0.1.1",
+  "capability": "search_packages",
+  "input": {
+    "keyword": "json",
+    "page": 1,
+    "page_size": 5
+  },
+  "responses": [
+    {
+      "strategy_id": "search_packages_v1",
+      "response": {
+        "status": 200,
+        "headers": {},
+        "media_type": "application/json",
+        "body_kind": "json_object",
+        "body": {
+          "total_hits": 14472,
+          "page": 1,
+          "page_size": 5,
+          "packages": [
+            {
+              "package_id": "Newtonsoft.Json",
+              "registration_id": "https://api.nuget.org/v3/registration5-gz-semver2/newtonsoft.json/index.json",
+              "description": "Json.NET is a popular high-performance JSON framework for .NET",
+              "downloads": 10038357843,
+              "latest_version": "14.0.1-beta2"
+            },
+            {
+              "package_id": "System.Text.Json",
+              "registration_id": "https://api.nuget.org/v3/registration5-gz-semver2/system.text.json/index.json",
+              "description": "Provides high-performance and low-allocating types that serialize objects to JavaScript Object Notation (JSON) text and deserialize JSON text to objects, with UTF-8 support built-in. Also provides types to read and write JSON text encoded as UTF-8, and to create an in-memory document object model (DOM), that is read-only, for random access of the JSON elements within a structured view of the data.\n\nThe System.Text.Json library is built-in as part of the shared framework in .NET Runtime. The package can be installed when you need to use it in other target frameworks.",
+              "downloads": 6776014096,
+              "latest_version": "11.0.0"
+            },
+            {
+              "package_id": "Microsoft.IdentityModel.JsonWebTokens",
+              "registration_id": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.identitymodel.jsonwebtokens/index.json",
+              "description": "Includes types that provide support for creating, serializing and validating JSON Web Tokens. This is a newer, faster version of System.IdentityModel.Tokens.Jwt that has additional functionality.",
+              "downloads": 4398686989,
+              "latest_version": "8.25.0"
+            },
+            {
+              "package_id": "Microsoft.Extensions.Configuration.Json",
+              "registration_id": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.extensions.configuration.json/index.json",
+              "description": "JSON configuration provider implementation for Microsoft.Extensions.Configuration. This package enables you to read your application's settings from a JSON file. You can use JsonConfigurationExtensions.AddJsonFile extension method on IConfigurationBuilder to add the JSON configuration provider to the configuration builder.",
+              "downloads": 3443576688,
+              "latest_version": "11.0.0"
+            },
+            {
+              "package_id": "Microsoft.AspNetCore.JsonPatch",
+              "registration_id": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.aspnetcore.jsonpatch/index.json",
+              "description": "ASP.NET Core support for JSON PATCH.\n\nThis package was built from the source code at https://github.com/dotnet/dotnet/tree/297acf930fb0f5c07fd4e51d78e521b4ad2e5d1f",
+              "downloads": 1639685545,
+              "latest_version": "11.0.0"
+            }
+          ]
+        },
+        "target_requests": 2
+      }
+    }
+  ],
+  "expected": {
+    "result": {
+      "kind": "outcome",
+      "outcome_id": "search_packages_result",
+      "outcome_class": "success",
+      "case_id": "search_packages_ok",
+      "data": {
+        "total_hits": 14472,
+        "page": 1,
+        "page_size": 5,
+        "packages": [
+          {
+            "package_id": "Newtonsoft.Json",
+            "registration_id": "https://api.nuget.org/v3/registration5-gz-semver2/newtonsoft.json/index.json",
+            "description": "Json.NET is a popular high-performance JSON framework for .NET",
+            "downloads": 10038357843,
+            "latest_version": "14.0.1-beta2"
+          },
+          {
+            "package_id": "System.Text.Json",
+            "registration_id": "https://api.nuget.org/v3/registration5-gz-semver2/system.text.json/index.json",
+            "description": "Provides high-performance and low-allocating types that serialize objects to JavaScript Object Notation (JSON) text and deserialize JSON text to objects, with UTF-8 support built-in. Also provides types to read and write JSON text encoded as UTF-8, and to create an in-memory document object model (DOM), that is read-only, for random access of the JSON elements within a structured view of the data.\n\nThe System.Text.Json library is built-in as part of the shared framework in .NET Runtime. The package can be installed when you need to use it in other target frameworks.",
+            "downloads": 6776014096,
+            "latest_version": "11.0.0"
+          },
+          {
+            "package_id": "Microsoft.IdentityModel.JsonWebTokens",
+            "registration_id": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.identitymodel.jsonwebtokens/index.json",
+            "description": "Includes types that provide support for creating, serializing and validating JSON Web Tokens. This is a newer, faster version of System.IdentityModel.Tokens.Jwt that has additional functionality.",
+            "downloads": 4398686989,
+            "latest_version": "8.25.0"
+          },
+          {
+            "package_id": "Microsoft.Extensions.Configuration.Json",
+            "registration_id": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.extensions.configuration.json/index.json",
+            "description": "JSON configuration provider implementation for Microsoft.Extensions.Configuration. This package enables you to read your application's settings from a JSON file. You can use JsonConfigurationExtensions.AddJsonFile extension method on IConfigurationBuilder to add the JSON configuration provider to the configuration builder.",
+            "downloads": 3443576688,
+            "latest_version": "11.0.0"
+          },
+          {
+            "package_id": "Microsoft.AspNetCore.JsonPatch",
+            "registration_id": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.aspnetcore.jsonpatch/index.json",
+            "description": "ASP.NET Core support for JSON PATCH.\n\nThis package was built from the source code at https://github.com/dotnet/dotnet/tree/297acf930fb0f5c07fd4e51d78e521b4ad2e5d1f",
+            "downloads": 1639685545,
+            "latest_version": "11.0.0"
+          }
+        ]
+      },
+      "retry_after_ms": null,
+      "attempts": 2
+    }
+  },
+  "caller_bounds": null,
+  "input_mode_id": null
+}

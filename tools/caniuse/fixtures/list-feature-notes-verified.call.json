@@ -1,0 +1,373 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "call",
+  "version": "0.1.2",
+  "capability": "list_feature_notes",
+  "input": {
+    "feature": "css-grid"
+  },
+  "responses": [
+    {
+      "strategy_id": "list_feature_notes_v1",
+      "response": {
+        "status": 200,
+        "headers": {},
+        "media_type": "application/json",
+        "body_kind": "json_object",
+        "body": {
+          "id": "css-grid",
+          "title": "CSS Grid Layout (level 1)",
+          "generalNotes": "See also support for [subgrids](#feat=css-subgrid)",
+          "knownIssues": [
+            {
+              "browser": "ie",
+              "statusCode": "a x #2",
+              "noteNumbers": [
+                2
+              ],
+              "notes": [
+                "Partial support in IE refers to supporting an [older version](https://www.w3.org/TR/2011/WD-css3-grid-layout-20110407/) of the specification."
+              ],
+              "versions": [
+                "10",
+                "11"
+              ]
+            },
+            {
+              "browser": "edge",
+              "statusCode": "a x #2",
+              "noteNumbers": [
+                2
+              ],
+              "notes": [
+                "Partial support in IE refers to supporting an [older version](https://www.w3.org/TR/2011/WD-css3-grid-layout-20110407/) of the specification."
+              ],
+              "versions": [
+                "12",
+                "13",
+                "14",
+                "15"
+              ]
+            },
+            {
+              "browser": "firefox",
+              "statusCode": "p d #3",
+              "noteNumbers": [
+                3
+              ],
+              "notes": [
+                "Enabled in Firefox through the `layout.css.grid.enabled ` flag"
+              ],
+              "versions": [
+                "40",
+                "41",
+                "42",
+                "43",
+                "44",
+                "45",
+                "46",
+                "47",
+                "48",
+                "49",
+                "50",
+                "51"
+              ]
+            },
+            {
+              "browser": "firefox",
+              "statusCode": "y #4",
+              "noteNumbers": [
+                4
+              ],
+              "notes": [
+                "There are some bugs with overflow ([1356820](https://bugzilla.mozilla.org/show_bug.cgi?id=1356820), [1348857](https://bugzilla.mozilla.org/show_bug.cgi?id=1348857), [1350925](https://bugzilla.mozilla.org/show_bug.cgi?id=1350925))"
+              ],
+              "versions": [
+                "52",
+                "53"
+              ]
+            },
+            {
+              "browser": "chrome",
+              "statusCode": "p d #1",
+              "noteNumbers": [
+                1
+              ],
+              "notes": [
+                "Enabled in Chrome through the \"experimental Web Platform features\" flag in chrome://flags"
+              ],
+              "versions": [
+                "29",
+                "30",
+                "31",
+                "32",
+                "33",
+                "34",
+                "35",
+                "36",
+                "37",
+                "38",
+                "39",
+                "40",
+                "41",
+                "42",
+                "43",
+                "44",
+                "45",
+                "46",
+                "47",
+                "48",
+                "49",
+                "50",
+                "51",
+                "52",
+                "53",
+                "54",
+                "55",
+                "56"
+              ]
+            },
+            {
+              "browser": "chrome",
+              "statusCode": "y #4",
+              "noteNumbers": [
+                4
+              ],
+              "notes": [
+                "There are some bugs with overflow ([1356820](https://bugzilla.mozilla.org/show_bug.cgi?id=1356820), [1348857](https://bugzilla.mozilla.org/show_bug.cgi?id=1348857), [1350925](https://bugzilla.mozilla.org/show_bug.cgi?id=1350925))"
+              ],
+              "versions": [
+                "57"
+              ]
+            },
+            {
+              "browser": "opera",
+              "statusCode": "p d #1",
+              "noteNumbers": [
+                1
+              ],
+              "notes": [
+                "Enabled in Chrome through the \"experimental Web Platform features\" flag in chrome://flags"
+              ],
+              "versions": [
+                "28",
+                "29",
+                "30",
+                "31",
+                "32",
+                "33",
+                "34",
+                "35",
+                "36",
+                "37",
+                "38",
+                "39",
+                "40",
+                "41",
+                "42",
+                "43"
+              ]
+            },
+            {
+              "browser": "ie_mob",
+              "statusCode": "a x #2",
+              "noteNumbers": [
+                2
+              ],
+              "notes": [
+                "Partial support in IE refers to supporting an [older version](https://www.w3.org/TR/2011/WD-css3-grid-layout-20110407/) of the specification."
+              ],
+              "versions": [
+                "10",
+                "11"
+              ]
+            }
+          ]
+        },
+        "target_requests": 2
+      }
+    }
+  ],
+  "expected": {
+    "result": {
+      "kind": "outcome",
+      "outcome_id": "list_feature_notes_result",
+      "outcome_class": "success",
+      "case_id": "list_feature_notes_ok",
+      "data": {
+        "id": "css-grid",
+        "title": "CSS Grid Layout (level 1)",
+        "generalNotes": "See also support for [subgrids](#feat=css-subgrid)",
+        "knownIssues": [
+          {
+            "browser": "ie",
+            "statusCode": "a x #2",
+            "noteNumbers": [
+              2
+            ],
+            "notes": [
+              "Partial support in IE refers to supporting an [older version](https://www.w3.org/TR/2011/WD-css3-grid-layout-20110407/) of the specification."
+            ],
+            "versions": [
+              "10",
+              "11"
+            ]
+          },
+          {
+            "browser": "edge",
+            "statusCode": "a x #2",
+            "noteNumbers": [
+              2
+            ],
+            "notes": [
+              "Partial support in IE refers to supporting an [older version](https://www.w3.org/TR/2011/WD-css3-grid-layout-20110407/) of the specification."
+            ],
+            "versions": [
+              "12",
+              "13",
+              "14",
+              "15"
+            ]
+          },
+          {
+            "browser": "firefox",
+            "statusCode": "p d #3",
+            "noteNumbers": [
+              3
+            ],
+            "notes": [
+              "Enabled in Firefox through the `layout.css.grid.enabled ` flag"
+            ],
+            "versions": [
+              "40",
+              "41",
+              "42",
+              "43",
+              "44",
+              "45",
+              "46",
+              "47",
+              "48",
+              "49",
+              "50",
+              "51"
+            ]
+          },
+          {
+            "browser": "firefox",
+            "statusCode": "y #4",
+            "noteNumbers": [
+              4
+            ],
+            "notes": [
+              "There are some bugs with overflow ([1356820](https://bugzilla.mozilla.org/show_bug.cgi?id=1356820), [1348857](https://bugzilla.mozilla.org/show_bug.cgi?id=1348857), [1350925](https://bugzilla.mozilla.org/show_bug.cgi?id=1350925))"
+            ],
+            "versions": [
+              "52",
+              "53"
+            ]
+          },
+          {
+            "browser": "chrome",
+            "statusCode": "p d #1",
+            "noteNumbers": [
+              1
+            ],
+            "notes": [
+              "Enabled in Chrome through the \"experimental Web Platform features\" flag in chrome://flags"
+            ],
+            "versions": [
+              "29",
+              "30",
+              "31",
+              "32",
+              "33",
+              "34",
+              "35",
+              "36",
+              "37",
+              "38",
+              "39",
+              "40",
+              "41",
+              "42",
+              "43",
+              "44",
+              "45",
+              "46",
+              "47",
+              "48",
+              "49",
+              "50",
+              "51",
+              "52",
+              "53",
+              "54",
+              "55",
+              "56"
+            ]
+          },
+          {
+            "browser": "chrome",
+            "statusCode": "y #4",
+            "noteNumbers": [
+              4
+            ],
+            "notes": [
+              "There are some bugs with overflow ([1356820](https://bugzilla.mozilla.org/show_bug.cgi?id=1356820), [1348857](https://bugzilla.mozilla.org/show_bug.cgi?id=1348857), [1350925](https://bugzilla.mozilla.org/show_bug.cgi?id=1350925))"
+            ],
+            "versions": [
+              "57"
+            ]
+          },
+          {
+            "browser": "opera",
+            "statusCode": "p d #1",
+            "noteNumbers": [
+              1
+            ],
+            "notes": [
+              "Enabled in Chrome through the \"experimental Web Platform features\" flag in chrome://flags"
+            ],
+            "versions": [
+              "28",
+              "29",
+              "30",
+              "31",
+              "32",
+              "33",
+              "34",
+              "35",
+              "36",
+              "37",
+              "38",
+              "39",
+              "40",
+              "41",
+              "42",
+              "43"
+            ]
+          },
+          {
+            "browser": "ie_mob",
+            "statusCode": "a x #2",
+            "noteNumbers": [
+              2
+            ],
+            "notes": [
+              "Partial support in IE refers to supporting an [older version](https://www.w3.org/TR/2011/WD-css3-grid-layout-20110407/) of the specification."
+            ],
+            "versions": [
+              "10",
+              "11"
+            ]
+          }
+        ]
+      },
+      "retry_after_ms": null,
+      "attempts": 2
+    }
+  },
+  "caller_bounds": null,
+  "input_mode_id": null
+}

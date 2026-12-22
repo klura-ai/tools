@@ -1,0 +1,207 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "call",
+  "version": "0.1.3",
+  "capability": "search_works",
+  "input": {
+    "query": "machine learning",
+    "page": 1,
+    "page_size": 5
+  },
+  "responses": [
+    {
+      "strategy_id": "search_works_v1",
+      "response": {
+        "status": 200,
+        "headers": {},
+        "media_type": "application/json",
+        "body_kind": "json_object",
+        "body": {
+          "page": 1,
+          "page_size": 5,
+          "works": [
+            {
+              "id": "https://openalex.org/W4232533539",
+              "title": "Machine Learning",
+              "year": 2021,
+              "citation_count": 1737,
+              "authors": [
+                {
+                  "id": "https://openalex.org/A5100621138",
+                  "name": "Zhi‐Hua Zhou"
+                }
+              ]
+            },
+            {
+              "id": "https://openalex.org/W3208674021",
+              "title": "Machine Learning",
+              "year": 2021,
+              "citation_count": 555,
+              "authors": [
+                {
+                  "id": "https://openalex.org/A5066373250",
+                  "name": "Ethem Alpaydın"
+                }
+              ]
+            },
+            {
+              "id": "https://openalex.org/W3153990350",
+              "title": "Machine learning and deep learning",
+              "year": 2021,
+              "citation_count": 4399,
+              "authors": [
+                {
+                  "id": "https://openalex.org/A5048865769",
+                  "name": "Christian Janiesch"
+                },
+                {
+                  "id": "https://openalex.org/A5045400933",
+                  "name": "Patrick Zschech"
+                },
+                {
+                  "id": "https://openalex.org/A5073893595",
+                  "name": "Kai Heinrich"
+                }
+              ]
+            },
+            {
+              "id": "https://openalex.org/W1680797894",
+              "title": "Encyclopedia of Machine Learning",
+              "year": 2010,
+              "citation_count": 1315,
+              "authors": [
+                {
+                  "id": "https://openalex.org/A5015779172",
+                  "name": "Claude Sammut"
+                },
+                {
+                  "id": "https://openalex.org/A5058054791",
+                  "name": "Geoffrey I. Webb"
+                }
+              ]
+            },
+            {
+              "id": "https://openalex.org/W4244340606",
+              "title": "Machine Learning",
+              "year": 1983,
+              "citation_count": 772,
+              "authors": [
+                {
+                  "id": "https://openalex.org/A5108082211",
+                  "name": "Ryszard S. Michalski"
+                },
+                {
+                  "id": "https://openalex.org/A5163764843",
+                  "name": "Jaime G. Carbonell"
+                },
+                {
+                  "id": "https://openalex.org/A5163875336",
+                  "name": "Tom M. Mitchell"
+                }
+              ]
+            }
+          ]
+        },
+        "target_requests": 2
+      }
+    }
+  ],
+  "expected": {
+    "result": {
+      "kind": "outcome",
+      "outcome_id": "search_works_result",
+      "outcome_class": "success",
+      "case_id": "search_works_ok",
+      "data": {
+        "page": 1,
+        "page_size": 5,
+        "works": [
+          {
+            "id": "https://openalex.org/W4232533539",
+            "title": "Machine Learning",
+            "year": 2021,
+            "citation_count": 1737,
+            "authors": [
+              {
+                "id": "https://openalex.org/A5100621138",
+                "name": "Zhi‐Hua Zhou"
+              }
+            ]
+          },
+          {
+            "id": "https://openalex.org/W3208674021",
+            "title": "Machine Learning",
+            "year": 2021,
+            "citation_count": 555,
+            "authors": [
+              {
+                "id": "https://openalex.org/A5066373250",
+                "name": "Ethem Alpaydın"
+              }
+            ]
+          },
+          {
+            "id": "https://openalex.org/W3153990350",
+            "title": "Machine learning and deep learning",
+            "year": 2021,
+            "citation_count": 4399,
+            "authors": [
+              {
+                "id": "https://openalex.org/A5048865769",
+                "name": "Christian Janiesch"
+              },
+              {
+                "id": "https://openalex.org/A5045400933",
+                "name": "Patrick Zschech"
+              },
+              {
+                "id": "https://openalex.org/A5073893595",
+                "name": "Kai Heinrich"
+              }
+            ]
+          },
+          {
+            "id": "https://openalex.org/W1680797894",
+            "title": "Encyclopedia of Machine Learning",
+            "year": 2010,
+            "citation_count": 1315,
+            "authors": [
+              {
+                "id": "https://openalex.org/A5015779172",
+                "name": "Claude Sammut"
+              },
+              {
+                "id": "https://openalex.org/A5058054791",
+                "name": "Geoffrey I. Webb"
+              }
+            ]
+          },
+          {
+            "id": "https://openalex.org/W4244340606",
+            "title": "Machine Learning",
+            "year": 1983,
+            "citation_count": 772,
+            "authors": [
+              {
+                "id": "https://openalex.org/A5108082211",
+                "name": "Ryszard S. Michalski"
+              },
+              {
+                "id": "https://openalex.org/A5163764843",
+                "name": "Jaime G. Carbonell"
+              },
+              {
+                "id": "https://openalex.org/A5163875336",
+                "name": "Tom M. Mitchell"
+              }
+            ]
+          }
+        ]
+      },
+      "retry_after_ms": null,
+      "attempts": 2
+    }
+  },
+  "caller_bounds": null,
+  "input_mode_id": null
+}

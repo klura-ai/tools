@@ -1,0 +1,511 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "call",
+  "version": "0.1.4",
+  "capability": "search_preprints",
+  "input": {
+    "keyword": "tumor microenvironment"
+  },
+  "responses": [
+    {
+      "strategy_id": "search_preprints_v1",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "media_type": "application/json",
+        "body_kind": "json_object",
+        "body": {
+          "results": [
+            {
+              "title": "Spatiotemporal dynamics of tumor microenvironment remodeling",
+              "articleUrl": "/content/10.1101/2025.07.15.662972v2",
+              "authors": [
+                "Kamil Lisek",
+                "Tancredi Massimo Pentimalli",
+                "Ilan Theurillat",
+                "Svea Beier",
+                "Daniel León-Periñán",
+                "Anastasiya Boltengagen",
+                "Anna Antonatou",
+                "Tasneem Cheytan",
+                "Serafima Dubnov",
+                "Marion Müller",
+                "Florian Hubl",
+                "Artemis Xhuri",
+                "Hanna Romanowicz",
+                "Beata Smolarz",
+                "Elodie Montaudon",
+                "Sandra Raimundo",
+                "Anca Margineanu",
+                "Marie Schott",
+                "Séverine Kunz",
+                "Elisabetta Marangoni",
+                "Nikos Karaiskos",
+                "Dana Ishay Ronen",
+                "Stefan Florian",
+                "Mor Nitzan",
+                "Walter Birchmeier",
+                "Nikolaus Rajewsky"
+              ],
+              "doi": "doi: https://doi.org/10.1101/2025.07.15.662972",
+              "postedDate": "biorxiv;2025.07.15.662972",
+              "pisaId": "biorxiv;2025.07.15.662972v2"
+            },
+            {
+              "title": "Chemokine Landscapes of the Tumor Microenvironment",
+              "articleUrl": "/content/10.64898/2026.08.08.743563v1",
+              "authors": [
+                "Lukas M. Altenburger",
+                "Aditya Patil",
+                "Jakob Jobst",
+                "Raphael Kfuri-Rubens",
+                "Taylor T. Chrisikos",
+                "Kazuiro Taguchi",
+                "Meredith F. Ellis",
+                "Nicolas Röhrle",
+                "Murat Tekguc",
+                "Zhijian Li",
+                "Ryuji Morizane",
+                "Luca Pinello",
+                "Fabian Theis",
+                "Andrew D. Luster",
+                "Orr Ashenberg",
+                "Ramnik J. Xavier",
+                "Lloyd Bod",
+                "Rod A. Rahimi",
+                "Gary Reynolds",
+                "Thorsten R. Mempel"
+              ],
+              "doi": "doi: https://doi.org/10.64898/2026.08.08.743563",
+              "postedDate": "biorxiv;2026.08.08.743563",
+              "pisaId": "biorxiv;2026.08.08.743563v1"
+            },
+            {
+              "title": "Cancer cells acquire cysteine directly from a reduced tumor microenvironment",
+              "articleUrl": "/content/10.64898/2026.10.25.761647v1",
+              "authors": [
+                "Feroza K. Choudhury",
+                "Basma A. Yasseen",
+                "Paloma González-Sánchez",
+                "Meredith Long",
+                "Samantha Caldwell",
+                "Pritin N. Soni",
+                "Suehelay Acevedo-Acevedo",
+                "Yun Huang",
+                "Elsa R. Flores",
+                "Chang Jiang",
+                "Nathan P. Ward",
+                "Gina M. DeNicola"
+              ],
+              "doi": "doi: https://doi.org/10.64898/2026.10.25.761647",
+              "postedDate": "biorxiv;2026.10.25.761647",
+              "pisaId": "biorxiv;2026.10.25.761647v1"
+            },
+            {
+              "title": "ICOS blockade alleviates immune suppression in breast tumor microenvironment",
+              "articleUrl": "/content/10.64898/2026.10.22.760908v1",
+              "authors": [
+                "Shalini Guleria",
+                "Chamikara Liyanage",
+                "William J Hutchison",
+                "Kurtis Treller",
+                "Liam Neil",
+                "Yingnan Gao",
+                "Belinda Yeo",
+                "John M Mariadason",
+                "Conor J Kearney",
+                "Lisa A Mielke",
+                "Axel Kallies",
+                "Sadanand Vodala",
+                "Robin L Anderson",
+                "Delphine Merino",
+                "Anthony T Papenfuss",
+                "Vijay Kumar Yadav",
+                "Ajith Vasanthakumar",
+                "Stefano Mangiola",
+                "Bhupinder Pal"
+              ],
+              "doi": "doi: https://doi.org/10.64898/2026.10.22.760908",
+              "postedDate": "biorxiv;2026.10.22.760908",
+              "pisaId": "biorxiv;2026.10.22.760908v1"
+            },
+            {
+              "title": "Deep-learning-driven tumor microenvironment profiling improves immunotherapy response prediction",
+              "articleUrl": "/content/10.64898/2026.10.06.757143v1",
+              "authors": [
+                "Ruo Han Wang",
+                "Brooks A. Benard",
+                "Ilayda Ilerten",
+                "Sabrina Zdravkovic",
+                "Reem Al-Humadi",
+                "Sahar Nasr",
+                "Brooke Howitt",
+                "Andrew J. Gentles"
+              ],
+              "doi": "doi: https://doi.org/10.64898/2026.10.06.757143",
+              "postedDate": "biorxiv;2026.10.06.757143",
+              "pisaId": "biorxiv;2026.10.06.757143v1"
+            },
+            {
+              "title": "Multiplex-GCN Predicts Clinically Actionable Tumor Microenvironment Subtypes in Pancreatic Cancer",
+              "articleUrl": "/content/10.64898/2026.10.22.761275v1",
+              "authors": [
+                "Shayori Bose",
+                "Paramita Basak Upama",
+                "Sheikh Iqbal Ahamed"
+              ],
+              "doi": "doi: https://doi.org/10.64898/2026.10.22.761275",
+              "postedDate": "biorxiv;2026.10.22.761275",
+              "pisaId": "biorxiv;2026.10.22.761275v1"
+            },
+            {
+              "title": "Spatially resolved tumor-microenvironment architecture defines therapeutic response in unresectable hepatoblastoma",
+              "articleUrl": "/content/10.64898/2026.10.10.758234v1",
+              "authors": [
+                "Zahra Mesrizadeh",
+                "Mylarappa Ningappa",
+                "Sarangarajan Ranganathan",
+                "Kavitha Mukund",
+                "Catherine Gestrich",
+                "Julia Meade",
+                "Judy Hereford Squires",
+                "Lori A. Schmitt",
+                "George Mazariegos",
+                "Marcus Malek",
+                "Chethan Ashokkumar",
+                "William Andrew MacDonald",
+                "Paul Morgan",
+                "Shankar Subramaniam",
+                "Rakesh Sindhi"
+              ],
+              "doi": "doi: https://doi.org/10.64898/2026.10.10.758234",
+              "postedDate": "biorxiv;2026.10.10.758234",
+              "pisaId": "biorxiv;2026.10.10.758234v1"
+            },
+            {
+              "title": "Leptin receptor deficiency suppresses gastric tumorigenesis by limiting stromal activation and tumor microenvironment development",
+              "articleUrl": "/content/10.64898/2026.08.21.746140v2",
+              "authors": [
+                "Kyoko Inagaki-Ohara",
+                "Daisuke Motooka",
+                "Itaru Yamanaka",
+                "Takahiro Nakayama",
+                "Shaniya Abudureyimu",
+                "Hiroyuki Tezuka",
+                "Eiko Sakurai",
+                "Kaori Ushida",
+                "Takuya Kato",
+                "Shizuko Nagao",
+                "Yasuhiko Minokoshi",
+                "Akihiko Yoshimura",
+                "Atsushi Enomoto",
+                "Naoya Asai"
+              ],
+              "doi": "doi: https://doi.org/10.64898/2026.08.21.746140",
+              "postedDate": "biorxiv;2026.08.21.746140",
+              "pisaId": "biorxiv;2026.08.21.746140v2"
+            },
+            {
+              "title": "A Glutamine antagonist-modulated tumor microenvironment unleashes enzalutamide’s immunotherapeutic effects",
+              "articleUrl": "/content/10.64898/2026.06.30.735585v1",
+              "authors": [
+                "Jianpeng Yu",
+                "Xue Jiang",
+                "Haipei Yao",
+                "Zichun Xing",
+                "Fan Zhang",
+                "Chen Jin",
+                "Moyasar A. Alhamo",
+                "Hong Zhang",
+                "Bangchen Wang",
+                "Michelle L. Bowie",
+                "Olivia Meng",
+                "Daniel J. George",
+                "Robert Wild",
+                "Xia Gao",
+                "Yi Zhang",
+                "David M Ashley",
+                "Christopher J Pirozzi",
+                "Herman F. Staats",
+                "Yiping He",
+                "Jiaoti Huang"
+              ],
+              "doi": "doi: https://doi.org/10.64898/2026.06.30.735585",
+              "postedDate": "biorxiv;2026.06.30.735585",
+              "pisaId": "biorxiv;2026.06.30.735585v1"
+            },
+            {
+              "title": "Targeted tumor desialylation by engineered probiotic reprograms the tumor microenvironment to potentiate immunotherapy",
+              "articleUrl": "/content/10.64898/2026.10.04.756258v1",
+              "authors": [
+                "Jinhui Wang",
+                "Jing Wang",
+                "Tao OuYang",
+                "Bin Shi",
+                "He Meng",
+                "Zong-Wan Mao",
+                "Wei Xia"
+              ],
+              "doi": "doi: https://doi.org/10.64898/2026.10.04.756258",
+              "postedDate": "biorxiv;2026.10.04.756258",
+              "pisaId": "biorxiv;2026.10.04.756258v1"
+            }
+          ]
+        },
+        "target_requests": 1
+      }
+    }
+  ],
+  "expected": {
+    "result": {
+      "kind": "outcome",
+      "outcome_id": "search_preprints_result",
+      "outcome_class": "success",
+      "case_id": "search_preprints_ok",
+      "data": {
+        "results": [
+          {
+            "title": "Spatiotemporal dynamics of tumor microenvironment remodeling",
+            "articleUrl": "/content/10.1101/2025.07.15.662972v2",
+            "authors": [
+              "Kamil Lisek",
+              "Tancredi Massimo Pentimalli",
+              "Ilan Theurillat",
+              "Svea Beier",
+              "Daniel León-Periñán",
+              "Anastasiya Boltengagen",
+              "Anna Antonatou",
+              "Tasneem Cheytan",
+              "Serafima Dubnov",
+              "Marion Müller",
+              "Florian Hubl",
+              "Artemis Xhuri",
+              "Hanna Romanowicz",
+              "Beata Smolarz",
+              "Elodie Montaudon",
+              "Sandra Raimundo",
+              "Anca Margineanu",
+              "Marie Schott",
+              "Séverine Kunz",
+              "Elisabetta Marangoni",
+              "Nikos Karaiskos",
+              "Dana Ishay Ronen",
+              "Stefan Florian",
+              "Mor Nitzan",
+              "Walter Birchmeier",
+              "Nikolaus Rajewsky"
+            ],
+            "doi": "doi: https://doi.org/10.1101/2025.07.15.662972",
+            "postedDate": "biorxiv;2025.07.15.662972",
+            "pisaId": "biorxiv;2025.07.15.662972v2"
+          },
+          {
+            "title": "Chemokine Landscapes of the Tumor Microenvironment",
+            "articleUrl": "/content/10.64898/2026.08.08.743563v1",
+            "authors": [
+              "Lukas M. Altenburger",
+              "Aditya Patil",
+              "Jakob Jobst",
+              "Raphael Kfuri-Rubens",
+              "Taylor T. Chrisikos",
+              "Kazuiro Taguchi",
+              "Meredith F. Ellis",
+              "Nicolas Röhrle",
+              "Murat Tekguc",
+              "Zhijian Li",
+              "Ryuji Morizane",
+              "Luca Pinello",
+              "Fabian Theis",
+              "Andrew D. Luster",
+              "Orr Ashenberg",
+              "Ramnik J. Xavier",
+              "Lloyd Bod",
+              "Rod A. Rahimi",
+              "Gary Reynolds",
+              "Thorsten R. Mempel"
+            ],
+            "doi": "doi: https://doi.org/10.64898/2026.08.08.743563",
+            "postedDate": "biorxiv;2026.08.08.743563",
+            "pisaId": "biorxiv;2026.08.08.743563v1"
+          },
+          {
+            "title": "Cancer cells acquire cysteine directly from a reduced tumor microenvironment",
+            "articleUrl": "/content/10.64898/2026.10.25.761647v1",
+            "authors": [
+              "Feroza K. Choudhury",
+              "Basma A. Yasseen",
+              "Paloma González-Sánchez",
+              "Meredith Long",
+              "Samantha Caldwell",
+              "Pritin N. Soni",
+              "Suehelay Acevedo-Acevedo",
+              "Yun Huang",
+              "Elsa R. Flores",
+              "Chang Jiang",
+              "Nathan P. Ward",
+              "Gina M. DeNicola"
+            ],
+            "doi": "doi: https://doi.org/10.64898/2026.10.25.761647",
+            "postedDate": "biorxiv;2026.10.25.761647",
+            "pisaId": "biorxiv;2026.10.25.761647v1"
+          },
+          {
+            "title": "ICOS blockade alleviates immune suppression in breast tumor microenvironment",
+            "articleUrl": "/content/10.64898/2026.10.22.760908v1",
+            "authors": [
+              "Shalini Guleria",
+              "Chamikara Liyanage",
+              "William J Hutchison",
+              "Kurtis Treller",
+              "Liam Neil",
+              "Yingnan Gao",
+              "Belinda Yeo",
+              "John M Mariadason",
+              "Conor J Kearney",
+              "Lisa A Mielke",
+              "Axel Kallies",
+              "Sadanand Vodala",
+              "Robin L Anderson",
+              "Delphine Merino",
+              "Anthony T Papenfuss",
+              "Vijay Kumar Yadav",
+              "Ajith Vasanthakumar",
+              "Stefano Mangiola",
+              "Bhupinder Pal"
+            ],
+            "doi": "doi: https://doi.org/10.64898/2026.10.22.760908",
+            "postedDate": "biorxiv;2026.10.22.760908",
+            "pisaId": "biorxiv;2026.10.22.760908v1"
+          },
+          {
+            "title": "Deep-learning-driven tumor microenvironment profiling improves immunotherapy response prediction",
+            "articleUrl": "/content/10.64898/2026.10.06.757143v1",
+            "authors": [
+              "Ruo Han Wang",
+              "Brooks A. Benard",
+              "Ilayda Ilerten",
+              "Sabrina Zdravkovic",
+              "Reem Al-Humadi",
+              "Sahar Nasr",
+              "Brooke Howitt",
+              "Andrew J. Gentles"
+            ],
+            "doi": "doi: https://doi.org/10.64898/2026.10.06.757143",
+            "postedDate": "biorxiv;2026.10.06.757143",
+            "pisaId": "biorxiv;2026.10.06.757143v1"
+          },
+          {
+            "title": "Multiplex-GCN Predicts Clinically Actionable Tumor Microenvironment Subtypes in Pancreatic Cancer",
+            "articleUrl": "/content/10.64898/2026.10.22.761275v1",
+            "authors": [
+              "Shayori Bose",
+              "Paramita Basak Upama",
+              "Sheikh Iqbal Ahamed"
+            ],
+            "doi": "doi: https://doi.org/10.64898/2026.10.22.761275",
+            "postedDate": "biorxiv;2026.10.22.761275",
+            "pisaId": "biorxiv;2026.10.22.761275v1"
+          },
+          {
+            "title": "Spatially resolved tumor-microenvironment architecture defines therapeutic response in unresectable hepatoblastoma",
+            "articleUrl": "/content/10.64898/2026.10.10.758234v1",
+            "authors": [
+              "Zahra Mesrizadeh",
+              "Mylarappa Ningappa",
+              "Sarangarajan Ranganathan",
+              "Kavitha Mukund",
+              "Catherine Gestrich",
+              "Julia Meade",
+              "Judy Hereford Squires",
+              "Lori A. Schmitt",
+              "George Mazariegos",
+              "Marcus Malek",
+              "Chethan Ashokkumar",
+              "William Andrew MacDonald",
+              "Paul Morgan",
+              "Shankar Subramaniam",
+              "Rakesh Sindhi"
+            ],
+            "doi": "doi: https://doi.org/10.64898/2026.10.10.758234",
+            "postedDate": "biorxiv;2026.10.10.758234",
+            "pisaId": "biorxiv;2026.10.10.758234v1"
+          },
+          {
+            "title": "Leptin receptor deficiency suppresses gastric tumorigenesis by limiting stromal activation and tumor microenvironment development",
+            "articleUrl": "/content/10.64898/2026.08.21.746140v2",
+            "authors": [
+              "Kyoko Inagaki-Ohara",
+              "Daisuke Motooka",
+              "Itaru Yamanaka",
+              "Takahiro Nakayama",
+              "Shaniya Abudureyimu",
+              "Hiroyuki Tezuka",
+              "Eiko Sakurai",
+              "Kaori Ushida",
+              "Takuya Kato",
+              "Shizuko Nagao",
+              "Yasuhiko Minokoshi",
+              "Akihiko Yoshimura",
+              "Atsushi Enomoto",
+              "Naoya Asai"
+            ],
+            "doi": "doi: https://doi.org/10.64898/2026.08.21.746140",
+            "postedDate": "biorxiv;2026.08.21.746140",
+            "pisaId": "biorxiv;2026.08.21.746140v2"
+          },
+          {
+            "title": "A Glutamine antagonist-modulated tumor microenvironment unleashes enzalutamide’s immunotherapeutic effects",
+            "articleUrl": "/content/10.64898/2026.06.30.735585v1",
+            "authors": [
+              "Jianpeng Yu",
+              "Xue Jiang",
+              "Haipei Yao",
+              "Zichun Xing",
+              "Fan Zhang",
+              "Chen Jin",
+              "Moyasar A. Alhamo",
+              "Hong Zhang",
+              "Bangchen Wang",
+              "Michelle L. Bowie",
+              "Olivia Meng",
+              "Daniel J. George",
+              "Robert Wild",
+              "Xia Gao",
+              "Yi Zhang",
+              "David M Ashley",
+              "Christopher J Pirozzi",
+              "Herman F. Staats",
+              "Yiping He",
+              "Jiaoti Huang"
+            ],
+            "doi": "doi: https://doi.org/10.64898/2026.06.30.735585",
+            "postedDate": "biorxiv;2026.06.30.735585",
+            "pisaId": "biorxiv;2026.06.30.735585v1"
+          },
+          {
+            "title": "Targeted tumor desialylation by engineered probiotic reprograms the tumor microenvironment to potentiate immunotherapy",
+            "articleUrl": "/content/10.64898/2026.10.04.756258v1",
+            "authors": [
+              "Jinhui Wang",
+              "Jing Wang",
+              "Tao OuYang",
+              "Bin Shi",
+              "He Meng",
+              "Zong-Wan Mao",
+              "Wei Xia"
+            ],
+            "doi": "doi: https://doi.org/10.64898/2026.10.04.756258",
+            "postedDate": "biorxiv;2026.10.04.756258",
+            "pisaId": "biorxiv;2026.10.04.756258v1"
+          }
+        ]
+      },
+      "retry_after_ms": null,
+      "attempts": 1
+    }
+  },
+  "caller_bounds": null,
+  "input_mode_id": null
+}

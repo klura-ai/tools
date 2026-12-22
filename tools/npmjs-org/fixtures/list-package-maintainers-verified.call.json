@@ -1,0 +1,63 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "call",
+  "version": "0.1.1",
+  "capability": "list_package_maintainers",
+  "input": {
+    "package_name": "react"
+  },
+  "responses": [
+    {
+      "strategy_id": "list_package_maintainers_v1",
+      "response": {
+        "status": 200,
+        "headers": {},
+        "media_type": "application/json",
+        "body_kind": "json_object",
+        "body": {
+          "package_id": "react@19.3.0",
+          "package_name": "react",
+          "version": "19.3.0",
+          "maintainers": [
+            {
+              "name": "fb",
+              "email_domain": "fb.com"
+            },
+            {
+              "name": "react-bot",
+              "email_domain": "meta.com"
+            }
+          ]
+        },
+        "target_requests": 1
+      }
+    }
+  ],
+  "expected": {
+    "result": {
+      "kind": "outcome",
+      "outcome_id": "list_package_maintainers_result",
+      "outcome_class": "success",
+      "case_id": "list_package_maintainers_ok",
+      "data": {
+        "package_id": "react@19.3.0",
+        "package_name": "react",
+        "version": "19.3.0",
+        "maintainers": [
+          {
+            "name": "fb",
+            "email_domain": "fb.com"
+          },
+          {
+            "name": "react-bot",
+            "email_domain": "meta.com"
+          }
+        ]
+      },
+      "retry_after_ms": null,
+      "attempts": 1
+    }
+  },
+  "caller_bounds": null,
+  "input_mode_id": null
+}

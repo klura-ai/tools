@@ -1,0 +1,205 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "call",
+  "version": "0.1.6",
+  "capability": "search_repositories",
+  "input": {
+    "keyword": "forgejo",
+    "page": 1,
+    "page_size": 10
+  },
+  "responses": [
+    {
+      "strategy_id": "search_repositories_v1",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "media_type": "application/json",
+        "body_kind": "json_object",
+        "body": {
+          "repositories": [
+            {
+              "repository_id": "/umglurf/forgejo-base",
+              "owner": "umglurf",
+              "name": "forgejo-base",
+              "description": "Forgejo workflow base image with node, python, uv and forgejo-runner",
+              "stars": 1,
+              "language": "Dockerfile"
+            },
+            {
+              "repository_id": "/astrelion/forgejo-releasaurus",
+              "owner": "astrelion",
+              "name": "forgejo-releasaurus",
+              "description": "Convenience action for using Releasaurus on Forgejo.",
+              "stars": 0,
+              "language": ""
+            },
+            {
+              "repository_id": "/stretchy/stretchy",
+              "owner": "stretchy",
+              "name": "stretchy",
+              "description": "Continuous Integration (CI) orchestration system",
+              "stars": 7,
+              "language": "Java"
+            },
+            {
+              "repository_id": "/sensei/nixos",
+              "owner": "sensei",
+              "name": "nixos",
+              "description": "This is a mirror of my Forgejo instance.",
+              "stars": 24,
+              "language": "Nix"
+            },
+            {
+              "repository_id": "/nikmosi/forgejo-mcp",
+              "owner": "nikmosi",
+              "name": "forgejo-mcp",
+              "description": "(Mirror of https://git.xinfra.ru/nikmosi/forgejo-mcp)",
+              "stars": 0,
+              "language": "Rust"
+            },
+            {
+              "repository_id": "/woodpecker-plugins/release",
+              "owner": "woodpecker-plugins",
+              "name": "release",
+              "description": "Woodpecker plugin to create a release and upload assets",
+              "stars": 6,
+              "language": "Go"
+            },
+            {
+              "repository_id": "/martianh/fj.el",
+              "owner": "martianh",
+              "name": "fj.el",
+              "description": "An Emacs client for Forgejo instances (such as Codeberg).",
+              "stars": 50,
+              "language": "Emacs Lisp"
+            },
+            {
+              "repository_id": "/open-engineering/forgejo-rule-exclusions-plugin",
+              "owner": "open-engineering",
+              "name": "forgejo-rule-exclusions-plugin",
+              "description": "A Rule Exclusions plugin for running OWASP CRS in front of Forgejo",
+              "stars": 0,
+              "language": ""
+            },
+            {
+              "repository_id": "/forgejo/website",
+              "owner": "forgejo",
+              "name": "website",
+              "description": "Forgejo website content",
+              "stars": 45,
+              "language": "Astro"
+            },
+            {
+              "repository_id": "/forgejo/docs",
+              "owner": "forgejo",
+              "name": "docs",
+              "description": "Forgejo Documentation",
+              "stars": 72,
+              "language": "Shell"
+            }
+          ]
+        },
+        "target_requests": 1
+      }
+    }
+  ],
+  "expected": {
+    "result": {
+      "kind": "outcome",
+      "outcome_id": "search_repositories_result",
+      "outcome_class": "success",
+      "case_id": "search_repositories_ok",
+      "data": {
+        "repositories": [
+          {
+            "repository_id": "/umglurf/forgejo-base",
+            "owner": "umglurf",
+            "name": "forgejo-base",
+            "description": "Forgejo workflow base image with node, python, uv and forgejo-runner",
+            "stars": 1,
+            "language": "Dockerfile"
+          },
+          {
+            "repository_id": "/astrelion/forgejo-releasaurus",
+            "owner": "astrelion",
+            "name": "forgejo-releasaurus",
+            "description": "Convenience action for using Releasaurus on Forgejo.",
+            "stars": 0,
+            "language": ""
+          },
+          {
+            "repository_id": "/stretchy/stretchy",
+            "owner": "stretchy",
+            "name": "stretchy",
+            "description": "Continuous Integration (CI) orchestration system",
+            "stars": 7,
+            "language": "Java"
+          },
+          {
+            "repository_id": "/sensei/nixos",
+            "owner": "sensei",
+            "name": "nixos",
+            "description": "This is a mirror of my Forgejo instance.",
+            "stars": 24,
+            "language": "Nix"
+          },
+          {
+            "repository_id": "/nikmosi/forgejo-mcp",
+            "owner": "nikmosi",
+            "name": "forgejo-mcp",
+            "description": "(Mirror of https://git.xinfra.ru/nikmosi/forgejo-mcp)",
+            "stars": 0,
+            "language": "Rust"
+          },
+          {
+            "repository_id": "/woodpecker-plugins/release",
+            "owner": "woodpecker-plugins",
+            "name": "release",
+            "description": "Woodpecker plugin to create a release and upload assets",
+            "stars": 6,
+            "language": "Go"
+          },
+          {
+            "repository_id": "/martianh/fj.el",
+            "owner": "martianh",
+            "name": "fj.el",
+            "description": "An Emacs client for Forgejo instances (such as Codeberg).",
+            "stars": 50,
+            "language": "Emacs Lisp"
+          },
+          {
+            "repository_id": "/open-engineering/forgejo-rule-exclusions-plugin",
+            "owner": "open-engineering",
+            "name": "forgejo-rule-exclusions-plugin",
+            "description": "A Rule Exclusions plugin for running OWASP CRS in front of Forgejo",
+            "stars": 0,
+            "language": ""
+          },
+          {
+            "repository_id": "/forgejo/website",
+            "owner": "forgejo",
+            "name": "website",
+            "description": "Forgejo website content",
+            "stars": 45,
+            "language": "Astro"
+          },
+          {
+            "repository_id": "/forgejo/docs",
+            "owner": "forgejo",
+            "name": "docs",
+            "description": "Forgejo Documentation",
+            "stars": 72,
+            "language": "Shell"
+          }
+        ]
+      },
+      "retry_after_ms": null,
+      "attempts": 1
+    }
+  },
+  "caller_bounds": null,
+  "input_mode_id": null
+}

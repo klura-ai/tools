@@ -1,0 +1,1008 @@
+{
+  "package_source_schema_version": 1,
+  "package": {
+    "package_schema_version": 1,
+    "package_id": "figshare",
+    "version": "0.1.5",
+    "authentication_contracts": {},
+    "capabilities": {
+      "get_item_details": {
+        "description": "One item with title, authors, description, licence and files.",
+        "visibility": "public",
+        "effect": "read",
+        "authentication": {
+          "mode": "none"
+        },
+        "request_origins": [
+          "https://figshare.com"
+        ],
+        "navigation_origins": [],
+        "origin_traffic_policies": [
+          {
+            "origin": "https://figshare.com",
+            "max_concurrency": 1,
+            "requests_per_second": 1,
+            "burst": 1,
+            "min_delay_ms": 1000,
+            "max_redirect_hops": 2,
+            "circuit_breaker": {
+              "transient_failure_threshold": 2,
+              "transient_window_ms": 30000,
+              "cooldown_ms": 60000
+            }
+          }
+        ],
+        "browser_resources": null,
+        "max_target_requests_per_call": 2,
+        "max_encoded_outcome_bytes": 8192,
+        "call_timeouts": {
+          "per_request_timeout_ms": 15000,
+          "total_timeout_ms": 30000
+        },
+        "call_retry_policy": {
+          "max_retries": 1,
+          "on": [
+            "transport_failure"
+          ],
+          "base_delay_ms": 1000,
+          "max_delay_ms": 5000,
+          "jitter_ratio": 0.2,
+          "honor_structural_retry_after": true
+        },
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "itemId": {
+              "type": "number"
+            },
+            "version": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "itemId"
+          ],
+          "additionalProperties": false
+        },
+        "outcomes": [
+          {
+            "outcome_id": "get_item_details_result",
+            "class": "success",
+            "output_schema": {
+              "type": "object",
+              "properties": {
+                "data": {
+                  "type": "object",
+                  "properties": {
+                    "publicItem": {
+                      "type": "object",
+                      "properties": {
+                        "version": {
+                          "type": "number",
+                          "nullable": true
+                        },
+                        "id": {
+                          "type": "number"
+                        },
+                        "title": {
+                          "type": "string",
+                          "nullable": true
+                        },
+                        "description": {
+                          "type": "string",
+                          "nullable": true
+                        },
+                        "publishedDate": {
+                          "type": "string",
+                          "nullable": true
+                        },
+                        "modifiedDate": {
+                          "type": "string",
+                          "nullable": true
+                        },
+                        "doi": {
+                          "type": "string",
+                          "nullable": true
+                        },
+                        "baseDoi": {
+                          "type": "string",
+                          "nullable": true
+                        },
+                        "downloadUrl": {
+                          "type": "string"
+                        },
+                        "filesCount": {
+                          "type": "number",
+                          "nullable": true
+                        },
+                        "size": {
+                          "type": "number",
+                          "nullable": true
+                        },
+                        "isLastVersion": {
+                          "type": "boolean",
+                          "nullable": true
+                        },
+                        "itemType": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "number",
+                              "nullable": true
+                            },
+                            "name": {
+                              "type": "string",
+                              "nullable": true
+                            }
+                          },
+                          "required": [],
+                          "additionalProperties": false
+                        },
+                        "license": {
+                          "type": "object",
+                          "properties": {
+                            "url": {
+                              "type": "string",
+                              "nullable": true
+                            },
+                            "name": {
+                              "type": "string",
+                              "nullable": true
+                            },
+                            "logo": {
+                              "type": "string",
+                              "nullable": true
+                            }
+                          },
+                          "required": [],
+                          "additionalProperties": false
+                        },
+                        "categories": {
+                          "type": "object",
+                          "properties": {
+                            "items": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "id": {
+                                    "type": "number",
+                                    "nullable": true
+                                  },
+                                  "name": {
+                                    "type": "string",
+                                    "nullable": true
+                                  }
+                                },
+                                "required": [],
+                                "additionalProperties": false
+                              }
+                            }
+                          },
+                          "required": [
+                            "items"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "keywords": {
+                          "type": "object",
+                          "properties": {
+                            "items": {
+                              "type": "array",
+                              "items": {
+                                "type": "string"
+                              },
+                              "nullable": true
+                            }
+                          },
+                          "required": [],
+                          "additionalProperties": false
+                        },
+                        "authors": {
+                          "type": "object",
+                          "properties": {
+                            "items": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "id": {
+                                    "type": "number",
+                                    "nullable": true
+                                  },
+                                  "isPublic": {
+                                    "type": "boolean",
+                                    "nullable": true
+                                  },
+                                  "isActive": {
+                                    "type": "boolean",
+                                    "nullable": true
+                                  },
+                                  "publicUrl": {
+                                    "type": "string",
+                                    "nullable": true
+                                  },
+                                  "name": {
+                                    "type": "string",
+                                    "nullable": true
+                                  },
+                                  "firstName": {
+                                    "type": "string",
+                                    "nullable": true
+                                  },
+                                  "lastName": {
+                                    "type": "string",
+                                    "nullable": true
+                                  }
+                                },
+                                "required": [],
+                                "additionalProperties": false
+                              }
+                            }
+                          },
+                          "required": [
+                            "items"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "files": {
+                          "type": "object",
+                          "properties": {
+                            "cursor": {
+                              "type": "string",
+                              "nullable": true
+                            },
+                            "items": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "id": {
+                                    "type": "number",
+                                    "nullable": true
+                                  },
+                                  "name": {
+                                    "type": "string",
+                                    "nullable": true
+                                  },
+                                  "size": {
+                                    "type": "number",
+                                    "nullable": true
+                                  },
+                                  "extension": {
+                                    "type": "string",
+                                    "nullable": true
+                                  },
+                                  "mimeType": {
+                                    "type": "string",
+                                    "nullable": true
+                                  },
+                                  "md5": {
+                                    "type": "string",
+                                    "nullable": true
+                                  },
+                                  "isLinkOnly": {
+                                    "type": "boolean",
+                                    "nullable": true
+                                  },
+                                  "downloadUrl": {
+                                    "type": "string",
+                                    "nullable": true
+                                  }
+                                },
+                                "required": [],
+                                "additionalProperties": false
+                              }
+                            }
+                          },
+                          "required": [
+                            "items"
+                          ],
+                          "additionalProperties": false
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "downloadUrl",
+                        "itemType",
+                        "license",
+                        "categories",
+                        "keywords",
+                        "authors",
+                        "files"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "publicItem"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "data"
+              ],
+              "additionalProperties": false
+            },
+            "cases": [
+              {
+                "case_id": "get_item_details_ok",
+                "strategy_ids": [
+                  "get_item_details_v1"
+                ],
+                "matcher": {
+                  "op": "all",
+                  "items": [
+                    {
+                      "op": "status_in",
+                      "values": [
+                        200
+                      ]
+                    },
+                    {
+                      "op": "body_kind",
+                      "value": "json_object"
+                    }
+                  ]
+                },
+                "projection": {
+                  "kind": "body"
+                },
+                "assertions": [],
+                "retry_after": null
+              }
+            ]
+          }
+        ],
+        "control": null,
+        "collection": null,
+        "strategies": [
+          {
+            "kind": "http_request",
+            "context": "node",
+            "request": {
+              "strategy_id": "get_item_details_v1",
+              "method": "POST",
+              "base_url": "https://figshare.com",
+              "endpoint": {
+                "op": "literal",
+                "value": "/api/graphql?thirdPartyCookies=true&type=current&operation=item"
+              },
+              "headers": {
+                "content-type": {
+                  "op": "literal",
+                  "value": "application/json"
+                },
+                "accept": {
+                  "op": "literal",
+                  "value": "*/*"
+                },
+                "x-fig-key": {
+                  "op": "literal",
+                  "value": "amFuMjAyNmZpZ3NoYXJl"
+                }
+              },
+              "query": {},
+              "body": {
+                "op": "object",
+                "fields": {
+                  "operationName": {
+                    "op": "literal",
+                    "value": "item"
+                  },
+                  "variables": {
+                    "op": "object",
+                    "fields": {
+                      "id": {
+                        "op": "input",
+                        "pointer": "/itemId"
+                      },
+                      "version": {
+                        "op": "input",
+                        "pointer": "/version"
+                      }
+                    },
+                    "omit_missing": [
+                      "version"
+                    ]
+                  },
+                  "query": {
+                    "op": "literal",
+                    "value": "query item($id: Int!, $version: Int) { publicItem: itemVersion(id: $id, version: $version) { version id title description publishedDate modifiedDate doi baseDoi downloadUrl filesCount size isLastVersion itemType { id name } license { url name logo } categories(offset: 0, limit: 500) { items: elements { id name } } keywords(offset: 0, limit: 500) { items: elements } authors(offset: 0, limit: 500) { items: elements { id isPublic isActive publicUrl name firstName lastName } } files(pageSize: 40, cursor: \"\") { cursor items: elements { id name size extension mimeType md5 isLinkOnly downloadUrl } } } }"
+                  }
+                }
+              },
+              "response_body_limit_bytes": 1000000
+            },
+            "projection": {
+              "kind": "json"
+            },
+            "prerequisites": [],
+            "replay": "safe_read"
+          }
+        ]
+      },
+      "search_items": {
+        "description": "Keyword search returning research outputs with title, authors and type.",
+        "visibility": "public",
+        "effect": "read",
+        "authentication": {
+          "mode": "none"
+        },
+        "request_origins": [],
+        "navigation_origins": [
+          "https://api.figshare.com"
+        ],
+        "origin_traffic_policies": [
+          {
+            "origin": "https://api.figshare.com",
+            "max_concurrency": 1,
+            "requests_per_second": 1,
+            "burst": 1,
+            "min_delay_ms": 1000,
+            "max_redirect_hops": 2,
+            "circuit_breaker": {
+              "transient_failure_threshold": 2,
+              "transient_window_ms": 30000,
+              "cooldown_ms": 60000
+            }
+          }
+        ],
+        "browser_resources": {
+          "egress_rules": [
+            {
+              "rule_id": "navigation_v2_articles",
+              "phase": "navigation",
+              "origin": "https://api.figshare.com",
+              "methods": [
+                "GET"
+              ],
+              "route": {
+                "path": {
+                  "kind": "exact",
+                  "value": "/v2/articles"
+                },
+                "query": {
+                  "kind": "keys",
+                  "required": [
+                    "limit"
+                  ],
+                  "allowed": [
+                    "limit"
+                  ]
+                }
+              },
+              "resource_types": [
+                "document"
+              ],
+              "max_requests": 4,
+              "max_encoded_request_body_bytes": 0,
+              "max_encoded_response_bytes": 8388608
+            },
+            {
+              "rule_id": "page_script_v2_articles_digits",
+              "phase": "page_script",
+              "origin": "https://api.figshare.com",
+              "methods": [
+                "GET"
+              ],
+              "route": {
+                "path": {
+                  "kind": "template",
+                  "value": "/v2/articles/:digits"
+                },
+                "query": {
+                  "kind": "none"
+                }
+              },
+              "resource_types": [
+                "fetch",
+                "xhr"
+              ],
+              "max_requests": 6,
+              "max_encoded_request_body_bytes": 0,
+              "max_encoded_response_bytes": 8388608
+            },
+            {
+              "rule_id": "page_script_v2_articles_search",
+              "phase": "page_script",
+              "origin": "https://api.figshare.com",
+              "methods": [
+                "POST"
+              ],
+              "route": {
+                "path": {
+                  "kind": "exact",
+                  "value": "/v2/articles/search"
+                },
+                "query": {
+                  "kind": "none"
+                }
+              },
+              "resource_types": [
+                "fetch",
+                "xhr"
+              ],
+              "max_requests": 6,
+              "max_encoded_request_body_bytes": 16384,
+              "max_encoded_response_bytes": 8388608
+            }
+          ],
+          "max_requests_per_browser_task": 16,
+          "max_encoded_request_body_bytes_per_browser_task": 16384,
+          "max_encoded_response_bytes_per_browser_task": 33554432,
+          "max_proxy_wire_bytes_per_browser_task": 67108864,
+          "max_single_request_body_bytes": 16384,
+          "max_single_response_bytes": 8388608,
+          "service_workers": "block",
+          "downloads": "block",
+          "popups": "block",
+          "websockets": "block",
+          "webtransport": "block",
+          "webrtc_direct_egress": "block",
+          "browser_cache": "block"
+        },
+        "max_target_requests_per_call": 16,
+        "max_encoded_outcome_bytes": 4096,
+        "call_timeouts": {
+          "per_request_timeout_ms": 30000,
+          "total_timeout_ms": 90000
+        },
+        "call_retry_policy": {
+          "max_retries": 0,
+          "on": [],
+          "base_delay_ms": 100,
+          "max_delay_ms": 100,
+          "jitter_ratio": 0,
+          "honor_structural_retry_after": false
+        },
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "keyword": {
+              "type": "string"
+            },
+            "page": {
+              "type": "number"
+            },
+            "page_size": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "keyword",
+            "page",
+            "page_size"
+          ],
+          "additionalProperties": false
+        },
+        "outcomes": [
+          {
+            "outcome_id": "search_items_result",
+            "class": "success",
+            "output_schema": {
+              "type": "object",
+              "properties": {
+                "page": {
+                  "type": "number"
+                },
+                "page_size": {
+                  "type": "number"
+                },
+                "items": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "number"
+                      },
+                      "title": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "type": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "number"
+                          },
+                          "name": {
+                            "type": "string",
+                            "nullable": true
+                          }
+                        },
+                        "required": [
+                          "id"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "authors": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "number",
+                              "nullable": true
+                            },
+                            "name": {
+                              "type": "string",
+                              "nullable": true
+                            }
+                          },
+                          "required": [],
+                          "additionalProperties": false
+                        }
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "type",
+                      "authors"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "page",
+                "page_size",
+                "items"
+              ],
+              "additionalProperties": false
+            },
+            "cases": [
+              {
+                "case_id": "search_items_ok",
+                "strategy_ids": [
+                  "search_items_v1"
+                ],
+                "matcher": {
+                  "op": "all",
+                  "items": [
+                    {
+                      "op": "status_in",
+                      "values": [
+                        200
+                      ]
+                    },
+                    {
+                      "op": "body_kind",
+                      "value": "json_object"
+                    }
+                  ]
+                },
+                "projection": {
+                  "kind": "body"
+                },
+                "assertions": [],
+                "retry_after": null
+              }
+            ]
+          }
+        ],
+        "control": null,
+        "collection": null,
+        "strategies": [
+          {
+            "kind": "browser_page_script",
+            "strategy_id": "search_items_v1",
+            "url": {
+              "op": "literal",
+              "value": "https://api.figshare.com/v2/articles?limit=1"
+            },
+            "wait": {
+              "kind": "dom_content_loaded"
+            },
+            "interaction": null,
+            "program": {
+              "source": "async (args) => { const keyword = String(args.keyword);\nconst page = Number(args.page);\nconst pageSize = Number(args.page_size);\nconst searchResponse = await fetch(\"https://api.figshare.com/v2/articles/search\", {\n  method: \"POST\",\n  headers: {\"content-type\": \"application/json\", \"accept\": \"application/json\"},\n  body: JSON.stringify({search_for: keyword, limit: pageSize, offset: (page - 1) * pageSize})\n});\nif (!searchResponse.ok) throw new Error(\"Figshare search failed: \" + searchResponse.status);\nconst rows = await searchResponse.json();\nconst items = await Promise.all(rows.map(async (row) => {\n  const detailResponse = await fetch(\"https://api.figshare.com/v2/articles/\" + encodeURIComponent(row.id), {headers: {\"accept\": \"application/json\"}});\n  if (!detailResponse.ok) throw new Error(\"Figshare detail failed: \" + detailResponse.status);\n  const detail = await detailResponse.json();\n  return {id: row.id, title: row.title, type: {id: row.defined_type, name: row.defined_type_name}, authors: (detail.authors || []).map((author) => ({id: author.id, name: author.full_name}))};\n}));\nreturn {page, page_size: pageSize, items}; }",
+              "source_digest": null,
+              "arguments": {
+                "op": "object",
+                "fields": {
+                  "keyword": {
+                    "op": "to_string",
+                    "value": {
+                      "op": "input",
+                      "pointer": "/keyword"
+                    }
+                  },
+                  "page": {
+                    "op": "input",
+                    "pointer": "/page"
+                  },
+                  "page_size": {
+                    "op": "input",
+                    "pointer": "/page_size"
+                  }
+                }
+              },
+              "result_shape": {
+                "kind": "object",
+                "required_keys": [
+                  "items",
+                  "page",
+                  "page_size"
+                ]
+              },
+              "expect": {
+                "wait": null,
+                "egress_rule_ids": [
+                  "page_script_v2_articles_digits",
+                  "page_script_v2_articles_search"
+                ],
+                "minimum_matching_requests": 0,
+                "maximum_matching_requests": 12
+              },
+              "request_body_limits": {
+                "max_encoded_request_body_bytes_per_script": 16384,
+                "max_single_request_body_bytes": 16384,
+                "max_encoded_request_body_bytes_by_rule": {
+                  "page_script_v2_articles_search": 16384,
+                  "page_script_v2_articles_digits": 0
+                }
+              }
+            },
+            "prerequisites": [],
+            "replay": "safe_read"
+          }
+        ]
+      },
+      "list_category_items": {
+        "description": "Items in one category with title and date.",
+        "visibility": "public",
+        "effect": "read",
+        "authentication": {
+          "mode": "none"
+        },
+        "request_origins": [],
+        "navigation_origins": [
+          "https://api.figshare.com"
+        ],
+        "origin_traffic_policies": [
+          {
+            "origin": "https://api.figshare.com",
+            "max_concurrency": 1,
+            "requests_per_second": 1,
+            "burst": 1,
+            "min_delay_ms": 1000,
+            "max_redirect_hops": 2,
+            "circuit_breaker": {
+              "transient_failure_threshold": 2,
+              "transient_window_ms": 30000,
+              "cooldown_ms": 60000
+            }
+          }
+        ],
+        "browser_resources": {
+          "egress_rules": [
+            {
+              "rule_id": "navigation_v2_articles",
+              "phase": "navigation",
+              "origin": "https://api.figshare.com",
+              "methods": [
+                "GET"
+              ],
+              "route": {
+                "path": {
+                  "kind": "exact",
+                  "value": "/v2/articles"
+                },
+                "query": {
+                  "kind": "keys",
+                  "required": [
+                    "limit"
+                  ],
+                  "allowed": [
+                    "limit"
+                  ]
+                }
+              },
+              "resource_types": [
+                "document"
+              ],
+              "max_requests": 4,
+              "max_encoded_request_body_bytes": 0,
+              "max_encoded_response_bytes": 8388608
+            },
+            {
+              "rule_id": "page_script_v2_articles",
+              "phase": "page_script",
+              "origin": "https://api.figshare.com",
+              "methods": [
+                "GET"
+              ],
+              "route": {
+                "path": {
+                  "kind": "exact",
+                  "value": "/v2/articles"
+                },
+                "query": {
+                  "kind": "keys",
+                  "required": [],
+                  "allowed": [
+                    "category",
+                    "limit"
+                  ]
+                }
+              },
+              "resource_types": [
+                "fetch",
+                "xhr"
+              ],
+              "max_requests": 6,
+              "max_encoded_request_body_bytes": 0,
+              "max_encoded_response_bytes": 8388608
+            }
+          ],
+          "max_requests_per_browser_task": 10,
+          "max_encoded_request_body_bytes_per_browser_task": 0,
+          "max_encoded_response_bytes_per_browser_task": 33554432,
+          "max_proxy_wire_bytes_per_browser_task": 67108864,
+          "max_single_request_body_bytes": 0,
+          "max_single_response_bytes": 8388608,
+          "service_workers": "block",
+          "downloads": "block",
+          "popups": "block",
+          "websockets": "block",
+          "webtransport": "block",
+          "webrtc_direct_egress": "block",
+          "browser_cache": "block"
+        },
+        "max_target_requests_per_call": 10,
+        "max_encoded_outcome_bytes": 4096,
+        "call_timeouts": {
+          "per_request_timeout_ms": 30000,
+          "total_timeout_ms": 90000
+        },
+        "call_retry_policy": {
+          "max_retries": 0,
+          "on": [],
+          "base_delay_ms": 100,
+          "max_delay_ms": 100,
+          "jitter_ratio": 0,
+          "honor_structural_retry_after": false
+        },
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "category_id": {
+              "type": "number"
+            },
+            "page_size": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "category_id"
+          ],
+          "additionalProperties": false
+        },
+        "outcomes": [
+          {
+            "outcome_id": "list_category_items_result",
+            "class": "success",
+            "output_schema": {
+              "type": "object",
+              "properties": {
+                "items": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "number"
+                      },
+                      "title": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "published_date": {
+                        "type": "string",
+                        "nullable": true
+                      }
+                    },
+                    "required": [
+                      "id"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "errors": {
+                  "type": "object",
+                  "properties": {},
+                  "required": [],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "items",
+                "errors"
+              ],
+              "additionalProperties": false
+            },
+            "cases": [
+              {
+                "case_id": "list_category_items_ok",
+                "strategy_ids": [
+                  "list_category_items_v1"
+                ],
+                "matcher": {
+                  "op": "all",
+                  "items": [
+                    {
+                      "op": "status_in",
+                      "values": [
+                        200
+                      ]
+                    },
+                    {
+                      "op": "body_kind",
+                      "value": "json_object"
+                    }
+                  ]
+                },
+                "projection": {
+                  "kind": "body"
+                },
+                "assertions": [],
+                "retry_after": null
+              }
+            ]
+          }
+        ],
+        "control": null,
+        "collection": null,
+        "strategies": [
+          {
+            "kind": "browser_page_script",
+            "strategy_id": "list_category_items_v1",
+            "url": {
+              "op": "literal",
+              "value": "https://api.figshare.com/v2/articles?limit=1"
+            },
+            "wait": {
+              "kind": "dom_content_loaded"
+            },
+            "interaction": null,
+            "program": {
+              "source": "async (args) => { for (const k of [\"page_size\"]) { if (args[k] === '' || args[k] === null) delete args[k]; } return (async (args) => { const pageSize = args.page_size == null ? 10 : args.page_size; const url = '/v2/articles?category=' + encodeURIComponent(args.category_id) + '&limit=' + encodeURIComponent(pageSize); const response = await fetch(url, {method: 'GET', credentials: 'omit'}); if (!response.ok) throw new Error('Figshare articles read failed: HTTP ' + response.status); const rows = await response.json(); return {items: rows.map(row => ({id: row.id, title: row.title, published_date: row.published_date})), errors: {}}; })(args); }",
+              "source_digest": null,
+              "arguments": {
+                "op": "input",
+                "pointer": ""
+              },
+              "result_shape": {
+                "kind": "object",
+                "required_keys": [
+                  "errors",
+                  "items"
+                ]
+              },
+              "expect": {
+                "wait": null,
+                "egress_rule_ids": [
+                  "page_script_v2_articles"
+                ],
+                "minimum_matching_requests": 0,
+                "maximum_matching_requests": 6
+              },
+              "request_body_limits": {
+                "max_encoded_request_body_bytes_per_script": 0,
+                "max_single_request_body_bytes": 0,
+                "max_encoded_request_body_bytes_by_rule": {
+                  "page_script_v2_articles": 0
+                }
+              }
+            },
+            "prerequisites": [],
+            "replay": "safe_read"
+          }
+        ]
+      }
+    }
+  }
+}

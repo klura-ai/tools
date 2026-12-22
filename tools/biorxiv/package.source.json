@@ -1,0 +1,725 @@
+{
+  "package_source_schema_version": 1,
+  "package": {
+    "package_schema_version": 1,
+    "package_id": "biorxiv",
+    "version": "0.1.4",
+    "authentication_contracts": {},
+    "capabilities": {
+      "list_recent_preprints": {
+        "description": "Recently posted preprints with title, authors and date.",
+        "visibility": "public",
+        "effect": "read",
+        "authentication": {
+          "mode": "none"
+        },
+        "request_origins": [
+          "https://www.biorxiv.org"
+        ],
+        "navigation_origins": [],
+        "origin_traffic_policies": [
+          {
+            "origin": "https://www.biorxiv.org",
+            "max_concurrency": 1,
+            "requests_per_second": 1,
+            "burst": 1,
+            "min_delay_ms": 1000,
+            "max_redirect_hops": 2,
+            "circuit_breaker": {
+              "transient_failure_threshold": 2,
+              "transient_window_ms": 30000,
+              "cooldown_ms": 60000
+            }
+          }
+        ],
+        "browser_resources": null,
+        "max_target_requests_per_call": 2,
+        "max_encoded_outcome_bytes": 16384,
+        "call_timeouts": {
+          "per_request_timeout_ms": 15000,
+          "total_timeout_ms": 30000
+        },
+        "call_retry_policy": {
+          "max_retries": 1,
+          "on": [
+            "transport_failure"
+          ],
+          "base_delay_ms": 1000,
+          "max_delay_ms": 5000,
+          "jitter_ratio": 0.2,
+          "honor_structural_retry_after": true
+        },
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "page": {
+              "type": "string"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        },
+        "outcomes": [
+          {
+            "outcome_id": "list_recent_preprints_result",
+            "class": "success",
+            "output_schema": {
+              "type": "object",
+              "properties": {
+                "preprints": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "node_id": {
+                        "type": "string"
+                      },
+                      "accession": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "listed_under_path": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "title": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "url": {
+                        "type": "string"
+                      },
+                      "authors": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "citation": {
+                        "type": "string",
+                        "nullable": true
+                      }
+                    },
+                    "required": [
+                      "node_id",
+                      "url"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "listing_date_heading": {
+                  "type": "string",
+                  "nullable": true
+                }
+              },
+              "required": [
+                "preprints"
+              ],
+              "additionalProperties": false
+            },
+            "cases": [
+              {
+                "case_id": "list_recent_preprints_ok",
+                "strategy_ids": [
+                  "list_recent_preprints_v1"
+                ],
+                "matcher": {
+                  "op": "all",
+                  "items": [
+                    {
+                      "op": "status_in",
+                      "values": [
+                        200
+                      ]
+                    },
+                    {
+                      "op": "body_kind",
+                      "value": "json_object"
+                    }
+                  ]
+                },
+                "projection": {
+                  "kind": "body"
+                },
+                "assertions": [],
+                "retry_after": null
+              }
+            ]
+          }
+        ],
+        "control": null,
+        "collection": null,
+        "strategies": [
+          {
+            "kind": "http_request",
+            "context": "node",
+            "request": {
+              "strategy_id": "list_recent_preprints_v1",
+              "method": "GET",
+              "base_url": "https://www.biorxiv.org",
+              "endpoint": {
+                "op": "literal",
+                "value": "/content/early/recent"
+              },
+              "headers": {},
+              "query": {
+                "page": {
+                  "op": "optional_input",
+                  "pointer": "/page"
+                }
+              },
+              "body": null,
+              "response_body_limit_bytes": 1000000
+            },
+            "projection": {
+              "kind": "html",
+              "extract": {
+                "preprints": {
+                  "selector": "div.highwire-article-citation",
+                  "attr": null,
+                  "multiple": true,
+                  "fields": {
+                    "node_id": {
+                      "selector": ":scope",
+                      "attr": "data-node-nid",
+                      "multiple": false
+                    },
+                    "accession": {
+                      "selector": ":scope",
+                      "attr": "data-pisa-master",
+                      "multiple": false
+                    },
+                    "listed_under_path": {
+                      "selector": ":scope",
+                      "attr": "data-apath",
+                      "multiple": false
+                    },
+                    "title": {
+                      "selector": "a.highwire-cite-linked-title",
+                      "attr": null,
+                      "multiple": false
+                    },
+                    "url": {
+                      "selector": "a.highwire-cite-linked-title",
+                      "attr": "href",
+                      "multiple": false
+                    },
+                    "authors": {
+                      "selector": ".highwire-citation-authors",
+                      "attr": null,
+                      "multiple": false
+                    },
+                    "citation": {
+                      "selector": ".highwire-cite-metadata",
+                      "attr": null,
+                      "multiple": false
+                    }
+                  }
+                },
+                "listing_date_heading": {
+                  "selector": "h3.highwire-list-title",
+                  "attr": null,
+                  "multiple": false,
+                  "fields": null
+                }
+              }
+            },
+            "prerequisites": [],
+            "replay": "safe_read"
+          }
+        ]
+      },
+      "search_preprints": {
+        "description": "Keyword search returning preprints with title, authors and posting date.",
+        "visibility": "public",
+        "effect": "read",
+        "authentication": {
+          "mode": "none"
+        },
+        "request_origins": [],
+        "navigation_origins": [
+          "https://www.biorxiv.org"
+        ],
+        "origin_traffic_policies": [
+          {
+            "origin": "https://www.biorxiv.org",
+            "max_concurrency": 1,
+            "requests_per_second": 1,
+            "burst": 1,
+            "min_delay_ms": 1000,
+            "max_redirect_hops": 2,
+            "circuit_breaker": {
+              "transient_failure_threshold": 2,
+              "transient_window_ms": 30000,
+              "cooldown_ms": 60000
+            }
+          }
+        ],
+        "browser_resources": {
+          "egress_rules": [
+            {
+              "rule_id": "navigation_search_keyword",
+              "phase": "navigation",
+              "origin": "https://www.biorxiv.org",
+              "methods": [
+                "GET"
+              ],
+              "route": {
+                "path": {
+                  "kind": "prefix",
+                  "value": "/search/"
+                },
+                "query": {
+                  "kind": "keys",
+                  "required": [],
+                  "allowed": [
+                    "page"
+                  ]
+                }
+              },
+              "resource_types": [
+                "document"
+              ],
+              "max_requests": 4,
+              "max_encoded_request_body_bytes": 0,
+              "max_encoded_response_bytes": 8388608
+            }
+          ],
+          "max_requests_per_browser_task": 4,
+          "max_encoded_request_body_bytes_per_browser_task": 0,
+          "max_encoded_response_bytes_per_browser_task": 16777216,
+          "max_proxy_wire_bytes_per_browser_task": 33554432,
+          "max_single_request_body_bytes": 0,
+          "max_single_response_bytes": 8388608,
+          "service_workers": "block",
+          "downloads": "block",
+          "popups": "block",
+          "websockets": "block",
+          "webtransport": "block",
+          "webrtc_direct_egress": "block",
+          "browser_cache": "block"
+        },
+        "max_target_requests_per_call": 4,
+        "max_encoded_outcome_bytes": 16384,
+        "call_timeouts": {
+          "per_request_timeout_ms": 30000,
+          "total_timeout_ms": 90000
+        },
+        "call_retry_policy": {
+          "max_retries": 0,
+          "on": [],
+          "base_delay_ms": 100,
+          "max_delay_ms": 100,
+          "jitter_ratio": 0,
+          "honor_structural_retry_after": false
+        },
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "keyword": {
+              "type": "string"
+            },
+            "page": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "keyword"
+          ],
+          "additionalProperties": false
+        },
+        "outcomes": [
+          {
+            "outcome_id": "search_preprints_result",
+            "class": "success",
+            "output_schema": {
+              "type": "object",
+              "properties": {
+                "results": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "title": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "articleUrl": {
+                        "type": "string"
+                      },
+                      "authors": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        },
+                        "nullable": true
+                      },
+                      "doi": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "postedDate": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "pisaId": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "articleUrl",
+                      "pisaId"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "results"
+              ],
+              "additionalProperties": false
+            },
+            "cases": [
+              {
+                "case_id": "search_preprints_ok",
+                "strategy_ids": [
+                  "search_preprints_v1"
+                ],
+                "matcher": {
+                  "op": "all",
+                  "items": [
+                    {
+                      "op": "status_in",
+                      "values": [
+                        200
+                      ]
+                    },
+                    {
+                      "op": "body_kind",
+                      "value": "json_object"
+                    }
+                  ]
+                },
+                "projection": {
+                  "kind": "body"
+                },
+                "assertions": [],
+                "retry_after": null
+              }
+            ]
+          }
+        ],
+        "control": null,
+        "collection": null,
+        "strategies": [
+          {
+            "kind": "browser_page_script",
+            "strategy_id": "search_preprints_v1",
+            "url": {
+              "op": "concat",
+              "values": [
+                {
+                  "op": "literal",
+                  "value": "https://www.biorxiv.org/search/"
+                },
+                {
+                  "op": "to_string",
+                  "value": {
+                    "op": "input",
+                    "pointer": "/keyword"
+                  }
+                }
+              ]
+            },
+            "query_segments": [
+              {
+                "key": "page",
+                "optional_input": "page"
+              }
+            ],
+            "wait": {
+              "kind": "dom_content_loaded"
+            },
+            "interaction": null,
+            "program": {
+              "source": "async (args) => { const rows = Array.from(document.querySelectorAll('li.search-result')).map((li) => { const titleEl = li.querySelector('.highwire-cite-linked-title'); const authors = Array.from(li.querySelectorAll('.highwire-citation-author')).map((a) => a.textContent.trim()); const doiEl = li.querySelector('.highwire-cite-metadata-doi'); const pisaEl = li.querySelector('[data-pisa]'); return { title: titleEl ? titleEl.textContent.trim() : null, articleUrl: titleEl ? titleEl.getAttribute('href') : null, authors, doi: doiEl ? doiEl.textContent.trim() : null, postedDate: pisaEl ? pisaEl.getAttribute('data-pisa-master') : null, pisaId: pisaEl ? pisaEl.getAttribute('data-pisa') : null }; }); return { results: rows }; }",
+              "source_digest": null,
+              "arguments": {
+                "op": "object",
+                "fields": {}
+              },
+              "result_shape": {
+                "kind": "object",
+                "required_keys": [
+                  "results"
+                ]
+              },
+              "expect": {
+                "wait": null,
+                "egress_rule_ids": [],
+                "minimum_matching_requests": 0,
+                "maximum_matching_requests": 0
+              },
+              "request_body_limits": {
+                "max_encoded_request_body_bytes_per_script": 0,
+                "max_single_request_body_bytes": 0,
+                "max_encoded_request_body_bytes_by_rule": {}
+              }
+            },
+            "prerequisites": [],
+            "replay": "safe_read"
+          }
+        ]
+      },
+      "get_preprint_details": {
+        "description": "One preprint with title, authors, abstract, subject area and DOI.",
+        "visibility": "public",
+        "effect": "read",
+        "authentication": {
+          "mode": "none"
+        },
+        "request_origins": [
+          "https://www.biorxiv.org"
+        ],
+        "navigation_origins": [],
+        "origin_traffic_policies": [
+          {
+            "origin": "https://www.biorxiv.org",
+            "max_concurrency": 1,
+            "requests_per_second": 1,
+            "burst": 1,
+            "min_delay_ms": 1000,
+            "max_redirect_hops": 2,
+            "circuit_breaker": {
+              "transient_failure_threshold": 2,
+              "transient_window_ms": 30000,
+              "cooldown_ms": 60000
+            }
+          }
+        ],
+        "browser_resources": null,
+        "max_target_requests_per_call": 2,
+        "max_encoded_outcome_bytes": 8192,
+        "call_timeouts": {
+          "per_request_timeout_ms": 15000,
+          "total_timeout_ms": 30000
+        },
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "doi": {
+              "type": "string"
+            },
+            "version": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "doi"
+          ],
+          "additionalProperties": false
+        },
+        "call_retry_policy": {
+          "max_retries": 1,
+          "on": [
+            "transport_failure"
+          ],
+          "base_delay_ms": 1000,
+          "max_delay_ms": 5000,
+          "jitter_ratio": 0.2,
+          "honor_structural_retry_after": true
+        },
+        "outcomes": [
+          {
+            "outcome_id": "get_preprint_details_result",
+            "class": "success",
+            "output_schema": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "doi": {
+                  "type": "string"
+                },
+                "abstract": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "authors": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "nullable": true
+                },
+                "subject_area": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "subject_area_collection_path": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "article_id": {
+                  "type": "string"
+                },
+                "highwire_mjid": {
+                  "type": "string",
+                  "nullable": true
+                }
+              },
+              "required": [
+                "doi",
+                "article_id"
+              ],
+              "additionalProperties": false
+            },
+            "cases": [
+              {
+                "case_id": "get_preprint_details_ok",
+                "strategy_ids": [
+                  "get_preprint_details_v1"
+                ],
+                "matcher": {
+                  "op": "all",
+                  "items": [
+                    {
+                      "op": "status_in",
+                      "values": [
+                        200
+                      ]
+                    },
+                    {
+                      "op": "body_kind",
+                      "value": "json_object"
+                    }
+                  ]
+                },
+                "projection": {
+                  "kind": "body"
+                },
+                "assertions": [],
+                "retry_after": null
+              }
+            ]
+          }
+        ],
+        "control": null,
+        "collection": null,
+        "strategies": [
+          {
+            "kind": "http_request",
+            "context": "node",
+            "request": {
+              "strategy_id": "get_preprint_details_v1",
+              "method": "GET",
+              "base_url": "https://www.biorxiv.org",
+              "endpoint": {
+                "op": "concat",
+                "values": [
+                  {
+                    "op": "literal",
+                    "value": "/content/"
+                  },
+                  {
+                    "op": "encode_path",
+                    "value": {
+                      "op": "to_string",
+                      "value": {
+                        "op": "input",
+                        "pointer": "/doi"
+                      }
+                    }
+                  },
+                  {
+                    "op": "literal",
+                    "value": "v"
+                  },
+                  {
+                    "op": "encode_path",
+                    "value": {
+                      "op": "to_string",
+                      "value": {
+                        "op": "input",
+                        "pointer": "/version",
+                        "default_string": "1"
+                      }
+                    }
+                  },
+                  {
+                    "op": "literal",
+                    "value": ".article-info"
+                  }
+                ]
+              },
+              "headers": {
+                "accept": {
+                  "op": "literal",
+                  "value": "text/html"
+                }
+              },
+              "query": {},
+              "body": null,
+              "response_body_limit_bytes": 1000000
+            },
+            "projection": {
+              "kind": "html",
+              "extract": {
+                "title": {
+                  "selector": "meta[name=\"citation_title\"]",
+                  "attr": "content",
+                  "multiple": false,
+                  "fields": null
+                },
+                "doi": {
+                  "selector": "meta[name=\"citation_doi\"]",
+                  "attr": "content",
+                  "multiple": false,
+                  "fields": null
+                },
+                "abstract": {
+                  "selector": "meta[name=\"citation_abstract\"]",
+                  "attr": "content",
+                  "multiple": false,
+                  "fields": null
+                },
+                "authors": {
+                  "selector": "meta[name=\"citation_author\"]",
+                  "attr": "content",
+                  "multiple": true,
+                  "fields": null
+                },
+                "subject_area": {
+                  "selector": ".highwire-article-collection-term-list a",
+                  "attr": null,
+                  "multiple": false,
+                  "fields": null
+                },
+                "subject_area_collection_path": {
+                  "selector": ".highwire-article-collection-term-list a",
+                  "attr": "href",
+                  "multiple": false,
+                  "fields": null
+                },
+                "article_id": {
+                  "selector": "meta[name=\"citation_id\"]",
+                  "attr": "content",
+                  "multiple": false,
+                  "fields": null
+                },
+                "highwire_mjid": {
+                  "selector": "meta[name=\"citation_mjid\"]",
+                  "attr": "content",
+                  "multiple": false,
+                  "fields": null
+                }
+              }
+            },
+            "prerequisites": [],
+            "replay": "safe_read"
+          }
+        ]
+      }
+    }
+  }
+}

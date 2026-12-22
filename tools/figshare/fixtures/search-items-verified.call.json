@@ -1,0 +1,125 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "call",
+  "version": "0.1.5",
+  "capability": "search_items",
+  "input": {
+    "keyword": "climate",
+    "page": 1,
+    "page_size": 2
+  },
+  "responses": [
+    {
+      "strategy_id": "search_items_v1",
+      "response": {
+        "status": 200,
+        "headers": {},
+        "media_type": "application/json",
+        "body_kind": "json_object",
+        "body": {
+          "page": 1,
+          "page_size": 2,
+          "items": [
+            {
+              "id": 32695899,
+              "title": "Evidence review: Extreme heat in informal settlements",
+              "type": {
+                "id": 18,
+                "name": "report"
+              },
+              "authors": [
+                {
+                  "id": 11730686,
+                  "name": "Anna Walnycki"
+                },
+                {
+                  "id": 24223269,
+                  "name": "Nina Schoonman"
+                },
+                {
+                  "id": 23922426,
+                  "name": "Pia Treichel"
+                },
+                {
+                  "id": 24223272,
+                  "name": "Wayne Shand"
+                },
+                {
+                  "id": 24223275,
+                  "name": "Ellie Tonks"
+                }
+              ]
+            },
+            {
+              "id": 35236459,
+              "title": "Call 0707604-0542_Abdulsalam Abubakar University of Agriculture and Climate 2026/2027 Diploma Form, Pre-Degree Form is Still on Sales-Call Admin on (070-7604-0542) to apply and further admission guidelines.",
+              "type": {
+                "id": 1,
+                "name": "figure"
+              },
+              "authors": []
+            }
+          ]
+        },
+        "target_requests": 4
+      }
+    }
+  ],
+  "expected": {
+    "result": {
+      "kind": "outcome",
+      "outcome_id": "search_items_result",
+      "outcome_class": "success",
+      "case_id": "search_items_ok",
+      "data": {
+        "page": 1,
+        "page_size": 2,
+        "items": [
+          {
+            "id": 32695899,
+            "title": "Evidence review: Extreme heat in informal settlements",
+            "type": {
+              "id": 18,
+              "name": "report"
+            },
+            "authors": [
+              {
+                "id": 11730686,
+                "name": "Anna Walnycki"
+              },
+              {
+                "id": 24223269,
+                "name": "Nina Schoonman"
+              },
+              {
+                "id": 23922426,
+                "name": "Pia Treichel"
+              },
+              {
+                "id": 24223272,
+                "name": "Wayne Shand"
+              },
+              {
+                "id": 24223275,
+                "name": "Ellie Tonks"
+              }
+            ]
+          },
+          {
+            "id": 35236459,
+            "title": "Call 0707604-0542_Abdulsalam Abubakar University of Agriculture and Climate 2026/2027 Diploma Form, Pre-Degree Form is Still on Sales-Call Admin on (070-7604-0542) to apply and further admission guidelines.",
+            "type": {
+              "id": 1,
+              "name": "figure"
+            },
+            "authors": []
+          }
+        ]
+      },
+      "retry_after_ms": null,
+      "attempts": 4
+    }
+  },
+  "caller_bounds": null,
+  "input_mode_id": null
+}

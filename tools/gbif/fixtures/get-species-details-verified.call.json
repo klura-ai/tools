@@ -1,0 +1,205 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "call",
+  "version": "0.1.4",
+  "capability": "get_species_details",
+  "input": {
+    "name": "Panthera leo"
+  },
+  "responses": [
+    {
+      "strategy_id": "get_species_details_v1",
+      "response": {
+        "status": 200,
+        "headers": {},
+        "media_type": "application/json",
+        "body_kind": "json_object",
+        "body": {
+          "taxonKey": 5219404,
+          "taxonID": "gbif:5219404",
+          "scientificName": "Panthera leo (Linnaeus, 1758)",
+          "canonicalName": "Panthera leo",
+          "rank": "SPECIES",
+          "taxonomicStatus": "ACCEPTED",
+          "classification": {
+            "kingdom": {
+              "key": 1,
+              "name": "Animalia"
+            },
+            "phylum": {
+              "key": 44,
+              "name": "Chordata"
+            },
+            "class": {
+              "key": 359,
+              "name": "Mammalia"
+            },
+            "order": {
+              "key": 732,
+              "name": "Carnivora"
+            },
+            "family": {
+              "key": 9703,
+              "name": "Felidae"
+            },
+            "genus": {
+              "key": 2435194,
+              "name": "Panthera"
+            },
+            "species": {
+              "key": 5219404,
+              "name": "Panthera leo"
+            }
+          },
+          "vernacularNames": [
+            {
+              "taxonKey": 5219404,
+              "sourceTaxonKey": 299463268,
+              "vernacularName": "African Lion",
+              "language": "eng",
+              "country": null,
+              "area": null,
+              "source": "Catalogue of Life"
+            },
+            {
+              "taxonKey": 5219404,
+              "sourceTaxonKey": 116940958,
+              "vernacularName": "African lion",
+              "language": "eng",
+              "country": "KE",
+              "area": "Witu forest reserve",
+              "source": "Endangered Species from the Coastal Region of Kenya"
+            },
+            {
+              "taxonKey": 5219404,
+              "sourceTaxonKey": 299463268,
+              "vernacularName": "Afrikaanse Leeuw",
+              "language": "nld",
+              "country": null,
+              "area": null,
+              "source": "Catalogue of Life"
+            },
+            {
+              "taxonKey": 5219404,
+              "sourceTaxonKey": 299463268,
+              "vernacularName": "Afrikanischer Löwe",
+              "language": "deu",
+              "country": null,
+              "area": null,
+              "source": "Catalogue of Life"
+            },
+            {
+              "taxonKey": 5219404,
+              "sourceTaxonKey": 116808497,
+              "vernacularName": "Afrikanischer Löwe",
+              "language": "deu",
+              "country": "DE",
+              "area": null,
+              "source": "Taxon list of animals with German names (worldwide) compiled at the SMNS"
+            }
+          ],
+          "occurrenceCount": 20985
+        },
+        "target_requests": 4
+      }
+    }
+  ],
+  "expected": {
+    "result": {
+      "kind": "outcome",
+      "outcome_id": "get_species_details_result",
+      "outcome_class": "success",
+      "case_id": "get_species_details_ok",
+      "data": {
+        "taxonKey": 5219404,
+        "taxonID": "gbif:5219404",
+        "scientificName": "Panthera leo (Linnaeus, 1758)",
+        "canonicalName": "Panthera leo",
+        "rank": "SPECIES",
+        "taxonomicStatus": "ACCEPTED",
+        "classification": {
+          "kingdom": {
+            "key": 1,
+            "name": "Animalia"
+          },
+          "phylum": {
+            "key": 44,
+            "name": "Chordata"
+          },
+          "class": {
+            "key": 359,
+            "name": "Mammalia"
+          },
+          "order": {
+            "key": 732,
+            "name": "Carnivora"
+          },
+          "family": {
+            "key": 9703,
+            "name": "Felidae"
+          },
+          "genus": {
+            "key": 2435194,
+            "name": "Panthera"
+          },
+          "species": {
+            "key": 5219404,
+            "name": "Panthera leo"
+          }
+        },
+        "vernacularNames": [
+          {
+            "taxonKey": 5219404,
+            "sourceTaxonKey": 299463268,
+            "vernacularName": "African Lion",
+            "language": "eng",
+            "country": null,
+            "area": null,
+            "source": "Catalogue of Life"
+          },
+          {
+            "taxonKey": 5219404,
+            "sourceTaxonKey": 116940958,
+            "vernacularName": "African lion",
+            "language": "eng",
+            "country": "KE",
+            "area": "Witu forest reserve",
+            "source": "Endangered Species from the Coastal Region of Kenya"
+          },
+          {
+            "taxonKey": 5219404,
+            "sourceTaxonKey": 299463268,
+            "vernacularName": "Afrikaanse Leeuw",
+            "language": "nld",
+            "country": null,
+            "area": null,
+            "source": "Catalogue of Life"
+          },
+          {
+            "taxonKey": 5219404,
+            "sourceTaxonKey": 299463268,
+            "vernacularName": "Afrikanischer Löwe",
+            "language": "deu",
+            "country": null,
+            "area": null,
+            "source": "Catalogue of Life"
+          },
+          {
+            "taxonKey": 5219404,
+            "sourceTaxonKey": 116808497,
+            "vernacularName": "Afrikanischer Löwe",
+            "language": "deu",
+            "country": "DE",
+            "area": null,
+            "source": "Taxon list of animals with German names (worldwide) compiled at the SMNS"
+          }
+        ],
+        "occurrenceCount": 20985
+      },
+      "retry_after_ms": null,
+      "attempts": 4
+    }
+  },
+  "caller_bounds": null,
+  "input_mode_id": null
+}

@@ -1,0 +1,58 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "call",
+  "version": "0.1.4",
+  "capability": "list_sites",
+  "input": {
+    "page": 1,
+    "page_size": 1
+  },
+  "responses": [
+    {
+      "strategy_id": "list_sites_v1",
+      "response": {
+        "status": 200,
+        "headers": {},
+        "media_type": "application/json",
+        "body_kind": "json_object",
+        "body": {
+          "sites": [
+            {
+              "api_site_parameter": "stackoverflow",
+              "site_url": "https://stackoverflow.com",
+              "name": "Stack Overflow",
+              "description": "professional and enthusiast programmers",
+              "question_count": 24245510
+            }
+          ],
+          "has_more": true
+        },
+        "target_requests": 3
+      }
+    }
+  ],
+  "expected": {
+    "result": {
+      "kind": "outcome",
+      "outcome_id": "list_sites_result",
+      "outcome_class": "success",
+      "case_id": "list_sites_ok",
+      "data": {
+        "sites": [
+          {
+            "api_site_parameter": "stackoverflow",
+            "site_url": "https://stackoverflow.com",
+            "name": "Stack Overflow",
+            "description": "professional and enthusiast programmers",
+            "question_count": 24245510
+          }
+        ],
+        "has_more": true
+      },
+      "retry_after_ms": null,
+      "attempts": 3
+    }
+  },
+  "caller_bounds": null,
+  "input_mode_id": null
+}

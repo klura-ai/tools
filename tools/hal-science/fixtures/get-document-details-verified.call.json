@@ -1,0 +1,97 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "call",
+  "version": "0.1.1",
+  "capability": "get_document_details",
+  "input": {
+    "halId": "hal-01234567"
+  },
+  "responses": [
+    {
+      "strategy_id": "get_document_details_v1",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json; charset=utf-8"
+        },
+        "media_type": "application/json",
+        "body_kind": "json_object",
+        "body": {
+          "response": {
+            "numFound": 1,
+            "start": 0,
+            "maxScore": 5.9506874,
+            "numFoundExact": true,
+            "docs": [
+              {
+                "docid": "1234567",
+                "domainAllCode_s": [
+                  "chim.theo"
+                ],
+                "domain_s": [
+                  "0.chim",
+                  "1.chim.theo"
+                ],
+                "title_s": [
+                  "Multiconfigurational Second-Order Perturbation Theory with Frozen Natural Orbitals Extended to the Treatment of Photochemical Problems"
+                ],
+                "authFullName_s": [
+                  "Javier Segarra-Martí",
+                  "Marco Garavelli",
+                  "Francesco Aquilante"
+                ],
+                "halId_s": "hal-01234567",
+                "uri_s": "https://hal.science/hal-01234567v1",
+                "docType_s": "ART"
+              }
+            ]
+          }
+        },
+        "target_requests": 1
+      }
+    }
+  ],
+  "expected": {
+    "result": {
+      "kind": "outcome",
+      "outcome_id": "get_document_details_result",
+      "outcome_class": "success",
+      "case_id": "get_document_details_ok",
+      "data": {
+        "response": {
+          "numFound": 1,
+          "start": 0,
+          "maxScore": 5.9506874,
+          "numFoundExact": true,
+          "docs": [
+            {
+              "docid": "1234567",
+              "domainAllCode_s": [
+                "chim.theo"
+              ],
+              "domain_s": [
+                "0.chim",
+                "1.chim.theo"
+              ],
+              "title_s": [
+                "Multiconfigurational Second-Order Perturbation Theory with Frozen Natural Orbitals Extended to the Treatment of Photochemical Problems"
+              ],
+              "authFullName_s": [
+                "Javier Segarra-Martí",
+                "Marco Garavelli",
+                "Francesco Aquilante"
+              ],
+              "halId_s": "hal-01234567",
+              "uri_s": "https://hal.science/hal-01234567v1",
+              "docType_s": "ART"
+            }
+          ]
+        }
+      },
+      "retry_after_ms": null,
+      "attempts": 1
+    }
+  },
+  "caller_bounds": null,
+  "input_mode_id": null
+}

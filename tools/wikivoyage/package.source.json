@@ -1,0 +1,771 @@
+{
+  "package_source_schema_version": 1,
+  "package": {
+    "package_schema_version": 1,
+    "package_id": "wikivoyage",
+    "version": "0.1.5",
+    "authentication_contracts": {},
+    "capabilities": {
+      "list_region_destinations": {
+        "description": "Destinations within one region with title and description.",
+        "visibility": "public",
+        "effect": "read",
+        "authentication": {
+          "mode": "none"
+        },
+        "request_origins": [],
+        "navigation_origins": [
+          "https://en.wikivoyage.org"
+        ],
+        "origin_traffic_policies": [
+          {
+            "origin": "https://en.wikivoyage.org",
+            "max_concurrency": 1,
+            "requests_per_second": 1,
+            "burst": 1,
+            "min_delay_ms": 1000,
+            "max_redirect_hops": 2,
+            "circuit_breaker": {
+              "transient_failure_threshold": 2,
+              "transient_window_ms": 30000,
+              "cooldown_ms": 60000
+            }
+          }
+        ],
+        "browser_resources": {
+          "egress_rules": [
+            {
+              "rule_id": "navigation_wiki_main_page",
+              "phase": "navigation",
+              "origin": "https://en.wikivoyage.org",
+              "methods": [
+                "GET"
+              ],
+              "route": {
+                "path": {
+                  "kind": "exact",
+                  "value": "/wiki/Main_Page"
+                },
+                "query": {
+                  "kind": "none"
+                }
+              },
+              "resource_types": [
+                "document"
+              ],
+              "max_requests": 4,
+              "max_encoded_request_body_bytes": 0,
+              "max_encoded_response_bytes": 8388608
+            },
+            {
+              "rule_id": "page_script_w_api_php",
+              "phase": "page_script",
+              "origin": "https://en.wikivoyage.org",
+              "methods": [
+                "GET"
+              ],
+              "route": {
+                "path": {
+                  "kind": "exact",
+                  "value": "/w/api.php"
+                },
+                "query": {
+                  "kind": "keys",
+                  "required": [],
+                  "allowed": [
+                    "action",
+                    "format",
+                    "formatversion",
+                    "page",
+                    "prop",
+                    "redirects"
+                  ]
+                }
+              },
+              "resource_types": [
+                "fetch",
+                "xhr"
+              ],
+              "max_requests": 6,
+              "max_encoded_request_body_bytes": 0,
+              "max_encoded_response_bytes": 8388608
+            }
+          ],
+          "max_requests_per_browser_task": 10,
+          "max_encoded_request_body_bytes_per_browser_task": 0,
+          "max_encoded_response_bytes_per_browser_task": 33554432,
+          "max_proxy_wire_bytes_per_browser_task": 67108864,
+          "max_single_request_body_bytes": 0,
+          "max_single_response_bytes": 8388608,
+          "service_workers": "block",
+          "downloads": "block",
+          "popups": "block",
+          "websockets": "block",
+          "webtransport": "block",
+          "webrtc_direct_egress": "block",
+          "browser_cache": "block"
+        },
+        "max_target_requests_per_call": 10,
+        "max_encoded_outcome_bytes": 8192,
+        "call_timeouts": {
+          "per_request_timeout_ms": 30000,
+          "total_timeout_ms": 90000
+        },
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "region": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "region"
+          ],
+          "additionalProperties": false
+        },
+        "call_retry_policy": {
+          "max_retries": 0,
+          "on": [],
+          "base_delay_ms": 100,
+          "max_delay_ms": 100,
+          "jitter_ratio": 0,
+          "honor_structural_retry_after": false
+        },
+        "outcomes": [
+          {
+            "outcome_id": "list_region_destinations_result",
+            "class": "success",
+            "output_schema": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "title": {
+                    "type": "string",
+                    "nullable": true
+                  },
+                  "display_name": {
+                    "type": "string",
+                    "nullable": true
+                  },
+                  "wikidata_id": {
+                    "type": "string"
+                  },
+                  "latitude": {
+                    "type": "number",
+                    "nullable": true
+                  },
+                  "longitude": {
+                    "type": "number",
+                    "nullable": true
+                  },
+                  "description": {
+                    "type": "string",
+                    "nullable": true
+                  }
+                },
+                "required": [
+                  "wikidata_id"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "cases": [
+              {
+                "case_id": "list_region_destinations_ok",
+                "strategy_ids": [
+                  "list_region_destinations_v1"
+                ],
+                "matcher": {
+                  "op": "all",
+                  "items": [
+                    {
+                      "op": "status_in",
+                      "values": [
+                        200
+                      ]
+                    },
+                    {
+                      "op": "body_kind",
+                      "value": "json_array"
+                    }
+                  ]
+                },
+                "projection": {
+                  "kind": "body"
+                },
+                "assertions": [],
+                "retry_after": null
+              }
+            ]
+          }
+        ],
+        "control": null,
+        "collection": null,
+        "strategies": [
+          {
+            "kind": "browser_page_script",
+            "strategy_id": "list_region_destinations_v1",
+            "url": {
+              "op": "literal",
+              "value": "https://en.wikivoyage.org/wiki/Main_Page"
+            },
+            "wait": {
+              "kind": "dom_content_loaded"
+            },
+            "interaction": null,
+            "program": {
+              "source": "async (args) => await ((async () => {\n  const region = args.region;\n  const url = \"https://en.wikivoyage.org/w/api.php?action=parse&page=\" + encodeURIComponent(region) + \"&redirects=1&prop=wikitext&formatversion=2&format=json\";\n  const res = await fetch(url);\n  if (!res.ok) throw new Error('Wikivoyage destination request returned HTTP ' + res.status);\n  const data = await res.json();\n  if (data && data.error) { throw new Error(\"wikivoyage_page_error:\" + data.error.code); }\n  const wikitext = (data && data.parse && data.parse.wikitext) || \"\";\n  function splitParams(s) {\n    const parts = []; let depth = 0, cur = \"\";\n    for (const ch of s) {\n      if (ch === \"[\") depth++;\n      if (ch === \"]\") depth = Math.max(0, depth - 1);\n      if (ch === \"|\" && depth === 0) { parts.push(cur); cur = \"\"; }\n      else cur += ch;\n    }\n    parts.push(cur);\n    return parts;\n  }\n  const reUnesco = new RegExp(\"\\\\{\\\\{\\\\s*UNESCO\\\\s*\\\\}\\\\}\", \"gi\");\n  const reTemplate = new RegExp(\"\\\\{\\\\{[\\\\s\\\\S]*?\\\\}\\\\}\", \"g\");\n  const reWikiLink2 = new RegExp(\"\\\\[\\\\[([\\\\s\\\\S]*?)\\\\|([\\\\s\\\\S]*?)\\\\]\\\\]\", \"g\");\n  const reWikiLink1 = new RegExp(\"\\\\[\\\\[([\\\\s\\\\S]*?)\\\\]\\\\]\", \"g\");\n  const reBold = new RegExp(\"'''?\", \"g\");\n  const reSpacePunct = new RegExp(\"\\\\s+([.,;])\", \"g\");\n  const reSpaces = new RegExp(\"\\\\s+\", \"g\");\n  function cleanText(s) {\n    return s\n      .replace(reUnesco, \"UNESCO World Heritage Site\")\n      .replace(reTemplate, \"\")\n      .replace(reWikiLink2, \"$2\")\n      .replace(reWikiLink1, \"$1\")\n      .replace(reBold, \"\")\n      .replace(reSpacePunct, \"$1\")\n      .replace(reSpaces, \" \")\n      .trim();\n  }\n  const out = [];\n  const secRe = new RegExp(\"==\\\\s*(Cities|Other destinations)\\\\s*==([\\\\s\\\\S]*?)(?=\\\\n==[^=]|$)\", \"gi\");\n  let sm;\n  while ((sm = secRe.exec(wikitext))) {\n    const body = sm[2];\n    const itemRe = new RegExp(\"\\\\{\\\\{\\\\s*marker\\\\s*\\\\|([\\\\s\\\\S]*?)\\\\}\\\\}([^\\\\n]*)\", \"gi\");\n    let im;\n    while ((im = itemRe.exec(body))) {\n      const params = {};\n      splitParams(im[1]).forEach(function (p) {\n        const i = p.indexOf(\"=\");\n        if (i > -1) params[p.slice(0, i).trim()] = p.slice(i + 1).trim();\n      });\n      const reNameBrackets = new RegExp(\"^\\\\[\\\\[|\\\\]\\\\]$\", \"g\");\n      const rawName = (params.name || \"\").replace(reNameBrackets, \"\");\n      const parts = rawName.split(\"|\");\n      const pageTitle = parts[0];\n      const displayName = parts.length > 1 ? parts[1] : parts[0];\n      const rest = im[2] || \"\";\n      const reDash = new RegExp(\"[–—]|\\\\s-\\\\s\");\n      const dashMatch = rest.match(reDash);\n      const description = dashMatch ? rest.slice(dashMatch.index + dashMatch[0].length) : \"\";\n      out.push({\n        title: pageTitle,\n        display_name: displayName,\n        wikidata_id: params.wikidata || null,\n        latitude: params.lat ? Number(params.lat) : null,\n        longitude: params.long ? Number(params.long) : null,\n        description: cleanText(description)\n      });\n    }\n  }\n  return out;\n})())",
+              "source_digest": null,
+              "arguments": {
+                "op": "object",
+                "fields": {
+                  "region": {
+                    "op": "to_string",
+                    "value": {
+                      "op": "input",
+                      "pointer": "/region"
+                    }
+                  }
+                }
+              },
+              "result_shape": {
+                "kind": "array",
+                "required_keys": []
+              },
+              "expect": {
+                "wait": null,
+                "egress_rule_ids": [
+                  "page_script_w_api_php"
+                ],
+                "minimum_matching_requests": 1,
+                "maximum_matching_requests": 6
+              },
+              "request_body_limits": {
+                "max_encoded_request_body_bytes_per_script": 0,
+                "max_single_request_body_bytes": 0,
+                "max_encoded_request_body_bytes_by_rule": {
+                  "page_script_w_api_php": 0
+                }
+              }
+            },
+            "prerequisites": [],
+            "replay": "safe_read"
+          }
+        ]
+      },
+      "search_destinations": {
+        "description": "Keyword search returning travel guides with title and snippet.",
+        "visibility": "public",
+        "effect": "read",
+        "authentication": {
+          "mode": "none"
+        },
+        "request_origins": [
+          "https://en.wikivoyage.org"
+        ],
+        "navigation_origins": [],
+        "origin_traffic_policies": [
+          {
+            "origin": "https://en.wikivoyage.org",
+            "max_concurrency": 1,
+            "requests_per_second": 1,
+            "burst": 1,
+            "min_delay_ms": 1000,
+            "max_redirect_hops": 2,
+            "circuit_breaker": {
+              "transient_failure_threshold": 2,
+              "transient_window_ms": 30000,
+              "cooldown_ms": 60000
+            }
+          }
+        ],
+        "browser_resources": null,
+        "max_target_requests_per_call": 2,
+        "max_encoded_outcome_bytes": 4096,
+        "call_timeouts": {
+          "per_request_timeout_ms": 15000,
+          "total_timeout_ms": 30000
+        },
+        "call_retry_policy": {
+          "max_retries": 1,
+          "on": [
+            "transport_failure"
+          ],
+          "base_delay_ms": 1000,
+          "max_delay_ms": 5000,
+          "jitter_ratio": 0.2,
+          "honor_structural_retry_after": true
+        },
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "keyword": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "keyword"
+          ],
+          "additionalProperties": false
+        },
+        "outcomes": [
+          {
+            "outcome_id": "search_destinations_result",
+            "class": "success",
+            "output_schema": {
+              "type": "object",
+              "properties": {
+                "batchcomplete": {
+                  "type": "boolean",
+                  "nullable": true
+                },
+                "continue": {
+                  "type": "object",
+                  "properties": {
+                    "sroffset": {
+                      "type": "number",
+                      "nullable": true
+                    },
+                    "continue": {
+                      "type": "string",
+                      "nullable": true
+                    }
+                  },
+                  "required": [],
+                  "additionalProperties": false
+                },
+                "query": {
+                  "type": "object",
+                  "properties": {
+                    "searchinfo": {
+                      "type": "object",
+                      "properties": {
+                        "totalhits": {
+                          "type": "number",
+                          "nullable": true
+                        }
+                      },
+                      "required": [],
+                      "additionalProperties": false
+                    },
+                    "search": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "ns": {
+                            "type": "number",
+                            "nullable": true
+                          },
+                          "title": {
+                            "type": "string"
+                          },
+                          "pageid": {
+                            "type": "number",
+                            "nullable": true
+                          },
+                          "snippet": {
+                            "type": "string",
+                            "nullable": true
+                          }
+                        },
+                        "required": [
+                          "title"
+                        ],
+                        "additionalProperties": false
+                      }
+                    }
+                  },
+                  "required": [
+                    "searchinfo",
+                    "search"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "continue",
+                "query"
+              ],
+              "additionalProperties": false
+            },
+            "cases": [
+              {
+                "case_id": "search_destinations_ok",
+                "strategy_ids": [
+                  "search_destinations_v1"
+                ],
+                "matcher": {
+                  "op": "all",
+                  "items": [
+                    {
+                      "op": "status_in",
+                      "values": [
+                        200
+                      ]
+                    },
+                    {
+                      "op": "body_kind",
+                      "value": "json_object"
+                    }
+                  ]
+                },
+                "projection": {
+                  "kind": "body"
+                },
+                "assertions": [],
+                "retry_after": null
+              }
+            ]
+          }
+        ],
+        "control": null,
+        "collection": null,
+        "strategies": [
+          {
+            "kind": "http_request",
+            "context": "node",
+            "request": {
+              "strategy_id": "search_destinations_v1",
+              "method": "GET",
+              "base_url": "https://en.wikivoyage.org",
+              "endpoint": {
+                "op": "concat",
+                "values": [
+                  {
+                    "op": "literal",
+                    "value": "/w/api.php?action=query&format=json&formatversion=2&list=search&srsearch="
+                  },
+                  {
+                    "op": "to_string",
+                    "value": {
+                      "op": "input",
+                      "pointer": "/keyword"
+                    }
+                  },
+                  {
+                    "op": "literal",
+                    "value": "&sroffset=0&srlimit=5&srprop=snippet"
+                  }
+                ]
+              },
+              "headers": {},
+              "query": {},
+              "body": null,
+              "response_body_limit_bytes": 1000000
+            },
+            "projection": {
+              "kind": "json"
+            },
+            "prerequisites": [],
+            "replay": "safe_read"
+          }
+        ]
+      },
+      "get_destination_guide": {
+        "description": "One destination with sections, see, do, eat and sleep listings.",
+        "visibility": "public",
+        "effect": "read",
+        "authentication": {
+          "mode": "none"
+        },
+        "request_origins": [],
+        "navigation_origins": [
+          "https://en.wikivoyage.org"
+        ],
+        "origin_traffic_policies": [
+          {
+            "origin": "https://en.wikivoyage.org",
+            "max_concurrency": 1,
+            "requests_per_second": 1,
+            "burst": 1,
+            "min_delay_ms": 1000,
+            "max_redirect_hops": 2,
+            "circuit_breaker": {
+              "transient_failure_threshold": 2,
+              "transient_window_ms": 30000,
+              "cooldown_ms": 60000
+            }
+          }
+        ],
+        "browser_resources": {
+          "egress_rules": [
+            {
+              "rule_id": "navigation_wiki_main_page",
+              "phase": "navigation",
+              "origin": "https://en.wikivoyage.org",
+              "methods": [
+                "GET"
+              ],
+              "route": {
+                "path": {
+                  "kind": "exact",
+                  "value": "/wiki/Main_Page"
+                },
+                "query": {
+                  "kind": "none"
+                }
+              },
+              "resource_types": [
+                "document"
+              ],
+              "max_requests": 4,
+              "max_encoded_request_body_bytes": 0,
+              "max_encoded_response_bytes": 8388608
+            },
+            {
+              "rule_id": "page_script_w_api_php",
+              "phase": "page_script",
+              "origin": "https://en.wikivoyage.org",
+              "methods": [
+                "GET"
+              ],
+              "route": {
+                "path": {
+                  "kind": "exact",
+                  "value": "/w/api.php"
+                },
+                "query": {
+                  "kind": "keys",
+                  "required": [],
+                  "allowed": [
+                    "action",
+                    "format",
+                    "formatversion",
+                    "page",
+                    "prop"
+                  ]
+                }
+              },
+              "resource_types": [
+                "fetch",
+                "xhr"
+              ],
+              "max_requests": 6,
+              "max_encoded_request_body_bytes": 0,
+              "max_encoded_response_bytes": 8388608
+            }
+          ],
+          "max_requests_per_browser_task": 10,
+          "max_encoded_request_body_bytes_per_browser_task": 0,
+          "max_encoded_response_bytes_per_browser_task": 33554432,
+          "max_proxy_wire_bytes_per_browser_task": 67108864,
+          "max_single_request_body_bytes": 0,
+          "max_single_response_bytes": 8388608,
+          "service_workers": "block",
+          "downloads": "block",
+          "popups": "block",
+          "websockets": "block",
+          "webtransport": "block",
+          "webrtc_direct_egress": "block",
+          "browser_cache": "block"
+        },
+        "max_target_requests_per_call": 10,
+        "max_encoded_outcome_bytes": 16384,
+        "call_timeouts": {
+          "per_request_timeout_ms": 30000,
+          "total_timeout_ms": 90000
+        },
+        "call_retry_policy": {
+          "max_retries": 0,
+          "on": [],
+          "base_delay_ms": 100,
+          "max_delay_ms": 100,
+          "jitter_ratio": 0,
+          "honor_structural_retry_after": false
+        },
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "destination": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "destination"
+          ],
+          "additionalProperties": false
+        },
+        "outcomes": [
+          {
+            "outcome_id": "get_destination_guide_result",
+            "class": "success",
+            "output_schema": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "sections": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "index": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "title": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "listings": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "nullable": true
+                            },
+                            "name": {
+                              "type": "string",
+                              "nullable": true
+                            },
+                            "url": {
+                              "type": "string",
+                              "nullable": true
+                            },
+                            "address": {
+                              "type": "string",
+                              "nullable": true
+                            },
+                            "directions": {
+                              "type": "string",
+                              "nullable": true
+                            },
+                            "hours": {
+                              "type": "string",
+                              "nullable": true
+                            },
+                            "description": {
+                              "type": "string",
+                              "nullable": true
+                            },
+                            "latitude": {
+                              "type": "string",
+                              "nullable": true
+                            },
+                            "longitude": {
+                              "type": "string",
+                              "nullable": true
+                            }
+                          },
+                          "required": [],
+                          "additionalProperties": false
+                        }
+                      }
+                    },
+                    "required": [
+                      "listings"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "id",
+                "title",
+                "sections"
+              ],
+              "additionalProperties": false
+            },
+            "cases": [
+              {
+                "case_id": "get_destination_guide_ok",
+                "strategy_ids": [
+                  "get_destination_guide_v1"
+                ],
+                "matcher": {
+                  "op": "all",
+                  "items": [
+                    {
+                      "op": "status_in",
+                      "values": [
+                        200
+                      ]
+                    },
+                    {
+                      "op": "body_kind",
+                      "value": "json_object"
+                    }
+                  ]
+                },
+                "projection": {
+                  "kind": "body"
+                },
+                "assertions": [],
+                "retry_after": null
+              }
+            ]
+          }
+        ],
+        "control": null,
+        "collection": null,
+        "strategies": [
+          {
+            "kind": "browser_page_script",
+            "strategy_id": "get_destination_guide_v1",
+            "url": {
+              "op": "literal",
+              "value": "https://en.wikivoyage.org/wiki/Main_Page"
+            },
+            "wait": {
+              "kind": "dom_content_loaded"
+            },
+            "interaction": null,
+            "program": {
+              "source": "async (args) => { const destination=args.destination;const u=new URL('/w/api.php',location.origin);u.search=new URLSearchParams({action:'parse',page:destination,prop:'text|sections',format:'json',formatversion:'2'});const j=await fetch(u,{method:'GET'}).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()});if(!j.parse)throw new Error(j.error?.info||'Destination not found');const d=new DOMParser().parseFromString(j.parse.text,'text/html');const wanted=['see','do','eat','sleep'];const meta={};for(const s of j.parse.sections)if(wanted.includes(s.line.toLowerCase())&&!meta[s.line.toLowerCase()])meta[s.line.toLowerCase()]={id:s.anchor,index:String(s.index),title:s.line,listings:[]};let current='';for(const el of d.querySelectorAll('h2,.vcard')){if(el.matches('h2')){const k=(el.id||'').toLowerCase();current=wanted.includes(k)?k:'';continue}if(!current||!meta[current]||meta[current].listings.length>=3)continue;const n=el.querySelector('.listing-name');if(!n||!n.id)continue;const q=s=>el.querySelector(s)?.textContent.trim()||'';const a=n.querySelector('a[href]');meta[current].listings.push({id:n.id,name:n.textContent.trim(),url:a?.href||'',address:q('.listing-address'),directions:q('.listing-directions'),hours:q('.listing-hours'),description:q('.listing-content'),latitude:q('.latitude'),longitude:q('.longitude')});}return {id:String(j.parse.pageid),title:j.parse.title,sections:wanted.map(k=>meta[k]||{id:k[0].toUpperCase()+k.slice(1),index:'',title:k[0].toUpperCase()+k.slice(1),listings:[]})}; }",
+              "source_digest": null,
+              "arguments": {
+                "op": "object",
+                "fields": {
+                  "destination": {
+                    "op": "to_string",
+                    "value": {
+                      "op": "input",
+                      "pointer": "/destination"
+                    }
+                  }
+                }
+              },
+              "result_shape": {
+                "kind": "object",
+                "required_keys": [
+                  "id",
+                  "sections",
+                  "title"
+                ]
+              },
+              "expect": {
+                "wait": null,
+                "egress_rule_ids": [
+                  "page_script_w_api_php"
+                ],
+                "minimum_matching_requests": 0,
+                "maximum_matching_requests": 6
+              },
+              "request_body_limits": {
+                "max_encoded_request_body_bytes_per_script": 0,
+                "max_single_request_body_bytes": 0,
+                "max_encoded_request_body_bytes_by_rule": {
+                  "page_script_w_api_php": 0
+                }
+              }
+            },
+            "prerequisites": [],
+            "replay": "safe_read"
+          }
+        ]
+      }
+    }
+  }
+}
