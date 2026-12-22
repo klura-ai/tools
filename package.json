@@ -15,6 +15,6 @@
     "check:pr-paths": "node scripts/check-pr-paths.js"
   },
   "dependencies": {
-    "@klura/runtime": "^0.7.9"
+    "@klura/runtime": "^0.7.10"
   }
 }
