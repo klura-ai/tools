@@ -1,13 +1,27 @@
 {
   "registry_catalog_schema_version": 1,
-  "display_name": "IKEA Sweden",
-  "description": "Search public IKEA Sweden product results locally.",
-  "domains": ["ikea.com"],
-  "tags": ["products", "shopping", "sweden"],
-  "stable_version": "1.0.0",
+  "display_name": "IKEA",
+  "description": "Search public IKEA product results locally, in any market by country and language.",
+  "domains": [
+    "ikea.com"
+  ],
+  "tags": [
+    "products",
+    "shopping",
+    "furniture"
+  ],
+  "stable_version": "2.0.0",
   "releases": [
     {
       "source": "package.source.json",
+      "state": "installable",
+      "runtime_range": {
+        "minimum_inclusive": "0.7.0",
+        "maximum_exclusive": "0.8.0"
+      }
+    },
+    {
+      "source": "releases/1.0.0/package.source.json",
       "state": "installable",
       "runtime_range": {
         "minimum_inclusive": "0.7.0",

@@ -728,8 +728,8 @@
             "durable": {
               "max_frontier_bytes": 8192,
               "max_data_spool_bytes": 262144,
-              "max_journal_bytes": 393432,
-              "max_journal_frames": 128,
+              "max_journal_bytes": 1048576,
+              "max_journal_frames": 512,
               "max_reorder_buffer_bytes": 32768,
               "max_local_state_bytes": 262144
             }
@@ -824,10 +824,7 @@
                   "op": "literal",
                   "value": "story"
                 },
-                "page": {
-                  "op": "input",
-                  "pointer": "/page"
-                },
+                "page": {"op": "to_string", "value": {"op": "input", "pointer": "/page"}},
                 "hitsPerPage": {
                   "op": "literal",
                   "value": "20"
@@ -1629,7 +1626,7 @@
             "max_encoded_item_bytes": 4096,
             "max_output_bytes": 131072,
             "retry": {"max_retries": 0, "on": [], "base_delay_ms": 100, "max_delay_ms": 100, "jitter_ratio": 0, "honor_structural_retry_after": false},
-            "durable": {"max_frontier_bytes": 8192, "max_data_spool_bytes": 262144, "max_journal_bytes": 393432, "max_journal_frames": 128, "max_reorder_buffer_bytes": 32768, "max_local_state_bytes": 262144}
+            "durable": {"max_frontier_bytes": 8192, "max_data_spool_bytes": 262144, "max_journal_bytes": 1048576, "max_journal_frames": 512, "max_reorder_buffer_bytes": 32768, "max_local_state_bytes": 262144}
           }
         }
       }

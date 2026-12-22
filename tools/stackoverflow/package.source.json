@@ -141,7 +141,7 @@
                     {"op": "json_pointer", "pointer": "/items/0/title", "test": "type", "value": null, "expected_type": "string"}
                   ]
                 },
-                "projection": {"kind": "json_pointer", "pointer": "/items/0"},
+                "projection": {"kind": "json_object", "entries": {"question_id": {"kind": "json_pointer", "pointer": "/items/0/question_id"}, "title": {"kind": "json_pointer", "pointer": "/items/0/title"}, "link": {"kind": "json_pointer", "pointer": "/items/0/link"}, "score": {"kind": "json_pointer", "pointer": "/items/0/score"}, "answer_count": {"kind": "json_pointer", "pointer": "/items/0/answer_count"}, "creation_date": {"kind": "json_pointer", "pointer": "/items/0/creation_date"}, "last_activity_date": {"kind": "json_pointer", "pointer": "/items/0/last_activity_date"}, "is_answered": {"kind": "json_pointer", "pointer": "/items/0/is_answered"}, "tags": {"kind": "json_pointer", "pointer": "/items/0/tags"}}},
                 "assertions": [
                   {
                     "assertion_id": "returned_question_matches_input",
@@ -933,8 +933,8 @@
             "durable": {
               "max_frontier_bytes": 8192,
               "max_data_spool_bytes": 524288,
-              "max_journal_bytes": 393432,
-              "max_journal_frames": 128,
+              "max_journal_bytes": 1048576,
+              "max_journal_frames": 512,
               "max_reorder_buffer_bytes": 65536,
               "max_local_state_bytes": 524288
             }
@@ -1029,10 +1029,7 @@
                   "op": "input",
                   "pointer": "/query"
                 },
-                "page": {
-                  "op": "input",
-                  "pointer": "/page"
-                },
+                "page": {"op": "to_string", "value": {"op": "input", "pointer": "/page"}},
                 "pagesize": {
                   "op": "literal",
                   "value": "10"
@@ -1746,7 +1743,7 @@
                     {"op": "json_pointer", "pointer": "/items/0/reputation", "test": "type", "value": null, "expected_type": "number"}
                   ]
                 },
-                "projection": {"kind": "json_pointer", "pointer": "/items/0"},
+                "projection": {"kind": "json_object", "entries": {"user_id": {"kind": "json_pointer", "pointer": "/items/0/user_id"}, "display_name": {"kind": "json_pointer", "pointer": "/items/0/display_name"}, "link": {"kind": "json_pointer", "pointer": "/items/0/link"}, "reputation": {"kind": "json_pointer", "pointer": "/items/0/reputation"}}},
                 "assertions": [
                   {
                     "assertion_id": "returned_user_matches_input",
@@ -2137,7 +2134,7 @@
             "max_encoded_item_bytes": 1024,
             "max_output_bytes": 131072,
             "retry": {"max_retries": 0, "on": [], "base_delay_ms": 100, "max_delay_ms": 100, "jitter_ratio": 0, "honor_structural_retry_after": false},
-            "durable": {"max_frontier_bytes": 8192, "max_data_spool_bytes": 262144, "max_journal_bytes": 393432, "max_journal_frames": 128, "max_reorder_buffer_bytes": 32768, "max_local_state_bytes": 262144}
+            "durable": {"max_frontier_bytes": 8192, "max_data_spool_bytes": 262144, "max_journal_bytes": 1048576, "max_journal_frames": 512, "max_reorder_buffer_bytes": 32768, "max_local_state_bytes": 262144}
           }
         }
       },

@@ -680,8 +680,8 @@
             "durable": {
               "max_frontier_bytes": 8192,
               "max_data_spool_bytes": 262144,
-              "max_journal_bytes": 393432,
-              "max_journal_frames": 128,
+              "max_journal_bytes": 1048576,
+              "max_journal_frames": 512,
               "max_reorder_buffer_bytes": 32768,
               "max_local_state_bytes": 262144
             }
@@ -772,10 +772,7 @@
                   "op": "input",
                   "pointer": "/query"
                 },
-                "from": {
-                  "op": "input",
-                  "pointer": "/from"
-                },
+                "from": {"op": "to_string", "value": {"op": "input", "pointer": "/from"}},
                 "size": {
                   "op": "literal",
                   "value": "20"

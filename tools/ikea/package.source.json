@@ -3,17 +3,19 @@
   "package": {
     "package_schema_version": 1,
     "package_id": "ikea",
-    "version": "1.0.0",
+    "version": "2.0.0",
     "authentication_contracts": {},
     "capabilities": {
       "search_products": {
-        "description": "Search the first IKEA Sweden product-results page by query.",
+        "description": "Search the first IKEA product-results page by query in one market.",
         "visibility": "public",
         "effect": "read",
         "authentication": {
           "mode": "none"
         },
-        "request_origins": ["https://sik.search.blue.cdtapps.com"],
+        "request_origins": [
+          "https://sik.search.blue.cdtapps.com"
+        ],
         "navigation_origins": [],
         "origin_traffic_policies": [
           {
@@ -44,9 +46,63 @@
               "type": "string",
               "minLength": 1,
               "maxLength": 128
+            },
+            "market": {
+              "type": "string",
+              "enum": [
+                "us/en",
+                "ca/en",
+                "ca/fr",
+                "gb/en",
+                "ie/en",
+                "au/en",
+                "nz/en",
+                "de/de",
+                "at/de",
+                "ch/de",
+                "ch/fr",
+                "fr/fr",
+                "be/fr",
+                "be/nl",
+                "nl/nl",
+                "se/sv",
+                "no/no",
+                "dk/da",
+                "fi/fi",
+                "es/es",
+                "pt/pt",
+                "it/it",
+                "pl/pl",
+                "cz/cs",
+                "sk/sk",
+                "hu/hu",
+                "ro/ro",
+                "jp/ja",
+                "kr/ko",
+                "sg/en",
+                "my/en",
+                "th/th",
+                "in/en",
+                "sa/ar",
+                "ae/en",
+                "il/he",
+                "mx/es",
+                "cl/es",
+                "hr/hr",
+                "si/sl",
+                "rs/sr",
+                "ee/et",
+                "lv/lv",
+                "lt/lt",
+                "ph/en",
+                "cn/zh"
+              ]
             }
           },
-          "required": ["query"],
+          "required": [
+            "query",
+            "market"
+          ],
           "additionalProperties": false
         },
         "call_retry_policy": {
@@ -66,8 +122,21 @@
               "method": "POST",
               "base_url": "https://sik.search.blue.cdtapps.com",
               "endpoint": {
-                "op": "literal",
-                "value": "/se/sv/search"
+                "op": "concat",
+                "values": [
+                  {
+                    "op": "literal",
+                    "value": "/"
+                  },
+                  {
+                    "op": "input",
+                    "pointer": "/market"
+                  },
+                  {
+                    "op": "literal",
+                    "value": "/search"
+                  }
+                ]
               },
               "headers": {
                 "content-type": {
@@ -374,24 +443,35 @@
                     "maxLength": 8
                   },
                   "price": {
-                    "type": "integer",
+                    "type": "number",
                     "minimum": 0
                   }
                 },
-                "required": ["id", "name", "type", "url", "currency", "price"],
+                "required": [
+                  "id",
+                  "name",
+                  "type",
+                  "url",
+                  "currency",
+                  "price"
+                ],
                 "additionalProperties": false
               }
             },
             "cases": [
               {
                 "case_id": "products_page",
-                "strategy_ids": ["ikea_search_v20250507"],
+                "strategy_ids": [
+                  "ikea_search_v20250507"
+                ],
                 "matcher": {
                   "op": "all",
                   "items": [
                     {
                       "op": "status_in",
-                      "values": [200]
+                      "values": [
+                        200
+                      ]
                     },
                     {
                       "op": "body_kind",
@@ -484,13 +564,17 @@
             "cases": [
               {
                 "case_id": "empty_page",
-                "strategy_ids": ["ikea_search_v20250507"],
+                "strategy_ids": [
+                  "ikea_search_v20250507"
+                ],
                 "matcher": {
                   "op": "all",
                   "items": [
                     {
                       "op": "status_in",
-                      "values": [200]
+                      "values": [
+                        200
+                      ]
                     },
                     {
                       "op": "body_kind",
@@ -524,7 +608,9 @@
         "collection": {
           "collection_schema_version": 1,
           "input_modes": {
-            "ordered_mode_ids": ["query"],
+            "ordered_mode_ids": [
+              "query"
+            ],
             "conflict_policy": "reject",
             "modes": [
               {
@@ -546,6 +632,11 @@
                           "op": "get",
                           "from": "args",
                           "pointer": "/query"
+                        },
+                        "market": {
+                          "op": "get",
+                          "from": "args",
+                          "pointer": "/market"
                         }
                       },
                       "start_url": null
@@ -585,15 +676,24 @@
                 "maxLength": 8
               },
               "price": {
-                "type": "integer",
+                "type": "number",
                 "minimum": 0
               }
             },
-            "required": ["id", "name", "type", "url", "currency", "price"],
+            "required": [
+              "id",
+              "name",
+              "type",
+              "url",
+              "currency",
+              "price"
+            ],
             "additionalProperties": false
           },
           "item_identity": {
-            "pointers": ["/id"]
+            "pointers": [
+              "/id"
+            ]
           },
           "inline_output_bound": null,
           "semantic_stops": [],
@@ -628,8 +728,12 @@
               "id": "search_page",
               "capability": "search_products",
               "task_role": "page",
-              "page_outcome_ids": ["products"],
-              "terminal_outcome_ids": ["no_products"],
+              "page_outcome_ids": [
+                "products"
+              ],
+              "terminal_outcome_ids": [
+                "no_products"
+              ],
               "emit": {
                 "items_pointer": "",
                 "cardinality": "array",
@@ -665,12 +769,12 @@
               "honor_structural_retry_after": false
             },
             "durable": {
-              "max_frontier_bytes": 2048,
-              "max_data_spool_bytes": 32768,
-              "max_journal_bytes": 393432,
-              "max_journal_frames": 32,
-              "max_reorder_buffer_bytes": 4096,
-              "max_local_state_bytes": 65536
+              "max_frontier_bytes": 8192,
+              "max_data_spool_bytes": 262144,
+              "max_journal_bytes": 524288,
+              "max_journal_frames": 128,
+              "max_reorder_buffer_bytes": 32768,
+              "max_local_state_bytes": 262144
             }
           }
         }

@@ -97,7 +97,7 @@
               },
               "query": {},
               "body": null,
-              "response_body_limit_bytes": 524288
+              "response_body_limit_bytes": 2097152
             },
             "projection": {
               "kind": "json"
@@ -332,7 +332,7 @@
               },
               "query": {},
               "body": null,
-              "response_body_limit_bytes": 524288
+              "response_body_limit_bytes": 2097152
             },
             "projection": {"kind": "json"},
             "prerequisites": [],
@@ -523,7 +523,7 @@
                 }
               },
               "body": null,
-              "response_body_limit_bytes": 524288
+              "response_body_limit_bytes": 2097152
             },
             "projection": {
               "kind": "json"
@@ -916,8 +916,8 @@
             "durable": {
               "max_frontier_bytes": 8192,
               "max_data_spool_bytes": 262144,
-              "max_journal_bytes": 393432,
-              "max_journal_frames": 128,
+              "max_journal_bytes": 1048576,
+              "max_journal_frames": 512,
               "max_reorder_buffer_bytes": 32768,
               "max_local_state_bytes": 262144
             }
@@ -1007,17 +1007,14 @@
                   "op": "input",
                   "pointer": "/query"
                 },
-                "page": {
-                  "op": "input",
-                  "pointer": "/page"
-                },
+                "page": {"op": "to_string", "value": {"op": "input", "pointer": "/page"}},
                 "per_page": {
                   "op": "literal",
                   "value": "20"
                 }
               },
               "body": null,
-              "response_body_limit_bytes": 524288
+              "response_body_limit_bytes": 2097152
             },
             "projection": {
               "kind": "json"
@@ -1456,7 +1453,7 @@
               "headers": {"accept": {"op": "literal", "value": "application/vnd.github+json"}, "x-github-api-version": {"op": "literal", "value": "2026-03-10"}},
               "query": {"page": {"op": "literal", "value": "1"}, "per_page": {"op": "literal", "value": "20"}},
               "body": null,
-              "response_body_limit_bytes": 524288
+              "response_body_limit_bytes": 2097152
             },
             "projection": {"kind": "json"},
             "prerequisites": [],
@@ -1507,7 +1504,7 @@
           "csv_columns": [{"name": "id", "pointer": "/id"}, {"name": "tag_name", "pointer": "/tag_name"}, {"name": "is_draft", "pointer": "/is_draft"}, {"name": "is_prerelease", "pointer": "/is_prerelease"}, {"name": "html_url", "pointer": "/html_url"}],
           "task_kinds": [{"id": "release_page", "capability": "list_releases_page", "task_role": "page", "page_outcome_ids": ["releases"], "terminal_outcome_ids": ["no_releases"], "emit": {"items_pointer": "", "cardinality": "array", "projection": {"op": "get", "from": "raw_item", "pointer": ""}, "limit": null}, "pagination": {"contract": {"kind": "counter", "continue_when": {"op": "array_length", "ref": {"from": "task_data", "pointer": ""}, "relation": "eq", "value": 20}, "exhausted_when": {"op": "not", "predicate": {"op": "array_length", "ref": {"from": "task_data", "pointer": ""}, "relation": "eq", "value": 20}}, "bind_input": "page", "step": 1}, "max_pages_per_chain": {"id": "repository_release_pages", "kind": "caller", "default": 5, "maximum": 5}}, "fanout": [], "on_failure": "stop_run"}],
           "max_fanout_depth": 0,
-          "run_policy": {"max_concurrency": 1, "per_request_timeout_ms": 15000, "total_timeout_ms": 90000, "max_requests": 5, "max_tasks": 5, "max_pages": 5, "max_items": 100, "max_encoded_item_bytes": 4096, "max_output_bytes": 262144, "retry": {"max_retries": 0, "on": [], "base_delay_ms": 100, "max_delay_ms": 100, "jitter_ratio": 0, "honor_structural_retry_after": false}, "durable": {"max_frontier_bytes": 8192, "max_data_spool_bytes": 524288, "max_journal_bytes": 786864, "max_journal_frames": 128, "max_reorder_buffer_bytes": 65536, "max_local_state_bytes": 524288}}
+          "run_policy": {"max_concurrency": 1, "per_request_timeout_ms": 15000, "total_timeout_ms": 90000, "max_requests": 5, "max_tasks": 5, "max_pages": 5, "max_items": 100, "max_encoded_item_bytes": 4096, "max_output_bytes": 262144, "retry": {"max_retries": 0, "on": [], "base_delay_ms": 100, "max_delay_ms": 100, "jitter_ratio": 0, "honor_structural_retry_after": false}, "durable": {"max_frontier_bytes": 8192, "max_data_spool_bytes": 524288, "max_journal_bytes": 1048576, "max_journal_frames": 512, "max_reorder_buffer_bytes": 65536, "max_local_state_bytes": 524288}}
         }
       },
       "list_releases_page": {
@@ -1524,7 +1521,7 @@
         "call_timeouts": {"per_request_timeout_ms": 15000, "total_timeout_ms": 20000},
         "input_schema": {"type": "object", "properties": {"owner": {"type": "string", "minLength": 1, "maxLength": 128}, "repository": {"type": "string", "minLength": 1, "maxLength": 128}, "page": {"type": "integer", "minimum": 1, "maximum": 5}}, "required": ["owner", "repository", "page"], "additionalProperties": false},
         "call_retry_policy": {"max_retries": 0, "on": [], "base_delay_ms": 100, "max_delay_ms": 100, "jitter_ratio": 0, "honor_structural_retry_after": false},
-        "strategies": [{"kind": "http_request", "context": "node", "request": {"strategy_id": "github_list_releases_page", "method": "GET", "base_url": "https://api.github.com", "endpoint": {"op": "concat", "values": [{"op": "literal", "value": "/repos/"}, {"op": "url_encode", "value": {"op": "input", "pointer": "/owner"}}, {"op": "literal", "value": "/"}, {"op": "url_encode", "value": {"op": "input", "pointer": "/repository"}}, {"op": "literal", "value": "/releases"}]}, "headers": {"accept": {"op": "literal", "value": "application/vnd.github+json"}, "x-github-api-version": {"op": "literal", "value": "2026-03-10"}}, "query": {"page": {"op": "to_string", "value": {"op": "input", "pointer": "/page"}}, "per_page": {"op": "literal", "value": "20"}}, "body": null, "response_body_limit_bytes": 524288}, "projection": {"kind": "json"}, "prerequisites": [], "replay": "safe_read"}],
+        "strategies": [{"kind": "http_request", "context": "node", "request": {"strategy_id": "github_list_releases_page", "method": "GET", "base_url": "https://api.github.com", "endpoint": {"op": "concat", "values": [{"op": "literal", "value": "/repos/"}, {"op": "url_encode", "value": {"op": "input", "pointer": "/owner"}}, {"op": "literal", "value": "/"}, {"op": "url_encode", "value": {"op": "input", "pointer": "/repository"}}, {"op": "literal", "value": "/releases"}]}, "headers": {"accept": {"op": "literal", "value": "application/vnd.github+json"}, "x-github-api-version": {"op": "literal", "value": "2026-03-10"}}, "query": {"page": {"op": "to_string", "value": {"op": "input", "pointer": "/page"}}, "per_page": {"op": "literal", "value": "20"}}, "body": null, "response_body_limit_bytes": 2097152}, "projection": {"kind": "json"}, "prerequisites": [], "replay": "safe_read"}],
         "outcomes": [
           {"outcome_id": "releases", "class": "success", "output_schema": {"type": "array", "minItems": 1, "maxItems": 20, "items": {"type": "object", "properties": {"id": {"type": "integer", "minimum": 1}, "tag_name": {"type": "string", "minLength": 1, "maxLength": 256}, "html_url": {"type": "string", "minLength": 1, "maxLength": 2048}, "is_draft": {"type": "boolean"}, "is_prerelease": {"type": "boolean"}}, "required": ["id", "tag_name", "html_url", "is_draft", "is_prerelease"], "additionalProperties": false}}, "cases": [{"case_id": "releases_page", "strategy_ids": ["github_list_releases_page"], "matcher": {"op": "all", "items": [{"op": "status_in", "values": [200]}, {"op": "body_kind", "value": "json_array"}, {"op": "array_length", "pointer": "", "compare": "gte", "value": 1}, {"op": "json_pointer", "pointer": "/0/id", "test": "type", "value": null, "expected_type": "number"}, {"op": "json_pointer", "pointer": "/0/tag_name", "test": "type", "value": null, "expected_type": "string"}]}, "projection": {"kind": "json_array_map", "items_pointer": "", "include_when": null, "projection": {"op": "object", "entries": {"id": {"op": "get", "from": "raw_item", "pointer": "/id"}, "tag_name": {"op": "get", "from": "raw_item", "pointer": "/tag_name"}, "html_url": {"op": "get", "from": "raw_item", "pointer": "/html_url"}, "is_draft": {"op": "get", "from": "raw_item", "pointer": "/draft"}, "is_prerelease": {"op": "get", "from": "raw_item", "pointer": "/prerelease"}}}}, "assertions": [], "retry_after": null}]},
           {"outcome_id": "no_releases", "class": "domain_error", "output_schema": null, "cases": [{"case_id": "empty_releases_page", "strategy_ids": ["github_list_releases_page"], "matcher": {"op": "all", "items": [{"op": "status_in", "values": [200]}, {"op": "body_kind", "value": "json_array"}, {"op": "array_length", "pointer": "", "compare": "eq", "value": 0}]}, "projection": {"kind": "none"}, "assertions": [], "retry_after": null}]},
