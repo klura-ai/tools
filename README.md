@@ -48,6 +48,35 @@ klura run github.search_repositories --input '{"query":"web scraping"}' --output
 | We Work Remotely | `weworkremotely.search_jobs`, `weworkremotely.get_job_details`, `weworkremotely.list_category_jobs` | Remote job search, category listings and one job | No |
 | Wikipedia | `wikipedia.search_articles`, `wikipedia.get_article`, `wikipedia.list_article_links` | English article search, article content and outbound links | No |
 | World Bank | `worldbank.list_country_indicators`, `worldbank.search_indicators`, `worldbank.get_indicator_series` | Indicator search and indicator values by country and year | No |
+| Internet Archive | `archive-org.list_collection_items`, `archive-org.search_items`, `archive-org.get_item_details` | Item search, collection listings and one item's metadata | No |
+| bioRxiv | `biorxiv.list_recent_preprints`, `biorxiv.search_preprints`, `biorxiv.get_preprint_details` | Preprint search, newest preprints and one preprint's details | No |
+| Can I use | `caniuse.search_features`, `caniuse.list_feature_notes`, `caniuse.get_feature_support` | Feature search, browser support matrix and known issues | No |
+| Codeberg | `codeberg.get_repository_details`, `codeberg.search_repositories`, `codeberg.list_repository_issues` | Repository search, repository details and issues | No |
+| CVE (cve.org) | `cve-mitre.list_assigner_records`, `cve-mitre.search_records`, `cve-mitre.get_record_details` | CVE record search, records by assigner and one record | No |
+| DOAJ | `doaj.search_articles`, `doaj.get_journal_details`, `doaj.list_journal_articles` | Open-access article search, journal details and journal articles | No |
+| Figshare | `figshare.get_item_details`, `figshare.search_items`, `figshare.list_category_items` | Research output search, category listings and one item | No |
+| GBIF | `gbif.search_species`, `gbif.get_species_details`, `gbif.list_species_occurrences` | Species search, taxon details and occurrences | No |
+| HAL | `hal-science.get_document_details`, `hal-science.search_documents`, `hal-science.list_lab_documents` | Deposit search, deposits by laboratory and one document | No |
+| Hex | `hex-pm.search_packages`, `hex-pm.get_package_details`, `hex-pm.list_package_releases` | Package search, package details and releases | No |
+| iNaturalist | `inaturalist.search_taxa`, `inaturalist.get_taxon_details`, `inaturalist.list_taxon_observations` | Taxon search, taxon details and observations | No |
+| Lever job boards | `lever.list_company_jobs`, `lever.get_job_details`, `lever.list_jobs_by_team` | A company board's open roles, roles by team and one posting | No |
+| Lobsters | `lobsters.list_tag_stories`, `lobsters.get_story`, `lobsters.list_front_page` | Front page, stories by tag and one story with comments | No |
+| npm (website) | `npmjs-org.list_package_dependents`, `npmjs-org.get_package_readme`, `npmjs-org.list_package_maintainers` | Package README, dependents and maintainers | No |
+| NuGet | `nuget.list_package_versions`, `nuget.search_packages`, `nuget.get_package_details` | Package search, package details and versions | No |
+| NVD | `nvd-nist.search_vulnerabilities`, `nvd-nist.get_vulnerability_details`, `nvd-nist.list_recent_vulnerabilities` | Vulnerability search, recent vulnerabilities and one CVE | No |
+| OpenAlex | `openalex.get_work_details`, `openalex.search_works`, `openalex.list_author_works` | Work search, one work's details and works by author | No |
+| Open Brewery DB | `openbrewerydb.search_breweries`, `openbrewerydb.list_city_breweries`, `openbrewerydb.get_brewery_details` | Brewery search, breweries by city and one brewery | No |
+| Open Charge Map | `openchargemap.list_country_stations`, `openchargemap.search_stations`, `openchargemap.get_station_details` | Charging stations near a point, by country, and one station | No |
+| Packagist | `packagist.search_packages`, `packagist.get_package_details`, `packagist.list_package_versions` | Package search, package details and versions | No |
+| Read the Docs | `readthedocs.get_project_details`, `readthedocs.list_project_versions` | Project details and built versions | No |
+| Rijksmuseum | `rijksmuseum.get_artwork_details`, `rijksmuseum.list_artist_artworks`, `rijksmuseum.search_artworks` | Artwork search, works by artist and one artwork | No |
+| Stack Exchange | `stackexchange.search_questions`, `stackexchange.get_question`, `stackexchange.list_sites` | Question search on a chosen site, one question and the site list | No |
+| Super User | `superuser.search_questions`, `superuser.get_question`, `superuser.list_tag_questions` | Question search, questions by tag and one question | No |
+| USPTO patents | `uspto.search_patents`, `uspto.list_assignee_patents`, `uspto.get_patent_details` | Patent search, patents by assignee and one patent | No |
+| Web Scraper test shop | `webscraper-io.list_products`, `webscraper-io.list_categories`, `webscraper-io.get_product`, `webscraper-io.list_product_reviews` | Practice shop categories, products and reviews | No |
+| Wikisource | `wikisource.search_texts`, `wikisource.get_text_content`, `wikisource.list_author_texts` | Text search, texts by author and one text | No |
+| Wikivoyage | `wikivoyage.list_region_destinations`, `wikivoyage.search_destinations`, `wikivoyage.get_destination_guide` | Destination search, destinations by region and one guide | No |
+| Wiktionary | `wiktionary.search_entries`, `wiktionary.list_entry_translations`, `wiktionary.get_entry_details` | Entry search, definitions and translations | No |
 
 Open a package directory under [`tools/`](tools/) to inspect its input/output contract, allowed origins, result verification, run limits, and sanitized fixtures. Public capabilities are the product surface; helper capabilities that implement pagination stay internal to their collection graph and cannot be installed or called directly.
 
