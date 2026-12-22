@@ -1,7 +1,7 @@
 {
   "fixture_schema_version": 1,
   "kind": "call",
-  "version": "0.1.5",
+  "version": "0.1.6",
   "capability": "get_element_details",
   "input": {
     "elementType": "relation",
@@ -847,7 +847,6 @@
         "timestamp": "2026-09-07T16:07:43Z",
         "changeset": 188679053,
         "user": "Member 1",
-        "uid": 8000001,
         "tags": [
           {
             "key": "admin_level",

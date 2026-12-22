@@ -1,0 +1,437 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "call",
+  "version": "0.1.2",
+  "capability": "list_tag_stories",
+  "input": {
+    "tag": "rust"
+  },
+  "responses": [
+    {
+      "strategy_id": "list_tag_stories_v1",
+      "response": {
+        "status": 200,
+        "headers": {},
+        "media_type": "application/json",
+        "body_kind": "json_array",
+        "body": [
+          {
+            "short_id": "fygpme",
+            "title": "Release: Roto v0.14.0",
+            "url": "https://community.nlnetlabs.nl/t/release-roto-v0-14-0/3511",
+            "score": 6,
+            "created_at_unix": 1795469527,
+            "created_at": "2026-11-23 15:32:07"
+          },
+          {
+            "short_id": "8g6qyx",
+            "title": "Reverse Engineering a Board Game",
+            "url": "https://wuemeli.com/blog/reversing-hitster-game/",
+            "score": 8,
+            "created_at_unix": 1795446097,
+            "created_at": "2026-11-23 09:01:37"
+          },
+          {
+            "short_id": "inhlo2",
+            "title": "Advice for the next 100 Rust GUIs",
+            "url": "https://linebender.org/blog/next-100-guis/",
+            "score": 39,
+            "created_at_unix": 1795302607,
+            "created_at": "2026-11-21 17:10:07"
+          },
+          {
+            "short_id": "vo5jve",
+            "title": "Removing binder.c",
+            "url": "https://lwn.net/Articles/1102982/",
+            "score": 71,
+            "created_at_unix": 1795170816,
+            "created_at": "2026-11-20 04:33:36"
+          },
+          {
+            "short_id": "9bvpac",
+            "title": "Persistent incrementality in Rust",
+            "url": "https://rust-glancer.github.io/blog/persistent-incrementality-in-rust/",
+            "score": 13,
+            "created_at_unix": 1795148194,
+            "created_at": "2026-11-19 22:16:34"
+          },
+          {
+            "short_id": "naiy6x",
+            "title": "Supporting FOSS projects to transition to memory safe tech",
+            "url": "https://tweedegolf.nl/en/blog/243/supporting-foss-projects-to-transition-to-memory-safe-tech/",
+            "score": 14,
+            "created_at_unix": 1795113569,
+            "created_at": "2026-11-19 12:39:29"
+          },
+          {
+            "short_id": "elmy67",
+            "title": "15 million web servers on one VM - smoltcp, DPDK, AF_XDP",
+            "url": "https://kapteko.com/15-million-webservers/",
+            "score": 66,
+            "created_at_unix": 1795095499,
+            "created_at": "2026-11-19 07:38:19"
+          },
+          {
+            "short_id": "uzn2t6",
+            "title": "Mutex poisoning is not for everyone",
+            "url": "https://bertptrs.nl/2026/11/16/mutex-poisoning-is-not-for-everyone.html",
+            "score": 43,
+            "created_at_unix": 1795093309,
+            "created_at": "2026-11-19 07:01:49"
+          },
+          {
+            "short_id": "bk5nfs",
+            "title": "Distributed, high-performance blob storage on SQLite",
+            "url": "https://zerodha.tech/blog/high-performance-distributed-blob-storage/",
+            "score": 30,
+            "created_at_unix": 1795077433,
+            "created_at": "2026-11-19 02:37:13"
+          },
+          {
+            "short_id": "lgdtzb",
+            "title": "Context-Generic Programming (CGP) v0.8.0 - cargo-cgp, new documentation, and namespaces",
+            "url": "https://contextgeneric.dev/blog/v0.8.0-release",
+            "score": 0,
+            "created_at_unix": 1795018083,
+            "created_at": "2026-11-18 10:08:03"
+          },
+          {
+            "short_id": "oj87qu",
+            "title": "How to Bypass Rust's Orphan Rule",
+            "url": "https://edvong.com/bypass-orphan-rule/",
+            "score": 19,
+            "created_at_unix": 1794929736,
+            "created_at": "2026-11-17 09:35:36"
+          },
+          {
+            "short_id": "1dj9w1",
+            "title": "Actual curl rewrites in rust",
+            "url": "https://daniel.haxx.se/blog/2026/11/17/actual-curl-rewrites-in-rust/",
+            "score": 117,
+            "created_at_unix": 1794922625,
+            "created_at": "2026-11-17 07:37:05"
+          },
+          {
+            "short_id": "s7mejx",
+            "title": "How Rust Changed Me As A Developer",
+            "url": "https://blog.startifact.com/posts/how-rust-changed-me/",
+            "score": 42,
+            "created_at_unix": 1794853049,
+            "created_at": "2026-11-16 12:17:29"
+          },
+          {
+            "short_id": "6t3oi4",
+            "title": "On Leaving Swift for Rust",
+            "url": "https://www.prux.org/posts/goodbye-swift-hello-rust/",
+            "score": 27,
+            "created_at_unix": 1794851805,
+            "created_at": "2026-11-16 11:56:45"
+          },
+          {
+            "short_id": "8eivbk",
+            "title": "Enabling the parallel frontend on nightly",
+            "url": "https://blog.rust-lang.org/2026/11/16/enabling-parallel-frontend-on-nightly/",
+            "score": 43,
+            "created_at_unix": 1794842558,
+            "created_at": "2026-11-16 09:22:38"
+          },
+          {
+            "short_id": "tbpfcn",
+            "title": "Designing nextest's install scripts",
+            "url": "https://sunshowers.io/posts/nextest-install-scripts/",
+            "score": 9,
+            "created_at_unix": 1794788096,
+            "created_at": "2026-11-15 18:14:56"
+          },
+          {
+            "short_id": "yervw7",
+            "title": "This Month in Redox - October 2026",
+            "url": "https://www.redox-os.org/news/this-month-261031/",
+            "score": 28,
+            "created_at_unix": 1794783945,
+            "created_at": "2026-11-15 17:05:45"
+          },
+          {
+            "short_id": "dxxvek",
+            "title": "A datetime library for Rust",
+            "url": "https://burntsushi.net/jiff/",
+            "score": 156,
+            "created_at_unix": 1794782374,
+            "created_at": "2026-11-15 16:39:34"
+          },
+          {
+            "short_id": "snorgi",
+            "title": "Rust Declarative Macros: Organization, Scoping, and Common Use-Cases",
+            "url": "https://sigseis.dev/articles/2026/11/10",
+            "score": 4,
+            "created_at_unix": 1794771613,
+            "created_at": "2026-11-15 13:40:13"
+          },
+          {
+            "short_id": "xmtjzq",
+            "title": "Pointer Provenance in Rust vs C++",
+            "url": "https://sofiabelen.github.io/projects/pointer-provenance-in-rust-vs-cpp/",
+            "score": 23,
+            "created_at_unix": 1794595050,
+            "created_at": "2026-11-13 12:37:30"
+          },
+          {
+            "short_id": "81hnjw",
+            "title": "Announcing Rust 1.100.0",
+            "url": "https://blog.rust-lang.org/2026/11/12/Rust-1.100.0/",
+            "score": 163,
+            "created_at_unix": 1794509021,
+            "created_at": "2026-11-12 12:43:41"
+          },
+          {
+            "short_id": "uz2j2h",
+            "title": "Google Summer of Code 2026 results",
+            "url": "https://blog.rust-lang.org/2026/11/11/gsoc-2026-results/",
+            "score": 21,
+            "created_at_unix": 1794409386,
+            "created_at": "2026-11-11 09:03:06"
+          },
+          {
+            "short_id": "plreds",
+            "title": "Memory Safety Bugs in Rust Standard Library",
+            "url": "https://forge-blog.github.io/posts/rust-std-memory-safety/",
+            "score": 27,
+            "created_at_unix": 1794339890,
+            "created_at": "2026-11-10 13:44:50"
+          },
+          {
+            "short_id": "kcyhhj",
+            "title": "A Critique of GPUI",
+            "url": "https://blog.zortax.de/posts/a-critique-of-gpui",
+            "score": 1,
+            "created_at_unix": 1794224899,
+            "created_at": "2026-11-09 05:48:19"
+          },
+          {
+            "short_id": "ic1ora",
+            "title": "Optimizing reference deletions in Git",
+            "url": "https://nayak.im/posts/optimizing-reference-deletion/",
+            "score": 10,
+            "created_at_unix": 1794173873,
+            "created_at": "2026-11-08 15:37:53"
+          }
+        ],
+        "target_requests": 1
+      }
+    }
+  ],
+  "expected": {
+    "result": {
+      "kind": "outcome",
+      "outcome_id": "list_tag_stories_result",
+      "outcome_class": "success",
+      "case_id": "list_tag_stories_ok",
+      "data": [
+        {
+          "short_id": "fygpme",
+          "title": "Release: Roto v0.14.0",
+          "url": "https://community.nlnetlabs.nl/t/release-roto-v0-14-0/3511",
+          "score": 6,
+          "created_at_unix": 1795469527,
+          "created_at": "2026-11-23 15:32:07"
+        },
+        {
+          "short_id": "8g6qyx",
+          "title": "Reverse Engineering a Board Game",
+          "url": "https://wuemeli.com/blog/reversing-hitster-game/",
+          "score": 8,
+          "created_at_unix": 1795446097,
+          "created_at": "2026-11-23 09:01:37"
+        },
+        {
+          "short_id": "inhlo2",
+          "title": "Advice for the next 100 Rust GUIs",
+          "url": "https://linebender.org/blog/next-100-guis/",
+          "score": 39,
+          "created_at_unix": 1795302607,
+          "created_at": "2026-11-21 17:10:07"
+        },
+        {
+          "short_id": "vo5jve",
+          "title": "Removing binder.c",
+          "url": "https://lwn.net/Articles/1102982/",
+          "score": 71,
+          "created_at_unix": 1795170816,
+          "created_at": "2026-11-20 04:33:36"
+        },
+        {
+          "short_id": "9bvpac",
+          "title": "Persistent incrementality in Rust",
+          "url": "https://rust-glancer.github.io/blog/persistent-incrementality-in-rust/",
+          "score": 13,
+          "created_at_unix": 1795148194,
+          "created_at": "2026-11-19 22:16:34"
+        },
+        {
+          "short_id": "naiy6x",
+          "title": "Supporting FOSS projects to transition to memory safe tech",
+          "url": "https://tweedegolf.nl/en/blog/243/supporting-foss-projects-to-transition-to-memory-safe-tech/",
+          "score": 14,
+          "created_at_unix": 1795113569,
+          "created_at": "2026-11-19 12:39:29"
+        },
+        {
+          "short_id": "elmy67",
+          "title": "15 million web servers on one VM - smoltcp, DPDK, AF_XDP",
+          "url": "https://kapteko.com/15-million-webservers/",
+          "score": 66,
+          "created_at_unix": 1795095499,
+          "created_at": "2026-11-19 07:38:19"
+        },
+        {
+          "short_id": "uzn2t6",
+          "title": "Mutex poisoning is not for everyone",
+          "url": "https://bertptrs.nl/2026/11/16/mutex-poisoning-is-not-for-everyone.html",
+          "score": 43,
+          "created_at_unix": 1795093309,
+          "created_at": "2026-11-19 07:01:49"
+        },
+        {
+          "short_id": "bk5nfs",
+          "title": "Distributed, high-performance blob storage on SQLite",
+          "url": "https://zerodha.tech/blog/high-performance-distributed-blob-storage/",
+          "score": 30,
+          "created_at_unix": 1795077433,
+          "created_at": "2026-11-19 02:37:13"
+        },
+        {
+          "short_id": "lgdtzb",
+          "title": "Context-Generic Programming (CGP) v0.8.0 - cargo-cgp, new documentation, and namespaces",
+          "url": "https://contextgeneric.dev/blog/v0.8.0-release",
+          "score": 0,
+          "created_at_unix": 1795018083,
+          "created_at": "2026-11-18 10:08:03"
+        },
+        {
+          "short_id": "oj87qu",
+          "title": "How to Bypass Rust's Orphan Rule",
+          "url": "https://edvong.com/bypass-orphan-rule/",
+          "score": 19,
+          "created_at_unix": 1794929736,
+          "created_at": "2026-11-17 09:35:36"
+        },
+        {
+          "short_id": "1dj9w1",
+          "title": "Actual curl rewrites in rust",
+          "url": "https://daniel.haxx.se/blog/2026/11/17/actual-curl-rewrites-in-rust/",
+          "score": 117,
+          "created_at_unix": 1794922625,
+          "created_at": "2026-11-17 07:37:05"
+        },
+        {
+          "short_id": "s7mejx",
+          "title": "How Rust Changed Me As A Developer",
+          "url": "https://blog.startifact.com/posts/how-rust-changed-me/",
+          "score": 42,
+          "created_at_unix": 1794853049,
+          "created_at": "2026-11-16 12:17:29"
+        },
+        {
+          "short_id": "6t3oi4",
+          "title": "On Leaving Swift for Rust",
+          "url": "https://www.prux.org/posts/goodbye-swift-hello-rust/",
+          "score": 27,
+          "created_at_unix": 1794851805,
+          "created_at": "2026-11-16 11:56:45"
+        },
+        {
+          "short_id": "8eivbk",
+          "title": "Enabling the parallel frontend on nightly",
+          "url": "https://blog.rust-lang.org/2026/11/16/enabling-parallel-frontend-on-nightly/",
+          "score": 43,
+          "created_at_unix": 1794842558,
+          "created_at": "2026-11-16 09:22:38"
+        },
+        {
+          "short_id": "tbpfcn",
+          "title": "Designing nextest's install scripts",
+          "url": "https://sunshowers.io/posts/nextest-install-scripts/",
+          "score": 9,
+          "created_at_unix": 1794788096,
+          "created_at": "2026-11-15 18:14:56"
+        },
+        {
+          "short_id": "yervw7",
+          "title": "This Month in Redox - October 2026",
+          "url": "https://www.redox-os.org/news/this-month-261031/",
+          "score": 28,
+          "created_at_unix": 1794783945,
+          "created_at": "2026-11-15 17:05:45"
+        },
+        {
+          "short_id": "dxxvek",
+          "title": "A datetime library for Rust",
+          "url": "https://burntsushi.net/jiff/",
+          "score": 156,
+          "created_at_unix": 1794782374,
+          "created_at": "2026-11-15 16:39:34"
+        },
+        {
+          "short_id": "snorgi",
+          "title": "Rust Declarative Macros: Organization, Scoping, and Common Use-Cases",
+          "url": "https://sigseis.dev/articles/2026/11/10",
+          "score": 4,
+          "created_at_unix": 1794771613,
+          "created_at": "2026-11-15 13:40:13"
+        },
+        {
+          "short_id": "xmtjzq",
+          "title": "Pointer Provenance in Rust vs C++",
+          "url": "https://sofiabelen.github.io/projects/pointer-provenance-in-rust-vs-cpp/",
+          "score": 23,
+          "created_at_unix": 1794595050,
+          "created_at": "2026-11-13 12:37:30"
+        },
+        {
+          "short_id": "81hnjw",
+          "title": "Announcing Rust 1.100.0",
+          "url": "https://blog.rust-lang.org/2026/11/12/Rust-1.100.0/",
+          "score": 163,
+          "created_at_unix": 1794509021,
+          "created_at": "2026-11-12 12:43:41"
+        },
+        {
+          "short_id": "uz2j2h",
+          "title": "Google Summer of Code 2026 results",
+          "url": "https://blog.rust-lang.org/2026/11/11/gsoc-2026-results/",
+          "score": 21,
+          "created_at_unix": 1794409386,
+          "created_at": "2026-11-11 09:03:06"
+        },
+        {
+          "short_id": "plreds",
+          "title": "Memory Safety Bugs in Rust Standard Library",
+          "url": "https://forge-blog.github.io/posts/rust-std-memory-safety/",
+          "score": 27,
+          "created_at_unix": 1794339890,
+          "created_at": "2026-11-10 13:44:50"
+        },
+        {
+          "short_id": "kcyhhj",
+          "title": "A Critique of GPUI",
+          "url": "https://blog.zortax.de/posts/a-critique-of-gpui",
+          "score": 1,
+          "created_at_unix": 1794224899,
+          "created_at": "2026-11-09 05:48:19"
+        },
+        {
+          "short_id": "ic1ora",
+          "title": "Optimizing reference deletions in Git",
+          "url": "https://nayak.im/posts/optimizing-reference-deletion/",
+          "score": 10,
+          "created_at_unix": 1794173873,
+          "created_at": "2026-11-08 15:37:53"
+        }
+      ],
+      "retry_after_ms": null,
+      "attempts": 1
+    }
+  },
+  "caller_bounds": null,
+  "input_mode_id": null
+}

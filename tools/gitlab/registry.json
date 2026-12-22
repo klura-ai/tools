@@ -10,10 +10,18 @@
     "developer-tools",
     "repositories"
   ],
-  "stable_version": "0.1.0",
+  "stable_version": "0.1.1",
   "releases": [
     {
       "source": "package.source.json",
+      "state": "installable",
+      "runtime_range": {
+        "minimum_inclusive": "0.7.17",
+        "maximum_exclusive": "0.8.0"
+      }
+    },
+    {
+      "source": "releases/0.1.0/package.source.json",
       "state": "installable",
       "runtime_range": {
         "minimum_inclusive": "0.7.10",

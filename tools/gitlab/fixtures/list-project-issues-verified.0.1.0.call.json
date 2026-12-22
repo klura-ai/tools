@@ -1,0 +1,639 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "call",
+  "version": "0.1.0",
+  "capability": "list_project_issues",
+  "input": {
+    "project": "gitlab-org/gitlab",
+    "state": "opened",
+    "labels": "bug,frontend",
+    "order_by": "created_at",
+    "sort": "desc",
+    "per_page": "20",
+    "page": "1"
+  },
+  "responses": [
+    {
+      "strategy_id": "list_project_issues_v1",
+      "response": {
+        "status": 200,
+        "headers": {},
+        "media_type": "application/json",
+        "body_kind": "json_array",
+        "body": [
+          {
+            "id": 198421583,
+            "iid": 620788,
+            "project_id": 278964,
+            "title": "[Work Items] Label shortcut applies hidden Open state instead of Any",
+            "state": "opened",
+            "labels": [
+              "Category:Planning Views",
+              "Category:Team Planning",
+              "automation:ml",
+              "automation:quick-win-judged",
+              "backend",
+              "bug",
+              "bug::functional",
+              "devops::plan",
+              "frontend",
+              "group::planning views",
+              "missed:19.4",
+              "priority::3",
+              "section::dev",
+              "severity::3",
+              "tw::triaged",
+              "type::bug",
+              "workflow::in review"
+            ],
+            "author": {
+              "id": 3000004,
+              "username": "member10",
+              "name": "Member 2"
+            },
+            "web_url": "https://gitlab.com/gitlab-org/gitlab/-/work_items/620788",
+            "created_at": "2026-08-23T09:06:30.111Z",
+            "updated_at": "2026-10-01T01:36:40.226Z"
+          },
+          {
+            "id": 196835289,
+            "iid": 608802,
+            "project_id": 278964,
+            "title": "Changes needed to how Merge Trains is working to use it more efficiently",
+            "state": "opened",
+            "labels": [
+              "CI/CD",
+              "Category:Merge Trains",
+              "automation:ml",
+              "backend",
+              "bug",
+              "devops::verify",
+              "feature",
+              "frontend",
+              "group::pipeline execution",
+              "performance",
+              "section::ci",
+              "workflow::problem validation"
+            ],
+            "author": {
+              "id": 10000001,
+              "username": "member11",
+              "name": "Member 5"
+            },
+            "web_url": "https://gitlab.com/gitlab-org/gitlab/-/work_items/608802",
+            "created_at": "2026-08-06T17:51:59.913Z",
+            "updated_at": "2026-09-22T04:42:50.923Z"
+          },
+          {
+            "id": 196649991,
+            "iid": 608064,
+            "project_id": 278964,
+            "title": "Root Cause Analysis button sends agentic prompt instead of /troubleshoot on instances without Agent Platform",
+            "state": "opened",
+            "labels": [
+              "AI",
+              "Customer Interest",
+              "automation:ml",
+              "automation:quick-win-judged",
+              "backend",
+              "bug",
+              "bug::functional",
+              "devops::ai clients",
+              "duo-chat",
+              "frontend",
+              "group::duo chat",
+              "section::ai",
+              "type::bug"
+            ],
+            "author": {
+              "id": 20000002,
+              "username": "member12",
+              "name": "Member 9"
+            },
+            "web_url": "https://gitlab.com/gitlab-org/gitlab/-/work_items/608064",
+            "created_at": "2026-08-04T16:36:10.108Z",
+            "updated_at": "2026-09-29T15:23:02.590Z"
+          },
+          {
+            "id": 194762543,
+            "iid": 605835,
+            "project_id": 278964,
+            "title": "Rapid Diffs: flaky previous/next thread navigation in merge requests (regression in 19.1)",
+            "state": "opened",
+            "labels": [
+              "bug",
+              "devops::ai coding",
+              "frontend",
+              "group::code review",
+              "rapid diffs",
+              "section::ai",
+              "type::bug"
+            ],
+            "author": {
+              "id": 30000003,
+              "username": "member1",
+              "name": "Member 6"
+            },
+            "web_url": "https://gitlab.com/gitlab-org/gitlab/-/work_items/605835",
+            "created_at": "2026-07-13T11:16:51.063Z",
+            "updated_at": "2026-07-28T14:46:17.940Z"
+          },
+          {
+            "id": 193321479,
+            "iid": 604218,
+            "project_id": 278964,
+            "title": "Imported project and upstream namespace view become inaccessible after corrupt remote import",
+            "state": "opened",
+            "labels": [
+              "Category:Groups & Projects",
+              "SLO::Missed",
+              "automation:ml",
+              "automation:quick-win-judged",
+              "backend",
+              "bug",
+              "bug::functional",
+              "devops::tenant scale",
+              "feature_category::groups_and_projects",
+              "frontend",
+              "group::organizations",
+              "priority::2",
+              "section::tenant scale",
+              "severity::2",
+              "type::bug"
+            ],
+            "author": {
+              "id": 800008,
+              "username": "member15",
+              "name": "Member 3"
+            },
+            "web_url": "https://gitlab.com/gitlab-org/gitlab/-/work_items/604218",
+            "created_at": "2026-06-26T08:14:19.267Z",
+            "updated_at": "2026-09-30T09:48:11.958Z"
+          },
+          {
+            "id": 191827084,
+            "iid": 602129,
+            "project_id": 278964,
+            "title": "Compute minutes threshold email contains broken link to in-product purchase flow (404)",
+            "state": "opened",
+            "labels": [
+              "Category:Purchase",
+              "SLO::Missed",
+              "bug",
+              "compute minutes",
+              "devops::monetization",
+              "email",
+              "frontend",
+              "group::purchase",
+              "missed:19.4",
+              "priority::3",
+              "section::monetization",
+              "severity::3",
+              "type::bug",
+              "workflow::blocked"
+            ],
+            "author": {
+              "id": 4000005,
+              "username": "member13",
+              "name": "Member 7"
+            },
+            "web_url": "https://gitlab.com/gitlab-org/gitlab/-/work_items/602129",
+            "created_at": "2026-06-04T22:42:36.230Z",
+            "updated_at": "2026-09-21T01:17:28.575Z"
+          },
+          {
+            "id": 190815708,
+            "iid": 600914,
+            "project_id": 278964,
+            "title": "'Previous open thread' hotkey (p) requires two keypresses to move backward",
+            "state": "opened",
+            "labels": [
+              "Rapid Diffs:MR Changes",
+              "automation:quick-win-judged",
+              "bug",
+              "category:code review workflow",
+              "devops::ai coding",
+              "frontend",
+              "group::code review",
+              "rapid diffs",
+              "section::ai",
+              "type::bug"
+            ],
+            "author": {
+              "id": 4000006,
+              "username": "member4",
+              "name": "Member 4"
+            },
+            "web_url": "https://gitlab.com/gitlab-org/gitlab/-/work_items/600914",
+            "created_at": "2026-05-22T00:04:10.482Z",
+            "updated_at": "2026-10-01T08:35:55.370Z"
+          },
+          {
+            "id": 189208285,
+            "iid": 598494,
+            "project_id": 278964,
+            "title": "AI features visible in sidebar on free tier despite no toggle to disable",
+            "state": "opened",
+            "labels": [
+              "Category:GitLab Duo",
+              "SLO::Missed",
+              "UX",
+              "automation:ml",
+              "automation:quick-win-judged",
+              "bug",
+              "bug::ux",
+              "devops::ai-powered [DEPRECATED]",
+              "frontend",
+              "section::ai",
+              "severity::3",
+              "type::bug"
+            ],
+            "author": {
+              "id": 9000007,
+              "username": "member14",
+              "name": "Member 8"
+            },
+            "web_url": "https://gitlab.com/gitlab-org/gitlab/-/work_items/598494",
+            "created_at": "2026-04-29T05:55:00.429Z",
+            "updated_at": "2026-10-04T09:49:51.029Z"
+          },
+          {
+            "id": 189153162,
+            "iid": 598391,
+            "project_id": 278964,
+            "title": "Vulnerabilities over time page: date is cut off",
+            "state": "opened",
+            "labels": [
+              "Category:Vulnerability Management",
+              "UX",
+              "automation:ml",
+              "automation:quick-win",
+              "automation:quick-win-judged",
+              "bug",
+              "bug::ux",
+              "devops::security factory",
+              "frontend",
+              "group::vulnerability management",
+              "quick win",
+              "section::sec",
+              "severity::4",
+              "type::bug"
+            ],
+            "author": {
+              "id": 9000007,
+              "username": "member14",
+              "name": "Member 8"
+            },
+            "web_url": "https://gitlab.com/gitlab-org/gitlab/-/work_items/598391",
+            "created_at": "2026-04-28T12:34:52.742Z",
+            "updated_at": "2026-10-03T00:29:59.395Z"
+          },
+          {
+            "id": 188819908,
+            "iid": 597783,
+            "project_id": 278964,
+            "title": "Notifications toggle not centered in incidents dropdown menu",
+            "state": "opened",
+            "labels": [
+              "Category:Incident Management",
+              "automation:ml",
+              "automation:quick-win",
+              "automation:quick-win-judged",
+              "bug",
+              "bug::ux",
+              "devops::analytics",
+              "frontend",
+              "group::platform insights",
+              "quick win",
+              "section::analytics",
+              "severity::4",
+              "type::bug",
+              "ui"
+            ],
+            "author": {
+              "id": 9000007,
+              "username": "member14",
+              "name": "Member 8"
+            },
+            "web_url": "https://gitlab.com/gitlab-org/gitlab/-/work_items/597783",
+            "created_at": "2026-04-22T06:46:39.329Z",
+            "updated_at": "2026-10-02T07:48:48.633Z"
+          }
+        ],
+        "target_requests": 3
+      }
+    }
+  ],
+  "expected": {
+    "result": {
+      "kind": "outcome",
+      "outcome_id": "list_project_issues_result",
+      "outcome_class": "success",
+      "case_id": "list_project_issues_ok",
+      "data": [
+        {
+          "id": 198421583,
+          "iid": 620788,
+          "project_id": 278964,
+          "title": "[Work Items] Label shortcut applies hidden Open state instead of Any",
+          "state": "opened",
+          "labels": [
+            "Category:Planning Views",
+            "Category:Team Planning",
+            "automation:ml",
+            "automation:quick-win-judged",
+            "backend",
+            "bug",
+            "bug::functional",
+            "devops::plan",
+            "frontend",
+            "group::planning views",
+            "missed:19.4",
+            "priority::3",
+            "section::dev",
+            "severity::3",
+            "tw::triaged",
+            "type::bug",
+            "workflow::in review"
+          ],
+          "author": {
+            "id": 3000004,
+            "username": "member10",
+            "name": "Member 2"
+          },
+          "web_url": "https://gitlab.com/gitlab-org/gitlab/-/work_items/620788",
+          "created_at": "2026-08-23T09:06:30.111Z",
+          "updated_at": "2026-10-01T01:36:40.226Z"
+        },
+        {
+          "id": 196835289,
+          "iid": 608802,
+          "project_id": 278964,
+          "title": "Changes needed to how Merge Trains is working to use it more efficiently",
+          "state": "opened",
+          "labels": [
+            "CI/CD",
+            "Category:Merge Trains",
+            "automation:ml",
+            "backend",
+            "bug",
+            "devops::verify",
+            "feature",
+            "frontend",
+            "group::pipeline execution",
+            "performance",
+            "section::ci",
+            "workflow::problem validation"
+          ],
+          "author": {
+            "id": 10000001,
+            "username": "member11",
+            "name": "Member 5"
+          },
+          "web_url": "https://gitlab.com/gitlab-org/gitlab/-/work_items/608802",
+          "created_at": "2026-08-06T17:51:59.913Z",
+          "updated_at": "2026-09-22T04:42:50.923Z"
+        },
+        {
+          "id": 196649991,
+          "iid": 608064,
+          "project_id": 278964,
+          "title": "Root Cause Analysis button sends agentic prompt instead of /troubleshoot on instances without Agent Platform",
+          "state": "opened",
+          "labels": [
+            "AI",
+            "Customer Interest",
+            "automation:ml",
+            "automation:quick-win-judged",
+            "backend",
+            "bug",
+            "bug::functional",
+            "devops::ai clients",
+            "duo-chat",
+            "frontend",
+            "group::duo chat",
+            "section::ai",
+            "type::bug"
+          ],
+          "author": {
+            "id": 20000002,
+            "username": "member12",
+            "name": "Member 9"
+          },
+          "web_url": "https://gitlab.com/gitlab-org/gitlab/-/work_items/608064",
+          "created_at": "2026-08-04T16:36:10.108Z",
+          "updated_at": "2026-09-29T15:23:02.590Z"
+        },
+        {
+          "id": 194762543,
+          "iid": 605835,
+          "project_id": 278964,
+          "title": "Rapid Diffs: flaky previous/next thread navigation in merge requests (regression in 19.1)",
+          "state": "opened",
+          "labels": [
+            "bug",
+            "devops::ai coding",
+            "frontend",
+            "group::code review",
+            "rapid diffs",
+            "section::ai",
+            "type::bug"
+          ],
+          "author": {
+            "id": 30000003,
+            "username": "member1",
+            "name": "Member 6"
+          },
+          "web_url": "https://gitlab.com/gitlab-org/gitlab/-/work_items/605835",
+          "created_at": "2026-07-13T11:16:51.063Z",
+          "updated_at": "2026-07-28T14:46:17.940Z"
+        },
+        {
+          "id": 193321479,
+          "iid": 604218,
+          "project_id": 278964,
+          "title": "Imported project and upstream namespace view become inaccessible after corrupt remote import",
+          "state": "opened",
+          "labels": [
+            "Category:Groups & Projects",
+            "SLO::Missed",
+            "automation:ml",
+            "automation:quick-win-judged",
+            "backend",
+            "bug",
+            "bug::functional",
+            "devops::tenant scale",
+            "feature_category::groups_and_projects",
+            "frontend",
+            "group::organizations",
+            "priority::2",
+            "section::tenant scale",
+            "severity::2",
+            "type::bug"
+          ],
+          "author": {
+            "id": 800008,
+            "username": "member15",
+            "name": "Member 3"
+          },
+          "web_url": "https://gitlab.com/gitlab-org/gitlab/-/work_items/604218",
+          "created_at": "2026-06-26T08:14:19.267Z",
+          "updated_at": "2026-09-30T09:48:11.958Z"
+        },
+        {
+          "id": 191827084,
+          "iid": 602129,
+          "project_id": 278964,
+          "title": "Compute minutes threshold email contains broken link to in-product purchase flow (404)",
+          "state": "opened",
+          "labels": [
+            "Category:Purchase",
+            "SLO::Missed",
+            "bug",
+            "compute minutes",
+            "devops::monetization",
+            "email",
+            "frontend",
+            "group::purchase",
+            "missed:19.4",
+            "priority::3",
+            "section::monetization",
+            "severity::3",
+            "type::bug",
+            "workflow::blocked"
+          ],
+          "author": {
+            "id": 4000005,
+            "username": "member13",
+            "name": "Member 7"
+          },
+          "web_url": "https://gitlab.com/gitlab-org/gitlab/-/work_items/602129",
+          "created_at": "2026-06-04T22:42:36.230Z",
+          "updated_at": "2026-09-21T01:17:28.575Z"
+        },
+        {
+          "id": 190815708,
+          "iid": 600914,
+          "project_id": 278964,
+          "title": "'Previous open thread' hotkey (p) requires two keypresses to move backward",
+          "state": "opened",
+          "labels": [
+            "Rapid Diffs:MR Changes",
+            "automation:quick-win-judged",
+            "bug",
+            "category:code review workflow",
+            "devops::ai coding",
+            "frontend",
+            "group::code review",
+            "rapid diffs",
+            "section::ai",
+            "type::bug"
+          ],
+          "author": {
+            "id": 4000006,
+            "username": "member4",
+            "name": "Member 4"
+          },
+          "web_url": "https://gitlab.com/gitlab-org/gitlab/-/work_items/600914",
+          "created_at": "2026-05-22T00:04:10.482Z",
+          "updated_at": "2026-10-01T08:35:55.370Z"
+        },
+        {
+          "id": 189208285,
+          "iid": 598494,
+          "project_id": 278964,
+          "title": "AI features visible in sidebar on free tier despite no toggle to disable",
+          "state": "opened",
+          "labels": [
+            "Category:GitLab Duo",
+            "SLO::Missed",
+            "UX",
+            "automation:ml",
+            "automation:quick-win-judged",
+            "bug",
+            "bug::ux",
+            "devops::ai-powered [DEPRECATED]",
+            "frontend",
+            "section::ai",
+            "severity::3",
+            "type::bug"
+          ],
+          "author": {
+            "id": 9000007,
+            "username": "member14",
+            "name": "Member 8"
+          },
+          "web_url": "https://gitlab.com/gitlab-org/gitlab/-/work_items/598494",
+          "created_at": "2026-04-29T05:55:00.429Z",
+          "updated_at": "2026-10-04T09:49:51.029Z"
+        },
+        {
+          "id": 189153162,
+          "iid": 598391,
+          "project_id": 278964,
+          "title": "Vulnerabilities over time page: date is cut off",
+          "state": "opened",
+          "labels": [
+            "Category:Vulnerability Management",
+            "UX",
+            "automation:ml",
+            "automation:quick-win",
+            "automation:quick-win-judged",
+            "bug",
+            "bug::ux",
+            "devops::security factory",
+            "frontend",
+            "group::vulnerability management",
+            "quick win",
+            "section::sec",
+            "severity::4",
+            "type::bug"
+          ],
+          "author": {
+            "id": 9000007,
+            "username": "member14",
+            "name": "Member 8"
+          },
+          "web_url": "https://gitlab.com/gitlab-org/gitlab/-/work_items/598391",
+          "created_at": "2026-04-28T12:34:52.742Z",
+          "updated_at": "2026-10-03T00:29:59.395Z"
+        },
+        {
+          "id": 188819908,
+          "iid": 597783,
+          "project_id": 278964,
+          "title": "Notifications toggle not centered in incidents dropdown menu",
+          "state": "opened",
+          "labels": [
+            "Category:Incident Management",
+            "automation:ml",
+            "automation:quick-win",
+            "automation:quick-win-judged",
+            "bug",
+            "bug::ux",
+            "devops::analytics",
+            "frontend",
+            "group::platform insights",
+            "quick win",
+            "section::analytics",
+            "severity::4",
+            "type::bug",
+            "ui"
+          ],
+          "author": {
+            "id": 9000007,
+            "username": "member14",
+            "name": "Member 8"
+          },
+          "web_url": "https://gitlab.com/gitlab-org/gitlab/-/work_items/597783",
+          "created_at": "2026-04-22T06:46:39.329Z",
+          "updated_at": "2026-10-02T07:48:48.633Z"
+        }
+      ],
+      "retry_after_ms": null,
+      "attempts": 3
+    }
+  },
+  "caller_bounds": null,
+  "input_mode_id": null
+}

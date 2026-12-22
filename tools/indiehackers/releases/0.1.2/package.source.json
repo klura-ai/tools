@@ -1,0 +1,528 @@
+{
+  "package_source_schema_version": 1,
+  "package": {
+    "package_schema_version": 1,
+    "package_id": "indiehackers",
+    "version": "0.1.2",
+    "authentication_contracts": {},
+    "capabilities": {
+      "get_post_content": {
+        "description": "One post with title, author, body and comments.",
+        "visibility": "public",
+        "effect": "read",
+        "authentication": {
+          "mode": "none"
+        },
+        "request_origins": [],
+        "navigation_origins": [
+          "https://www.indiehackers.com"
+        ],
+        "origin_traffic_policies": [
+          {
+            "origin": "https://www.indiehackers.com",
+            "max_concurrency": 1,
+            "requests_per_second": 1,
+            "burst": 1,
+            "min_delay_ms": 1000,
+            "max_redirect_hops": 2,
+            "circuit_breaker": {
+              "transient_failure_threshold": 2,
+              "transient_window_ms": 30000,
+              "cooldown_ms": 60000
+            }
+          }
+        ],
+        "browser_resources": {
+          "egress_rules": [
+            {
+              "rule_id": "navigation_post_post_id",
+              "phase": "navigation",
+              "origin": "https://www.indiehackers.com",
+              "methods": [
+                "GET"
+              ],
+              "route": {
+                "path": {
+                  "kind": "prefix",
+                  "value": "/post/"
+                },
+                "query": {
+                  "kind": "none"
+                }
+              },
+              "resource_types": [
+                "document"
+              ],
+              "max_requests": 4,
+              "max_encoded_request_body_bytes": 0,
+              "max_encoded_response_bytes": 8388608
+            }
+          ],
+          "max_requests_per_browser_task": 4,
+          "max_encoded_request_body_bytes_per_browser_task": 0,
+          "max_encoded_response_bytes_per_browser_task": 16777216,
+          "max_proxy_wire_bytes_per_browser_task": 33554432,
+          "max_single_request_body_bytes": 0,
+          "max_single_response_bytes": 8388608,
+          "service_workers": "block",
+          "downloads": "block",
+          "popups": "block",
+          "websockets": "block",
+          "webtransport": "block",
+          "webrtc_direct_egress": "block",
+          "browser_cache": "block"
+        },
+        "max_target_requests_per_call": 4,
+        "max_encoded_outcome_bytes": 16384,
+        "call_timeouts": {
+          "per_request_timeout_ms": 30000,
+          "total_timeout_ms": 90000
+        },
+        "call_retry_policy": {
+          "max_retries": 0,
+          "on": [],
+          "base_delay_ms": 100,
+          "max_delay_ms": 100,
+          "jitter_ratio": 0,
+          "honor_structural_retry_after": false
+        },
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "post_id": {
+              "type": "string"
+            },
+            "comment_page": {
+              "type": "number"
+            },
+            "comment_page_size": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "post_id"
+          ],
+          "additionalProperties": false
+        },
+        "outcomes": [
+          {
+            "outcome_id": "get_post_content_result",
+            "class": "success",
+            "output_schema": {
+              "type": "object",
+              "properties": {
+                "post_id": {
+                  "type": "string"
+                },
+                "post_url": {
+                  "type": "string"
+                },
+                "title": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "author_username": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "author_name": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "author_url": {
+                  "type": "string"
+                },
+                "body": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "body_total_chars": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "body_truncated": {
+                  "type": "boolean",
+                  "nullable": true
+                },
+                "like_count": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "posted_at": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "modified_at": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "comment_count": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "comment_page": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "comment_page_size": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "comments_returned": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "has_more_comments": {
+                  "type": "boolean",
+                  "nullable": true
+                },
+                "comments": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "comment_id": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "author_username": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "author_name": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "author_url": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "body": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "body_truncated": {
+                        "type": "boolean",
+                        "nullable": true
+                      },
+                      "upvote_count": {
+                        "type": "number",
+                        "nullable": true
+                      },
+                      "posted_at_text": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "permalink": {
+                        "type": "string",
+                        "nullable": true
+                      }
+                    },
+                    "required": [],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "post_id",
+                "post_url",
+                "author_url",
+                "comments"
+              ],
+              "additionalProperties": false
+            },
+            "cases": [
+              {
+                "case_id": "get_post_content_ok",
+                "strategy_ids": [
+                  "get_post_content_v1"
+                ],
+                "matcher": {
+                  "op": "all",
+                  "items": [
+                    {
+                      "op": "status_in",
+                      "values": [
+                        200
+                      ]
+                    },
+                    {
+                      "op": "body_kind",
+                      "value": "json_object"
+                    }
+                  ]
+                },
+                "projection": {
+                  "kind": "body"
+                },
+                "assertions": [],
+                "retry_after": null
+              }
+            ]
+          }
+        ],
+        "control": null,
+        "collection": null,
+        "strategies": [
+          {
+            "kind": "browser_page_script",
+            "strategy_id": "get_post_content_v1",
+            "url": {
+              "op": "concat",
+              "values": [
+                {
+                  "op": "literal",
+                  "value": "https://www.indiehackers.com/post/"
+                },
+                {
+                  "op": "to_string",
+                  "value": {
+                    "op": "input",
+                    "pointer": "/post_id"
+                  }
+                }
+              ]
+            },
+            "wait": {
+              "kind": "dom_content_loaded"
+            },
+            "interaction": null,
+            "program": {
+              "source": "async (args) => { for (const k of [\"comment_page\",\"comment_page_size\"]) { if (args[k] === '' || args[k] === null) delete args[k]; } return (async (args) => { const postId = args.post_id; if (!postId) throw new Error('post_id is required'); let commentPage = parseInt(args.comment_page, 10); if (!Number.isFinite(commentPage) || commentPage < 1) commentPage = 1; let commentPageSize = parseInt(args.comment_page_size, 10); if (!Number.isFinite(commentPageSize) || commentPageSize < 1) commentPageSize = 10; if (commentPageSize > 15) commentPageSize = 15; const doc = document; const root = doc.querySelector('.post-page'); if (!root) throw new Error('post not found'); const resolved_post_id = root.getAttribute('postid'); const resolved_url = location.href; let title = null, posted_at = null, modified_at = null, author_name_ld = null, author_url_ld = null; const ld = doc.querySelector('script[type=\"application/ld+json\"]'); if (ld) { try { const parsed = JSON.parse(ld.textContent); title = parsed.headline || null; posted_at = parsed.datePublished || null; modified_at = parsed.dateModified || null; const a = Array.isArray(parsed.author) ? parsed.author[0] : parsed.author; if (a) { author_name_ld = a.name || null; author_url_ld = Array.isArray(a.sameAs) ? a.sameAs[0] : (a.sameAs || null); } } catch (e) {} } if (!title) { const h1 = doc.querySelector('.post-page__title, .firestore-post__title, h1'); title = h1 ? h1.textContent.trim() : null; } const authorLink = doc.querySelector('.post-page__byline-author'); const author_username = authorLink ? authorLink.getAttribute('href').replace(/^\\//, '') : (author_url_ld ? author_url_ld.replace(/^https?:\\/\\/[^/]+\\//, '') : null); const author_name = (authorLink ? authorLink.textContent.trim() : null) || author_name_ld; const author_url = author_username ? `https://www.indiehackers.com/${author_username}` : author_url_ld; const bodyEl = doc.querySelector('.post-page__body') || doc.querySelector('[class*=\"firestore-post__content\"]'); const body_text_full = bodyEl ? bodyEl.textContent.trim() : null; const BODY_MAX = 3000; const body_text = body_text_full ? body_text_full.slice(0, BODY_MAX) : null; const body_total_chars = body_text_full ? body_text_full.length : 0; const body_truncated = !!(body_text_full && body_text_full.length > BODY_MAX); const likeCountEl = doc.querySelector('.post-liker__count'); const like_count = likeCountEl ? parseInt(likeCountEl.textContent.trim(), 10) : null; const commentEls = Array.from(doc.querySelectorAll('.comment.comment--on-desktop')); const total_comment_count = commentEls.length; const COMMENT_BODY_MAX = 400; const startIdx = (commentPage - 1) * commentPageSize; const pageEls = commentEls.slice(startIdx, startIdx + commentPageSize); const comments = pageEls.map(c => { const contentEl = c.querySelector('.comment__content'); const authorA = c.querySelector('.user-link__link'); const dateA = c.querySelector('.footer__date'); const scoreEl = c.querySelector('.comment-voter__score'); let comment_id = null; if (dateA) { const href = dateA.getAttribute('href') || ''; const domId = c.getAttribute('id') || ''; comment_id = domId.startsWith('comment-') ? domId.slice(8) : (domId || null); } const cau = authorA ? authorA.getAttribute('href').replace(/^\\//, '') : null; const fullBody = contentEl ? contentEl.textContent.trim() : null; return { comment_id, author_username: cau, author_name: authorA ? authorA.textContent.trim() : null, author_url: cau ? `https://www.indiehackers.com/${cau}` : null, body: fullBody ? fullBody.slice(0, COMMENT_BODY_MAX) : null, body_truncated: !!(fullBody && fullBody.length > COMMENT_BODY_MAX), upvote_count: scoreEl ? parseInt(scoreEl.textContent.trim(), 10) : null, posted_at_text: dateA ? dateA.getAttribute('title') : null, permalink: dateA ? `https://www.indiehackers.com${dateA.getAttribute('href')}` : null, }; }); return { post_id: resolved_post_id, post_url: resolved_url, title, author_username, author_name, author_url, body: body_text, body_total_chars, body_truncated, like_count, posted_at, modified_at, comment_count: total_comment_count, comment_page: commentPage, comment_page_size: commentPageSize, comments_returned: comments.length, has_more_comments: (startIdx + commentPageSize) < total_comment_count, comments, }; })(args); }",
+              "source_digest": null,
+              "arguments": {
+                "op": "input",
+                "pointer": ""
+              },
+              "result_shape": {
+                "kind": "object",
+                "required_keys": [
+                  "comments",
+                  "post_id"
+                ]
+              },
+              "expect": {
+                "wait": null,
+                "egress_rule_ids": [],
+                "minimum_matching_requests": 0,
+                "maximum_matching_requests": 0
+              },
+              "request_body_limits": {
+                "max_encoded_request_body_bytes_per_script": 0,
+                "max_single_request_body_bytes": 0,
+                "max_encoded_request_body_bytes_by_rule": {}
+              }
+            },
+            "prerequisites": [],
+            "replay": "safe_read"
+          }
+        ]
+      },
+      "list_posts": {
+        "description": "Recent posts with title, author, group and comment count.",
+        "visibility": "public",
+        "effect": "read",
+        "authentication": {
+          "mode": "none"
+        },
+        "request_origins": [],
+        "navigation_origins": [
+          "https://www.indiehackers.com"
+        ],
+        "origin_traffic_policies": [
+          {
+            "origin": "https://www.indiehackers.com",
+            "max_concurrency": 1,
+            "requests_per_second": 1,
+            "burst": 1,
+            "min_delay_ms": 1000,
+            "max_redirect_hops": 2,
+            "circuit_breaker": {
+              "transient_failure_threshold": 2,
+              "transient_window_ms": 30000,
+              "cooldown_ms": 60000
+            }
+          }
+        ],
+        "browser_resources": {
+          "egress_rules": [
+            {
+              "rule_id": "navigation_root",
+              "phase": "navigation",
+              "origin": "https://www.indiehackers.com",
+              "methods": [
+                "GET"
+              ],
+              "route": {
+                "path": {
+                  "kind": "exact",
+                  "value": "/"
+                },
+                "query": {
+                  "kind": "none"
+                }
+              },
+              "resource_types": [
+                "document"
+              ],
+              "max_requests": 4,
+              "max_encoded_request_body_bytes": 0,
+              "max_encoded_response_bytes": 8388608
+            }
+          ],
+          "max_requests_per_browser_task": 4,
+          "max_encoded_request_body_bytes_per_browser_task": 0,
+          "max_encoded_response_bytes_per_browser_task": 16777216,
+          "max_proxy_wire_bytes_per_browser_task": 33554432,
+          "max_single_request_body_bytes": 0,
+          "max_single_response_bytes": 8388608,
+          "service_workers": "block",
+          "downloads": "block",
+          "popups": "block",
+          "websockets": "block",
+          "webtransport": "block",
+          "webrtc_direct_egress": "block",
+          "browser_cache": "block"
+        },
+        "max_target_requests_per_call": 4,
+        "max_encoded_outcome_bytes": 8192,
+        "call_timeouts": {
+          "per_request_timeout_ms": 30000,
+          "total_timeout_ms": 90000
+        },
+        "call_retry_policy": {
+          "max_retries": 0,
+          "on": [],
+          "base_delay_ms": 100,
+          "max_delay_ms": 100,
+          "jitter_ratio": 0,
+          "honor_structural_retry_after": false
+        },
+        "input_schema": {
+          "type": "object",
+          "properties": {},
+          "required": [],
+          "additionalProperties": false
+        },
+        "outcomes": [
+          {
+            "outcome_id": "list_posts_result",
+            "class": "success",
+            "output_schema": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "post_id": {
+                    "type": "string"
+                  },
+                  "post_url": {
+                    "type": "string"
+                  },
+                  "title": {
+                    "type": "string",
+                    "nullable": true
+                  },
+                  "author": {
+                    "type": "string",
+                    "nullable": true
+                  },
+                  "author_id": {
+                    "type": "string"
+                  },
+                  "author_url": {
+                    "type": "string"
+                  },
+                  "group": {
+                    "type": "string",
+                    "nullable": true
+                  },
+                  "comment_count": {
+                    "type": "number",
+                    "nullable": true
+                  }
+                },
+                "required": [
+                  "post_id",
+                  "post_url",
+                  "author_id",
+                  "author_url"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "cases": [
+              {
+                "case_id": "list_posts_ok",
+                "strategy_ids": [
+                  "list_posts_v1"
+                ],
+                "matcher": {
+                  "op": "all",
+                  "items": [
+                    {
+                      "op": "status_in",
+                      "values": [
+                        200
+                      ]
+                    },
+                    {
+                      "op": "body_kind",
+                      "value": "json_array"
+                    }
+                  ]
+                },
+                "projection": {
+                  "kind": "body"
+                },
+                "assertions": [],
+                "retry_after": null
+              }
+            ]
+          }
+        ],
+        "control": null,
+        "collection": null,
+        "strategies": [
+          {
+            "kind": "browser_page_script",
+            "strategy_id": "list_posts_v1",
+            "url": {
+              "op": "literal",
+              "value": "https://www.indiehackers.com/"
+            },
+            "wait": {
+              "kind": "dom_content_loaded"
+            },
+            "interaction": null,
+            "program": {
+              "source": "async (args) => { return Array.from(document.querySelectorAll('.organic .story')).slice(0,10).map(row=>{const link=row.querySelector('.story__text-link');const href=link?.getAttribute('href')||'';const postUrl=new URL(href,location.origin);const parts=postUrl.pathname.split('/').filter(Boolean);const postId=postUrl.searchParams.get('post')||(parts.at(-1)?.match(/-([A-Za-z0-9]{16,})$/)?.[1]||'');const authorLink=row.querySelector('.user-link__link');const authorHref=authorLink?.getAttribute('href')||'';const authorUrl=new URL(authorHref,location.origin);return {post_id:postId,post_url:postUrl.href,title:row.querySelector('.story__title')?.textContent.trim()||'',author:authorLink?.textContent.trim()||'',author_id:authorUrl.pathname.replace(/^\\//,'').replace(/\\/$/,''),author_url:authorUrl.href,group:parts[0]==='product'?'products':'community',comment_count:Number(row.querySelector('.story__count--comments .story__count-number')?.textContent.trim()||0)}}) }",
+              "source_digest": null,
+              "arguments": {
+                "op": "object",
+                "fields": {}
+              },
+              "result_shape": {
+                "kind": "array",
+                "required_keys": []
+              },
+              "expect": {
+                "wait": null,
+                "egress_rule_ids": [],
+                "minimum_matching_requests": 0,
+                "maximum_matching_requests": 0
+              },
+              "request_body_limits": {
+                "max_encoded_request_body_bytes_per_script": 0,
+                "max_single_request_body_bytes": 0,
+                "max_encoded_request_body_bytes_by_rule": {}
+              }
+            },
+            "prerequisites": [],
+            "replay": "safe_read"
+          }
+        ]
+      }
+    }
+  }
+}

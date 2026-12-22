@@ -3,7 +3,7 @@
   "package": {
     "package_schema_version": 1,
     "package_id": "indiehackers",
-    "version": "0.1.2",
+    "version": "0.1.3",
     "authentication_contracts": {},
     "capabilities": {
       "get_post_content": {
@@ -123,14 +123,17 @@
                 },
                 "author_username": {
                   "type": "string",
-                  "nullable": true
+                  "nullable": true,
+                  "privacy": "personal"
                 },
                 "author_name": {
                   "type": "string",
-                  "nullable": true
+                  "nullable": true,
+                  "privacy": "personal"
                 },
                 "author_url": {
-                  "type": "string"
+                  "type": "string",
+                  "privacy": "personal"
                 },
                 "body": {
                   "type": "string",
@@ -187,15 +190,18 @@
                       },
                       "author_username": {
                         "type": "string",
-                        "nullable": true
+                        "nullable": true,
+                        "privacy": "personal"
                       },
                       "author_name": {
                         "type": "string",
-                        "nullable": true
+                        "nullable": true,
+                        "privacy": "personal"
                       },
                       "author_url": {
                         "type": "string",
-                        "nullable": true
+                        "nullable": true,
+                        "privacy": "personal"
                       },
                       "body": {
                         "type": "string",
@@ -425,13 +431,16 @@
                   },
                   "author": {
                     "type": "string",
-                    "nullable": true
+                    "nullable": true,
+                    "privacy": "personal"
                   },
                   "author_id": {
-                    "type": "string"
+                    "type": "string",
+                    "privacy": "personal"
                   },
                   "author_url": {
-                    "type": "string"
+                    "type": "string",
+                    "privacy": "personal"
                   },
                   "group": {
                     "type": "string",
