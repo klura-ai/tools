@@ -1,0 +1,218 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "call",
+  "version": "1.0.4",
+  "capability": "get_page_metadata",
+  "input": {
+    "path": "/en-US/docs/Web"
+  },
+  "responses": [
+    {
+      "strategy_id": "get_page_metadata_v1",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "media_type": "application/json",
+        "body_kind": "json_object",
+        "body": {
+          "doc": {
+            "body": [
+              {
+                "type": "prose",
+                "value": {
+                  "id": null,
+                  "title": null,
+                  "isH3": false,
+                  "content": "<p>The open Web presents incredible opportunities for developers. To take full advantage of these technologies, you need to know how to use them. Below you'll find links to our Web technology documentation.</p>"
+                }
+              },
+              {
+                "type": "prose",
+                "value": {
+                  "id": "documentation_for_web_developers",
+                  "title": "Documentation for Web developers",
+                  "isH3": false,
+                  "content": "<dl>\n<dt id=\"web_developer_guides\"><a href=\"/en-US/docs/MDN/Guides\">Web developer guides</a></dt>\n<dd>\n<p>The Web Developer Guides provide practical, how-to content to help you use Web technologies for your goals or needs.</p>\n</dd>\n<dt id=\"tutorials_for_web_developers\"><a href=\"/en-US/docs/MDN/Tutorials\">Tutorials for Web developers</a></dt>\n<dd>\n<p>Tutorials to take you step-by-step through learning HTML, CSS, JavaScript, and Web APIs.</p>\n</dd>\n<dt id=\"accessibility\"><a href=\"/en-US/docs/Web/Accessibility\">Accessibility</a></dt>\n<dd>\n<p>Enabling as many people as possible to use websites, even when those people's abilities are limited in some way.</p>\n</dd>\n<dt id=\"performance\"><a href=\"/en-US/docs/Web/Performance\">Performance</a></dt>\n<dd>\n<p>Making content as available and interactive as possible, as soon as possible.</p>\n</dd>\n<dt id=\"privacy\"><a href=\"/en-US/docs/Web/Privacy\">Privacy</a></dt>\n<dd>\n<p>Protecting users' personal data.</p>\n</dd>\n<dt id=\"security\"><a href=\"/en-US/docs/Web/Security\">Security</a></dt>\n<dd>\n<p>Protecting users from data leaks and data theft, side-channel attacks, and attacks such as cross-site scripting, content injection, and click-jacking.</p>\n</dd>\n<dt id=\"glossary\"><a href=\"/en-US/docs/Glossary\">Glossary</a></dt>\n<dd>\n<p>Definitions of Web-related terms.</p>\n</dd>\n</dl>"
+                }
+              },
+              {
+                "type": "prose",
+                "value": {
+                  "id": "web_technology_references",
+                  "title": "Web technology references",
+                  "isH3": false,
+                  "content": "<dl>\n<dt id=\"web_apis\"><a href=\"/en-US/docs/Web/API\">Web APIs</a></dt>\n<dd>\n<p>JavaScript programming APIs you can use to build apps on the Web.</p>\n</dd>\n<dt id=\"html\"><a href=\"/en-US/docs/Web/HTML\">HTML</a></dt>\n<dd>\n<p>HTML provides the fundamental building blocks for structuring Web documents and apps.</p>\n</dd>\n<dt id=\"css\"><a href=\"/en-US/docs/Web/CSS\">CSS</a></dt>\n<dd>\n<p>Cascading Style Sheets are used to describe the appearance of Web documents and apps.</p>\n</dd>\n<dt id=\"javascript\"><a href=\"/en-US/docs/Web/JavaScript\">JavaScript</a></dt>\n<dd>\n<p>JavaScript is the Web's native programming language.</p>\n</dd>\n<dt id=\"webassembly\"><a href=\"/en-US/docs/WebAssembly\">WebAssembly</a></dt>\n<dd>\n<p>WebAssembly allows programs written in C, C++, Rust, Swift, C#, Go, and more to run on the Web.</p>\n</dd>\n<dt id=\"http\"><a href=\"/en-US/docs/Web/HTTP\">HTTP</a></dt>\n<dd>\n<p>HTTP is the fundamental Internet protocol for fetching documents, stylesheets, scripts, images, videos, fonts, and other resources over the Web — and for sending data back to Web servers.</p>\n</dd>\n<dt id=\"media\"><a href=\"/en-US/docs/Web/Media\">Media</a></dt>\n<dd>\n<p>Formats, codecs, protocols, APIs, and techniques for embedding and streaming video, audio, and image content in Web documents and apps.</p>\n</dd>\n<dt id=\"svg\"><a href=\"/en-US/docs/Web/SVG\">SVG</a></dt>\n<dd>\n<p>Scalable Vector Graphics lets you create images that scale smoothly to any size.</p>\n</dd>\n<dt id=\"mathml\"><a href=\"/en-US/docs/Web/MathML\">MathML</a></dt>\n<dd>\n<p>MathML lets you display complex mathematical notation on the Web.</p>\n</dd>\n<dt id=\"uri\"><a href=\"/en-US/docs/Web/URI\">URI</a></dt>\n<dd>\n<p>Uniform Resource Identifiers are used by various technologies, including the browser itself via the address bar, to identify resources in various ways.</p>\n</dd>\n<dt id=\"webdriver\"><a href=\"/en-US/docs/Web/WebDriver\">WebDriver</a></dt>\n<dd>\n<p>WebDriver is a browser-automation mechanism for remotely controlling a browser by emulating the actions of a real person using the browser. It's widely used for cross-browser testing of Web apps.</p>\n</dd>\n<dt id=\"web_extensions\"><a href=\"/en-US/docs/Mozilla/Add-ons/WebExtensions\">Web Extensions</a></dt>\n<dd>\n<p>Web Extensions are a way for you to give users enhanced capabilities in their browsers — for doing things such as blocking ads and other content, customizing the appearance of pages, and more.</p>\n</dd>\n<dt id=\"web_app_manifests\"><a href=\"/en-US/docs/Web/Progressive_web_apps/Manifest\">Web App Manifests</a></dt>\n<dd>\n<p>Web App Manifests let you enable users to install Web apps to their device home screens, with aspects such as portrait/landscape screen orientation and display mode (e.g., full screen) pre-set.</p>\n</dd>\n<dt id=\"progressive_web_apps_pwas\"><a href=\"/en-US/docs/Web/Progressive_web_apps\">Progressive Web Apps (PWAs)</a></dt>\n<dd>\n<p>Progressive Web Apps provide a user experience similar to native mobile apps.</p>\n</dd>\n<dt id=\"opensearch\"><a href=\"/en-US/docs/Web/XML/Guides/OpenSearch\">OpenSearch</a></dt>\n<dd>\n<p>OpenSearch allows a website to describe a search engine for itself, so that a browser or other client application can use that search engine.</p>\n</dd>\n<dt id=\"xml\"><a href=\"/en-US/docs/Web/XML\">XML</a></dt>\n<dd>\n<p>The Extensible Markup Language is a strict serialization of the <a href=\"/en-US/docs/Web/API/Document_Object_Model\">Document Object Model</a>.</p>\n</dd>\n<dt id=\"xslt\"><a href=\"/en-US/docs/Web/XML/XSLT\">XSLT</a></dt>\n<dd>\n<p>Extensible Stylesheet Language Transformations is an <a href=\"/en-US/docs/Web/XML/Guides/XML_introduction\">XML</a>-based language used, in conjunction with specialized processing software, for the transformation of XML documents.</p>\n</dd>\n<dt id=\"xpath\"><a href=\"/en-US/docs/Web/XML/XPath\">XPath</a></dt>\n<dd>\n<p>XPath uses a non-XML syntax to provide a flexible way of addressing (pointing to) different parts of an <a href=\"/en-US/docs/Web/XML/Guides/XML_introduction\">XML</a> document. It can also be used to test addressed nodes within a document to determine whether they match a pattern or not.</p>\n</dd>\n<dt id=\"exslt\"><a href=\"/en-US/docs/Web/XML/EXSLT\">EXSLT</a></dt>\n<dd>\n<p>EXSLT a set of extensions to <a href=\"/en-US/docs/Web/XML/XSLT\">XSLT</a>.</p>\n</dd>\n</dl>"
+                }
+              },
+              {
+                "type": "prose",
+                "value": {
+                  "id": "developer_tools_documentation",
+                  "title": "Developer tools documentation",
+                  "isH3": false,
+                  "content": "<dl>\n<dt id=\"firefox_developer_tools\"><a href=\"https://firefox-source-docs.mozilla.org/devtools-user/index.html\" class=\"external\" target=\"_blank\" title=\"External link (opens in new tab)\">Firefox Developer Tools</a></dt>\n<dd>\n<p>Documentation for the set of web-developer tools built into Firefox.</p>\n</dd>\n<dt id=\"chrome_devtools\"><a href=\"https://developer.chrome.com/docs/devtools/\" class=\"external\" target=\"_blank\" title=\"External link (opens in new tab)\">Chrome DevTools</a></dt>\n<dd>\n<p>Documentation for the set of web-developer tools built into Chrome.</p>\n</dd>\n<dt id=\"safari_web_inspector\"><a href=\"https://webkit.org/web-inspector/\" class=\"external\" target=\"_blank\" title=\"External link (opens in new tab)\">Safari Web Inspector</a></dt>\n<dd>\n<p>Documentation for the set of web-developer tools built into Safari.</p>\n</dd>\n<dt id=\"edge_devtools\"><a href=\"https://learn.microsoft.com/en-us/microsoft-edge/devtools/landing/\" class=\"external\" target=\"_blank\" title=\"External link (opens in new tab)\">Edge DevTools</a></dt>\n<dd>\n<p>Documentation for the set of web-developer tools built into Edge.</p>\n</dd>\n</dl>"
+                }
+              }
+            ],
+            "isActive": true,
+            "isMarkdown": true,
+            "isTranslated": false,
+            "locale": "en-US",
+            "mdn_url": "/en-US/docs/Web",
+            "modified": "2025-07-29T01:48:17.000Z",
+            "native": "English (US)",
+            "noIndexing": false,
+            "other_translations": [
+              {
+                "locale": "en-US",
+                "title": "Web technology for developers",
+                "native": "English (US)"
+              },
+              {
+                "locale": "de",
+                "title": "Webtechnologie für Entwickler",
+                "native": "Deutsch"
+              },
+              {
+                "locale": "es",
+                "title": "Tecnología web para desarrolladores",
+                "native": "Español"
+              },
+              {
+                "locale": "fr",
+                "title": "Technologies web pour développeurs",
+                "native": "Français"
+              },
+              {
+                "locale": "ja",
+                "title": "開発者向けのウェブ技術",
+                "native": "日本語"
+              },
+              {
+                "locale": "ko",
+                "title": "개발자를 위한 웹 기술",
+                "native": "한국어"
+              },
+              {
+                "locale": "pt-BR",
+                "title": "Tecnologia Web para desenvolvedores",
+                "native": "Português (do Brasil)"
+              },
+              {
+                "locale": "ru",
+                "title": "Веб-технологии для разработчиков",
+                "native": "Русский"
+              },
+              {
+                "locale": "zh-CN",
+                "title": "面向开发者的 Web 技术",
+                "native": "中文 (简体)"
+              },
+              {
+                "locale": "zh-TW",
+                "title": "給開發者的 Web 技術文件",
+                "native": "正體中文 (繁體)"
+              }
+            ],
+            "pageTitle": "Web technology for developers | MDN",
+            "parents": [
+              {
+                "uri": "/en-US/docs/Web",
+                "title": "Web"
+              }
+            ],
+            "popularity": 0.21125461254612543,
+            "short_title": "Web",
+            "sidebarHTML": "<ol><li class=\"section\"><span>Web documentation</span></li><li><ol><li><a href=\"/en-US/docs/Web/Accessibility\">Accessibility</a></li><li><a href=\"/en-US/docs/Web/CSS\">CSS</a></li><li><a href=\"/en-US/docs/Web/HTML\">HTML</a></li><li><a href=\"/en-US/docs/Web/HTTP\">HTTP</a></li><li><a href=\"/en-US/docs/Web/JavaScript\">JavaScript</a></li><li><a href=\"/en-US/docs/Web/MathML\">MathML</a></li><li><a href=\"/en-US/docs/Web/Media\">Media</a></li><li><a href=\"/en-US/docs/Web/Performance\">Performance</a></li><li><a href=\"/en-US/docs/Web/Privacy\">Privacy on the web</a></li><li><a href=\"/en-US/docs/Web/Progressive_web_apps\">Progressive web apps</a></li><li><a href=\"/en-US/docs/Web/Security\">Security</a></li><li><a href=\"/en-US/docs/Web/SVG\">SVG</a></li><li><a href=\"/en-US/docs/Web/URI\">URIs</a></li><li><a href=\"/en-US/docs/Web/API\">Web APIs</a></li><li><a href=\"/en-US/docs/Web/WebDriver\">WebDriver</a></li><li><a href=\"/en-US/docs/Web/XML\">XML</a></li></ol></li></ol>",
+            "sidebarMacro": "web",
+            "source": {
+              "folder": "en-us/web",
+              "github_url": "https://github.com/mdn/content/blob/main/files/en-us/web/index.md",
+              "last_commit_url": "https://github.com/mdn/content/commit/f4c0e822eb6a1ea438c7342f43a3e4809adbd56a",
+              "filename": "index.md"
+            },
+            "summary": "The open Web presents incredible opportunities for developers. To take full advantage of these technologies, you need to know how to use them. Below you'll find links to our Web technology documentation.",
+            "title": "Web technology for developers",
+            "titleHTML": "Web technology for developers",
+            "toc": [
+              {
+                "text": "Documentation for Web developers",
+                "id": "documentation_for_web_developers"
+              },
+              {
+                "text": "Web technology references",
+                "id": "web_technology_references"
+              },
+              {
+                "text": "Developer tools documentation",
+                "id": "developer_tools_documentation"
+              }
+            ],
+            "fragments": [
+              "documentation_for_web_developers",
+              "web_developer_guides",
+              "tutorials_for_web_developers",
+              "accessibility",
+              "performance",
+              "privacy",
+              "security",
+              "glossary",
+              "web_technology_references",
+              "web_apis",
+              "html",
+              "css",
+              "javascript",
+              "webassembly",
+              "http",
+              "media",
+              "svg",
+              "mathml",
+              "uri",
+              "webdriver",
+              "web_extensions",
+              "web_app_manifests",
+              "progressive_web_apps_pwas",
+              "opensearch",
+              "xml",
+              "xslt",
+              "xpath",
+              "exslt",
+              "developer_tools_documentation",
+              "firefox_developer_tools",
+              "chrome_devtools",
+              "safari_web_inspector",
+              "edge_devtools"
+            ],
+            "pageType": "landing-page"
+          },
+          "url": "/en-US/docs/Web",
+          "renderer": "Doc"
+        },
+        "target_requests": 1
+      }
+    }
+  ],
+  "expected": {
+    "result": {
+      "kind": "outcome",
+      "outcome_id": "page",
+      "outcome_class": "success",
+      "case_id": "page_read",
+      "data": {
+        "title": "Web technology for developers",
+        "short_title": "Web",
+        "mdn_url": "/en-US/docs/Web",
+        "summary": "The open Web presents incredible opportunities for developers. To take full advantage of these technologies, you need to know how to use them. Below you'll find links to our Web technology documentation.",
+        "locale": "en-US",
+        "page_type": "landing-page",
+        "modified": "2025-07-29T01:48:17.000Z"
+      },
+      "retry_after_ms": null,
+      "attempts": 1
+    }
+  },
+  "caller_bounds": null,
+  "input_mode_id": null
+}

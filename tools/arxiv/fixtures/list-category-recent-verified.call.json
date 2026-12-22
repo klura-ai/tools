@@ -1,0 +1,189 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "call",
+  "version": "0.1.3",
+  "capability": "list_category_recent",
+  "input": {
+    "category": "cs.AI",
+    "page": 1,
+    "page_size": 5
+  },
+  "responses": [
+    {
+      "strategy_id": "list_category_recent_v1",
+      "response": {
+        "status": 200,
+        "headers": {},
+        "media_type": "application/json",
+        "body_kind": "json_object",
+        "body": {
+          "category": "cs.AI",
+          "page": 1,
+          "page_size": 5,
+          "submissions": [
+            {
+              "id": "2612.06285",
+              "title": "FireAnt: Efficient on-device agentic phone control",
+              "authors": [
+                "Amir Jalalirad",
+                "Tribhuvanesh Orekondy",
+                "Aleix Torres-Camps",
+                "Alex Batlle Casellas",
+                "Aleksandr Ermolov",
+                "Arnau Padres Masdemont",
+                "Motasem Alfarra",
+                "Dharmesh Tailor",
+                "Corrado Rainone",
+                "Davide Belli",
+                "Suparna S Nair",
+                "Christos Louizos",
+                "Jordi Ros-Giralt",
+                "Ork de Rooij",
+                "Arash Behboodi",
+                "Bence Major"
+              ],
+              "date": "Fri, 4 Dec 2026"
+            },
+            {
+              "id": "2612.06225",
+              "title": "GLANCE: Global-Local Alignment of Neural and Contextual Embeddings for Brain-Language Sentence Retrieval",
+              "authors": [
+                "Mehrnaz Asadi",
+                "Parsa Razmara",
+                "Saba A. Farahani",
+                "S. Alireza Seyyed Mousavi",
+                "Hung Cao",
+                "Amir M. Rahmani",
+                "Terence D. Sanger"
+              ],
+              "date": "Fri, 4 Dec 2026"
+            },
+            {
+              "id": "2612.06175",
+              "title": "A Mixed-Integer Optimization Approach for Finite 2D Tiling Problems",
+              "authors": [
+                "Yossi Daniel",
+                "Hillel Kugler"
+              ],
+              "date": "Fri, 4 Dec 2026"
+            },
+            {
+              "id": "2612.06172",
+              "title": "Style or Signature? Emoji Fingerprints of AI Coding Agents in Pull Requests",
+              "authors": [
+                "Zainb Maged Arafa Zahran",
+                "Fatma Yousuf Mohamed Abu Al Wafa",
+                "Wafaa Mohamed Elsayed Ahmed",
+                "Mostafa Mohamed Mostafa Mohamed Elsayed",
+                "Timofey Sanko",
+                "Yuan Tian"
+              ],
+              "date": "Fri, 4 Dec 2026"
+            },
+            {
+              "id": "2612.06167",
+              "title": "Waiting for Gödel: Do Self-Improving Agents Improve at Improving?",
+              "authors": [
+                "Anja Surina",
+                "Thomas Foster",
+                "Louis Kirsch",
+                "Edward Hughes"
+              ],
+              "date": "Fri, 4 Dec 2026"
+            }
+          ]
+        },
+        "target_requests": 2
+      }
+    }
+  ],
+  "expected": {
+    "result": {
+      "kind": "outcome",
+      "outcome_id": "list_category_recent_result",
+      "outcome_class": "success",
+      "case_id": "list_category_recent_ok",
+      "data": {
+        "category": "cs.AI",
+        "page": 1,
+        "page_size": 5,
+        "submissions": [
+          {
+            "id": "2612.06285",
+            "title": "FireAnt: Efficient on-device agentic phone control",
+            "authors": [
+              "Amir Jalalirad",
+              "Tribhuvanesh Orekondy",
+              "Aleix Torres-Camps",
+              "Alex Batlle Casellas",
+              "Aleksandr Ermolov",
+              "Arnau Padres Masdemont",
+              "Motasem Alfarra",
+              "Dharmesh Tailor",
+              "Corrado Rainone",
+              "Davide Belli",
+              "Suparna S Nair",
+              "Christos Louizos",
+              "Jordi Ros-Giralt",
+              "Ork de Rooij",
+              "Arash Behboodi",
+              "Bence Major"
+            ],
+            "date": "Fri, 4 Dec 2026"
+          },
+          {
+            "id": "2612.06225",
+            "title": "GLANCE: Global-Local Alignment of Neural and Contextual Embeddings for Brain-Language Sentence Retrieval",
+            "authors": [
+              "Mehrnaz Asadi",
+              "Parsa Razmara",
+              "Saba A. Farahani",
+              "S. Alireza Seyyed Mousavi",
+              "Hung Cao",
+              "Amir M. Rahmani",
+              "Terence D. Sanger"
+            ],
+            "date": "Fri, 4 Dec 2026"
+          },
+          {
+            "id": "2612.06175",
+            "title": "A Mixed-Integer Optimization Approach for Finite 2D Tiling Problems",
+            "authors": [
+              "Yossi Daniel",
+              "Hillel Kugler"
+            ],
+            "date": "Fri, 4 Dec 2026"
+          },
+          {
+            "id": "2612.06172",
+            "title": "Style or Signature? Emoji Fingerprints of AI Coding Agents in Pull Requests",
+            "authors": [
+              "Zainb Maged Arafa Zahran",
+              "Fatma Yousuf Mohamed Abu Al Wafa",
+              "Wafaa Mohamed Elsayed Ahmed",
+              "Mostafa Mohamed Mostafa Mohamed Elsayed",
+              "Timofey Sanko",
+              "Yuan Tian"
+            ],
+            "date": "Fri, 4 Dec 2026"
+          },
+          {
+            "id": "2612.06167",
+            "title": "Waiting for Gödel: Do Self-Improving Agents Improve at Improving?",
+            "authors": [
+              "Anja Surina",
+              "Thomas Foster",
+              "Louis Kirsch",
+              "Edward Hughes"
+            ],
+            "date": "Fri, 4 Dec 2026"
+          }
+        ]
+      },
+      "retry_after_ms": null,
+      "attempts": 2
+    }
+  },
+  "caller_bounds": null,
+  "input_mode_id": null
+}

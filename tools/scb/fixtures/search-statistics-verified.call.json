@@ -1,0 +1,165 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "call",
+  "version": "0.1.2",
+  "capability": "search_statistics",
+  "input": {
+    "keyword": "befolkning",
+    "page": 1,
+    "page_size": 10
+  },
+  "responses": [
+    {
+      "strategy_id": "search_statistics_v1",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "text/html; charset=utf-8"
+        },
+        "media_type": "text/html",
+        "body_kind": "json_object",
+        "body": {
+          "items": [
+            {
+              "id": "/hitta-statistik/statistik-efter-amne/befolkning-och-levnadsforhallanden/befolkningens-sammansattning-och-utveckling/befolkningsstatistik/",
+              "title": "Befolkningsstatistik",
+              "area": "Undersökning",
+              "update_date": "2023-03-08"
+            },
+            {
+              "id": "/hitta-statistik/statistik-efter-amne/forskning-och-det-digitala-samhallet/det-digitala-samhallet/befolkningens-it-anvandning/",
+              "title": "Befolkningens it-användning (BITA)",
+              "area": "Undersökning",
+              "update_date": "2022-11-18"
+            },
+            {
+              "id": "/hitta-statistik/statistik-efter-amne/hushallens-ekonomi/hushallens-inkomster-tillgangar-och-skulder/fordelningsanalytiskt-statistiksystem-for-inkomster-och-transfereringar-fasit/produktrelaterat/Fordjupad-information/mikrosimuleringsmodellen-fasit/",
+              "title": "Mikrosimuleringsmodellen FASIT",
+              "area": "Övrigt",
+              "update_date": "2026-02-10"
+            },
+            {
+              "id": "/hitta-statistik/statistik-efter-amne/demokrati/allmanna-val/europaparlamentsval-nominerade-och-valda/pong/statistiknyhet/nominerade-och-valda-europaparlamentsvalet-2024/",
+              "title": "Nominerade och valda, Europaparlamentsvalet 2024",
+              "area": "Statistiknyhet",
+              "update_date": "2024-10-01"
+            },
+            {
+              "id": "/hitta-statistik/statistik-efter-amne/ovrigt/ovrigt/OV0111/pong/avpublicerat-2025-07-03-TM/8.5.2_b/",
+              "title": "8.5.2_B",
+              "area": "Färdiga tabeller och diagram",
+              "update_date": "2023-12-07"
+            },
+            {
+              "id": "/hitta-statistik/statistik-efter-amne/ovrigt/ovrigt/OV0111/pong/avpublicerat-2025-07-03-TM/8.5.2_c/",
+              "title": "8.5.2_C",
+              "area": "Färdiga tabeller och diagram",
+              "update_date": "2023-12-07"
+            },
+            {
+              "id": "/hitta-statistik/artiklar/2016/En-av-tre-fodda-utanfor-EU-i-risk-for-fattigdom-i-Sverige/",
+              "title": "En av tre födda utanför EU i risk för fattigdom i Sverige",
+              "area": "Korta analyser och artiklar",
+              "update_date": "2018-03-22"
+            },
+            {
+              "id": "/hitta-statistik/statistik-efter-amne/hushallens-ekonomi/hushallens-inkomster-tillgangar-och-skulder/inkomster-och-skatter/pong/statistiknyhet/inkomstrorlighet-20002020/",
+              "title": "Inkomströrlighet 2000–2020",
+              "area": "Statistiknyhet",
+              "update_date": "2022-03-24"
+            },
+            {
+              "id": "/hitta-statistik/artiklar/2017/Minskande-befolkning-vantas-i-ostra-delen-av-EU/",
+              "title": "Minskande befolkning väntas i östra delen av EU",
+              "area": "Korta analyser och artiklar",
+              "update_date": "2018-03-22"
+            },
+            {
+              "id": "/hitta-statistik/statistik-efter-amne/demokrati/allmanna-val/allmanna-val-valresultat/pong/statistiknyhet/allmanna-val-valresultat-preliminart-rostberattigade-2026/",
+              "title": "Allmänna val, valresultat, preliminärt röstberättigade 2026",
+              "area": "Statistiknyhet",
+              "update_date": "2025-09-15"
+            }
+          ]
+        },
+        "target_requests": 1
+      }
+    }
+  ],
+  "expected": {
+    "result": {
+      "kind": "outcome",
+      "outcome_id": "search_statistics_result",
+      "outcome_class": "success",
+      "case_id": "search_statistics_ok",
+      "data": {
+        "items": [
+          {
+            "id": "/hitta-statistik/statistik-efter-amne/befolkning-och-levnadsforhallanden/befolkningens-sammansattning-och-utveckling/befolkningsstatistik/",
+            "title": "Befolkningsstatistik",
+            "area": "Undersökning",
+            "update_date": "2023-03-08"
+          },
+          {
+            "id": "/hitta-statistik/statistik-efter-amne/forskning-och-det-digitala-samhallet/det-digitala-samhallet/befolkningens-it-anvandning/",
+            "title": "Befolkningens it-användning (BITA)",
+            "area": "Undersökning",
+            "update_date": "2022-11-18"
+          },
+          {
+            "id": "/hitta-statistik/statistik-efter-amne/hushallens-ekonomi/hushallens-inkomster-tillgangar-och-skulder/fordelningsanalytiskt-statistiksystem-for-inkomster-och-transfereringar-fasit/produktrelaterat/Fordjupad-information/mikrosimuleringsmodellen-fasit/",
+            "title": "Mikrosimuleringsmodellen FASIT",
+            "area": "Övrigt",
+            "update_date": "2026-02-10"
+          },
+          {
+            "id": "/hitta-statistik/statistik-efter-amne/demokrati/allmanna-val/europaparlamentsval-nominerade-och-valda/pong/statistiknyhet/nominerade-och-valda-europaparlamentsvalet-2024/",
+            "title": "Nominerade och valda, Europaparlamentsvalet 2024",
+            "area": "Statistiknyhet",
+            "update_date": "2024-10-01"
+          },
+          {
+            "id": "/hitta-statistik/statistik-efter-amne/ovrigt/ovrigt/OV0111/pong/avpublicerat-2025-07-03-TM/8.5.2_b/",
+            "title": "8.5.2_B",
+            "area": "Färdiga tabeller och diagram",
+            "update_date": "2023-12-07"
+          },
+          {
+            "id": "/hitta-statistik/statistik-efter-amne/ovrigt/ovrigt/OV0111/pong/avpublicerat-2025-07-03-TM/8.5.2_c/",
+            "title": "8.5.2_C",
+            "area": "Färdiga tabeller och diagram",
+            "update_date": "2023-12-07"
+          },
+          {
+            "id": "/hitta-statistik/artiklar/2016/En-av-tre-fodda-utanfor-EU-i-risk-for-fattigdom-i-Sverige/",
+            "title": "En av tre födda utanför EU i risk för fattigdom i Sverige",
+            "area": "Korta analyser och artiklar",
+            "update_date": "2018-03-22"
+          },
+          {
+            "id": "/hitta-statistik/statistik-efter-amne/hushallens-ekonomi/hushallens-inkomster-tillgangar-och-skulder/inkomster-och-skatter/pong/statistiknyhet/inkomstrorlighet-20002020/",
+            "title": "Inkomströrlighet 2000–2020",
+            "area": "Statistiknyhet",
+            "update_date": "2022-03-24"
+          },
+          {
+            "id": "/hitta-statistik/artiklar/2017/Minskande-befolkning-vantas-i-ostra-delen-av-EU/",
+            "title": "Minskande befolkning väntas i östra delen av EU",
+            "area": "Korta analyser och artiklar",
+            "update_date": "2018-03-22"
+          },
+          {
+            "id": "/hitta-statistik/statistik-efter-amne/demokrati/allmanna-val/allmanna-val-valresultat/pong/statistiknyhet/allmanna-val-valresultat-preliminart-rostberattigade-2026/",
+            "title": "Allmänna val, valresultat, preliminärt röstberättigade 2026",
+            "area": "Statistiknyhet",
+            "update_date": "2025-09-15"
+          }
+        ]
+      },
+      "retry_after_ms": null,
+      "attempts": 1
+    }
+  },
+  "caller_bounds": null,
+  "input_mode_id": null
+}

@@ -1,0 +1,400 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "call",
+  "version": "0.1.5",
+  "capability": "get_filing_details",
+  "input": {
+    "cik": "320193",
+    "accession_number": "0000320193-23-000106"
+  },
+  "responses": [
+    {
+      "strategy_id": "get_filing_details_v1",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "text/html"
+        },
+        "media_type": "text/html",
+        "body_kind": "json_object",
+        "body": {
+          "form_name_raw": "Form 10-K - Annual report [Section 13 and 15(d), not S-K Item 405]",
+          "accession_number_raw": "SEC Accession No. 0000320193-23-000106",
+          "info_labels": [
+            "Filing Date",
+            "Accepted",
+            "Documents",
+            "Period of Report"
+          ],
+          "info_values": [
+            "2023-11-03",
+            "2023-11-02 18:08:27",
+            "96",
+            "2023-09-30"
+          ],
+          "filers": [
+            {
+              "name_and_role_text": "Apple Inc. (Filer)\n CIK: 0000320193 (see all company filings)",
+              "cik_text": "0000320193 (see all company filings)",
+              "cik_link": "/cgi-bin/browse-edgar?CIK=0000320193&action=getcompany",
+              "ident_info_text": "EIN.: 942404110 | State of Incorp.: CA | Fiscal Year End: 0930Type: 10-K | Act: 34 | File No.: 001-36743 | Film No.: 231373899SIC: 3571 Electronic Computers"
+            }
+          ],
+          "sic_codes": [
+            "3571"
+          ],
+          "sic_links": [
+            "/cgi-bin/browse-edgar?action=getcompany&SIC=3571&owner=include"
+          ],
+          "file_numbers": [
+            "001-36743"
+          ],
+          "file_number_links": [
+            "/cgi-bin/browse-edgar?filenum=001-36743&action=getcompany"
+          ],
+          "documents": [
+            {
+              "seq": "",
+              "description": "",
+              "document_name": "",
+              "document_url": "",
+              "type": "",
+              "size_bytes": ""
+            },
+            {
+              "seq": "1",
+              "description": "10-K",
+              "document_name": "aapl-20230930.htm",
+              "document_url": "/ix?doc=/Archives/edgar/data/320193/000032019323000106/aapl-20230930.htm",
+              "type": "10-K",
+              "size_bytes": "1558924"
+            },
+            {
+              "seq": "2",
+              "description": "EX-4.1",
+              "document_name": "a10-kexhibit4109302023.htm",
+              "document_url": "/Archives/edgar/data/320193/000032019323000106/a10-kexhibit4109302023.htm",
+              "type": "EX-4.1",
+              "size_bytes": "121966"
+            },
+            {
+              "seq": "3",
+              "description": "EX-21.1",
+              "document_name": "a10-kexhibit21109302023.htm",
+              "document_url": "/Archives/edgar/data/320193/000032019323000106/a10-kexhibit21109302023.htm",
+              "type": "EX-21.1",
+              "size_bytes": "11229"
+            },
+            {
+              "seq": "4",
+              "description": "EX-23.1",
+              "document_name": "a10-kexhibit23109302023.htm",
+              "document_url": "/Archives/edgar/data/320193/000032019323000106/a10-kexhibit23109302023.htm",
+              "type": "EX-23.1",
+              "size_bytes": "5451"
+            },
+            {
+              "seq": "5",
+              "description": "EX-31.1",
+              "document_name": "a10-kexhibit31109302023.htm",
+              "document_url": "/Archives/edgar/data/320193/000032019323000106/a10-kexhibit31109302023.htm",
+              "type": "EX-31.1",
+              "size_bytes": "10507"
+            },
+            {
+              "seq": "6",
+              "description": "EX-31.2",
+              "document_name": "a10-kexhibit31209302023.htm",
+              "document_url": "/Archives/edgar/data/320193/000032019323000106/a10-kexhibit31209302023.htm",
+              "type": "EX-31.2",
+              "size_bytes": "10543"
+            },
+            {
+              "seq": "7",
+              "description": "EX-32.1",
+              "document_name": "a10-kexhibit32109302023.htm",
+              "document_url": "/Archives/edgar/data/320193/000032019323000106/a10-kexhibit32109302023.htm",
+              "type": "EX-32.1",
+              "size_bytes": "8356"
+            },
+            {
+              "seq": "13",
+              "description": "",
+              "document_name": "aapl-20230930_g1.jpg",
+              "document_url": "/Archives/edgar/data/320193/000032019323000106/aapl-20230930_g1.jpg",
+              "type": "GRAPHIC",
+              "size_bytes": "10963"
+            },
+            {
+              "seq": "14",
+              "description": "",
+              "document_name": "aapl-20230930_g2.jpg",
+              "document_url": "/Archives/edgar/data/320193/000032019323000106/aapl-20230930_g2.jpg",
+              "type": "GRAPHIC",
+              "size_bytes": "146631"
+            },
+            {
+              "seq": "",
+              "description": "Complete submission text file",
+              "document_name": "0000320193-23-000106.txt",
+              "document_url": "/Archives/edgar/data/320193/000032019323000106/0000320193-23-000106.txt",
+              "type": "",
+              "size_bytes": "9569569"
+            },
+            {
+              "seq": "",
+              "description": "",
+              "document_name": "",
+              "document_url": "",
+              "type": "",
+              "size_bytes": ""
+            },
+            {
+              "seq": "8",
+              "description": "XBRL TAXONOMY EXTENSION SCHEMA DOCUMENT",
+              "document_name": "aapl-20230930.xsd",
+              "document_url": "/Archives/edgar/data/320193/000032019323000106/aapl-20230930.xsd",
+              "type": "EX-101.SCH",
+              "size_bytes": "59730"
+            },
+            {
+              "seq": "9",
+              "description": "XBRL TAXONOMY EXTENSION CALCULATION LINKBASE DOCUMENT",
+              "document_name": "aapl-20230930_cal.xml",
+              "document_url": "/Archives/edgar/data/320193/000032019323000106/aapl-20230930_cal.xml",
+              "type": "EX-101.CAL",
+              "size_bytes": "155393"
+            },
+            {
+              "seq": "10",
+              "description": "XBRL TAXONOMY EXTENSION DEFINITION LINKBASE DOCUMENT",
+              "document_name": "aapl-20230930_def.xml",
+              "document_url": "/Archives/edgar/data/320193/000032019323000106/aapl-20230930_def.xml",
+              "type": "EX-101.DEF",
+              "size_bytes": "233471"
+            },
+            {
+              "seq": "11",
+              "description": "XBRL TAXONOMY EXTENSION LABEL LINKBASE DOCUMENT",
+              "document_name": "aapl-20230930_lab.xml",
+              "document_url": "/Archives/edgar/data/320193/000032019323000106/aapl-20230930_lab.xml",
+              "type": "EX-101.LAB",
+              "size_bytes": "854271"
+            },
+            {
+              "seq": "12",
+              "description": "XBRL TAXONOMY EXTENSION PRESENTATION LINKBASE DOCUMENT",
+              "document_name": "aapl-20230930_pre.xml",
+              "document_url": "/Archives/edgar/data/320193/000032019323000106/aapl-20230930_pre.xml",
+              "type": "EX-101.PRE",
+              "size_bytes": "516226"
+            },
+            {
+              "seq": "90",
+              "description": "EXTRACTED XBRL INSTANCE DOCUMENT",
+              "document_name": "aapl-20230930_htm.xml",
+              "document_url": "/Archives/edgar/data/320193/000032019323000106/aapl-20230930_htm.xml",
+              "type": "XML",
+              "size_bytes": "1432664"
+            }
+          ]
+        },
+        "target_requests": 1
+      }
+    }
+  ],
+  "expected": {
+    "result": {
+      "kind": "outcome",
+      "outcome_id": "get_filing_details_result",
+      "outcome_class": "success",
+      "case_id": "get_filing_details_ok",
+      "data": {
+        "form_name_raw": "Form 10-K - Annual report [Section 13 and 15(d), not S-K Item 405]",
+        "accession_number_raw": "SEC Accession No. 0000320193-23-000106",
+        "info_labels": [
+          "Filing Date",
+          "Accepted",
+          "Documents",
+          "Period of Report"
+        ],
+        "info_values": [
+          "2023-11-03",
+          "2023-11-02 18:08:27",
+          "96",
+          "2023-09-30"
+        ],
+        "filers": [
+          {
+            "name_and_role_text": "Apple Inc. (Filer)\n CIK: 0000320193 (see all company filings)",
+            "cik_text": "0000320193 (see all company filings)",
+            "cik_link": "/cgi-bin/browse-edgar?CIK=0000320193&action=getcompany",
+            "ident_info_text": "EIN.: 942404110 | State of Incorp.: CA | Fiscal Year End: 0930Type: 10-K | Act: 34 | File No.: 001-36743 | Film No.: 231373899SIC: 3571 Electronic Computers"
+          }
+        ],
+        "sic_codes": [
+          "3571"
+        ],
+        "sic_links": [
+          "/cgi-bin/browse-edgar?action=getcompany&SIC=3571&owner=include"
+        ],
+        "file_numbers": [
+          "001-36743"
+        ],
+        "file_number_links": [
+          "/cgi-bin/browse-edgar?filenum=001-36743&action=getcompany"
+        ],
+        "documents": [
+          {
+            "seq": "",
+            "description": "",
+            "document_name": "",
+            "document_url": "",
+            "type": "",
+            "size_bytes": ""
+          },
+          {
+            "seq": "1",
+            "description": "10-K",
+            "document_name": "aapl-20230930.htm",
+            "document_url": "/ix?doc=/Archives/edgar/data/320193/000032019323000106/aapl-20230930.htm",
+            "type": "10-K",
+            "size_bytes": "1558924"
+          },
+          {
+            "seq": "2",
+            "description": "EX-4.1",
+            "document_name": "a10-kexhibit4109302023.htm",
+            "document_url": "/Archives/edgar/data/320193/000032019323000106/a10-kexhibit4109302023.htm",
+            "type": "EX-4.1",
+            "size_bytes": "121966"
+          },
+          {
+            "seq": "3",
+            "description": "EX-21.1",
+            "document_name": "a10-kexhibit21109302023.htm",
+            "document_url": "/Archives/edgar/data/320193/000032019323000106/a10-kexhibit21109302023.htm",
+            "type": "EX-21.1",
+            "size_bytes": "11229"
+          },
+          {
+            "seq": "4",
+            "description": "EX-23.1",
+            "document_name": "a10-kexhibit23109302023.htm",
+            "document_url": "/Archives/edgar/data/320193/000032019323000106/a10-kexhibit23109302023.htm",
+            "type": "EX-23.1",
+            "size_bytes": "5451"
+          },
+          {
+            "seq": "5",
+            "description": "EX-31.1",
+            "document_name": "a10-kexhibit31109302023.htm",
+            "document_url": "/Archives/edgar/data/320193/000032019323000106/a10-kexhibit31109302023.htm",
+            "type": "EX-31.1",
+            "size_bytes": "10507"
+          },
+          {
+            "seq": "6",
+            "description": "EX-31.2",
+            "document_name": "a10-kexhibit31209302023.htm",
+            "document_url": "/Archives/edgar/data/320193/000032019323000106/a10-kexhibit31209302023.htm",
+            "type": "EX-31.2",
+            "size_bytes": "10543"
+          },
+          {
+            "seq": "7",
+            "description": "EX-32.1",
+            "document_name": "a10-kexhibit32109302023.htm",
+            "document_url": "/Archives/edgar/data/320193/000032019323000106/a10-kexhibit32109302023.htm",
+            "type": "EX-32.1",
+            "size_bytes": "8356"
+          },
+          {
+            "seq": "13",
+            "description": "",
+            "document_name": "aapl-20230930_g1.jpg",
+            "document_url": "/Archives/edgar/data/320193/000032019323000106/aapl-20230930_g1.jpg",
+            "type": "GRAPHIC",
+            "size_bytes": "10963"
+          },
+          {
+            "seq": "14",
+            "description": "",
+            "document_name": "aapl-20230930_g2.jpg",
+            "document_url": "/Archives/edgar/data/320193/000032019323000106/aapl-20230930_g2.jpg",
+            "type": "GRAPHIC",
+            "size_bytes": "146631"
+          },
+          {
+            "seq": "",
+            "description": "Complete submission text file",
+            "document_name": "0000320193-23-000106.txt",
+            "document_url": "/Archives/edgar/data/320193/000032019323000106/0000320193-23-000106.txt",
+            "type": "",
+            "size_bytes": "9569569"
+          },
+          {
+            "seq": "",
+            "description": "",
+            "document_name": "",
+            "document_url": "",
+            "type": "",
+            "size_bytes": ""
+          },
+          {
+            "seq": "8",
+            "description": "XBRL TAXONOMY EXTENSION SCHEMA DOCUMENT",
+            "document_name": "aapl-20230930.xsd",
+            "document_url": "/Archives/edgar/data/320193/000032019323000106/aapl-20230930.xsd",
+            "type": "EX-101.SCH",
+            "size_bytes": "59730"
+          },
+          {
+            "seq": "9",
+            "description": "XBRL TAXONOMY EXTENSION CALCULATION LINKBASE DOCUMENT",
+            "document_name": "aapl-20230930_cal.xml",
+            "document_url": "/Archives/edgar/data/320193/000032019323000106/aapl-20230930_cal.xml",
+            "type": "EX-101.CAL",
+            "size_bytes": "155393"
+          },
+          {
+            "seq": "10",
+            "description": "XBRL TAXONOMY EXTENSION DEFINITION LINKBASE DOCUMENT",
+            "document_name": "aapl-20230930_def.xml",
+            "document_url": "/Archives/edgar/data/320193/000032019323000106/aapl-20230930_def.xml",
+            "type": "EX-101.DEF",
+            "size_bytes": "233471"
+          },
+          {
+            "seq": "11",
+            "description": "XBRL TAXONOMY EXTENSION LABEL LINKBASE DOCUMENT",
+            "document_name": "aapl-20230930_lab.xml",
+            "document_url": "/Archives/edgar/data/320193/000032019323000106/aapl-20230930_lab.xml",
+            "type": "EX-101.LAB",
+            "size_bytes": "854271"
+          },
+          {
+            "seq": "12",
+            "description": "XBRL TAXONOMY EXTENSION PRESENTATION LINKBASE DOCUMENT",
+            "document_name": "aapl-20230930_pre.xml",
+            "document_url": "/Archives/edgar/data/320193/000032019323000106/aapl-20230930_pre.xml",
+            "type": "EX-101.PRE",
+            "size_bytes": "516226"
+          },
+          {
+            "seq": "90",
+            "description": "EXTRACTED XBRL INSTANCE DOCUMENT",
+            "document_name": "aapl-20230930_htm.xml",
+            "document_url": "/Archives/edgar/data/320193/000032019323000106/aapl-20230930_htm.xml",
+            "type": "XML",
+            "size_bytes": "1432664"
+          }
+        ]
+      },
+      "retry_after_ms": null,
+      "attempts": 1
+    }
+  },
+  "caller_bounds": null,
+  "input_mode_id": null
+}

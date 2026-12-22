@@ -1,0 +1,769 @@
+{
+  "package_source_schema_version": 1,
+  "package": {
+    "package_schema_version": 1,
+    "package_id": "scb",
+    "version": "0.1.2",
+    "authentication_contracts": {},
+    "capabilities": {
+      "get_table_data": {
+        "description": "Observations for one table with dimension keys and value.",
+        "visibility": "public",
+        "effect": "read",
+        "authentication": {
+          "mode": "none"
+        },
+        "request_origins": [],
+        "navigation_origins": [
+          "https://api.scb.se"
+        ],
+        "origin_traffic_policies": [
+          {
+            "origin": "https://api.scb.se",
+            "max_concurrency": 1,
+            "requests_per_second": 1,
+            "burst": 1,
+            "min_delay_ms": 1000,
+            "max_redirect_hops": 2,
+            "circuit_breaker": {
+              "transient_failure_threshold": 2,
+              "transient_window_ms": 30000,
+              "cooldown_ms": 60000
+            }
+          }
+        ],
+        "browser_resources": {
+          "egress_rules": [
+            {
+              "rule_id": "navigation_root",
+              "phase": "navigation",
+              "origin": "https://api.scb.se",
+              "methods": [
+                "GET"
+              ],
+              "route": {
+                "path": {
+                  "kind": "exact",
+                  "value": "/"
+                },
+                "query": {
+                  "kind": "none"
+                }
+              },
+              "resource_types": [
+                "document"
+              ],
+              "max_requests": 4,
+              "max_encoded_request_body_bytes": 0,
+              "max_encoded_response_bytes": 8388608
+            },
+            {
+              "rule_id": "page_script_ov0104_v2beta_api_v2_tables",
+              "phase": "page_script",
+              "origin": "https://api.scb.se",
+              "methods": [
+                "GET"
+              ],
+              "route": {
+                "path": {
+                  "kind": "prefix",
+                  "value": "/OV0104/v2beta/api/v2/tables/"
+                },
+                "query": {
+                  "kind": "keys",
+                  "required": [],
+                  "allowed": [
+                    "lang",
+                    "outputFormat"
+                  ]
+                }
+              },
+              "resource_types": [
+                "fetch",
+                "xhr"
+              ],
+              "max_requests": 6,
+              "max_encoded_request_body_bytes": 0,
+              "max_encoded_response_bytes": 8388608
+            }
+          ],
+          "max_requests_per_browser_task": 10,
+          "max_encoded_request_body_bytes_per_browser_task": 0,
+          "max_encoded_response_bytes_per_browser_task": 33554432,
+          "max_proxy_wire_bytes_per_browser_task": 67108864,
+          "max_single_request_body_bytes": 0,
+          "max_single_response_bytes": 8388608,
+          "service_workers": "block",
+          "downloads": "block",
+          "popups": "block",
+          "websockets": "block",
+          "webtransport": "block",
+          "webrtc_direct_egress": "block",
+          "browser_cache": "block"
+        },
+        "max_target_requests_per_call": 10,
+        "max_encoded_outcome_bytes": 8192,
+        "call_timeouts": {
+          "per_request_timeout_ms": 30000,
+          "total_timeout_ms": 90000
+        },
+        "call_retry_policy": {
+          "max_retries": 0,
+          "on": [],
+          "base_delay_ms": 100,
+          "max_delay_ms": 100,
+          "jitter_ratio": 0,
+          "honor_structural_retry_after": false
+        },
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "table_id": {
+              "type": "string"
+            },
+            "page": {
+              "type": "number"
+            },
+            "page_size": {
+              "type": "number"
+            },
+            "lang": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "table_id"
+          ],
+          "additionalProperties": false
+        },
+        "outcomes": [
+          {
+            "outcome_id": "get_table_data_result",
+            "class": "success",
+            "output_schema": {
+              "type": "object",
+              "properties": {
+                "table_id": {
+                  "type": "string"
+                },
+                "table_label": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "dimensions": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "label": {
+                        "type": "string",
+                        "nullable": true
+                      }
+                    },
+                    "required": [],
+                    "additionalProperties": false
+                  }
+                },
+                "total_observations": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "page": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "page_size": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "observations": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "dimensions": {
+                        "type": "object",
+                        "properties": {},
+                        "required": [],
+                        "additionalProperties": {
+                          "type": "object",
+                          "properties": {
+                            "code": {
+                              "type": "string",
+                              "nullable": true
+                            },
+                            "label": {
+                              "type": "string",
+                              "nullable": true
+                            }
+                          },
+                          "required": [],
+                          "additionalProperties": false
+                        },
+                        "maxProperties": 1000,
+                        "nullable": true
+                      },
+                      "value": {
+                        "type": "number",
+                        "nullable": true
+                      }
+                    },
+                    "required": [],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "table_id",
+                "dimensions",
+                "observations"
+              ],
+              "additionalProperties": false
+            },
+            "cases": [
+              {
+                "case_id": "get_table_data_ok",
+                "strategy_ids": [
+                  "get_table_data_v1"
+                ],
+                "matcher": {
+                  "op": "all",
+                  "items": [
+                    {
+                      "op": "status_in",
+                      "values": [
+                        200
+                      ]
+                    },
+                    {
+                      "op": "body_kind",
+                      "value": "json_object"
+                    }
+                  ]
+                },
+                "projection": {
+                  "kind": "body"
+                },
+                "assertions": [],
+                "retry_after": null
+              }
+            ]
+          }
+        ],
+        "control": null,
+        "collection": null,
+        "strategies": [
+          {
+            "kind": "browser_page_script",
+            "strategy_id": "get_table_data_v1",
+            "url": {
+              "op": "literal",
+              "value": "https://api.scb.se/"
+            },
+            "wait": {
+              "kind": "dom_content_loaded"
+            },
+            "interaction": null,
+            "program": {
+              "source": "async (args) => { for (const k of [\"page\",\"page_size\",\"lang\"]) { if (args[k] === '' || args[k] === null) delete args[k]; } return (async (args) => JSON.parse(await (async (args) => await ((async () => { const tableId = String((args && args.table_id) || '').trim(); if (!tableId) throw new Error('table_id is required'); const lang = (args && args.lang === 'en') ? 'en' : 'sv'; let page = parseInt(args && args.page, 10); if (!Number.isFinite(page) || page < 1) page = 1; let pageSize = parseInt(args && args.page_size, 10); if (!Number.isFinite(pageSize) || pageSize < 1) pageSize = 10; if (pageSize > 50) pageSize = 50; const dataRes = await fetch(`https://api.scb.se/OV0104/v2beta/api/v2/tables/${encodeURIComponent(tableId)}/data?lang=${lang}&outputFormat=json-stat2`); if (!dataRes.ok) { throw new Error('scb data request failed: ' + dataRes.status); } const data = await dataRes.json(); const ids = data.id || []; const sizes = data.size || []; const dims = ids.map((id) => { const dim = (data.dimension && data.dimension[id]) || {}; const cat = dim.category || { index: {}, label: {} }; const codes = Object.keys(cat.index || {}).sort((a, b) => cat.index[a] - cat.index[b]); return { id, label: dim.label || id, codes, labels: cat.label || {} }; }); const total = sizes.reduce((a, b) => a * b, 1); const start = (page - 1) * pageSize; const end = Math.min(start + pageSize, total); const observations = []; for (let flat = start; flat < end; flat++) { let rem = flat; const idxs = new Array(sizes.length); for (let d = sizes.length - 1; d >= 0; d--) { idxs[d] = rem % sizes[d]; rem = Math.floor(rem / sizes[d]); } const dimensions = {}; idxs.forEach((idx, d) => { const code = dims[d].codes[idx]; dimensions[dims[d].id] = { code, label: (dims[d].labels && dims[d].labels[code]) || code }; }); observations.push({ dimensions, value: data.value[flat] }); } return JSON.stringify({ table_id: tableId, table_label: data.label || null, dimensions: dims.map((d) => ({ id: d.id, label: d.label })), total_observations: total, page, page_size: pageSize, observations }); })()))(args)))(args); }",
+              "source_digest": null,
+              "arguments": {
+                "op": "input",
+                "pointer": ""
+              },
+              "result_shape": {
+                "kind": "object",
+                "required_keys": []
+              },
+              "expect": {
+                "wait": null,
+                "egress_rule_ids": [
+                  "page_script_ov0104_v2beta_api_v2_tables"
+                ],
+                "minimum_matching_requests": 0,
+                "maximum_matching_requests": 6
+              },
+              "request_body_limits": {
+                "max_encoded_request_body_bytes_per_script": 0,
+                "max_single_request_body_bytes": 0,
+                "max_encoded_request_body_bytes_by_rule": {
+                  "page_script_ov0104_v2beta_api_v2_tables": 0
+                }
+              }
+            },
+            "prerequisites": [],
+            "replay": "safe_read"
+          }
+        ]
+      },
+      "list_subject_tables": {
+        "description": "Tables under one subject area with title and code.",
+        "visibility": "public",
+        "effect": "read",
+        "authentication": {
+          "mode": "none"
+        },
+        "request_origins": [],
+        "navigation_origins": [
+          "https://api.scb.se"
+        ],
+        "origin_traffic_policies": [
+          {
+            "origin": "https://api.scb.se",
+            "max_concurrency": 1,
+            "requests_per_second": 1,
+            "burst": 1,
+            "min_delay_ms": 1000,
+            "max_redirect_hops": 2,
+            "circuit_breaker": {
+              "transient_failure_threshold": 2,
+              "transient_window_ms": 30000,
+              "cooldown_ms": 60000
+            }
+          }
+        ],
+        "browser_resources": {
+          "egress_rules": [
+            {
+              "rule_id": "navigation_root",
+              "phase": "navigation",
+              "origin": "https://api.scb.se",
+              "methods": [
+                "GET"
+              ],
+              "route": {
+                "path": {
+                  "kind": "exact",
+                  "value": "/"
+                },
+                "query": {
+                  "kind": "none"
+                }
+              },
+              "resource_types": [
+                "document"
+              ],
+              "max_requests": 4,
+              "max_encoded_request_body_bytes": 0,
+              "max_encoded_response_bytes": 8388608
+            },
+            {
+              "rule_id": "page_script_ov0104_v1_doris_sv_ssd",
+              "phase": "page_script",
+              "origin": "https://api.scb.se",
+              "methods": [
+                "GET"
+              ],
+              "route": {
+                "path": {
+                  "kind": "prefix",
+                  "value": "/OV0104/v1/doris/sv/ssd/"
+                },
+                "query": {
+                  "kind": "none"
+                }
+              },
+              "resource_types": [
+                "fetch",
+                "xhr"
+              ],
+              "max_requests": 6,
+              "max_encoded_request_body_bytes": 0,
+              "max_encoded_response_bytes": 8388608
+            }
+          ],
+          "max_requests_per_browser_task": 10,
+          "max_encoded_request_body_bytes_per_browser_task": 0,
+          "max_encoded_response_bytes_per_browser_task": 33554432,
+          "max_proxy_wire_bytes_per_browser_task": 67108864,
+          "max_single_request_body_bytes": 0,
+          "max_single_response_bytes": 8388608,
+          "service_workers": "block",
+          "downloads": "block",
+          "popups": "block",
+          "websockets": "block",
+          "webtransport": "block",
+          "webrtc_direct_egress": "block",
+          "browser_cache": "block"
+        },
+        "max_target_requests_per_call": 10,
+        "max_encoded_outcome_bytes": 4096,
+        "call_timeouts": {
+          "per_request_timeout_ms": 30000,
+          "total_timeout_ms": 90000
+        },
+        "call_retry_policy": {
+          "max_retries": 0,
+          "on": [],
+          "base_delay_ms": 100,
+          "max_delay_ms": 100,
+          "jitter_ratio": 0,
+          "honor_structural_retry_after": false
+        },
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "string"
+            },
+            "lang": {
+              "type": "string"
+            },
+            "page": {
+              "type": "number"
+            },
+            "page_size": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "path"
+          ],
+          "additionalProperties": false
+        },
+        "outcomes": [
+          {
+            "outcome_id": "list_subject_tables_result",
+            "class": "success",
+            "output_schema": {
+              "type": "object",
+              "properties": {
+                "subject_path": {
+                  "type": "string"
+                },
+                "total_tables": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "page": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "page_size": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "tables": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "code": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "title": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "updated": {
+                        "type": "string",
+                        "nullable": true
+                      }
+                    },
+                    "required": [],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "subject_path",
+                "tables"
+              ],
+              "additionalProperties": false
+            },
+            "cases": [
+              {
+                "case_id": "list_subject_tables_ok",
+                "strategy_ids": [
+                  "list_subject_tables_v1"
+                ],
+                "matcher": {
+                  "op": "all",
+                  "items": [
+                    {
+                      "op": "status_in",
+                      "values": [
+                        200
+                      ]
+                    },
+                    {
+                      "op": "body_kind",
+                      "value": "json_object"
+                    }
+                  ]
+                },
+                "projection": {
+                  "kind": "body"
+                },
+                "assertions": [],
+                "retry_after": null
+              }
+            ]
+          }
+        ],
+        "control": null,
+        "collection": null,
+        "strategies": [
+          {
+            "kind": "browser_page_script",
+            "strategy_id": "list_subject_tables_v1",
+            "url": {
+              "op": "literal",
+              "value": "https://api.scb.se/"
+            },
+            "wait": {
+              "kind": "dom_content_loaded"
+            },
+            "interaction": null,
+            "program": {
+              "source": "async (args) => { for (const k of [\"lang\",\"page\",\"page_size\"]) { if (args[k] === '' || args[k] === null) delete args[k]; } return (async (args) => JSON.parse(await (async (args) => await ((async () => { const rawPath = String((args && args.path) || '').trim(); if (!rawPath) throw new Error('path is required'); const lang = (args && args.lang === 'en') ? 'en' : 'sv'; let page = parseInt(args && args.page, 10); if (!Number.isFinite(page) || page < 1) page = 1; let pageSize = parseInt(args && args.page_size, 10); if (!Number.isFinite(pageSize) || pageSize < 1) pageSize = 50; if (pageSize > 100) pageSize = 100; const segments = rawPath.split('/').map(s => s.trim()).filter(Boolean).map(encodeURIComponent); if (segments.length === 0) throw new Error('path must contain at least one subject id'); const url = `https://api.scb.se/OV0104/v1/doris/${lang}/ssd/${segments.join('/')}`; const res = await fetch(url); if (!res.ok) { throw new Error('scb subject listing request failed: ' + res.status); } const nodes = await res.json(); const list = Array.isArray(nodes) ? nodes : []; const allTables = list.filter((n) => n && n.type === 't'); const total = allTables.length; const start = (page - 1) * pageSize; const pageItems = allTables.slice(start, start + pageSize).map((n) => ({ code: n.id, title: n.text, updated: n.updated || null })); return JSON.stringify({ subject_path: segments.join('/'), total_tables: total, page, page_size: pageSize, tables: pageItems }); })()))(args)))(args); }",
+              "source_digest": null,
+              "arguments": {
+                "op": "input",
+                "pointer": ""
+              },
+              "result_shape": {
+                "kind": "object",
+                "required_keys": []
+              },
+              "expect": {
+                "wait": null,
+                "egress_rule_ids": [
+                  "page_script_ov0104_v1_doris_sv_ssd"
+                ],
+                "minimum_matching_requests": 0,
+                "maximum_matching_requests": 6
+              },
+              "request_body_limits": {
+                "max_encoded_request_body_bytes_per_script": 0,
+                "max_single_request_body_bytes": 0,
+                "max_encoded_request_body_bytes_by_rule": {
+                  "page_script_ov0104_v1_doris_sv_ssd": 0
+                }
+              }
+            },
+            "prerequisites": [],
+            "replay": "safe_read"
+          }
+        ]
+      },
+      "search_statistics": {
+        "description": "Keyword search returning statistical products with title, area and update date.",
+        "visibility": "public",
+        "effect": "read",
+        "authentication": {
+          "mode": "none"
+        },
+        "request_origins": [
+          "https://www.scb.se"
+        ],
+        "navigation_origins": [],
+        "origin_traffic_policies": [
+          {
+            "origin": "https://www.scb.se",
+            "max_concurrency": 1,
+            "requests_per_second": 1,
+            "burst": 1,
+            "min_delay_ms": 1000,
+            "max_redirect_hops": 2,
+            "circuit_breaker": {
+              "transient_failure_threshold": 2,
+              "transient_window_ms": 30000,
+              "cooldown_ms": 60000
+            }
+          }
+        ],
+        "browser_resources": null,
+        "max_target_requests_per_call": 2,
+        "max_encoded_outcome_bytes": 8192,
+        "call_timeouts": {
+          "per_request_timeout_ms": 15000,
+          "total_timeout_ms": 30000
+        },
+        "call_retry_policy": {
+          "max_retries": 1,
+          "on": [
+            "transport_failure"
+          ],
+          "base_delay_ms": 1000,
+          "max_delay_ms": 5000,
+          "jitter_ratio": 0.2,
+          "honor_structural_retry_after": true
+        },
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "keyword": {
+              "type": "string"
+            },
+            "page": {
+              "type": "number"
+            },
+            "page_size": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "keyword",
+            "page",
+            "page_size"
+          ],
+          "additionalProperties": false
+        },
+        "outcomes": [
+          {
+            "outcome_id": "search_statistics_result",
+            "class": "success",
+            "output_schema": {
+              "type": "object",
+              "properties": {
+                "items": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "title": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "area": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "update_date": {
+                        "type": "string",
+                        "nullable": true
+                      }
+                    },
+                    "required": [
+                      "id"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "items"
+              ],
+              "additionalProperties": false
+            },
+            "cases": [
+              {
+                "case_id": "search_statistics_ok",
+                "strategy_ids": [
+                  "search_statistics_v1"
+                ],
+                "matcher": {
+                  "op": "all",
+                  "items": [
+                    {
+                      "op": "status_in",
+                      "values": [
+                        200
+                      ]
+                    },
+                    {
+                      "op": "body_kind",
+                      "value": "json_object"
+                    }
+                  ]
+                },
+                "projection": {
+                  "kind": "body"
+                },
+                "assertions": [],
+                "retry_after": null
+              }
+            ]
+          }
+        ],
+        "control": null,
+        "collection": null,
+        "strategies": [
+          {
+            "kind": "http_request",
+            "context": "node",
+            "request": {
+              "strategy_id": "search_statistics_v1",
+              "method": "GET",
+              "base_url": "https://www.scb.se",
+              "endpoint": {
+                "op": "concat",
+                "values": [
+                  {
+                    "op": "literal",
+                    "value": "/hitta-statistik/sok?query="
+                  },
+                  {
+                    "op": "to_string",
+                    "value": {
+                      "op": "input",
+                      "pointer": "/keyword"
+                    }
+                  },
+                  {
+                    "op": "literal",
+                    "value": "&page="
+                  },
+                  {
+                    "op": "to_string",
+                    "value": {
+                      "op": "input",
+                      "pointer": "/page"
+                    }
+                  }
+                ]
+              },
+              "headers": {},
+              "query": {},
+              "body": null,
+              "response_body_limit_bytes": 1000000
+            },
+            "projection": {
+              "kind": "html",
+              "extract": {
+                "items": {
+                  "selector": "main li.article",
+                  "attr": null,
+                  "multiple": true,
+                  "fields": {
+                    "id": {
+                      "selector": "h4.title a",
+                      "attr": "href",
+                      "multiple": false
+                    },
+                    "title": {
+                      "selector": "h4.title a",
+                      "attr": null,
+                      "multiple": false
+                    },
+                    "area": {
+                      "selector": ".footer-category span",
+                      "attr": null,
+                      "multiple": false
+                    },
+                    "update_date": {
+                      "selector": ".datetime",
+                      "attr": null,
+                      "multiple": false
+                    }
+                  }
+                }
+              }
+            },
+            "prerequisites": [],
+            "replay": "safe_read"
+          }
+        ]
+      }
+    }
+  }
+}

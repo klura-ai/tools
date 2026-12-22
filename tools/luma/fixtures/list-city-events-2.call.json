@@ -1,0 +1,281 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "call",
+  "version": "0.1.2",
+  "capability": "list_city_events",
+  "input": {
+    "city": "berlin"
+  },
+  "responses": [
+    {
+      "strategy_id": "read_document",
+      "response": {
+        "status": 200,
+        "headers": {},
+        "media_type": "application/json",
+        "body_kind": "json_object",
+        "body": {
+          "items": [
+            {
+              "id": "evt-oeoogQWZVJcfplD",
+              "title": "Berlin | Claude Workshop: Make a Product Better, Together",
+              "date": "2026-12-04T17:00:00.000Z",
+              "url": "https://luma.com/claude-berlin-ws"
+            },
+            {
+              "id": "evt-rXRXTnzen2BqDYh",
+              "title": "Lenny’s Newsletter Meetup in Berlin (with free drinks courtesy of PostHog)",
+              "date": "2026-12-04T17:30:00.000Z",
+              "url": "https://luma.com/4j35r1mg"
+            },
+            {
+              "id": "evt-HzlwQ3CdBvnoYy3",
+              "title": "Bewohnbare Welten #4｜可栖之地: Salon + Booklaunch: 'Sinophonecene?'",
+              "date": "2026-12-04T18:00:00.000Z",
+              "url": "https://luma.com/wo6tnyd4"
+            },
+            {
+              "id": "evt-rrOaFMZ5R3DahYq",
+              "title": "Tea & Ambient. Open Teahouse",
+              "date": "2026-12-04T18:30:00.000Z",
+              "url": "https://luma.com/63k2cd7y"
+            },
+            {
+              "id": "evt-HgjqzAlEbiOc09o",
+              "title": "AVO HOURS – Christmas Edition",
+              "date": "2026-12-04T19:30:00.000Z",
+              "url": "https://luma.com/cz7xl03k"
+            },
+            {
+              "id": "evt-dvTTWCGeHyxv8Ud",
+              "title": "PROHIBITED CHRISTMAS SAMPLE SALE",
+              "date": "2026-12-05T09:00:00.000Z",
+              "url": "https://luma.com/3bahjku2"
+            },
+            {
+              "id": "evt-ITxERKuOwkEFHHH",
+              "title": "PERREO BRUNCH & COFFEE RAVE: THANKSGIVING EDITION 🦃☕💥 | The A Society",
+              "date": "2026-12-05T10:30:00.000Z",
+              "url": "https://luma.com/8h9nvynj"
+            },
+            {
+              "id": "evt-ryEEjRfZnIaYMDF",
+              "title": "90' PERFORMANCE WORKOUT @EVOPE",
+              "date": "2026-12-05T12:30:00.000Z",
+              "url": "https://luma.com/cr480kj3"
+            },
+            {
+              "id": "evt-bsa06GYXsIsjxud",
+              "title": "Beat 81 x Meraki Sports",
+              "date": "2026-12-05T13:00:00.000Z",
+              "url": "https://luma.com/l29wtp89"
+            },
+            {
+              "id": "evt-f3GV0Jl6K8au06r",
+              "title": "A Winter Abroad- Pop Up Cafe",
+              "date": "2026-12-05T14:00:00.000Z",
+              "url": "https://luma.com/edjewni5"
+            },
+            {
+              "id": "evt-o8Uzy4IvpJBh271",
+              "title": "Ugly Sweater Contest | Charity Clothing Drive",
+              "date": "2026-12-05T15:00:00.000Z",
+              "url": "https://luma.com/9c86anln"
+            },
+            {
+              "id": "evt-WOLKogd5BPFaBji",
+              "title": "Advent Run Series #02 | PEACE",
+              "date": "2026-12-06T08:45:00.000Z",
+              "url": "https://luma.com/9nvhbcqr"
+            },
+            {
+              "id": "evt-SkBgi0hOBn7dQpf",
+              "title": "Gemeinsam Weihnachtsbriefe gestalten x ArtNight x Markthalle Neun x Nora Blum",
+              "date": "2026-12-07T15:00:00.000Z",
+              "url": "https://luma.com/nzlvtuqp"
+            },
+            {
+              "id": "evt-UzizdgoD6iUw1bl",
+              "title": "Ergorithmus: open doors, guided tour & performance \"Eyes on Me\"",
+              "date": "2026-12-07T18:00:00.000Z",
+              "url": "https://luma.com/fs7eoyht"
+            },
+            {
+              "id": "evt-4gLclcJVztNm2IE",
+              "title": "BPD#47: Holiday Special ❄️",
+              "date": "2026-12-08T17:30:00.000Z",
+              "url": "https://luma.com/ct9nzoic"
+            },
+            {
+              "id": "evt-jNjM5tdArXZkymB",
+              "title": "Idea to PCB in your hand",
+              "date": "2026-12-08T17:30:00.000Z",
+              "url": "https://luma.com/1rc04yji"
+            },
+            {
+              "id": "evt-UhlH2qN9gGWtC5k",
+              "title": "Späti Stories x Yorck Kino: VICTORIA (OmeU) + Q&A",
+              "date": "2026-12-08T17:30:00.000Z",
+              "url": "https://luma.com/vmm3sx6r"
+            },
+            {
+              "id": "evt-HRAi0LB8yBoRFgf",
+              "title": "Coffee & Code #10",
+              "date": "2026-12-09T13:00:00.000Z",
+              "url": "https://luma.com/coffee-and-code-10"
+            },
+            {
+              "id": "evt-px90aMjY17CZsgQ",
+              "title": "Schreibatelier: Entlernen. Erinnern. Schreiben.",
+              "date": "2026-12-09T16:00:00.000Z",
+              "url": "https://luma.com/dltpuayb"
+            },
+            {
+              "id": "evt-Fgfk1CwY6fEDu0p",
+              "title": "Mobile & AI meet-up",
+              "date": "2026-12-09T17:00:00.000Z",
+              "url": "https://luma.com/qsev3dz9"
+            }
+          ]
+        },
+        "target_requests": 1
+      }
+    }
+  ],
+  "caller_bounds": null,
+  "input_mode_id": null,
+  "expected": {
+    "result": {
+      "kind": "outcome",
+      "outcome_id": "found",
+      "outcome_class": "success",
+      "case_id": "matched",
+      "data": {
+        "items": [
+          {
+            "id": "evt-oeoogQWZVJcfplD",
+            "title": "Berlin | Claude Workshop: Make a Product Better, Together",
+            "date": "2026-12-04T17:00:00.000Z",
+            "url": "https://luma.com/claude-berlin-ws"
+          },
+          {
+            "id": "evt-rXRXTnzen2BqDYh",
+            "title": "Lenny’s Newsletter Meetup in Berlin (with free drinks courtesy of PostHog)",
+            "date": "2026-12-04T17:30:00.000Z",
+            "url": "https://luma.com/4j35r1mg"
+          },
+          {
+            "id": "evt-HzlwQ3CdBvnoYy3",
+            "title": "Bewohnbare Welten #4｜可栖之地: Salon + Booklaunch: 'Sinophonecene?'",
+            "date": "2026-12-04T18:00:00.000Z",
+            "url": "https://luma.com/wo6tnyd4"
+          },
+          {
+            "id": "evt-rrOaFMZ5R3DahYq",
+            "title": "Tea & Ambient. Open Teahouse",
+            "date": "2026-12-04T18:30:00.000Z",
+            "url": "https://luma.com/63k2cd7y"
+          },
+          {
+            "id": "evt-HgjqzAlEbiOc09o",
+            "title": "AVO HOURS – Christmas Edition",
+            "date": "2026-12-04T19:30:00.000Z",
+            "url": "https://luma.com/cz7xl03k"
+          },
+          {
+            "id": "evt-dvTTWCGeHyxv8Ud",
+            "title": "PROHIBITED CHRISTMAS SAMPLE SALE",
+            "date": "2026-12-05T09:00:00.000Z",
+            "url": "https://luma.com/3bahjku2"
+          },
+          {
+            "id": "evt-ITxERKuOwkEFHHH",
+            "title": "PERREO BRUNCH & COFFEE RAVE: THANKSGIVING EDITION 🦃☕💥 | The A Society",
+            "date": "2026-12-05T10:30:00.000Z",
+            "url": "https://luma.com/8h9nvynj"
+          },
+          {
+            "id": "evt-ryEEjRfZnIaYMDF",
+            "title": "90' PERFORMANCE WORKOUT @EVOPE",
+            "date": "2026-12-05T12:30:00.000Z",
+            "url": "https://luma.com/cr480kj3"
+          },
+          {
+            "id": "evt-bsa06GYXsIsjxud",
+            "title": "Beat 81 x Meraki Sports",
+            "date": "2026-12-05T13:00:00.000Z",
+            "url": "https://luma.com/l29wtp89"
+          },
+          {
+            "id": "evt-f3GV0Jl6K8au06r",
+            "title": "A Winter Abroad- Pop Up Cafe",
+            "date": "2026-12-05T14:00:00.000Z",
+            "url": "https://luma.com/edjewni5"
+          },
+          {
+            "id": "evt-o8Uzy4IvpJBh271",
+            "title": "Ugly Sweater Contest | Charity Clothing Drive",
+            "date": "2026-12-05T15:00:00.000Z",
+            "url": "https://luma.com/9c86anln"
+          },
+          {
+            "id": "evt-WOLKogd5BPFaBji",
+            "title": "Advent Run Series #02 | PEACE",
+            "date": "2026-12-06T08:45:00.000Z",
+            "url": "https://luma.com/9nvhbcqr"
+          },
+          {
+            "id": "evt-SkBgi0hOBn7dQpf",
+            "title": "Gemeinsam Weihnachtsbriefe gestalten x ArtNight x Markthalle Neun x Nora Blum",
+            "date": "2026-12-07T15:00:00.000Z",
+            "url": "https://luma.com/nzlvtuqp"
+          },
+          {
+            "id": "evt-UzizdgoD6iUw1bl",
+            "title": "Ergorithmus: open doors, guided tour & performance \"Eyes on Me\"",
+            "date": "2026-12-07T18:00:00.000Z",
+            "url": "https://luma.com/fs7eoyht"
+          },
+          {
+            "id": "evt-4gLclcJVztNm2IE",
+            "title": "BPD#47: Holiday Special ❄️",
+            "date": "2026-12-08T17:30:00.000Z",
+            "url": "https://luma.com/ct9nzoic"
+          },
+          {
+            "id": "evt-jNjM5tdArXZkymB",
+            "title": "Idea to PCB in your hand",
+            "date": "2026-12-08T17:30:00.000Z",
+            "url": "https://luma.com/1rc04yji"
+          },
+          {
+            "id": "evt-UhlH2qN9gGWtC5k",
+            "title": "Späti Stories x Yorck Kino: VICTORIA (OmeU) + Q&A",
+            "date": "2026-12-08T17:30:00.000Z",
+            "url": "https://luma.com/vmm3sx6r"
+          },
+          {
+            "id": "evt-HRAi0LB8yBoRFgf",
+            "title": "Coffee & Code #10",
+            "date": "2026-12-09T13:00:00.000Z",
+            "url": "https://luma.com/coffee-and-code-10"
+          },
+          {
+            "id": "evt-px90aMjY17CZsgQ",
+            "title": "Schreibatelier: Entlernen. Erinnern. Schreiben.",
+            "date": "2026-12-09T16:00:00.000Z",
+            "url": "https://luma.com/dltpuayb"
+          },
+          {
+            "id": "evt-Fgfk1CwY6fEDu0p",
+            "title": "Mobile & AI meet-up",
+            "date": "2026-12-09T17:00:00.000Z",
+            "url": "https://luma.com/qsev3dz9"
+          }
+        ]
+      },
+      "retry_after_ms": null,
+      "attempts": 1
+    }
+  }
+}

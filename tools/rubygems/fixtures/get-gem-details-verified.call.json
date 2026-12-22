@@ -1,0 +1,353 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "call",
+  "version": "0.1.1",
+  "capability": "get_gem_details",
+  "input": {
+    "gem_name": "capybara"
+  },
+  "responses": [
+    {
+      "strategy_id": "get_gem_details_v1",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json; charset=utf-8"
+        },
+        "media_type": "application/json",
+        "body_kind": "json_object",
+        "body": {
+          "name": "capybara",
+          "downloads": 361723584,
+          "version": "3.40.0",
+          "version_created_at": "2024-01-27T00:49:07.625Z",
+          "version_downloads": 100932053,
+          "platform": "ruby",
+          "ruby_abi": null,
+          "authors": "Thomas Walpole, Jonas Nicklas",
+          "info": "Capybara is an integration testing tool for rack based web applications. It simulates how a user would interact with a website",
+          "licenses": [
+            "MIT"
+          ],
+          "metadata": {
+            "changelog_uri": "https://github.com/teamcapybara/capybara/blob/master/History.md",
+            "source_code_uri": "https://github.com/teamcapybara/capybara",
+            "rubygems_mfa_required": "true"
+          },
+          "yanked": false,
+          "sha": "42dba720578ea1ca65fd7a41d163dd368502c191804558f6e0f71b391054aeef",
+          "spec_sha": "cc5cc758ceabdb27bd7a90e2c09342b1f743a6125155a571d7fd4f68964d42ef",
+          "project_uri": "https://rubygems.org/gems/capybara",
+          "gem_uri": "https://rubygems.org/gems/capybara-3.40.0.gem",
+          "homepage_uri": "https://github.com/teamcapybara/capybara",
+          "wiki_uri": null,
+          "documentation_uri": null,
+          "mailing_list_uri": null,
+          "source_code_uri": "https://github.com/teamcapybara/capybara",
+          "bug_tracker_uri": null,
+          "changelog_uri": "https://github.com/teamcapybara/capybara/blob/master/History.md",
+          "funding_uri": null,
+          "dependencies": {
+            "development": [
+              {
+                "name": "byebug",
+                "requirements": ">= 0"
+              },
+              {
+                "name": "coveralls",
+                "requirements": ">= 0"
+              },
+              {
+                "name": "cucumber",
+                "requirements": ">= 2.3.0"
+              },
+              {
+                "name": "erubi",
+                "requirements": ">= 0"
+              },
+              {
+                "name": "irb",
+                "requirements": ">= 0"
+              },
+              {
+                "name": "launchy",
+                "requirements": ">= 2.0.4"
+              },
+              {
+                "name": "minitest",
+                "requirements": ">= 0"
+              },
+              {
+                "name": "puma",
+                "requirements": ">= 0"
+              },
+              {
+                "name": "rackup",
+                "requirements": ">= 0"
+              },
+              {
+                "name": "rake",
+                "requirements": ">= 0"
+              },
+              {
+                "name": "rspec",
+                "requirements": ">= 3.5.0"
+              },
+              {
+                "name": "rspec-instafail",
+                "requirements": ">= 0"
+              },
+              {
+                "name": "rubocop",
+                "requirements": "~> 1.1"
+              },
+              {
+                "name": "rubocop-minitest",
+                "requirements": ">= 0"
+              },
+              {
+                "name": "rubocop-performance",
+                "requirements": ">= 0"
+              },
+              {
+                "name": "rubocop-rake",
+                "requirements": ">= 0"
+              },
+              {
+                "name": "rubocop-rspec",
+                "requirements": "~> 2.0"
+              },
+              {
+                "name": "sauce_whisk",
+                "requirements": ">= 0"
+              },
+              {
+                "name": "selenium_statistics",
+                "requirements": ">= 0"
+              },
+              {
+                "name": "selenium-webdriver",
+                "requirements": "~> 4.8"
+              },
+              {
+                "name": "sinatra",
+                "requirements": ">= 1.4.0"
+              },
+              {
+                "name": "uglifier",
+                "requirements": ">= 0"
+              },
+              {
+                "name": "yard",
+                "requirements": ">= 0.9.0"
+              }
+            ],
+            "runtime": [
+              {
+                "name": "addressable",
+                "requirements": ">= 0"
+              },
+              {
+                "name": "matrix",
+                "requirements": ">= 0"
+              },
+              {
+                "name": "mini_mime",
+                "requirements": ">= 0.1.3"
+              },
+              {
+                "name": "nokogiri",
+                "requirements": "~> 1.11"
+              },
+              {
+                "name": "rack",
+                "requirements": ">= 1.6.0"
+              },
+              {
+                "name": "rack-test",
+                "requirements": ">= 0.6.3"
+              },
+              {
+                "name": "regexp_parser",
+                "requirements": ">= 1.5, < 3.0"
+              },
+              {
+                "name": "xpath",
+                "requirements": "~> 3.2"
+              }
+            ]
+          }
+        },
+        "target_requests": 1
+      }
+    }
+  ],
+  "expected": {
+    "result": {
+      "kind": "outcome",
+      "outcome_id": "get_gem_details_result",
+      "outcome_class": "success",
+      "case_id": "get_gem_details_ok",
+      "data": {
+        "name": "capybara",
+        "downloads": 361723584,
+        "version": "3.40.0",
+        "version_created_at": "2024-01-27T00:49:07.625Z",
+        "version_downloads": 100932053,
+        "platform": "ruby",
+        "authors": "Thomas Walpole, Jonas Nicklas",
+        "info": "Capybara is an integration testing tool for rack based web applications. It simulates how a user would interact with a website",
+        "licenses": [
+          "MIT"
+        ],
+        "metadata": {
+          "changelog_uri": "https://github.com/teamcapybara/capybara/blob/master/History.md",
+          "source_code_uri": "https://github.com/teamcapybara/capybara",
+          "rubygems_mfa_required": "true"
+        },
+        "yanked": false,
+        "sha": "42dba720578ea1ca65fd7a41d163dd368502c191804558f6e0f71b391054aeef",
+        "spec_sha": "cc5cc758ceabdb27bd7a90e2c09342b1f743a6125155a571d7fd4f68964d42ef",
+        "project_uri": "https://rubygems.org/gems/capybara",
+        "gem_uri": "https://rubygems.org/gems/capybara-3.40.0.gem",
+        "homepage_uri": "https://github.com/teamcapybara/capybara",
+        "source_code_uri": "https://github.com/teamcapybara/capybara",
+        "changelog_uri": "https://github.com/teamcapybara/capybara/blob/master/History.md",
+        "dependencies": {
+          "development": [
+            {
+              "name": "byebug",
+              "requirements": ">= 0"
+            },
+            {
+              "name": "coveralls",
+              "requirements": ">= 0"
+            },
+            {
+              "name": "cucumber",
+              "requirements": ">= 2.3.0"
+            },
+            {
+              "name": "erubi",
+              "requirements": ">= 0"
+            },
+            {
+              "name": "irb",
+              "requirements": ">= 0"
+            },
+            {
+              "name": "launchy",
+              "requirements": ">= 2.0.4"
+            },
+            {
+              "name": "minitest",
+              "requirements": ">= 0"
+            },
+            {
+              "name": "puma",
+              "requirements": ">= 0"
+            },
+            {
+              "name": "rackup",
+              "requirements": ">= 0"
+            },
+            {
+              "name": "rake",
+              "requirements": ">= 0"
+            },
+            {
+              "name": "rspec",
+              "requirements": ">= 3.5.0"
+            },
+            {
+              "name": "rspec-instafail",
+              "requirements": ">= 0"
+            },
+            {
+              "name": "rubocop",
+              "requirements": "~> 1.1"
+            },
+            {
+              "name": "rubocop-minitest",
+              "requirements": ">= 0"
+            },
+            {
+              "name": "rubocop-performance",
+              "requirements": ">= 0"
+            },
+            {
+              "name": "rubocop-rake",
+              "requirements": ">= 0"
+            },
+            {
+              "name": "rubocop-rspec",
+              "requirements": "~> 2.0"
+            },
+            {
+              "name": "sauce_whisk",
+              "requirements": ">= 0"
+            },
+            {
+              "name": "selenium_statistics",
+              "requirements": ">= 0"
+            },
+            {
+              "name": "selenium-webdriver",
+              "requirements": "~> 4.8"
+            },
+            {
+              "name": "sinatra",
+              "requirements": ">= 1.4.0"
+            },
+            {
+              "name": "uglifier",
+              "requirements": ">= 0"
+            },
+            {
+              "name": "yard",
+              "requirements": ">= 0.9.0"
+            }
+          ],
+          "runtime": [
+            {
+              "name": "addressable",
+              "requirements": ">= 0"
+            },
+            {
+              "name": "matrix",
+              "requirements": ">= 0"
+            },
+            {
+              "name": "mini_mime",
+              "requirements": ">= 0.1.3"
+            },
+            {
+              "name": "nokogiri",
+              "requirements": "~> 1.11"
+            },
+            {
+              "name": "rack",
+              "requirements": ">= 1.6.0"
+            },
+            {
+              "name": "rack-test",
+              "requirements": ">= 0.6.3"
+            },
+            {
+              "name": "regexp_parser",
+              "requirements": ">= 1.5, < 3.0"
+            },
+            {
+              "name": "xpath",
+              "requirements": "~> 3.2"
+            }
+          ]
+        }
+      },
+      "retry_after_ms": null,
+      "attempts": 1
+    }
+  },
+  "caller_bounds": null,
+  "input_mode_id": null
+}

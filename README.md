@@ -26,6 +26,28 @@ klura run github.search_repositories --input '{"query":"web scraping"}' --output
 | Hacker News | `hackernews.search_stories`, `hackernews.browse_front_page`, `hackernews.get_story`, `hackernews.get_comment`, `hackernews.get_user` | Recent matching stories, rendered front-page collection, and verified story, comment, and user metadata | Search and front page |
 | npm | `npm.search_packages`, `npm.get_latest_package`, `npm.get_weekly_downloads` | Public package search, latest-version metadata, and weekly downloads | Search only |
 | Stack Overflow | `stackoverflow.search_questions`, `stackoverflow.list_question_answers`, `stackoverflow.get_question`, `stackoverflow.get_user` | Public question search, bounded answer collection, and verified question and user metadata | Search and answers |
+| arXiv | `arxiv.get_paper_details`, `arxiv.search_papers`, `arxiv.list_category_recent` | Preprint search, recent submissions by category, and one paper's abstract and metadata | No |
+| crates.io | `crates-io.get_crate_details`, `crates-io.search_crates`, `crates-io.list_crate_versions` | Rust crate search, crate metadata and published versions | No |
+| Docker Hub | `docker-hub.search_images`, `docker-hub.list_image_tags`, `docker-hub.get_image_details` | Repository search, image details and tags | No |
+| DuckDuckGo | `duckduckgo.search_web`, `duckduckgo.search_news`, `duckduckgo.get_instant_answer` | Web and news search results and instant answers | No |
+| GitLab | `gitlab.search_projects`, `gitlab.get_project_details`, `gitlab.list_project_issues` | Public project search, project details and issues | No |
+| Kjell & Company | `kjell.search_products`, `kjell.list_category_products`, `kjell.get_product_details` | Swedish electronics catalogue: search, categories and product details | No |
+| Luma | `luma.get_event_details`, `luma.list_city_events` | Upcoming public events in a city and one event's details | No |
+| MDN Web Docs | `mdn-web-docs.get_page_metadata`, `mdn-web-docs.list_page_links`, `mdn-web-docs.crawl_section`, `mdn-web-docs.get_page_content` | Documentation pages as clean text, with metadata, links and section listings | No |
+| Open-Meteo | `open-meteo.get_historical_weather`, `open-meteo.get_forecast`, `open-meteo.search_locations` | Forecasts, historical daily weather and place-name geocoding | No |
+| OpenStreetMap | `openstreetmap.search_places`, `openstreetmap.get_element_details`, `openstreetmap.list_nearby_features` | Place search, features near a coordinate and one element's tags | No |
+| PubMed | `pubmed.search_articles`, `pubmed.list_related_articles`, `pubmed.get_article_details` | Citation search, one article's abstract and metadata, and related articles | No |
+| PyPI | `pypi.get_package_details`, `pypi.list_package_releases` | Python package metadata and published releases | No |
+| Remote OK | `remoteok.search_jobs`, `remoteok.list_recent_jobs`, `remoteok.get_job_details` | Remote job search, newest postings and one job | No |
+| Sveriges riksdag | `riksdagen.list_member_documents`, `riksdagen.search_documents`, `riksdagen.get_document_details` | Swedish parliament documents: search, by member, and full document | No |
+| RubyGems | `rubygems.search_gems`, `rubygems.get_gem_details`, `rubygems.list_gem_versions` | Ruby gem search, gem metadata and published versions | No |
+| Statistics Sweden (SCB) | `scb.get_table_data`, `scb.list_subject_tables`, `scb.search_statistics` | Statistics Sweden: table search, subject areas and table data | No |
+| SEC EDGAR | `sec-edgar.get_filing_details`, `sec-edgar.search_filings`, `sec-edgar.list_company_filings` | Full-text filing search, a company's filings and one filing's details | No |
+| Steam | `steam.search_games`, `steam.get_game_details`, `steam.list_game_reviews` | Store search, game details and user reviews | No |
+| Visit Stockholm | `visit-stockholm.get_event_details`, `visit-stockholm.list_events` | Stockholm events in a date range and one event's details | No |
+| We Work Remotely | `weworkremotely.search_jobs`, `weworkremotely.get_job_details`, `weworkremotely.list_category_jobs` | Remote job search, category listings and one job | No |
+| Wikipedia | `wikipedia.search_articles`, `wikipedia.get_article`, `wikipedia.list_article_links` | English article search, article content and outbound links | No |
+| World Bank | `worldbank.list_country_indicators`, `worldbank.search_indicators`, `worldbank.get_indicator_series` | Indicator search and indicator values by country and year | No |
 
 Open a package directory under [`tools/`](tools/) to inspect its input/output contract, allowed origins, result verification, run limits, and sanitized fixtures. Public capabilities are the product surface; helper capabilities that implement pagination stay internal to their collection graph and cannot be installed or called directly.
 

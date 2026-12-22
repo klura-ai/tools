@@ -1,0 +1,130 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "call",
+  "version": "0.1.2",
+  "capability": "list_events",
+  "input": {
+    "end_date": "2027-01-31",
+    "start_date": "2027-01-01"
+  },
+  "responses": [
+    {
+      "strategy_id": "read_document",
+      "response": {
+        "status": 200,
+        "headers": {},
+        "media_type": "application/json",
+        "body_kind": "json_object",
+        "body": {
+          "total_available": 31,
+          "count": 6,
+          "events": [
+            {
+              "id": "63",
+              "title": "#Stockholmsjul Christmas Lights 2026",
+              "date": "2026-12-03",
+              "end_date": "2027-01-16",
+              "url": "https://www.visitstockholm.com/events/stockholmsjul-christmas-lights/next/"
+            },
+            {
+              "id": "10029",
+              "title": "Gingerbread House 2026 by ArkDes",
+              "date": "2026-12-03",
+              "end_date": "2027-01-10",
+              "url": "https://www.visitstockholm.com/events/gingerbread-house-2024-by-arkdes/next/"
+            },
+            {
+              "id": "16286",
+              "title": "The Nutcracker feat. the Royal Swedish Ballet",
+              "date": "2026-12-03",
+              "end_date": "2027-01-09",
+              "url": "https://www.visitstockholm.com/events/the-nutcracker-with-the-royal-swedish-ballet/next/"
+            },
+            {
+              "id": "17857",
+              "title": "Dinos Experience",
+              "date": "2026-12-03",
+              "end_date": "2028-09-01",
+              "url": "https://www.visitstockholm.com/events/dinos-experience/next/"
+            },
+            {
+              "id": "17716",
+              "title": "Prehistoric Planet: Discovering Dinosaurs",
+              "date": "2026-12-03",
+              "end_date": "2027-04-04",
+              "url": "https://www.visitstockholm.com/events/prehistoric-planet-discovering-dinosaurs/next/"
+            },
+            {
+              "id": "17990",
+              "title": "Winter City Kayak Tour",
+              "date": "2026-12-03",
+              "end_date": "2027-04-18",
+              "url": "https://www.visitstockholm.com/events/winter-city-kayak-tour/next/"
+            }
+          ]
+        },
+        "target_requests": 1
+      }
+    }
+  ],
+  "caller_bounds": null,
+  "input_mode_id": null,
+  "expected": {
+    "result": {
+      "kind": "outcome",
+      "outcome_id": "found",
+      "outcome_class": "success",
+      "case_id": "matched",
+      "data": {
+        "total_available": 31,
+        "count": 6,
+        "events": [
+          {
+            "id": "63",
+            "title": "#Stockholmsjul Christmas Lights 2026",
+            "date": "2026-12-03",
+            "end_date": "2027-01-16",
+            "url": "https://www.visitstockholm.com/events/stockholmsjul-christmas-lights/next/"
+          },
+          {
+            "id": "10029",
+            "title": "Gingerbread House 2026 by ArkDes",
+            "date": "2026-12-03",
+            "end_date": "2027-01-10",
+            "url": "https://www.visitstockholm.com/events/gingerbread-house-2024-by-arkdes/next/"
+          },
+          {
+            "id": "16286",
+            "title": "The Nutcracker feat. the Royal Swedish Ballet",
+            "date": "2026-12-03",
+            "end_date": "2027-01-09",
+            "url": "https://www.visitstockholm.com/events/the-nutcracker-with-the-royal-swedish-ballet/next/"
+          },
+          {
+            "id": "17857",
+            "title": "Dinos Experience",
+            "date": "2026-12-03",
+            "end_date": "2028-09-01",
+            "url": "https://www.visitstockholm.com/events/dinos-experience/next/"
+          },
+          {
+            "id": "17716",
+            "title": "Prehistoric Planet: Discovering Dinosaurs",
+            "date": "2026-12-03",
+            "end_date": "2027-04-04",
+            "url": "https://www.visitstockholm.com/events/prehistoric-planet-discovering-dinosaurs/next/"
+          },
+          {
+            "id": "17990",
+            "title": "Winter City Kayak Tour",
+            "date": "2026-12-03",
+            "end_date": "2027-04-18",
+            "url": "https://www.visitstockholm.com/events/winter-city-kayak-tour/next/"
+          }
+        ]
+      },
+      "retry_after_ms": null,
+      "attempts": 1
+    }
+  }
+}

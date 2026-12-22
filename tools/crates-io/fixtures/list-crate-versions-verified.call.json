@@ -1,0 +1,173 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "call",
+  "version": "0.1.1",
+  "capability": "list_crate_versions",
+  "input": {
+    "crate": "serde",
+    "page": 1,
+    "page_size": 10
+  },
+  "responses": [
+    {
+      "strategy_id": "list_crate_versions_v1",
+      "response": {
+        "status": 200,
+        "headers": {},
+        "media_type": "application/json",
+        "body_kind": "json_object",
+        "body": {
+          "crate": "serde",
+          "page": 1,
+          "page_size": 10,
+          "total": 316,
+          "next_seek": "WzE3NTc4MDAwMTk4NjI2ODgsMTcyODY4MF0",
+          "versions": [
+            {
+              "id": 2817185,
+              "crate_id": "serde",
+              "number": "1.0.229",
+              "release_date": "2026-07-18T23:05:13.266456Z"
+            },
+            {
+              "id": 1748414,
+              "crate_id": "serde",
+              "number": "1.0.228",
+              "release_date": "2025-09-27T16:51:35.265429Z"
+            },
+            {
+              "id": 1746112,
+              "crate_id": "serde",
+              "number": "1.0.227",
+              "release_date": "2025-09-25T23:43:08.742811Z"
+            },
+            {
+              "id": 1739049,
+              "crate_id": "serde",
+              "number": "1.0.226",
+              "release_date": "2025-09-20T23:37:58.558002Z"
+            },
+            {
+              "id": 1731560,
+              "crate_id": "serde",
+              "number": "1.0.225",
+              "release_date": "2025-09-16T03:43:57.050243Z"
+            },
+            {
+              "id": 1730829,
+              "crate_id": "serde",
+              "number": "1.0.224",
+              "release_date": "2025-09-15T15:47:07.829179Z"
+            },
+            {
+              "id": 1729657,
+              "crate_id": "serde",
+              "number": "1.0.223",
+              "release_date": "2025-09-14T20:21:05.232207Z"
+            },
+            {
+              "id": 1729573,
+              "crate_id": "serde",
+              "number": "1.0.222",
+              "release_date": "2025-09-14T18:10:41.922135Z"
+            },
+            {
+              "id": 1728804,
+              "crate_id": "serde",
+              "number": "1.0.221",
+              "release_date": "2025-09-14T00:25:52.077642Z"
+            },
+            {
+              "id": 1728680,
+              "crate_id": "serde",
+              "number": "1.0.220",
+              "release_date": "2025-09-13T21:46:59.862688Z"
+            }
+          ]
+        },
+        "target_requests": 2
+      }
+    }
+  ],
+  "expected": {
+    "result": {
+      "kind": "outcome",
+      "outcome_id": "list_crate_versions_result",
+      "outcome_class": "success",
+      "case_id": "list_crate_versions_ok",
+      "data": {
+        "crate": "serde",
+        "page": 1,
+        "page_size": 10,
+        "total": 316,
+        "next_seek": "WzE3NTc4MDAwMTk4NjI2ODgsMTcyODY4MF0",
+        "versions": [
+          {
+            "id": 2817185,
+            "crate_id": "serde",
+            "number": "1.0.229",
+            "release_date": "2026-07-18T23:05:13.266456Z"
+          },
+          {
+            "id": 1748414,
+            "crate_id": "serde",
+            "number": "1.0.228",
+            "release_date": "2025-09-27T16:51:35.265429Z"
+          },
+          {
+            "id": 1746112,
+            "crate_id": "serde",
+            "number": "1.0.227",
+            "release_date": "2025-09-25T23:43:08.742811Z"
+          },
+          {
+            "id": 1739049,
+            "crate_id": "serde",
+            "number": "1.0.226",
+            "release_date": "2025-09-20T23:37:58.558002Z"
+          },
+          {
+            "id": 1731560,
+            "crate_id": "serde",
+            "number": "1.0.225",
+            "release_date": "2025-09-16T03:43:57.050243Z"
+          },
+          {
+            "id": 1730829,
+            "crate_id": "serde",
+            "number": "1.0.224",
+            "release_date": "2025-09-15T15:47:07.829179Z"
+          },
+          {
+            "id": 1729657,
+            "crate_id": "serde",
+            "number": "1.0.223",
+            "release_date": "2025-09-14T20:21:05.232207Z"
+          },
+          {
+            "id": 1729573,
+            "crate_id": "serde",
+            "number": "1.0.222",
+            "release_date": "2025-09-14T18:10:41.922135Z"
+          },
+          {
+            "id": 1728804,
+            "crate_id": "serde",
+            "number": "1.0.221",
+            "release_date": "2025-09-14T00:25:52.077642Z"
+          },
+          {
+            "id": 1728680,
+            "crate_id": "serde",
+            "number": "1.0.220",
+            "release_date": "2025-09-13T21:46:59.862688Z"
+          }
+        ]
+      },
+      "retry_after_ms": null,
+      "attempts": 2
+    }
+  },
+  "caller_bounds": null,
+  "input_mode_id": null
+}

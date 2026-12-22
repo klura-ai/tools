@@ -1,0 +1,68 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "call",
+  "version": "0.1.2",
+  "capability": "get_event_details",
+  "input": {
+    "url": "https://www.visitstockholm.com/events/christmas-market-in-old-town/next/"
+  },
+  "responses": [
+    {
+      "strategy_id": "get_event_details_v1",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "media_type": "application/json",
+        "body_kind": "json_object",
+        "body": {
+          "title": "Christmas Market in Old Town 2026",
+          "startDate": "2026-12-03",
+          "endDate": "2026-12-23",
+          "venue": {
+            "name": "Stortorget",
+            "address": {
+              "streetAddress": "Stortorget, Stockholm, Sweden",
+              "postalCode": "114 44",
+              "locality": null
+            }
+          },
+          "organizer": {
+            "name": "Stortorget",
+            "url": "https://upplevelsestockholm.se/julmarknad-gamla-stan/"
+          }
+        },
+        "target_requests": 1
+      }
+    }
+  ],
+  "expected": {
+    "result": {
+      "kind": "outcome",
+      "outcome_id": "get_event_details_result",
+      "outcome_class": "success",
+      "case_id": "get_event_details_ok",
+      "data": {
+        "title": "Christmas Market in Old Town 2026",
+        "startDate": "2026-12-03",
+        "endDate": "2026-12-23",
+        "venue": {
+          "name": "Stortorget",
+          "address": {
+            "streetAddress": "Stortorget, Stockholm, Sweden",
+            "postalCode": "114 44"
+          }
+        },
+        "organizer": {
+          "name": "Stortorget",
+          "url": "https://upplevelsestockholm.se/julmarknad-gamla-stan/"
+        }
+      },
+      "retry_after_ms": null,
+      "attempts": 1
+    }
+  },
+  "caller_bounds": null,
+  "input_mode_id": null
+}

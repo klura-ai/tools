@@ -1,0 +1,106 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "call",
+  "version": "0.1.1",
+  "capability": "get_crate_details",
+  "input": {
+    "crate_name": "tokio"
+  },
+  "responses": [
+    {
+      "strategy_id": "get_crate_details_v1",
+      "response": {
+        "status": 200,
+        "headers": {},
+        "media_type": "application/json",
+        "body_kind": "json_object",
+        "body": {
+          "crate_id": "tokio",
+          "name": "tokio",
+          "description": "An event-driven, non-blocking I/O platform for writing asynchronous I/O\nbacked applications.\n",
+          "repository": "https://github.com/tokio-rs/tokio",
+          "homepage": "https://tokio.rs",
+          "documentation": null,
+          "license": "MIT",
+          "default_version": "1.54.1",
+          "total_downloads": 1230462530,
+          "recent_downloads": 325340416,
+          "created_at": "2016-07-01T20:39:07.497766Z",
+          "updated_at": "2026-10-21T21:05:43.950213Z",
+          "owners": [
+            {
+              "id": 10,
+              "kind": "user",
+              "login": "carllerche",
+              "name": "Carl Lerche",
+              "url": "https://github.com/carllerche"
+            },
+            {
+              "id": 6741,
+              "kind": "user",
+              "login": "Darksonn",
+              "name": "Alice Ryhl",
+              "url": "https://github.com/Darksonn"
+            },
+            {
+              "id": 1461,
+              "kind": "team",
+              "login": "github:tokio-rs:core",
+              "name": "Core",
+              "url": "https://github.com/tokio-rs"
+            }
+          ]
+        },
+        "target_requests": 3
+      }
+    }
+  ],
+  "expected": {
+    "result": {
+      "kind": "outcome",
+      "outcome_id": "get_crate_details_result",
+      "outcome_class": "success",
+      "case_id": "get_crate_details_ok",
+      "data": {
+        "crate_id": "tokio",
+        "name": "tokio",
+        "description": "An event-driven, non-blocking I/O platform for writing asynchronous I/O\nbacked applications.\n",
+        "repository": "https://github.com/tokio-rs/tokio",
+        "homepage": "https://tokio.rs",
+        "license": "MIT",
+        "default_version": "1.54.1",
+        "total_downloads": 1230462530,
+        "recent_downloads": 325340416,
+        "created_at": "2016-07-01T20:39:07.497766Z",
+        "updated_at": "2026-10-21T21:05:43.950213Z",
+        "owners": [
+          {
+            "id": 10,
+            "kind": "user",
+            "login": "carllerche",
+            "name": "Carl Lerche",
+            "url": "https://github.com/carllerche"
+          },
+          {
+            "id": 6741,
+            "kind": "user",
+            "login": "Darksonn",
+            "name": "Alice Ryhl",
+            "url": "https://github.com/Darksonn"
+          },
+          {
+            "id": 1461,
+            "kind": "team",
+            "login": "github:tokio-rs:core",
+            "name": "Core",
+            "url": "https://github.com/tokio-rs"
+          }
+        ]
+      },
+      "retry_after_ms": null,
+      "attempts": 3
+    }
+  },
+  "caller_bounds": null,
+  "input_mode_id": null
+}

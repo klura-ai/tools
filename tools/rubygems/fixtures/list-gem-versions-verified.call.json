@@ -1,0 +1,357 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "call",
+  "version": "0.1.1",
+  "capability": "list_gem_versions",
+  "input": {
+    "gem_name": "rails"
+  },
+  "responses": [
+    {
+      "strategy_id": "list_gem_versions_v1",
+      "response": {
+        "status": 200,
+        "headers": {},
+        "media_type": "application/json",
+        "body_kind": "json_array",
+        "body": [
+          {
+            "number": "8.1.4.1",
+            "created_at": "2026-11-04T02:47:52.512Z",
+            "platform": "ruby",
+            "prerelease": false,
+            "downloads_count": 6715568,
+            "sha": "365c3a0ad2713bd6e60628e5e826622d4ca8dee60b5a7e560e9b20844e9650bc"
+          },
+          {
+            "number": "8.1.4",
+            "created_at": "2026-09-24T14:22:14.180Z",
+            "platform": "ruby",
+            "prerelease": false,
+            "downloads_count": 5039744,
+            "sha": "5f3ecdf9a2a3b79b2e31b8fee3b64a00f7284d76e5631f87d0e58e665911a33b"
+          },
+          {
+            "number": "8.1.3.1",
+            "created_at": "2026-07-29T15:02:41.060Z",
+            "platform": "ruby",
+            "prerelease": false,
+            "downloads_count": 15939811,
+            "sha": "ccd11a36bfc171bf9c66d585d14c0ece91c0c9dde840aae60c0118d6f5c9c52a"
+          },
+          {
+            "number": "8.1.3",
+            "created_at": "2026-03-24T20:27:42.098Z",
+            "platform": "ruby",
+            "prerelease": false,
+            "downloads_count": 13315588,
+            "sha": "6d017ba5348c98fc909753a8169b21d44de14d2a0b92d140d1a966834c3c9cd3"
+          },
+          {
+            "number": "8.1.2.1",
+            "created_at": "2026-03-23T19:45:37.709Z",
+            "platform": "ruby",
+            "prerelease": false,
+            "downloads_count": 1255534,
+            "sha": "93ebf1efc792c9bc47e9795259c920312d3920008dad3ae634b7a0457ffe0af8"
+          },
+          {
+            "number": "8.1.2",
+            "created_at": "2026-01-08T20:18:51.400Z",
+            "platform": "ruby",
+            "prerelease": false,
+            "downloads_count": 5140764,
+            "sha": "5069061b23dfa8706b9f0159ae8b9d35727359103178a26962b868a680ba7d95"
+          },
+          {
+            "number": "8.1.1",
+            "created_at": "2025-10-28T23:48:00.189Z",
+            "platform": "ruby",
+            "prerelease": false,
+            "downloads_count": 3560374,
+            "sha": "877509b7aef309239978685883097d2c03e21383a50a3f78882cf9b3b5c136f7"
+          },
+          {
+            "number": "8.1.0",
+            "created_at": "2025-10-22T00:36:34.865Z",
+            "platform": "ruby",
+            "prerelease": false,
+            "downloads_count": 516799,
+            "sha": "85b8bd4568523e455d9651d36ac385d1be7073e88441aa4d902915db8c0f33f0"
+          },
+          {
+            "number": "8.1.0.rc1",
+            "created_at": "2025-10-15T00:52:14.096Z",
+            "platform": "ruby",
+            "prerelease": true,
+            "downloads_count": 16801,
+            "sha": "086451f3f72f7a6fc99c5c3b72018c76ecdad68d16a163e9b0cad304b6fe9a5f"
+          },
+          {
+            "number": "8.1.0.beta1",
+            "created_at": "2025-09-04T12:31:43.321Z",
+            "platform": "ruby",
+            "prerelease": true,
+            "downloads_count": 54421,
+            "sha": "93a387b9cb4f27f10bec6d218bb955ea555967b3848b2c10fdfac78da438a819"
+          },
+          {
+            "number": "8.0.5.2",
+            "created_at": "2026-11-04T02:34:36.812Z",
+            "platform": "ruby",
+            "prerelease": false,
+            "downloads_count": 867529,
+            "sha": "84bf06f0b96ebf625f4d120caa9c660f8fd09b3146acc1542679713b2cdda90a"
+          },
+          {
+            "number": "8.0.5.1",
+            "created_at": "2026-07-29T15:10:16.536Z",
+            "platform": "ruby",
+            "prerelease": false,
+            "downloads_count": 2875153,
+            "sha": "c91cefbf38881876ddbe67b5e0246eb985d27d60c6bb1cd7034b4261de0ba495"
+          },
+          {
+            "number": "8.0.5",
+            "created_at": "2026-03-24T20:21:18.184Z",
+            "platform": "ruby",
+            "prerelease": false,
+            "downloads_count": 4097782,
+            "sha": "4cb40f90948be292fa15cc7cb37757b97266585145c6e76957464b40edfd5be6"
+          },
+          {
+            "number": "8.0.4.1",
+            "created_at": "2026-03-23T19:40:16.315Z",
+            "platform": "ruby",
+            "prerelease": false,
+            "downloads_count": 861321,
+            "sha": "1de7e890f93925cabacb9be3a061a01bc86d686429152ccf7835206ab91b1795"
+          },
+          {
+            "number": "8.0.4",
+            "created_at": "2025-10-28T23:44:49.277Z",
+            "platform": "ruby",
+            "prerelease": false,
+            "downloads_count": 3342055,
+            "sha": "364494a32d2dc3f9d5c135d036ce47e7776684bc6add73f1037ac2b1007962db"
+          },
+          {
+            "number": "8.0.3",
+            "created_at": "2025-09-22T22:21:16.946Z",
+            "platform": "ruby",
+            "prerelease": false,
+            "downloads_count": 3018169,
+            "sha": "5d83c0822d1aaea32a278a99b1afedd3f28e14cfff846e96987bb24ebcb3fd45"
+          },
+          {
+            "number": "8.0.2.1",
+            "created_at": "2025-08-13T20:39:34.125Z",
+            "platform": "ruby",
+            "prerelease": false,
+            "downloads_count": 8866408,
+            "sha": "13ab95615569e74e364384b346b1d83e4795dbde83d9edf584e8768e8049b3ac"
+          },
+          {
+            "number": "8.0.2",
+            "created_at": "2025-03-12T03:09:11.097Z",
+            "platform": "ruby",
+            "prerelease": false,
+            "downloads_count": 12683084,
+            "sha": "fdfaa5a83ec0388e02864e88d515959caedc88053b5f701c4deb1652d8f164c6"
+          },
+          {
+            "number": "8.0.1",
+            "created_at": "2024-12-13T20:03:17.853Z",
+            "platform": "ruby",
+            "prerelease": false,
+            "downloads_count": 5652039,
+            "sha": "c86f4cd7834a67c1e5d04a77d35c88a5f56a20e2022ec416fa52c1af2cdc9491"
+          },
+          {
+            "number": "8.0.0.1",
+            "created_at": "2024-12-10T21:46:52.459Z",
+            "platform": "ruby",
+            "prerelease": false,
+            "downloads_count": 209761,
+            "sha": "67d612af8bb25a285359dc0bfc40deb2060a7511dcad7f3d9deee3c83c440dd1"
+          }
+        ],
+        "target_requests": 2
+      }
+    }
+  ],
+  "expected": {
+    "result": {
+      "kind": "outcome",
+      "outcome_id": "list_gem_versions_result",
+      "outcome_class": "success",
+      "case_id": "list_gem_versions_ok",
+      "data": [
+        {
+          "number": "8.1.4.1",
+          "created_at": "2026-11-04T02:47:52.512Z",
+          "platform": "ruby",
+          "prerelease": false,
+          "downloads_count": 6715568,
+          "sha": "365c3a0ad2713bd6e60628e5e826622d4ca8dee60b5a7e560e9b20844e9650bc"
+        },
+        {
+          "number": "8.1.4",
+          "created_at": "2026-09-24T14:22:14.180Z",
+          "platform": "ruby",
+          "prerelease": false,
+          "downloads_count": 5039744,
+          "sha": "5f3ecdf9a2a3b79b2e31b8fee3b64a00f7284d76e5631f87d0e58e665911a33b"
+        },
+        {
+          "number": "8.1.3.1",
+          "created_at": "2026-07-29T15:02:41.060Z",
+          "platform": "ruby",
+          "prerelease": false,
+          "downloads_count": 15939811,
+          "sha": "ccd11a36bfc171bf9c66d585d14c0ece91c0c9dde840aae60c0118d6f5c9c52a"
+        },
+        {
+          "number": "8.1.3",
+          "created_at": "2026-03-24T20:27:42.098Z",
+          "platform": "ruby",
+          "prerelease": false,
+          "downloads_count": 13315588,
+          "sha": "6d017ba5348c98fc909753a8169b21d44de14d2a0b92d140d1a966834c3c9cd3"
+        },
+        {
+          "number": "8.1.2.1",
+          "created_at": "2026-03-23T19:45:37.709Z",
+          "platform": "ruby",
+          "prerelease": false,
+          "downloads_count": 1255534,
+          "sha": "93ebf1efc792c9bc47e9795259c920312d3920008dad3ae634b7a0457ffe0af8"
+        },
+        {
+          "number": "8.1.2",
+          "created_at": "2026-01-08T20:18:51.400Z",
+          "platform": "ruby",
+          "prerelease": false,
+          "downloads_count": 5140764,
+          "sha": "5069061b23dfa8706b9f0159ae8b9d35727359103178a26962b868a680ba7d95"
+        },
+        {
+          "number": "8.1.1",
+          "created_at": "2025-10-28T23:48:00.189Z",
+          "platform": "ruby",
+          "prerelease": false,
+          "downloads_count": 3560374,
+          "sha": "877509b7aef309239978685883097d2c03e21383a50a3f78882cf9b3b5c136f7"
+        },
+        {
+          "number": "8.1.0",
+          "created_at": "2025-10-22T00:36:34.865Z",
+          "platform": "ruby",
+          "prerelease": false,
+          "downloads_count": 516799,
+          "sha": "85b8bd4568523e455d9651d36ac385d1be7073e88441aa4d902915db8c0f33f0"
+        },
+        {
+          "number": "8.1.0.rc1",
+          "created_at": "2025-10-15T00:52:14.096Z",
+          "platform": "ruby",
+          "prerelease": true,
+          "downloads_count": 16801,
+          "sha": "086451f3f72f7a6fc99c5c3b72018c76ecdad68d16a163e9b0cad304b6fe9a5f"
+        },
+        {
+          "number": "8.1.0.beta1",
+          "created_at": "2025-09-04T12:31:43.321Z",
+          "platform": "ruby",
+          "prerelease": true,
+          "downloads_count": 54421,
+          "sha": "93a387b9cb4f27f10bec6d218bb955ea555967b3848b2c10fdfac78da438a819"
+        },
+        {
+          "number": "8.0.5.2",
+          "created_at": "2026-11-04T02:34:36.812Z",
+          "platform": "ruby",
+          "prerelease": false,
+          "downloads_count": 867529,
+          "sha": "84bf06f0b96ebf625f4d120caa9c660f8fd09b3146acc1542679713b2cdda90a"
+        },
+        {
+          "number": "8.0.5.1",
+          "created_at": "2026-07-29T15:10:16.536Z",
+          "platform": "ruby",
+          "prerelease": false,
+          "downloads_count": 2875153,
+          "sha": "c91cefbf38881876ddbe67b5e0246eb985d27d60c6bb1cd7034b4261de0ba495"
+        },
+        {
+          "number": "8.0.5",
+          "created_at": "2026-03-24T20:21:18.184Z",
+          "platform": "ruby",
+          "prerelease": false,
+          "downloads_count": 4097782,
+          "sha": "4cb40f90948be292fa15cc7cb37757b97266585145c6e76957464b40edfd5be6"
+        },
+        {
+          "number": "8.0.4.1",
+          "created_at": "2026-03-23T19:40:16.315Z",
+          "platform": "ruby",
+          "prerelease": false,
+          "downloads_count": 861321,
+          "sha": "1de7e890f93925cabacb9be3a061a01bc86d686429152ccf7835206ab91b1795"
+        },
+        {
+          "number": "8.0.4",
+          "created_at": "2025-10-28T23:44:49.277Z",
+          "platform": "ruby",
+          "prerelease": false,
+          "downloads_count": 3342055,
+          "sha": "364494a32d2dc3f9d5c135d036ce47e7776684bc6add73f1037ac2b1007962db"
+        },
+        {
+          "number": "8.0.3",
+          "created_at": "2025-09-22T22:21:16.946Z",
+          "platform": "ruby",
+          "prerelease": false,
+          "downloads_count": 3018169,
+          "sha": "5d83c0822d1aaea32a278a99b1afedd3f28e14cfff846e96987bb24ebcb3fd45"
+        },
+        {
+          "number": "8.0.2.1",
+          "created_at": "2025-08-13T20:39:34.125Z",
+          "platform": "ruby",
+          "prerelease": false,
+          "downloads_count": 8866408,
+          "sha": "13ab95615569e74e364384b346b1d83e4795dbde83d9edf584e8768e8049b3ac"
+        },
+        {
+          "number": "8.0.2",
+          "created_at": "2025-03-12T03:09:11.097Z",
+          "platform": "ruby",
+          "prerelease": false,
+          "downloads_count": 12683084,
+          "sha": "fdfaa5a83ec0388e02864e88d515959caedc88053b5f701c4deb1652d8f164c6"
+        },
+        {
+          "number": "8.0.1",
+          "created_at": "2024-12-13T20:03:17.853Z",
+          "platform": "ruby",
+          "prerelease": false,
+          "downloads_count": 5652039,
+          "sha": "c86f4cd7834a67c1e5d04a77d35c88a5f56a20e2022ec416fa52c1af2cdc9491"
+        },
+        {
+          "number": "8.0.0.1",
+          "created_at": "2024-12-10T21:46:52.459Z",
+          "platform": "ruby",
+          "prerelease": false,
+          "downloads_count": 209761,
+          "sha": "67d612af8bb25a285359dc0bfc40deb2060a7511dcad7f3d9deee3c83c440dd1"
+        }
+      ],
+      "retry_after_ms": null,
+      "attempts": 2
+    }
+  },
+  "caller_bounds": null,
+  "input_mode_id": null
+}

@@ -1,0 +1,135 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "call",
+  "version": "0.1.1",
+  "capability": "list_game_reviews",
+  "input": {
+    "app_id": "570",
+    "page": 1,
+    "page_size": 5
+  },
+  "responses": [
+    {
+      "strategy_id": "list_game_reviews_v1",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "media_type": "application/json",
+        "body_kind": "json_object",
+        "body": {
+          "reviews": [
+            {
+              "author_steam_id": "76561198123072344",
+              "store_app_id": "570",
+              "review_url": "https://steamcommunity.com/profiles/76561198123072344/recommended/570/",
+              "recommendation": "Not Recommended",
+              "playtime_hours": 1385.8,
+              "text": "Skywrath mage has been nerfed. ♥♥♥♥ you to whoever thought of that. He's already good and balance but suddenly got nerfed from what he is good at. ♥♥♥♥ You",
+              "date": "23 November"
+            },
+            {
+              "author_steam_id": "76561199867842595",
+              "store_app_id": "570",
+              "review_url": "https://steamcommunity.com/profiles/76561199867842595/recommended/570/",
+              "recommendation": "Not Recommended",
+              "playtime_hours": 1028.2,
+              "text": "♥♥♥♥♥ и зачем и ♥♥♥♥♥",
+              "date": "23 November"
+            },
+            {
+              "author_steam_id": "76561198257346429",
+              "store_app_id": "570",
+              "review_url": "https://steamcommunity.com/profiles/76561198257346429/recommended/570/",
+              "recommendation": "Not Recommended",
+              "playtime_hours": 928.7,
+              "text": "Very bad design on the ranked report system...it turns out you can get banned if you try to win the game with pos 4 and all the other lines failed if your team reports you for griefing or role abuse. And om top of that there are no actions on the guy who let you die or just right-clicked on you to grief and not get afk penalty...I use to love this game, but recently it seems just another disappointment...the matchmaking is very bad also...you get one team of two players but the other team gets two of them and they just play much more coordinated...and the stats of the players is also very different... you just cannot get undefined players in legend or place legend 3-4 star team vs archon 2 star team...",
+              "date": "23 November"
+            },
+            {
+              "author_steam_id": "76561199877734670",
+              "store_app_id": "570",
+              "review_url": "https://steamcommunity.com/profiles/76561199877734670/recommended/570/",
+              "recommendation": "Not Recommended",
+              "playtime_hours": 2688.3,
+              "text": "надеюсь игру удалят",
+              "date": "23 November"
+            },
+            {
+              "author_steam_id": "76561199508759210",
+              "store_app_id": "570",
+              "review_url": "https://steamcommunity.com/profiles/76561199508759210/recommended/570/",
+              "recommendation": "Not Recommended",
+              "playtime_hours": 7.7,
+              "text": "после игры в попе больно",
+              "date": "23 November"
+            }
+          ]
+        },
+        "target_requests": 1
+      }
+    }
+  ],
+  "expected": {
+    "result": {
+      "kind": "outcome",
+      "outcome_id": "list_game_reviews_result",
+      "outcome_class": "success",
+      "case_id": "list_game_reviews_ok",
+      "data": {
+        "reviews": [
+          {
+            "author_steam_id": "76561198123072344",
+            "store_app_id": "570",
+            "review_url": "https://steamcommunity.com/profiles/76561198123072344/recommended/570/",
+            "recommendation": "Not Recommended",
+            "playtime_hours": 1385.8,
+            "text": "Skywrath mage has been nerfed. ♥♥♥♥ you to whoever thought of that. He's already good and balance but suddenly got nerfed from what he is good at. ♥♥♥♥ You",
+            "date": "23 November"
+          },
+          {
+            "author_steam_id": "76561199867842595",
+            "store_app_id": "570",
+            "review_url": "https://steamcommunity.com/profiles/76561199867842595/recommended/570/",
+            "recommendation": "Not Recommended",
+            "playtime_hours": 1028.2,
+            "text": "♥♥♥♥♥ и зачем и ♥♥♥♥♥",
+            "date": "23 November"
+          },
+          {
+            "author_steam_id": "76561198257346429",
+            "store_app_id": "570",
+            "review_url": "https://steamcommunity.com/profiles/76561198257346429/recommended/570/",
+            "recommendation": "Not Recommended",
+            "playtime_hours": 928.7,
+            "text": "Very bad design on the ranked report system...it turns out you can get banned if you try to win the game with pos 4 and all the other lines failed if your team reports you for griefing or role abuse. And om top of that there are no actions on the guy who let you die or just right-clicked on you to grief and not get afk penalty...I use to love this game, but recently it seems just another disappointment...the matchmaking is very bad also...you get one team of two players but the other team gets two of them and they just play much more coordinated...and the stats of the players is also very different... you just cannot get undefined players in legend or place legend 3-4 star team vs archon 2 star team...",
+            "date": "23 November"
+          },
+          {
+            "author_steam_id": "76561199877734670",
+            "store_app_id": "570",
+            "review_url": "https://steamcommunity.com/profiles/76561199877734670/recommended/570/",
+            "recommendation": "Not Recommended",
+            "playtime_hours": 2688.3,
+            "text": "надеюсь игру удалят",
+            "date": "23 November"
+          },
+          {
+            "author_steam_id": "76561199508759210",
+            "store_app_id": "570",
+            "review_url": "https://steamcommunity.com/profiles/76561199508759210/recommended/570/",
+            "recommendation": "Not Recommended",
+            "playtime_hours": 7.7,
+            "text": "после игры в попе больно",
+            "date": "23 November"
+          }
+        ]
+      },
+      "retry_after_ms": null,
+      "attempts": 1
+    }
+  },
+  "caller_bounds": null,
+  "input_mode_id": null
+}

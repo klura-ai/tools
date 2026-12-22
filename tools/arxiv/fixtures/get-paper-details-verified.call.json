@@ -1,0 +1,123 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "call",
+  "version": "0.1.3",
+  "capability": "get_paper_details",
+  "input": {
+    "paper_id": "1706.03762"
+  },
+  "responses": [
+    {
+      "strategy_id": "get_paper_details_v1",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "text/html; charset=utf-8"
+        },
+        "media_type": "text/html",
+        "body_kind": "json_object",
+        "body": {
+          "title": "Attention Is All You Need",
+          "authors": [
+            "Vaswani, Ashish",
+            "Shazeer, Noam",
+            "Parmar, Niki",
+            "Uszkoreit, Jakob",
+            "Jones, Llion",
+            "Gomez, Aidan N.",
+            "Kaiser, Lukasz",
+            "Polosukhin, Illia"
+          ],
+          "abstract": "The dominant sequence transduction models are based on complex recurrent or convolutional neural networks in an encoder-decoder configuration. The best performing models also connect the encoder and decoder through an attention mechanism. We propose a new simple network architecture, the Transformer, based solely on attention mechanisms, dispensing with recurrence and convolutions entirely. Experiments on two machine translation tasks show these models to be superior in quality while being more parallelizable and requiring significantly less time to train. Our model achieves 28.4 BLEU on the WMT 2014 English-to-German translation task, improving over the existing best results, including ensembles by over 2 BLEU. On the WMT 2014 English-to-French translation task, our model establishes a new single-model state-of-the-art BLEU score of 41.8 after training for 3.5 days on eight GPUs, a small fraction of the training costs of the best models from the literature. We show that the Transformer generalizes well to other tasks by applying it successfully to English constituency parsing both with large and limited training data.",
+          "categories_raw": "Computation and Language (cs.CL); Machine Learning (cs.LG)",
+          "primary_category": "Computation and Language (cs.CL)",
+          "arxiv_doi_url": "https://doi.org/10.48550/arXiv.1706.03762",
+          "arxiv_id": "1706.03762",
+          "versioned_url": "https://arxiv.org/abs/1706.03762v7",
+          "pdf_url": "https://arxiv.org/pdf/1706.03762",
+          "submitted_date": "2017/06/12",
+          "revised_date": "2023/08/02",
+          "metatable_rows": [
+            {
+              "label": "Comments:",
+              "value": "15 pages, 5 figures"
+            },
+            {
+              "label": "Subjects:",
+              "value": "Computation and Language (cs.CL); Machine Learning (cs.LG)"
+            },
+            {
+              "label": "Cite as:",
+              "value": "arXiv:1706.03762 [cs.CL]"
+            },
+            {
+              "label": "",
+              "value": "(or \n              arXiv:1706.03762v7 [cs.CL] for this version)"
+            },
+            {
+              "label": "",
+              "value": "https://doi.org/10.48550/arXiv.1706.03762\n              \n                \n                Focus to learn more\n              \n              \n              \n                                  arXiv-issued DOI via DataCite"
+            }
+          ]
+        },
+        "target_requests": 1
+      }
+    }
+  ],
+  "expected": {
+    "result": {
+      "kind": "outcome",
+      "outcome_id": "get_paper_details_result",
+      "outcome_class": "success",
+      "case_id": "get_paper_details_ok",
+      "data": {
+        "title": "Attention Is All You Need",
+        "authors": [
+          "Vaswani, Ashish",
+          "Shazeer, Noam",
+          "Parmar, Niki",
+          "Uszkoreit, Jakob",
+          "Jones, Llion",
+          "Gomez, Aidan N.",
+          "Kaiser, Lukasz",
+          "Polosukhin, Illia"
+        ],
+        "abstract": "The dominant sequence transduction models are based on complex recurrent or convolutional neural networks in an encoder-decoder configuration. The best performing models also connect the encoder and decoder through an attention mechanism. We propose a new simple network architecture, the Transformer, based solely on attention mechanisms, dispensing with recurrence and convolutions entirely. Experiments on two machine translation tasks show these models to be superior in quality while being more parallelizable and requiring significantly less time to train. Our model achieves 28.4 BLEU on the WMT 2014 English-to-German translation task, improving over the existing best results, including ensembles by over 2 BLEU. On the WMT 2014 English-to-French translation task, our model establishes a new single-model state-of-the-art BLEU score of 41.8 after training for 3.5 days on eight GPUs, a small fraction of the training costs of the best models from the literature. We show that the Transformer generalizes well to other tasks by applying it successfully to English constituency parsing both with large and limited training data.",
+        "categories_raw": "Computation and Language (cs.CL); Machine Learning (cs.LG)",
+        "primary_category": "Computation and Language (cs.CL)",
+        "arxiv_doi_url": "https://doi.org/10.48550/arXiv.1706.03762",
+        "arxiv_id": "1706.03762",
+        "versioned_url": "https://arxiv.org/abs/1706.03762v7",
+        "pdf_url": "https://arxiv.org/pdf/1706.03762",
+        "submitted_date": "2017/06/12",
+        "revised_date": "2023/08/02",
+        "metatable_rows": [
+          {
+            "label": "Comments:",
+            "value": "15 pages, 5 figures"
+          },
+          {
+            "label": "Subjects:",
+            "value": "Computation and Language (cs.CL); Machine Learning (cs.LG)"
+          },
+          {
+            "label": "Cite as:",
+            "value": "arXiv:1706.03762 [cs.CL]"
+          },
+          {
+            "label": "",
+            "value": "(or \n              arXiv:1706.03762v7 [cs.CL] for this version)"
+          },
+          {
+            "label": "",
+            "value": "https://doi.org/10.48550/arXiv.1706.03762\n              \n                \n                Focus to learn more\n              \n              \n              \n                                  arXiv-issued DOI via DataCite"
+          }
+        ]
+      },
+      "retry_after_ms": null,
+      "attempts": 1
+    }
+  },
+  "caller_bounds": null,
+  "input_mode_id": null
+}

@@ -1,0 +1,24 @@
+{
+  "registry_catalog_schema_version": 1,
+  "display_name": "RubyGems",
+  "description": "Search Ruby gems and read a gem's metadata and published versions locally.",
+  "domains": [
+    "rubygems.org"
+  ],
+  "tags": [
+    "developer-tools",
+    "packages",
+    "ruby"
+  ],
+  "stable_version": "0.1.1",
+  "releases": [
+    {
+      "source": "package.source.json",
+      "state": "installable",
+      "runtime_range": {
+        "minimum_inclusive": "0.7.10",
+        "maximum_exclusive": "0.8.0"
+      }
+    }
+  ]
+}

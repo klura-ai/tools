@@ -1,0 +1,129 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "call",
+  "version": "0.1.3",
+  "capability": "list_related_articles",
+  "input": {
+    "pmid": "33684123"
+  },
+  "responses": [
+    {
+      "strategy_id": "list_related_articles_v1",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "media_type": "application/json",
+        "body_kind": "json_array",
+        "body": [
+          {
+            "pmid": "32869404",
+            "title": "Renegotiating dimensions of the self: A systematic review and qualitative evidence synthesis of the lived experience of self-managing rheumatoid arthritis.",
+            "url": "/32869404/",
+            "authors": "Donnelly S, Manning M, Mannan H, Wilson AG, Kroll T.",
+            "authors_short": "Donnelly S, et al.",
+            "journal_citation": "Health Expect. 2020 Dec;23(6):1388-1411. doi: 10.1111/hex.13122. Epub 2020 Sep 1.",
+            "journal_citation_short": "Health Expect. 2020."
+          },
+          {
+            "pmid": "28823567",
+            "title": "Participants' experiences of an Education, self-management and upper extremity eXercise Training for people with Rheumatoid Arthritis programme (EXTRA).",
+            "url": "/28823567/",
+            "authors": "Bearne LM, Manning VL, Choy E, Scott DL, Hurley MV.",
+            "authors_short": "Bearne LM, et al.",
+            "journal_citation": "Physiotherapy. 2017 Dec;103(4):430-438. doi: 10.1016/j.physio.2016.12.002. Epub 2016 Dec 21.",
+            "journal_citation_short": "Physiotherapy. 2017."
+          },
+          {
+            "pmid": "26880258",
+            "title": "The Use of Avoidance, Adjustment, Interaction and Acceptance Strategies to Handle Participation Restrictions Among Swedish Men with Early Rheumatoid Arthritis.",
+            "url": "/26880258/",
+            "authors": "Östlund G, Thyberg I, Valtersson E, Björk M, Annette S.",
+            "authors_short": "Östlund G, et al.",
+            "journal_citation": "Musculoskeletal Care. 2016 Dec;14(4):206-218. doi: 10.1002/msc.1131. Epub 2016 Feb 16.",
+            "journal_citation_short": "Musculoskeletal Care. 2016."
+          },
+          {
+            "pmid": "38966113",
+            "title": "Meaning of nutrition for cancer survivors: a photovoice study.",
+            "url": "/38966113/",
+            "authors": "O'Callaghan N, Douglas P, Keaver L.",
+            "authors_short": "O'Callaghan N, et al.",
+            "journal_citation": "BMJ Nutr Prev Health. 2024 Feb 21;7(1):112-118. doi: 10.1136/bmjnph-2023-000822. eCollection 2024.",
+            "journal_citation_short": "BMJ Nutr Prev Health. 2024."
+          },
+          {
+            "pmid": "39949202",
+            "title": "Intersecting factors of disadvantage and discrimination and their effect on daily life during the coronavirus pandemic: the CICADA-ME mixed-methods study.",
+            "url": "/39949202/",
+            "authors": "Rivas C, Moore AP, Thomson A, Anand K, Lal ZZ, Wu AF, Aksoy O.",
+            "authors_short": "Rivas C, et al.",
+            "journal_citation": "Health Soc Care Deliv Res. 2025 Feb;13(2):1-185. doi: 10.3310/KYTF4381.",
+            "journal_citation_short": "Health Soc Care Deliv Res. 2025."
+          }
+        ],
+        "target_requests": 1
+      }
+    }
+  ],
+  "expected": {
+    "result": {
+      "kind": "outcome",
+      "outcome_id": "list_related_articles_result",
+      "outcome_class": "success",
+      "case_id": "list_related_articles_ok",
+      "data": [
+        {
+          "pmid": "32869404",
+          "title": "Renegotiating dimensions of the self: A systematic review and qualitative evidence synthesis of the lived experience of self-managing rheumatoid arthritis.",
+          "url": "/32869404/",
+          "authors": "Donnelly S, Manning M, Mannan H, Wilson AG, Kroll T.",
+          "authors_short": "Donnelly S, et al.",
+          "journal_citation": "Health Expect. 2020 Dec;23(6):1388-1411. doi: 10.1111/hex.13122. Epub 2020 Sep 1.",
+          "journal_citation_short": "Health Expect. 2020."
+        },
+        {
+          "pmid": "28823567",
+          "title": "Participants' experiences of an Education, self-management and upper extremity eXercise Training for people with Rheumatoid Arthritis programme (EXTRA).",
+          "url": "/28823567/",
+          "authors": "Bearne LM, Manning VL, Choy E, Scott DL, Hurley MV.",
+          "authors_short": "Bearne LM, et al.",
+          "journal_citation": "Physiotherapy. 2017 Dec;103(4):430-438. doi: 10.1016/j.physio.2016.12.002. Epub 2016 Dec 21.",
+          "journal_citation_short": "Physiotherapy. 2017."
+        },
+        {
+          "pmid": "26880258",
+          "title": "The Use of Avoidance, Adjustment, Interaction and Acceptance Strategies to Handle Participation Restrictions Among Swedish Men with Early Rheumatoid Arthritis.",
+          "url": "/26880258/",
+          "authors": "Östlund G, Thyberg I, Valtersson E, Björk M, Annette S.",
+          "authors_short": "Östlund G, et al.",
+          "journal_citation": "Musculoskeletal Care. 2016 Dec;14(4):206-218. doi: 10.1002/msc.1131. Epub 2016 Feb 16.",
+          "journal_citation_short": "Musculoskeletal Care. 2016."
+        },
+        {
+          "pmid": "38966113",
+          "title": "Meaning of nutrition for cancer survivors: a photovoice study.",
+          "url": "/38966113/",
+          "authors": "O'Callaghan N, Douglas P, Keaver L.",
+          "authors_short": "O'Callaghan N, et al.",
+          "journal_citation": "BMJ Nutr Prev Health. 2024 Feb 21;7(1):112-118. doi: 10.1136/bmjnph-2023-000822. eCollection 2024.",
+          "journal_citation_short": "BMJ Nutr Prev Health. 2024."
+        },
+        {
+          "pmid": "39949202",
+          "title": "Intersecting factors of disadvantage and discrimination and their effect on daily life during the coronavirus pandemic: the CICADA-ME mixed-methods study.",
+          "url": "/39949202/",
+          "authors": "Rivas C, Moore AP, Thomson A, Anand K, Lal ZZ, Wu AF, Aksoy O.",
+          "authors_short": "Rivas C, et al.",
+          "journal_citation": "Health Soc Care Deliv Res. 2025 Feb;13(2):1-185. doi: 10.3310/KYTF4381.",
+          "journal_citation_short": "Health Soc Care Deliv Res. 2025."
+        }
+      ],
+      "retry_after_ms": null,
+      "attempts": 1
+    }
+  },
+  "caller_bounds": null,
+  "input_mode_id": null
+}

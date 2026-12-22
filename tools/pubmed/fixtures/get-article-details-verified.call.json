@@ -1,0 +1,187 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "call",
+  "version": "0.1.3",
+  "capability": "get_article_details",
+  "input": {
+    "pmid": "31452104"
+  },
+  "responses": [
+    {
+      "strategy_id": "get_article_details_v1",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "media_type": "application/json",
+        "body_kind": "json_object",
+        "body": {
+          "pmid": "31452104",
+          "title": "Molegro Virtual Docker for Docking.",
+          "authors": [
+            {
+              "last_name": "Bitencourt-Ferreira",
+              "fore_name": "Gabriela",
+              "initials": "G"
+            },
+            {
+              "last_name": "de Azevedo",
+              "fore_name": "Walter Filgueira",
+              "initials": "WF"
+            }
+          ],
+          "abstract": "Molegro Virtual Docker is a protein-ligand docking simulation program that allows us to carry out docking simulations in a fully integrated computational package. MVD has been successfully applied to hundreds of different proteins, with docking performance similar to other docking programs such as AutoDock4 and AutoDock Vina. The program MVD has four search algorithms and four native scoring functions. Considering that we may have water molecules or not in the docking simulations, we have a total of 32 docking protocols. The integration of the programs SAnDReS ( https://github.com/azevedolab/sandres ) and MVD opens the possibility to carry out a detailed statistical analysis of docking results, which adds to the native capabilities of the program MVD. In this chapter, we describe a tutorial to carry out docking simulations with MVD and how to perform a statistical analysis of the docking results with the program SAnDReS. To illustrate the integration of both programs, we describe the redocking simulation focused the cyclin-dependent kinase 2 in complex with a competitive inhibitor.",
+          "journal": "Methods in molecular biology (Clifton, N.J.)",
+          "doi": "10.1007/978-1-4939-9752-7_10",
+          "mesh_terms": [
+            {
+              "term": "Binding Sites",
+              "ui": "D001665",
+              "major_topic": "N"
+            },
+            {
+              "term": "Cyclin-Dependent Kinase 2",
+              "ui": "D051357",
+              "major_topic": "N"
+            },
+            {
+              "term": "Drug Design",
+              "ui": "D015195",
+              "major_topic": "N"
+            },
+            {
+              "term": "Humans",
+              "ui": "D006801",
+              "major_topic": "N"
+            },
+            {
+              "term": "Ligands",
+              "ui": "D008024",
+              "major_topic": "N"
+            },
+            {
+              "term": "Molecular Docking Simulation",
+              "ui": "D062105",
+              "major_topic": "Y"
+            },
+            {
+              "term": "Molecular Dynamics Simulation",
+              "ui": "D056004",
+              "major_topic": "Y"
+            },
+            {
+              "term": "Protein Binding",
+              "ui": "D011485",
+              "major_topic": "N"
+            },
+            {
+              "term": "Proteins",
+              "ui": "D011506",
+              "major_topic": "N"
+            },
+            {
+              "term": "Software",
+              "ui": "D012984",
+              "major_topic": "Y"
+            },
+            {
+              "term": "User-Computer Interface",
+              "ui": "D014584",
+              "major_topic": "N"
+            }
+          ]
+        },
+        "target_requests": 1
+      }
+    }
+  ],
+  "expected": {
+    "result": {
+      "kind": "outcome",
+      "outcome_id": "get_article_details_result",
+      "outcome_class": "success",
+      "case_id": "get_article_details_ok",
+      "data": {
+        "pmid": "31452104",
+        "title": "Molegro Virtual Docker for Docking.",
+        "authors": [
+          {
+            "last_name": "Bitencourt-Ferreira",
+            "fore_name": "Gabriela",
+            "initials": "G"
+          },
+          {
+            "last_name": "de Azevedo",
+            "fore_name": "Walter Filgueira",
+            "initials": "WF"
+          }
+        ],
+        "abstract": "Molegro Virtual Docker is a protein-ligand docking simulation program that allows us to carry out docking simulations in a fully integrated computational package. MVD has been successfully applied to hundreds of different proteins, with docking performance similar to other docking programs such as AutoDock4 and AutoDock Vina. The program MVD has four search algorithms and four native scoring functions. Considering that we may have water molecules or not in the docking simulations, we have a total of 32 docking protocols. The integration of the programs SAnDReS ( https://github.com/azevedolab/sandres ) and MVD opens the possibility to carry out a detailed statistical analysis of docking results, which adds to the native capabilities of the program MVD. In this chapter, we describe a tutorial to carry out docking simulations with MVD and how to perform a statistical analysis of the docking results with the program SAnDReS. To illustrate the integration of both programs, we describe the redocking simulation focused the cyclin-dependent kinase 2 in complex with a competitive inhibitor.",
+        "journal": "Methods in molecular biology (Clifton, N.J.)",
+        "doi": "10.1007/978-1-4939-9752-7_10",
+        "mesh_terms": [
+          {
+            "term": "Binding Sites",
+            "ui": "D001665",
+            "major_topic": "N"
+          },
+          {
+            "term": "Cyclin-Dependent Kinase 2",
+            "ui": "D051357",
+            "major_topic": "N"
+          },
+          {
+            "term": "Drug Design",
+            "ui": "D015195",
+            "major_topic": "N"
+          },
+          {
+            "term": "Humans",
+            "ui": "D006801",
+            "major_topic": "N"
+          },
+          {
+            "term": "Ligands",
+            "ui": "D008024",
+            "major_topic": "N"
+          },
+          {
+            "term": "Molecular Docking Simulation",
+            "ui": "D062105",
+            "major_topic": "Y"
+          },
+          {
+            "term": "Molecular Dynamics Simulation",
+            "ui": "D056004",
+            "major_topic": "Y"
+          },
+          {
+            "term": "Protein Binding",
+            "ui": "D011485",
+            "major_topic": "N"
+          },
+          {
+            "term": "Proteins",
+            "ui": "D011506",
+            "major_topic": "N"
+          },
+          {
+            "term": "Software",
+            "ui": "D012984",
+            "major_topic": "Y"
+          },
+          {
+            "term": "User-Computer Interface",
+            "ui": "D014584",
+            "major_topic": "N"
+          }
+        ]
+      },
+      "retry_after_ms": null,
+      "attempts": 1
+    }
+  },
+  "caller_bounds": null,
+  "input_mode_id": null
+}

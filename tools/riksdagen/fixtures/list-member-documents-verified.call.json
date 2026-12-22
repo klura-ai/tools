@@ -1,0 +1,407 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "call",
+  "version": "0.1.1",
+  "capability": "list_member_documents",
+  "input": {
+    "member_id": "0973782197017"
+  },
+  "responses": [
+    {
+      "strategy_id": "list_member_documents_v1",
+      "response": {
+        "status": 200,
+        "headers": {},
+        "media_type": "application/json",
+        "body_kind": "json_object",
+        "body": {
+          "total_hits": 1539,
+          "page": 1,
+          "total_pages": 77,
+          "documents": [
+            {
+              "dok_id": "HE022954",
+              "titel": "Utgiftsområde 6 Försvar och samhällets krisberedskap",
+              "datum": "2026-11-27",
+              "doktyp": "mot",
+              "organ": "FiU",
+              "beteckning": "2954",
+              "rm": "2026/27"
+            },
+            {
+              "dok_id": "HE022637",
+              "titel": "Förbättrat stöd till gravida och unga föräldrar",
+              "datum": "2026-11-26",
+              "doktyp": "mot",
+              "organ": "SoU",
+              "beteckning": "2637",
+              "rm": "2026/27"
+            },
+            {
+              "dok_id": "HE022636",
+              "titel": "Könsdysfori hos barn och unga – omsorg, inte ideologi",
+              "datum": "2026-11-26",
+              "doktyp": "mot",
+              "organ": "SoU",
+              "beteckning": "2636",
+              "rm": "2026/27"
+            },
+            {
+              "dok_id": "HE022635",
+              "titel": "Palliativ vård i stället för dödshjälp",
+              "datum": "2026-11-26",
+              "doktyp": "mot",
+              "organ": "SoU",
+              "beteckning": "2635",
+              "rm": "2026/27"
+            },
+            {
+              "dok_id": "HE022507",
+              "titel": "Riktlinjer för fosterdiagnostik",
+              "datum": "2026-11-26",
+              "doktyp": "mot",
+              "organ": "SoU",
+              "beteckning": "2507",
+              "rm": "2026/27"
+            },
+            {
+              "dok_id": "HE022500",
+              "titel": "Åtgärder för ökat barnafödande",
+              "datum": "2026-11-26",
+              "doktyp": "mot",
+              "organ": "SoU",
+              "beteckning": "2500",
+              "rm": "2026/27"
+            },
+            {
+              "dok_id": "HE021924",
+              "titel": "Statens förmåga att upptäcka fusk och kriminalitet",
+              "datum": "2026-11-25",
+              "doktyp": "mot",
+              "organ": "FiU",
+              "beteckning": "1924",
+              "rm": "2026/27"
+            },
+            {
+              "dok_id": "HE021745",
+              "titel": "Skjutbanor som kritisk infrastruktur",
+              "datum": "2026-11-24",
+              "doktyp": "mot",
+              "organ": "FöU",
+              "beteckning": "1745",
+              "rm": "2026/27"
+            },
+            {
+              "dok_id": "HE021721",
+              "titel": "Nolltolerans mot antisemitiska manifestationer",
+              "datum": "2026-11-24",
+              "doktyp": "mot",
+              "organ": "JuU",
+              "beteckning": "1721",
+              "rm": "2026/27"
+            },
+            {
+              "dok_id": "HE021710",
+              "titel": "Åtgärder mot surrogatmödraskap",
+              "datum": "2026-11-24",
+              "doktyp": "mot",
+              "organ": "SoU",
+              "beteckning": "1710",
+              "rm": "2026/27"
+            },
+            {
+              "dok_id": "HE021675",
+              "titel": "Fyra spår mellan Uppsala och Stockholm",
+              "datum": "2026-11-24",
+              "doktyp": "mot",
+              "organ": "TU",
+              "beteckning": "1675",
+              "rm": "2026/27"
+            },
+            {
+              "dok_id": "HE021671",
+              "titel": "Ottawakonventionen och truppminor",
+              "datum": "2026-11-24",
+              "doktyp": "mot",
+              "organ": "UU",
+              "beteckning": "1671",
+              "rm": "2026/27"
+            },
+            {
+              "dok_id": "HE021670",
+              "titel": "Sveriges skyldighet att utreda Raoul Wallenbergs öde",
+              "datum": "2026-11-24",
+              "doktyp": "mot",
+              "organ": "UU",
+              "beteckning": "1670",
+              "rm": "2026/27"
+            },
+            {
+              "dok_id": "HE021665",
+              "titel": "Religionsfrihet för förföljda kristna och andra trosminoriteter",
+              "datum": "2026-11-24",
+              "doktyp": "mot",
+              "organ": "UU",
+              "beteckning": "1665",
+              "rm": "2026/27"
+            },
+            {
+              "dok_id": "HE021664",
+              "titel": "Sveriges erkännande av Somaliland",
+              "datum": "2026-11-24",
+              "doktyp": "mot",
+              "organ": "UU",
+              "beteckning": "1664",
+              "rm": "2026/27"
+            },
+            {
+              "dok_id": "HE021663",
+              "titel": "Stridsflyg på F 16 och stärkt luftförsvar av huvudstadsregionen",
+              "datum": "2026-11-24",
+              "doktyp": "mot",
+              "organ": "FöU",
+              "beteckning": "1663",
+              "rm": "2026/27"
+            },
+            {
+              "dok_id": "HE021660",
+              "titel": "Flytt av Sveriges ambassad i Israel till Jerusalem",
+              "datum": "2026-11-24",
+              "doktyp": "mot",
+              "organ": "UU",
+              "beteckning": "1660",
+              "rm": "2026/27"
+            },
+            {
+              "dok_id": "HE021635",
+              "titel": "Frivilligpersonalens ekonomiska villkor",
+              "datum": "2026-11-24",
+              "doktyp": "mot",
+              "organ": "FöU",
+              "beteckning": "1635",
+              "rm": "2026/27"
+            },
+            {
+              "dok_id": "HE021634",
+              "titel": "En officersutbildning för framtidens försvar",
+              "datum": "2026-11-24",
+              "doktyp": "mot",
+              "organ": "FöU",
+              "beteckning": "1634",
+              "rm": "2026/27"
+            },
+            {
+              "dok_id": "HE021392",
+              "titel": "Porrfri barndom – stärkt skydd för barn från pornografi på nätet",
+              "datum": "2026-11-24",
+              "doktyp": "mot",
+              "organ": "KU",
+              "beteckning": "1392",
+              "rm": "2026/27"
+            }
+          ]
+        },
+        "target_requests": 2
+      }
+    }
+  ],
+  "expected": {
+    "result": {
+      "kind": "outcome",
+      "outcome_id": "list_member_documents_result",
+      "outcome_class": "success",
+      "case_id": "list_member_documents_ok",
+      "data": {
+        "total_hits": 1539,
+        "page": 1,
+        "total_pages": 77,
+        "documents": [
+          {
+            "dok_id": "HE022954",
+            "titel": "Utgiftsområde 6 Försvar och samhällets krisberedskap",
+            "datum": "2026-11-27",
+            "doktyp": "mot",
+            "organ": "FiU",
+            "beteckning": "2954",
+            "rm": "2026/27"
+          },
+          {
+            "dok_id": "HE022637",
+            "titel": "Förbättrat stöd till gravida och unga föräldrar",
+            "datum": "2026-11-26",
+            "doktyp": "mot",
+            "organ": "SoU",
+            "beteckning": "2637",
+            "rm": "2026/27"
+          },
+          {
+            "dok_id": "HE022636",
+            "titel": "Könsdysfori hos barn och unga – omsorg, inte ideologi",
+            "datum": "2026-11-26",
+            "doktyp": "mot",
+            "organ": "SoU",
+            "beteckning": "2636",
+            "rm": "2026/27"
+          },
+          {
+            "dok_id": "HE022635",
+            "titel": "Palliativ vård i stället för dödshjälp",
+            "datum": "2026-11-26",
+            "doktyp": "mot",
+            "organ": "SoU",
+            "beteckning": "2635",
+            "rm": "2026/27"
+          },
+          {
+            "dok_id": "HE022507",
+            "titel": "Riktlinjer för fosterdiagnostik",
+            "datum": "2026-11-26",
+            "doktyp": "mot",
+            "organ": "SoU",
+            "beteckning": "2507",
+            "rm": "2026/27"
+          },
+          {
+            "dok_id": "HE022500",
+            "titel": "Åtgärder för ökat barnafödande",
+            "datum": "2026-11-26",
+            "doktyp": "mot",
+            "organ": "SoU",
+            "beteckning": "2500",
+            "rm": "2026/27"
+          },
+          {
+            "dok_id": "HE021924",
+            "titel": "Statens förmåga att upptäcka fusk och kriminalitet",
+            "datum": "2026-11-25",
+            "doktyp": "mot",
+            "organ": "FiU",
+            "beteckning": "1924",
+            "rm": "2026/27"
+          },
+          {
+            "dok_id": "HE021745",
+            "titel": "Skjutbanor som kritisk infrastruktur",
+            "datum": "2026-11-24",
+            "doktyp": "mot",
+            "organ": "FöU",
+            "beteckning": "1745",
+            "rm": "2026/27"
+          },
+          {
+            "dok_id": "HE021721",
+            "titel": "Nolltolerans mot antisemitiska manifestationer",
+            "datum": "2026-11-24",
+            "doktyp": "mot",
+            "organ": "JuU",
+            "beteckning": "1721",
+            "rm": "2026/27"
+          },
+          {
+            "dok_id": "HE021710",
+            "titel": "Åtgärder mot surrogatmödraskap",
+            "datum": "2026-11-24",
+            "doktyp": "mot",
+            "organ": "SoU",
+            "beteckning": "1710",
+            "rm": "2026/27"
+          },
+          {
+            "dok_id": "HE021675",
+            "titel": "Fyra spår mellan Uppsala och Stockholm",
+            "datum": "2026-11-24",
+            "doktyp": "mot",
+            "organ": "TU",
+            "beteckning": "1675",
+            "rm": "2026/27"
+          },
+          {
+            "dok_id": "HE021671",
+            "titel": "Ottawakonventionen och truppminor",
+            "datum": "2026-11-24",
+            "doktyp": "mot",
+            "organ": "UU",
+            "beteckning": "1671",
+            "rm": "2026/27"
+          },
+          {
+            "dok_id": "HE021670",
+            "titel": "Sveriges skyldighet att utreda Raoul Wallenbergs öde",
+            "datum": "2026-11-24",
+            "doktyp": "mot",
+            "organ": "UU",
+            "beteckning": "1670",
+            "rm": "2026/27"
+          },
+          {
+            "dok_id": "HE021665",
+            "titel": "Religionsfrihet för förföljda kristna och andra trosminoriteter",
+            "datum": "2026-11-24",
+            "doktyp": "mot",
+            "organ": "UU",
+            "beteckning": "1665",
+            "rm": "2026/27"
+          },
+          {
+            "dok_id": "HE021664",
+            "titel": "Sveriges erkännande av Somaliland",
+            "datum": "2026-11-24",
+            "doktyp": "mot",
+            "organ": "UU",
+            "beteckning": "1664",
+            "rm": "2026/27"
+          },
+          {
+            "dok_id": "HE021663",
+            "titel": "Stridsflyg på F 16 och stärkt luftförsvar av huvudstadsregionen",
+            "datum": "2026-11-24",
+            "doktyp": "mot",
+            "organ": "FöU",
+            "beteckning": "1663",
+            "rm": "2026/27"
+          },
+          {
+            "dok_id": "HE021660",
+            "titel": "Flytt av Sveriges ambassad i Israel till Jerusalem",
+            "datum": "2026-11-24",
+            "doktyp": "mot",
+            "organ": "UU",
+            "beteckning": "1660",
+            "rm": "2026/27"
+          },
+          {
+            "dok_id": "HE021635",
+            "titel": "Frivilligpersonalens ekonomiska villkor",
+            "datum": "2026-11-24",
+            "doktyp": "mot",
+            "organ": "FöU",
+            "beteckning": "1635",
+            "rm": "2026/27"
+          },
+          {
+            "dok_id": "HE021634",
+            "titel": "En officersutbildning för framtidens försvar",
+            "datum": "2026-11-24",
+            "doktyp": "mot",
+            "organ": "FöU",
+            "beteckning": "1634",
+            "rm": "2026/27"
+          },
+          {
+            "dok_id": "HE021392",
+            "titel": "Porrfri barndom – stärkt skydd för barn från pornografi på nätet",
+            "datum": "2026-11-24",
+            "doktyp": "mot",
+            "organ": "KU",
+            "beteckning": "1392",
+            "rm": "2026/27"
+          }
+        ]
+      },
+      "retry_after_ms": null,
+      "attempts": 2
+    }
+  },
+  "caller_bounds": null,
+  "input_mode_id": null
+}

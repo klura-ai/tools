@@ -1,0 +1,143 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "call",
+  "version": "0.1.3",
+  "capability": "search_locations",
+  "input": {
+    "name": "Reykjavik"
+  },
+  "responses": [
+    {
+      "strategy_id": "search_locations_v1",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "media_type": "application/json",
+        "body_kind": "json_object",
+        "body": {
+          "results": [
+            {
+              "id": 3413829,
+              "name": "Reykjavik",
+              "latitude": 64.13548,
+              "longitude": -21.89541,
+              "elevation": 37,
+              "feature_code": "PPLC",
+              "country_code": "IS",
+              "admin1_id": 3426182,
+              "admin2_id": 3413831,
+              "timezone": "Atlantic/Reykjavik",
+              "population": 118918,
+              "postcodes": [
+                "101",
+                "103",
+                "104",
+                "105",
+                "107",
+                "108",
+                "109",
+                "110",
+                "111",
+                "112",
+                "113",
+                "116",
+                "150",
+                "155"
+              ],
+              "country_id": 2629691,
+              "country": "Iceland",
+              "admin1": "Capital Region",
+              "admin2": "Reykjavíkurborg"
+            },
+            {
+              "id": 6295712,
+              "name": "Reykjavik Airport",
+              "latitude": 64.13,
+              "longitude": -21.94056,
+              "elevation": 14,
+              "feature_code": "AIRP",
+              "country_code": "IS",
+              "admin1_id": 3426182,
+              "admin2_id": 3413831,
+              "timezone": "Atlantic/Reykjavik",
+              "country_id": 2629691,
+              "country": "Iceland",
+              "admin1": "Capital Region",
+              "admin2": "Reykjavíkurborg"
+            }
+          ],
+          "generationtime_ms": 0.096559525
+        },
+        "target_requests": 1
+      }
+    }
+  ],
+  "expected": {
+    "result": {
+      "kind": "outcome",
+      "outcome_id": "search_locations_result",
+      "outcome_class": "success",
+      "case_id": "search_locations_ok",
+      "data": {
+        "results": [
+          {
+            "id": 3413829,
+            "name": "Reykjavik",
+            "latitude": 64.13548,
+            "longitude": -21.89541,
+            "elevation": 37,
+            "feature_code": "PPLC",
+            "country_code": "IS",
+            "admin1_id": 3426182,
+            "admin2_id": 3413831,
+            "timezone": "Atlantic/Reykjavik",
+            "population": 118918,
+            "postcodes": [
+              "101",
+              "103",
+              "104",
+              "105",
+              "107",
+              "108",
+              "109",
+              "110",
+              "111",
+              "112",
+              "113",
+              "116",
+              "150",
+              "155"
+            ],
+            "country_id": 2629691,
+            "country": "Iceland",
+            "admin1": "Capital Region",
+            "admin2": "Reykjavíkurborg"
+          },
+          {
+            "id": 6295712,
+            "name": "Reykjavik Airport",
+            "latitude": 64.13,
+            "longitude": -21.94056,
+            "elevation": 14,
+            "feature_code": "AIRP",
+            "country_code": "IS",
+            "admin1_id": 3426182,
+            "admin2_id": 3413831,
+            "timezone": "Atlantic/Reykjavik",
+            "country_id": 2629691,
+            "country": "Iceland",
+            "admin1": "Capital Region",
+            "admin2": "Reykjavíkurborg"
+          }
+        ],
+        "generationtime_ms": 0.096559525
+      },
+      "retry_after_ms": null,
+      "attempts": 1
+    }
+  },
+  "caller_bounds": null,
+  "input_mode_id": null
+}

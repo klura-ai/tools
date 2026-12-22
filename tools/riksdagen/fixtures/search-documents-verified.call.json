@@ -1,0 +1,316 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "call",
+  "version": "0.1.1",
+  "capability": "search_documents",
+  "input": {
+    "query": "klimat",
+    "page": "2",
+    "limit": "10",
+    "sort": "datum"
+  },
+  "responses": [
+    {
+      "strategy_id": "search_documents_v1",
+      "response": {
+        "status": 200,
+        "headers": {},
+        "media_type": "application/json",
+        "body_kind": "json_object",
+        "body": {
+          "query": "klimat",
+          "sort": "datum",
+          "page": 2,
+          "page_size": 10,
+          "total_pages": 2249,
+          "total_hits": 22487,
+          "documents": [
+            {
+              "id": "heb358",
+              "dok_id": "HEB358",
+              "title": "Markerna berättar och minns",
+              "type": "sou",
+              "doktyp": "sou",
+              "date": "2026-09-30",
+              "rm": "2026",
+              "organ": "",
+              "beteckning": "58",
+              "url_html": "//data.riksdagen.se/dokument/HEB358.html",
+              "url_text": "//data.riksdagen.se/dokument/HEB358.text"
+            },
+            {
+              "id": "heb358d3",
+              "dok_id": "HEB358d3",
+              "title": "Markerna berättar och minns",
+              "type": "sou",
+              "doktyp": "sou",
+              "date": "2026-09-30",
+              "rm": "2026",
+              "organ": "",
+              "beteckning": "58",
+              "url_html": "//data.riksdagen.se/dokument/HEB358d3.html",
+              "url_text": "//data.riksdagen.se/dokument/HEB358d3.text"
+            },
+            {
+              "id": "heb358d2",
+              "dok_id": "HEB358d2",
+              "title": "Markerna berättar och minns",
+              "type": "sou",
+              "doktyp": "sou",
+              "date": "2026-09-30",
+              "rm": "2026",
+              "organ": "",
+              "beteckning": "58",
+              "url_html": "//data.riksdagen.se/dokument/HEB358d2.html",
+              "url_text": "//data.riksdagen.se/dokument/HEB358d2.text"
+            },
+            {
+              "id": "heb519",
+              "dok_id": "HEB519",
+              "title": "Tänk långsamt, agera fort – Försvarsmaktens styrning av resurser",
+              "type": "rir",
+              "doktyp": "rir",
+              "date": "2026-09-29",
+              "rm": "2026",
+              "organ": "RR",
+              "beteckning": "19",
+              "url_html": "//data.riksdagen.se/dokument/HEB519.html",
+              "url_text": "//data.riksdagen.se/dokument/HEB519.text"
+            },
+            {
+              "id": "he091",
+              "dok_id": "HE091",
+              "title": "Protokoll 2026/27:1 Måndagen den 28 september",
+              "type": "prot",
+              "doktyp": "prot",
+              "date": "2026-09-28",
+              "rm": "2026/27",
+              "organ": "",
+              "beteckning": "1",
+              "url_html": "//data.riksdagen.se/dokument/HE091.html",
+              "url_text": "//data.riksdagen.se/dokument/HE091.text"
+            },
+            {
+              "id": "hdd1amt",
+              "dok_id": "HDD1AMT",
+              "title": "Allmänna motionstiden 2025",
+              "type": "uttag",
+              "doktyp": "",
+              "date": "2026-09-21",
+              "rm": "2025/26",
+              "organ": "rd",
+              "beteckning": "AMT",
+              "url_html": "//data.riksdagen.se/dokument/HDD1AMT.html",
+              "url_text": "//data.riksdagen.se/dokument/HDD1AMT.text"
+            },
+            {
+              "id": "heb6498",
+              "dok_id": "HEB6498",
+              "title": "Förslag till Europaparlamentets och rådets förordning om ändring av förordning (EU) 2021/1139 vad gäller förenkling och införlivandet av WTO-avtalet om fiskesubventioner",
+              "type": "eu-dokument",
+              "doktyp": "eu-dokument",
+              "date": "2026-09-21",
+              "rm": "2026",
+              "organ": "Europeiska kommissionen",
+              "beteckning": "498",
+              "url_html": "//data.riksdagen.se/dokument/HEB6498.html",
+              "url_text": "//data.riksdagen.se/dokument/HEB6498.text"
+            },
+            {
+              "id": "hd0n50d2d9",
+              "dok_id": "HD0N50D2D9",
+              "title": "Kommenterad dagordning KKR den 24 september 2026",
+              "type": "eunbil",
+              "doktyp": "eunbil",
+              "date": "2026-09-18 09:00:00",
+              "rm": "2025/26",
+              "organ": "",
+              "beteckning": "50D2D9",
+              "url_html": "//data.riksdagen.se/dokument/HD0N50D2D9.html",
+              "url_text": "//data.riksdagen.se/dokument/HD0N50D2D9.text"
+            },
+            {
+              "id": "hd0n50d2d7",
+              "dok_id": "HD0N50D2D7",
+              "title": "Kommenterad dagordning GAC rådsmöte den 22 september 2026",
+              "type": "eunbil",
+              "doktyp": "eunbil",
+              "date": "2026-09-18 09:00:00",
+              "rm": "2025/26",
+              "organ": "",
+              "beteckning": "50D2D7",
+              "url_html": "//data.riksdagen.se/dokument/HD0N50D2D7.html",
+              "url_text": "//data.riksdagen.se/dokument/HD0N50D2D7.text"
+            },
+            {
+              "id": "hd0a51",
+              "dok_id": "HD0A51",
+              "title": "Fredagen den 18 september",
+              "type": "eunprot",
+              "doktyp": "eunprot",
+              "date": "2026-09-18",
+              "rm": "2025/26",
+              "organ": "EUN",
+              "beteckning": "51",
+              "url_html": "//data.riksdagen.se/dokument/HD0A51.html",
+              "url_text": "//data.riksdagen.se/dokument/HD0A51.text"
+            }
+          ]
+        },
+        "target_requests": 2
+      }
+    }
+  ],
+  "expected": {
+    "result": {
+      "kind": "outcome",
+      "outcome_id": "search_documents_result",
+      "outcome_class": "success",
+      "case_id": "search_documents_ok",
+      "data": {
+        "query": "klimat",
+        "sort": "datum",
+        "page": 2,
+        "page_size": 10,
+        "total_pages": 2249,
+        "total_hits": 22487,
+        "documents": [
+          {
+            "id": "heb358",
+            "dok_id": "HEB358",
+            "title": "Markerna berättar och minns",
+            "type": "sou",
+            "doktyp": "sou",
+            "date": "2026-09-30",
+            "rm": "2026",
+            "organ": "",
+            "beteckning": "58",
+            "url_html": "//data.riksdagen.se/dokument/HEB358.html",
+            "url_text": "//data.riksdagen.se/dokument/HEB358.text"
+          },
+          {
+            "id": "heb358d3",
+            "dok_id": "HEB358d3",
+            "title": "Markerna berättar och minns",
+            "type": "sou",
+            "doktyp": "sou",
+            "date": "2026-09-30",
+            "rm": "2026",
+            "organ": "",
+            "beteckning": "58",
+            "url_html": "//data.riksdagen.se/dokument/HEB358d3.html",
+            "url_text": "//data.riksdagen.se/dokument/HEB358d3.text"
+          },
+          {
+            "id": "heb358d2",
+            "dok_id": "HEB358d2",
+            "title": "Markerna berättar och minns",
+            "type": "sou",
+            "doktyp": "sou",
+            "date": "2026-09-30",
+            "rm": "2026",
+            "organ": "",
+            "beteckning": "58",
+            "url_html": "//data.riksdagen.se/dokument/HEB358d2.html",
+            "url_text": "//data.riksdagen.se/dokument/HEB358d2.text"
+          },
+          {
+            "id": "heb519",
+            "dok_id": "HEB519",
+            "title": "Tänk långsamt, agera fort – Försvarsmaktens styrning av resurser",
+            "type": "rir",
+            "doktyp": "rir",
+            "date": "2026-09-29",
+            "rm": "2026",
+            "organ": "RR",
+            "beteckning": "19",
+            "url_html": "//data.riksdagen.se/dokument/HEB519.html",
+            "url_text": "//data.riksdagen.se/dokument/HEB519.text"
+          },
+          {
+            "id": "he091",
+            "dok_id": "HE091",
+            "title": "Protokoll 2026/27:1 Måndagen den 28 september",
+            "type": "prot",
+            "doktyp": "prot",
+            "date": "2026-09-28",
+            "rm": "2026/27",
+            "organ": "",
+            "beteckning": "1",
+            "url_html": "//data.riksdagen.se/dokument/HE091.html",
+            "url_text": "//data.riksdagen.se/dokument/HE091.text"
+          },
+          {
+            "id": "hdd1amt",
+            "dok_id": "HDD1AMT",
+            "title": "Allmänna motionstiden 2025",
+            "type": "uttag",
+            "doktyp": "",
+            "date": "2026-09-21",
+            "rm": "2025/26",
+            "organ": "rd",
+            "beteckning": "AMT",
+            "url_html": "//data.riksdagen.se/dokument/HDD1AMT.html",
+            "url_text": "//data.riksdagen.se/dokument/HDD1AMT.text"
+          },
+          {
+            "id": "heb6498",
+            "dok_id": "HEB6498",
+            "title": "Förslag till Europaparlamentets och rådets förordning om ändring av förordning (EU) 2021/1139 vad gäller förenkling och införlivandet av WTO-avtalet om fiskesubventioner",
+            "type": "eu-dokument",
+            "doktyp": "eu-dokument",
+            "date": "2026-09-21",
+            "rm": "2026",
+            "organ": "Europeiska kommissionen",
+            "beteckning": "498",
+            "url_html": "//data.riksdagen.se/dokument/HEB6498.html",
+            "url_text": "//data.riksdagen.se/dokument/HEB6498.text"
+          },
+          {
+            "id": "hd0n50d2d9",
+            "dok_id": "HD0N50D2D9",
+            "title": "Kommenterad dagordning KKR den 24 september 2026",
+            "type": "eunbil",
+            "doktyp": "eunbil",
+            "date": "2026-09-18 09:00:00",
+            "rm": "2025/26",
+            "organ": "",
+            "beteckning": "50D2D9",
+            "url_html": "//data.riksdagen.se/dokument/HD0N50D2D9.html",
+            "url_text": "//data.riksdagen.se/dokument/HD0N50D2D9.text"
+          },
+          {
+            "id": "hd0n50d2d7",
+            "dok_id": "HD0N50D2D7",
+            "title": "Kommenterad dagordning GAC rådsmöte den 22 september 2026",
+            "type": "eunbil",
+            "doktyp": "eunbil",
+            "date": "2026-09-18 09:00:00",
+            "rm": "2025/26",
+            "organ": "",
+            "beteckning": "50D2D7",
+            "url_html": "//data.riksdagen.se/dokument/HD0N50D2D7.html",
+            "url_text": "//data.riksdagen.se/dokument/HD0N50D2D7.text"
+          },
+          {
+            "id": "hd0a51",
+            "dok_id": "HD0A51",
+            "title": "Fredagen den 18 september",
+            "type": "eunprot",
+            "doktyp": "eunprot",
+            "date": "2026-09-18",
+            "rm": "2025/26",
+            "organ": "EUN",
+            "beteckning": "51",
+            "url_html": "//data.riksdagen.se/dokument/HD0A51.html",
+            "url_text": "//data.riksdagen.se/dokument/HD0A51.text"
+          }
+        ]
+      },
+      "retry_after_ms": null,
+      "attempts": 2
+    }
+  },
+  "caller_bounds": null,
+  "input_mode_id": null
+}

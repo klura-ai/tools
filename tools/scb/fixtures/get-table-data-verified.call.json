@@ -1,0 +1,507 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "call",
+  "version": "0.1.2",
+  "capability": "get_table_data",
+  "input": {
+    "table_id": "TAB4560"
+  },
+  "responses": [
+    {
+      "strategy_id": "get_table_data_v1",
+      "response": {
+        "status": 200,
+        "headers": {},
+        "media_type": "application/json",
+        "body_kind": "json_object",
+        "body": {
+          "table_id": "TAB4560",
+          "table_label": "Befolkningen, antal efter region, år och avloppsanslutning",
+          "dimensions": [
+            {
+              "id": "Region",
+              "label": "region"
+            },
+            {
+              "id": "ContentsCode",
+              "label": "tabellinnehåll"
+            },
+            {
+              "id": "Tid",
+              "label": "år"
+            },
+            {
+              "id": "Avlopp",
+              "label": "avloppsanslutning"
+            }
+          ],
+          "total_observations": 1450,
+          "page": 1,
+          "page_size": 10,
+          "observations": [
+            {
+              "dimensions": {
+                "Region": {
+                  "code": "0114",
+                  "label": "Upplands Väsby"
+                },
+                "ContentsCode": {
+                  "code": "000000VL",
+                  "label": "Antal"
+                },
+                "Tid": {
+                  "code": "2024",
+                  "label": "2024"
+                },
+                "Avlopp": {
+                  "code": "10",
+                  "label": "kommunalt WC-avlopp"
+                }
+              },
+              "value": 49660
+            },
+            {
+              "dimensions": {
+                "Region": {
+                  "code": "0114",
+                  "label": "Upplands Väsby"
+                },
+                "ContentsCode": {
+                  "code": "000000VL",
+                  "label": "Antal"
+                },
+                "Tid": {
+                  "code": "2024",
+                  "label": "2024"
+                },
+                "Avlopp": {
+                  "code": "20",
+                  "label": "enskilt WC-avlopp"
+                }
+              },
+              "value": 549
+            },
+            {
+              "dimensions": {
+                "Region": {
+                  "code": "0114",
+                  "label": "Upplands Väsby"
+                },
+                "ContentsCode": {
+                  "code": "000000VL",
+                  "label": "Antal"
+                },
+                "Tid": {
+                  "code": "2024",
+                  "label": "2024"
+                },
+                "Avlopp": {
+                  "code": "30",
+                  "label": "WC-avlopp saknas"
+                }
+              },
+              "value": 104
+            },
+            {
+              "dimensions": {
+                "Region": {
+                  "code": "0114",
+                  "label": "Upplands Väsby"
+                },
+                "ContentsCode": {
+                  "code": "000000VL",
+                  "label": "Antal"
+                },
+                "Tid": {
+                  "code": "2024",
+                  "label": "2024"
+                },
+                "Avlopp": {
+                  "code": "90",
+                  "label": "uppgift saknas"
+                }
+              },
+              "value": 8
+            },
+            {
+              "dimensions": {
+                "Region": {
+                  "code": "0114",
+                  "label": "Upplands Väsby"
+                },
+                "ContentsCode": {
+                  "code": "000000VL",
+                  "label": "Antal"
+                },
+                "Tid": {
+                  "code": "2024",
+                  "label": "2024"
+                },
+                "Avlopp": {
+                  "code": "99",
+                  "label": "samtliga anslutningsyper"
+                }
+              },
+              "value": 50325
+            },
+            {
+              "dimensions": {
+                "Region": {
+                  "code": "0115",
+                  "label": "Vallentuna"
+                },
+                "ContentsCode": {
+                  "code": "000000VL",
+                  "label": "Antal"
+                },
+                "Tid": {
+                  "code": "2024",
+                  "label": "2024"
+                },
+                "Avlopp": {
+                  "code": "10",
+                  "label": "kommunalt WC-avlopp"
+                }
+              },
+              "value": 29367
+            },
+            {
+              "dimensions": {
+                "Region": {
+                  "code": "0115",
+                  "label": "Vallentuna"
+                },
+                "ContentsCode": {
+                  "code": "000000VL",
+                  "label": "Antal"
+                },
+                "Tid": {
+                  "code": "2024",
+                  "label": "2024"
+                },
+                "Avlopp": {
+                  "code": "20",
+                  "label": "enskilt WC-avlopp"
+                }
+              },
+              "value": 5371
+            },
+            {
+              "dimensions": {
+                "Region": {
+                  "code": "0115",
+                  "label": "Vallentuna"
+                },
+                "ContentsCode": {
+                  "code": "000000VL",
+                  "label": "Antal"
+                },
+                "Tid": {
+                  "code": "2024",
+                  "label": "2024"
+                },
+                "Avlopp": {
+                  "code": "30",
+                  "label": "WC-avlopp saknas"
+                }
+              },
+              "value": 364
+            },
+            {
+              "dimensions": {
+                "Region": {
+                  "code": "0115",
+                  "label": "Vallentuna"
+                },
+                "ContentsCode": {
+                  "code": "000000VL",
+                  "label": "Antal"
+                },
+                "Tid": {
+                  "code": "2024",
+                  "label": "2024"
+                },
+                "Avlopp": {
+                  "code": "90",
+                  "label": "uppgift saknas"
+                }
+              },
+              "value": 19
+            },
+            {
+              "dimensions": {
+                "Region": {
+                  "code": "0115",
+                  "label": "Vallentuna"
+                },
+                "ContentsCode": {
+                  "code": "000000VL",
+                  "label": "Antal"
+                },
+                "Tid": {
+                  "code": "2024",
+                  "label": "2024"
+                },
+                "Avlopp": {
+                  "code": "99",
+                  "label": "samtliga anslutningsyper"
+                }
+              },
+              "value": 35119
+            }
+          ]
+        },
+        "target_requests": 2
+      }
+    }
+  ],
+  "expected": {
+    "result": {
+      "kind": "outcome",
+      "outcome_id": "get_table_data_result",
+      "outcome_class": "success",
+      "case_id": "get_table_data_ok",
+      "data": {
+        "table_id": "TAB4560",
+        "table_label": "Befolkningen, antal efter region, år och avloppsanslutning",
+        "dimensions": [
+          {
+            "id": "Region",
+            "label": "region"
+          },
+          {
+            "id": "ContentsCode",
+            "label": "tabellinnehåll"
+          },
+          {
+            "id": "Tid",
+            "label": "år"
+          },
+          {
+            "id": "Avlopp",
+            "label": "avloppsanslutning"
+          }
+        ],
+        "total_observations": 1450,
+        "page": 1,
+        "page_size": 10,
+        "observations": [
+          {
+            "dimensions": {
+              "Region": {
+                "code": "0114",
+                "label": "Upplands Väsby"
+              },
+              "ContentsCode": {
+                "code": "000000VL",
+                "label": "Antal"
+              },
+              "Tid": {
+                "code": "2024",
+                "label": "2024"
+              },
+              "Avlopp": {
+                "code": "10",
+                "label": "kommunalt WC-avlopp"
+              }
+            },
+            "value": 49660
+          },
+          {
+            "dimensions": {
+              "Region": {
+                "code": "0114",
+                "label": "Upplands Väsby"
+              },
+              "ContentsCode": {
+                "code": "000000VL",
+                "label": "Antal"
+              },
+              "Tid": {
+                "code": "2024",
+                "label": "2024"
+              },
+              "Avlopp": {
+                "code": "20",
+                "label": "enskilt WC-avlopp"
+              }
+            },
+            "value": 549
+          },
+          {
+            "dimensions": {
+              "Region": {
+                "code": "0114",
+                "label": "Upplands Väsby"
+              },
+              "ContentsCode": {
+                "code": "000000VL",
+                "label": "Antal"
+              },
+              "Tid": {
+                "code": "2024",
+                "label": "2024"
+              },
+              "Avlopp": {
+                "code": "30",
+                "label": "WC-avlopp saknas"
+              }
+            },
+            "value": 104
+          },
+          {
+            "dimensions": {
+              "Region": {
+                "code": "0114",
+                "label": "Upplands Väsby"
+              },
+              "ContentsCode": {
+                "code": "000000VL",
+                "label": "Antal"
+              },
+              "Tid": {
+                "code": "2024",
+                "label": "2024"
+              },
+              "Avlopp": {
+                "code": "90",
+                "label": "uppgift saknas"
+              }
+            },
+            "value": 8
+          },
+          {
+            "dimensions": {
+              "Region": {
+                "code": "0114",
+                "label": "Upplands Väsby"
+              },
+              "ContentsCode": {
+                "code": "000000VL",
+                "label": "Antal"
+              },
+              "Tid": {
+                "code": "2024",
+                "label": "2024"
+              },
+              "Avlopp": {
+                "code": "99",
+                "label": "samtliga anslutningsyper"
+              }
+            },
+            "value": 50325
+          },
+          {
+            "dimensions": {
+              "Region": {
+                "code": "0115",
+                "label": "Vallentuna"
+              },
+              "ContentsCode": {
+                "code": "000000VL",
+                "label": "Antal"
+              },
+              "Tid": {
+                "code": "2024",
+                "label": "2024"
+              },
+              "Avlopp": {
+                "code": "10",
+                "label": "kommunalt WC-avlopp"
+              }
+            },
+            "value": 29367
+          },
+          {
+            "dimensions": {
+              "Region": {
+                "code": "0115",
+                "label": "Vallentuna"
+              },
+              "ContentsCode": {
+                "code": "000000VL",
+                "label": "Antal"
+              },
+              "Tid": {
+                "code": "2024",
+                "label": "2024"
+              },
+              "Avlopp": {
+                "code": "20",
+                "label": "enskilt WC-avlopp"
+              }
+            },
+            "value": 5371
+          },
+          {
+            "dimensions": {
+              "Region": {
+                "code": "0115",
+                "label": "Vallentuna"
+              },
+              "ContentsCode": {
+                "code": "000000VL",
+                "label": "Antal"
+              },
+              "Tid": {
+                "code": "2024",
+                "label": "2024"
+              },
+              "Avlopp": {
+                "code": "30",
+                "label": "WC-avlopp saknas"
+              }
+            },
+            "value": 364
+          },
+          {
+            "dimensions": {
+              "Region": {
+                "code": "0115",
+                "label": "Vallentuna"
+              },
+              "ContentsCode": {
+                "code": "000000VL",
+                "label": "Antal"
+              },
+              "Tid": {
+                "code": "2024",
+                "label": "2024"
+              },
+              "Avlopp": {
+                "code": "90",
+                "label": "uppgift saknas"
+              }
+            },
+            "value": 19
+          },
+          {
+            "dimensions": {
+              "Region": {
+                "code": "0115",
+                "label": "Vallentuna"
+              },
+              "ContentsCode": {
+                "code": "000000VL",
+                "label": "Antal"
+              },
+              "Tid": {
+                "code": "2024",
+                "label": "2024"
+              },
+              "Avlopp": {
+                "code": "99",
+                "label": "samtliga anslutningsyper"
+              }
+            },
+            "value": 35119
+          }
+        ]
+      },
+      "retry_after_ms": null,
+      "attempts": 2
+    }
+  },
+  "caller_bounds": null,
+  "input_mode_id": null
+}

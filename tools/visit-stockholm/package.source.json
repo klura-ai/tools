@@ -1,0 +1,494 @@
+{
+  "package_source_schema_version": 1,
+  "package": {
+    "package_schema_version": 1,
+    "package_id": "visit-stockholm",
+    "version": "0.1.2",
+    "authentication_contracts": {},
+    "capabilities": {
+      "get_event_details": {
+        "description": "Given a public event URL return title, published dates, venue and organizer link when displayed.",
+        "visibility": "public",
+        "effect": "read",
+        "authentication": {
+          "mode": "none"
+        },
+        "request_origins": [],
+        "navigation_origins": [
+          "https://www.visitstockholm.com"
+        ],
+        "origin_traffic_policies": [
+          {
+            "origin": "https://www.visitstockholm.com",
+            "max_concurrency": 1,
+            "requests_per_second": 1,
+            "burst": 1,
+            "min_delay_ms": 1000,
+            "max_redirect_hops": 2,
+            "circuit_breaker": {
+              "transient_failure_threshold": 2,
+              "transient_window_ms": 30000,
+              "cooldown_ms": 60000
+            }
+          }
+        ],
+        "browser_resources": {
+          "egress_rules": [
+            {
+              "rule_id": "navigation_events_christmas_market_in_old_town_next",
+              "phase": "navigation",
+              "origin": "https://www.visitstockholm.com",
+              "methods": [
+                "GET"
+              ],
+              "route": {
+                "path": {
+                  "kind": "exact",
+                  "value": "/events/christmas-market-in-old-town/next/"
+                },
+                "query": {
+                  "kind": "none"
+                }
+              },
+              "resource_types": [
+                "document"
+              ],
+              "max_requests": 4,
+              "max_encoded_request_body_bytes": 0,
+              "max_encoded_response_bytes": 8388608
+            }
+          ],
+          "max_requests_per_browser_task": 4,
+          "max_encoded_request_body_bytes_per_browser_task": 0,
+          "max_encoded_response_bytes_per_browser_task": 16777216,
+          "max_proxy_wire_bytes_per_browser_task": 33554432,
+          "max_single_request_body_bytes": 0,
+          "max_single_response_bytes": 8388608,
+          "service_workers": "block",
+          "downloads": "block",
+          "popups": "block",
+          "websockets": "block",
+          "webtransport": "block",
+          "webrtc_direct_egress": "block",
+          "browser_cache": "block"
+        },
+        "max_target_requests_per_call": 4,
+        "max_encoded_outcome_bytes": 4096,
+        "call_timeouts": {
+          "per_request_timeout_ms": 30000,
+          "total_timeout_ms": 90000
+        },
+        "call_retry_policy": {
+          "max_retries": 0,
+          "on": [],
+          "base_delay_ms": 100,
+          "max_delay_ms": 100,
+          "jitter_ratio": 0,
+          "honor_structural_retry_after": false
+        },
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "url": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "url"
+          ],
+          "additionalProperties": false
+        },
+        "outcomes": [
+          {
+            "outcome_id": "get_event_details_result",
+            "class": "success",
+            "output_schema": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "startDate": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "endDate": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "venue": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "address": {
+                      "type": "object",
+                      "properties": {
+                        "streetAddress": {
+                          "type": "string",
+                          "nullable": true
+                        },
+                        "postalCode": {
+                          "type": "string",
+                          "nullable": true
+                        }
+                      },
+                      "required": [],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "address"
+                  ],
+                  "additionalProperties": false
+                },
+                "organizer": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "url": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "url"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "venue",
+                "organizer"
+              ],
+              "additionalProperties": false
+            },
+            "cases": [
+              {
+                "case_id": "get_event_details_ok",
+                "strategy_ids": [
+                  "get_event_details_v1"
+                ],
+                "matcher": {
+                  "op": "all",
+                  "items": [
+                    {
+                      "op": "status_in",
+                      "values": [
+                        200
+                      ]
+                    },
+                    {
+                      "op": "body_kind",
+                      "value": "json_object"
+                    }
+                  ]
+                },
+                "projection": {
+                  "kind": "body"
+                },
+                "assertions": [],
+                "retry_after": null
+              }
+            ]
+          }
+        ],
+        "control": null,
+        "collection": null,
+        "strategies": [
+          {
+            "kind": "browser_page_script",
+            "strategy_id": "get_event_details_v1",
+            "url": {
+              "op": "literal",
+              "value": "https://www.visitstockholm.com/events/christmas-market-in-old-town/next/"
+            },
+            "wait": {
+              "kind": "dom_content_loaded"
+            },
+            "interaction": null,
+            "program": {
+              "source": "async (args) => { const url = args.url; const pathMatch = url.match(/\\/events\\/([^/]+)\\/next\\//); if (!pathMatch) return null; const path = pathMatch[1]; const scripts = document.querySelectorAll('script[type=\"application/ld+json\"]'); for (const script of scripts) { try { const data = JSON.parse(script.textContent); if (Array.isArray(data)) { for (const item of data) { if (item['@type'] === 'Event') { const venue = item.location ? { name: item.location.name || null, address: item.location.address ? { streetAddress: item.location.address.streetAddress || null, postalCode: item.location.address.postalCode || null, locality: item.location.address.addressLocality || null } : null } : null; const organizer = item.organizer ? { name: item.organizer.name || null, url: item.organizer.url || null } : null; return { title: item.name || null, startDate: item.startDate || null, endDate: item.endDate || null, venue: venue, organizer: organizer }; } } } } catch (e) {} } return null; }",
+              "source_digest": null,
+              "arguments": {
+                "op": "object",
+                "fields": {
+                  "url": {
+                    "op": "to_string",
+                    "value": {
+                      "op": "input",
+                      "pointer": "/url"
+                    }
+                  }
+                }
+              },
+              "result_shape": {
+                "kind": "object",
+                "required_keys": [
+                  "organizer",
+                  "venue"
+                ]
+              },
+              "expect": {
+                "wait": null,
+                "egress_rule_ids": [],
+                "minimum_matching_requests": 0,
+                "maximum_matching_requests": 0
+              },
+              "request_body_limits": {
+                "max_encoded_request_body_bytes_per_script": 0,
+                "max_single_request_body_bytes": 0,
+                "max_encoded_request_body_bytes_by_rule": {}
+              }
+            },
+            "prerequisites": [],
+            "replay": "safe_read"
+          }
+        ]
+      },
+      "list_events": {
+        "description": "Find Stockholm events in a requested date range with date, title and public detail URL.",
+        "visibility": "public",
+        "effect": "read",
+        "authentication": {
+          "mode": "none"
+        },
+        "request_origins": [],
+        "navigation_origins": [
+          "https://www.visitstockholm.com"
+        ],
+        "origin_traffic_policies": [
+          {
+            "origin": "https://www.visitstockholm.com",
+            "max_concurrency": 1,
+            "requests_per_second": 1,
+            "burst": 1,
+            "min_delay_ms": 1000,
+            "max_redirect_hops": 0,
+            "circuit_breaker": {
+              "transient_failure_threshold": 2,
+              "transient_window_ms": 30000,
+              "cooldown_ms": 60000
+            }
+          }
+        ],
+        "browser_resources": {
+          "egress_rules": [
+            {
+              "rule_id": "document",
+              "phase": "navigation",
+              "origin": "https://www.visitstockholm.com",
+              "methods": [
+                "GET"
+              ],
+              "route": {
+                "path": {
+                  "kind": "exact",
+                  "value": "/events/"
+                },
+                "query": {
+                  "kind": "none"
+                }
+              },
+              "resource_types": [
+                "document"
+              ],
+              "max_requests": 1,
+              "max_encoded_request_body_bytes": 0,
+              "max_encoded_response_bytes": 1000000
+            }
+          ],
+          "max_requests_per_browser_task": 1,
+          "max_encoded_request_body_bytes_per_browser_task": 0,
+          "max_encoded_response_bytes_per_browser_task": 1000000,
+          "max_proxy_wire_bytes_per_browser_task": 2000000,
+          "max_single_request_body_bytes": 0,
+          "max_single_response_bytes": 1000000,
+          "service_workers": "block",
+          "downloads": "block",
+          "popups": "block",
+          "websockets": "block",
+          "webtransport": "block",
+          "webrtc_direct_egress": "block",
+          "browser_cache": "block"
+        },
+        "max_target_requests_per_call": 1,
+        "max_encoded_outcome_bytes": 16384,
+        "call_timeouts": {
+          "per_request_timeout_ms": 15000,
+          "total_timeout_ms": 30000
+        },
+        "call_retry_policy": {
+          "max_retries": 0,
+          "on": [],
+          "base_delay_ms": 100,
+          "max_delay_ms": 100,
+          "jitter_ratio": 0,
+          "honor_structural_retry_after": false
+        },
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "end_date": {
+              "type": "string"
+            },
+            "start_date": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "end_date",
+            "start_date"
+          ],
+          "additionalProperties": false
+        },
+        "control": null,
+        "collection": null,
+        "outcomes": [
+          {
+            "outcome_id": "found",
+            "class": "success",
+            "output_schema": {
+              "type": "object",
+              "properties": {
+                "total_available": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "count": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "events": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "title": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "date": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "end_date": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "url": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "url"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "events"
+              ],
+              "additionalProperties": false
+            },
+            "cases": [
+              {
+                "case_id": "matched",
+                "strategy_ids": [
+                  "read_document"
+                ],
+                "matcher": {
+                  "op": "all",
+                  "items": [
+                    {
+                      "op": "status_in",
+                      "values": [
+                        200
+                      ]
+                    },
+                    {
+                      "op": "body_kind",
+                      "value": "json_object"
+                    }
+                  ]
+                },
+                "projection": {
+                  "kind": "json_pointer",
+                  "pointer": ""
+                },
+                "assertions": [],
+                "retry_after": null
+              }
+            ]
+          }
+        ],
+        "strategies": [
+          {
+            "kind": "browser_page_script",
+            "strategy_id": "read_document",
+            "url": {
+              "op": "literal",
+              "value": "https://www.visitstockholm.com/events/"
+            },
+            "wait": {
+              "kind": "dom_content_loaded"
+            },
+            "interaction": null,
+            "program": {
+              "source": "async (args) => await ((() => {\n  const nd = document.getElementById('__NEXT_DATA__');\n  const data = JSON.parse(nd.textContent);\n  const cp = data.props.pageProps.componentProps;\n  \n  const seen = new Set();\n  const allEvents = [];\n  \n  for (const block of cp.contentBlocks) {\n    const v = block.value;\n    if (!v) continue;\n    if (v.event && v.href && !seen.has(v.event)) {\n      seen.add(v.event);\n      allEvents.push({\n        id: String(v.event),\n        title: v.title,\n        startDate: v.occurrences?.[0]?.date || null,\n        endDate: v.occurrences?.[v.occurrences.length-1]?.date || null,\n        url: v.href\n      });\n    }\n    if (Array.isArray(v.items)) {\n      for (const item of v.items) {\n        if (item.id && !seen.has(item.id)) {\n          seen.add(item.id);\n          allEvents.push({\n            id: String(item.id),\n            title: item.title,\n            startDate: item.startDate || null,\n            endDate: item.endDate || null,\n            url: item.href\n          });\n        }\n      }\n    }\n  }\n  \n  const start = args.start_date;\n  const end = args.end_date;\n  const filtered = allEvents.filter(e => {\n    if (!e.startDate || !e.endDate) return false;\n    return e.startDate <= end && e.endDate >= start;\n  });\n  \n  return {\n    total_available: allEvents.length,\n    count: filtered.length,\n    events: filtered.map(e => ({\n      id: e.id,\n      title: e.title,\n      date: e.startDate,\n      end_date: e.endDate,\n      url: e.url\n    }))\n  };\n})())",
+              "source_digest": null,
+              "arguments": {
+                "op": "object",
+                "fields": {
+                  "end_date": {
+                    "op": "to_string",
+                    "value": {
+                      "op": "input",
+                      "pointer": "/end_date"
+                    }
+                  },
+                  "start_date": {
+                    "op": "to_string",
+                    "value": {
+                      "op": "input",
+                      "pointer": "/start_date"
+                    }
+                  }
+                }
+              },
+              "result_shape": {
+                "kind": "object",
+                "required_keys": [
+                  "events"
+                ]
+              },
+              "expect": {
+                "wait": null,
+                "egress_rule_ids": [],
+                "minimum_matching_requests": 0,
+                "maximum_matching_requests": 0
+              },
+              "request_body_limits": {
+                "max_encoded_request_body_bytes_per_script": 0,
+                "max_single_request_body_bytes": 0,
+                "max_encoded_request_body_bytes_by_rule": {}
+              }
+            },
+            "prerequisites": [],
+            "replay": "safe_read"
+          }
+        ]
+      }
+    }
+  }
+}

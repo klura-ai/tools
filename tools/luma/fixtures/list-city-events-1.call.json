@@ -1,0 +1,209 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "call",
+  "version": "0.1.2",
+  "capability": "list_city_events",
+  "input": {
+    "city": "stockholm"
+  },
+  "responses": [
+    {
+      "strategy_id": "read_document",
+      "response": {
+        "status": 200,
+        "headers": {},
+        "media_type": "application/json",
+        "body_kind": "json_object",
+        "body": {
+          "items": [
+            {
+              "id": "evt-uA3bCLXjok1NOiq",
+              "title": "IXDF Field Trip: Stockholm Christmas Lights Quest",
+              "date": "2026-12-04T16:00:00.000Z",
+              "url": "https://luma.com/zwpsiprt"
+            },
+            {
+              "id": "evt-X8q3JLizArTMSHL",
+              "title": "AI Sales Hackathon Stockholm",
+              "date": "2026-12-05T08:00:00.000Z",
+              "url": "https://luma.com/glbtr3yz"
+            },
+            {
+              "id": "evt-67GzQAbYqAenNVo",
+              "title": "Hack4good Stockholm",
+              "date": "2026-12-05T08:30:00.000Z",
+              "url": "https://luma.com/n8n-0b2j"
+            },
+            {
+              "id": "evt-vktpxw7ixWkCMsg",
+              "title": "Afterwork: Meet the Women at Lovable",
+              "date": "2026-12-08T16:30:00.000Z",
+              "url": "https://luma.com/ln1o3cja"
+            },
+            {
+              "id": "evt-aqfINpHDzgs5C1Y",
+              "title": "AI Salon - AI in Defence Tech",
+              "date": "2026-12-09T16:30:00.000Z",
+              "url": "https://luma.com/yiba2wqx"
+            },
+            {
+              "id": "evt-txUfzQdGfRfdRNF",
+              "title": "Snackathon",
+              "date": "2026-12-10T06:30:00.000Z",
+              "url": "https://luma.com/ty368rln"
+            },
+            {
+              "id": "evt-BzgAy0n756Xng5H",
+              "title": "Curious Becoming",
+              "date": "2026-12-10T14:00:00.000Z",
+              "url": "https://luma.com/xjtuk912"
+            },
+            {
+              "id": "evt-9WBIXaiBUTs53pk",
+              "title": "Founder F̶r̶i̶d̶a̶y̶s̶ Thursday",
+              "date": "2026-12-10T16:00:00.000Z",
+              "url": "https://luma.com/g2mdj18k"
+            },
+            {
+              "id": "evt-d5u9MoAyfrw5sfF",
+              "title": "” THE WEATHER IS NOT NICE ”",
+              "date": "2026-12-12T09:00:00.000Z",
+              "url": "https://luma.com/ewwmoqfd"
+            },
+            {
+              "id": "evt-ZpgGb2r3Bvgl3P8",
+              "title": "IXDF Field Trip: Julverket Art Market",
+              "date": "2026-12-12T13:00:00.000Z",
+              "url": "https://luma.com/y1bu8zwd"
+            },
+            {
+              "id": "evt-EdlFD4EylwQD2dO",
+              "title": "Stockholm AI Showcase",
+              "date": "2026-12-12T13:00:00.000Z",
+              "url": "https://luma.com/openai-stockholm-ai-showcase"
+            },
+            {
+              "id": "evt-dxIPjv9d2B9LOpr",
+              "title": "End of Year Town Hall 2026",
+              "date": "2026-12-15T16:30:00.000Z",
+              "url": "https://luma.com/5oziemqf"
+            },
+            {
+              "id": "evt-HGcP2fcqYQOx9AX",
+              "title": "House of Hive & ThirdPlace Party",
+              "date": "2026-12-19T18:00:00.000Z",
+              "url": "https://luma.com/zuvtt6em"
+            },
+            {
+              "id": "evt-EvKnkODggnVVutN",
+              "title": "Rules-The Release Party",
+              "date": "2026-12-19T21:00:00.000Z",
+              "url": "https://luma.com/74k5fpqn"
+            }
+          ]
+        },
+        "target_requests": 1
+      }
+    }
+  ],
+  "caller_bounds": null,
+  "input_mode_id": null,
+  "expected": {
+    "result": {
+      "kind": "outcome",
+      "outcome_id": "found",
+      "outcome_class": "success",
+      "case_id": "matched",
+      "data": {
+        "items": [
+          {
+            "id": "evt-uA3bCLXjok1NOiq",
+            "title": "IXDF Field Trip: Stockholm Christmas Lights Quest",
+            "date": "2026-12-04T16:00:00.000Z",
+            "url": "https://luma.com/zwpsiprt"
+          },
+          {
+            "id": "evt-X8q3JLizArTMSHL",
+            "title": "AI Sales Hackathon Stockholm",
+            "date": "2026-12-05T08:00:00.000Z",
+            "url": "https://luma.com/glbtr3yz"
+          },
+          {
+            "id": "evt-67GzQAbYqAenNVo",
+            "title": "Hack4good Stockholm",
+            "date": "2026-12-05T08:30:00.000Z",
+            "url": "https://luma.com/n8n-0b2j"
+          },
+          {
+            "id": "evt-vktpxw7ixWkCMsg",
+            "title": "Afterwork: Meet the Women at Lovable",
+            "date": "2026-12-08T16:30:00.000Z",
+            "url": "https://luma.com/ln1o3cja"
+          },
+          {
+            "id": "evt-aqfINpHDzgs5C1Y",
+            "title": "AI Salon - AI in Defence Tech",
+            "date": "2026-12-09T16:30:00.000Z",
+            "url": "https://luma.com/yiba2wqx"
+          },
+          {
+            "id": "evt-txUfzQdGfRfdRNF",
+            "title": "Snackathon",
+            "date": "2026-12-10T06:30:00.000Z",
+            "url": "https://luma.com/ty368rln"
+          },
+          {
+            "id": "evt-BzgAy0n756Xng5H",
+            "title": "Curious Becoming",
+            "date": "2026-12-10T14:00:00.000Z",
+            "url": "https://luma.com/xjtuk912"
+          },
+          {
+            "id": "evt-9WBIXaiBUTs53pk",
+            "title": "Founder F̶r̶i̶d̶a̶y̶s̶ Thursday",
+            "date": "2026-12-10T16:00:00.000Z",
+            "url": "https://luma.com/g2mdj18k"
+          },
+          {
+            "id": "evt-d5u9MoAyfrw5sfF",
+            "title": "” THE WEATHER IS NOT NICE ”",
+            "date": "2026-12-12T09:00:00.000Z",
+            "url": "https://luma.com/ewwmoqfd"
+          },
+          {
+            "id": "evt-ZpgGb2r3Bvgl3P8",
+            "title": "IXDF Field Trip: Julverket Art Market",
+            "date": "2026-12-12T13:00:00.000Z",
+            "url": "https://luma.com/y1bu8zwd"
+          },
+          {
+            "id": "evt-EdlFD4EylwQD2dO",
+            "title": "Stockholm AI Showcase",
+            "date": "2026-12-12T13:00:00.000Z",
+            "url": "https://luma.com/openai-stockholm-ai-showcase"
+          },
+          {
+            "id": "evt-dxIPjv9d2B9LOpr",
+            "title": "End of Year Town Hall 2026",
+            "date": "2026-12-15T16:30:00.000Z",
+            "url": "https://luma.com/5oziemqf"
+          },
+          {
+            "id": "evt-HGcP2fcqYQOx9AX",
+            "title": "House of Hive & ThirdPlace Party",
+            "date": "2026-12-19T18:00:00.000Z",
+            "url": "https://luma.com/zuvtt6em"
+          },
+          {
+            "id": "evt-EvKnkODggnVVutN",
+            "title": "Rules-The Release Party",
+            "date": "2026-12-19T21:00:00.000Z",
+            "url": "https://luma.com/74k5fpqn"
+          }
+        ]
+      },
+      "retry_after_ms": null,
+      "attempts": 1
+    }
+  }
+}

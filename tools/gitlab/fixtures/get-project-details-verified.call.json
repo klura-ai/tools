@@ -1,0 +1,83 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "call",
+  "version": "0.1.0",
+  "capability": "get_project_details",
+  "input": {
+    "project": "gitlab-org/gitlab"
+  },
+  "responses": [
+    {
+      "strategy_id": "get_project_details_v1",
+      "response": {
+        "status": 200,
+        "headers": {},
+        "media_type": "application/json",
+        "body_kind": "json_object",
+        "body": {
+          "id": 278964,
+          "name": "GitLab",
+          "path_with_namespace": "gitlab-org/gitlab",
+          "description": "GitLab is the open-source DevSecOps platform that provides a complete software development lifecycle toolchain including source control, CI/CD, security scanning, and project management in a single application.",
+          "topics": [
+            "hacktoberfest",
+            "javascript",
+            "ruby",
+            "vue.js"
+          ],
+          "license": {
+            "key": "mit",
+            "name": "MIT License",
+            "nickname": null,
+            "html_url": "https://opensource.org/licenses/MIT",
+            "source_url": null
+          },
+          "star_count": 6148,
+          "forks_count": 12459,
+          "namespace_id": 9970,
+          "default_branch": "master",
+          "visibility": "public",
+          "web_url": "https://gitlab.com/gitlab-org/gitlab",
+          "last_activity_at": "2026-10-04T09:43:13.654Z"
+        },
+        "target_requests": 2
+      }
+    }
+  ],
+  "expected": {
+    "result": {
+      "kind": "outcome",
+      "outcome_id": "get_project_details_result",
+      "outcome_class": "success",
+      "case_id": "get_project_details_ok",
+      "data": {
+        "id": 278964,
+        "name": "GitLab",
+        "path_with_namespace": "gitlab-org/gitlab",
+        "description": "GitLab is the open-source DevSecOps platform that provides a complete software development lifecycle toolchain including source control, CI/CD, security scanning, and project management in a single application.",
+        "topics": [
+          "hacktoberfest",
+          "javascript",
+          "ruby",
+          "vue.js"
+        ],
+        "license": {
+          "key": "mit",
+          "name": "MIT License",
+          "html_url": "https://opensource.org/licenses/MIT"
+        },
+        "star_count": 6148,
+        "forks_count": 12459,
+        "namespace_id": 9970,
+        "default_branch": "master",
+        "visibility": "public",
+        "web_url": "https://gitlab.com/gitlab-org/gitlab",
+        "last_activity_at": "2026-10-04T09:43:13.654Z"
+      },
+      "retry_after_ms": null,
+      "attempts": 2
+    }
+  },
+  "caller_bounds": null,
+  "input_mode_id": null
+}

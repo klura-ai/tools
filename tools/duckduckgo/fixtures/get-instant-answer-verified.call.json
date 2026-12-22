@@ -1,0 +1,551 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "call",
+  "version": "0.1.3",
+  "capability": "get_instant_answer",
+  "input": {
+    "query": "Marie Curie"
+  },
+  "responses": [
+    {
+      "strategy_id": "get_instant_answer_v1",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "media_type": "application/json",
+        "body_kind": "json_object",
+        "body": {
+          "heading": "Marie Curie",
+          "abstract": "Maria Salomea Skłodowska Curie, better known as Marie Curie, was a Polish and naturalised-French physicist and chemist. She shared the 1903 Nobel Prize in Physics with her husband, Pierre Curie, \"for their joint researches on the radioactivity phenomena discovered by Professor Henri Becquerel\". She won the 1911 Nobel Prize in Chemistry \"[for] the discovery of the elements radium and polonium, by the isolation of radium and the study of the nature and compounds of this remarkable element\". Curie was the first woman to win a Nobel Prize, the first person to win a Nobel Prize twice and the only person to win a Nobel Prize in two different scientific fields. She and Pierre were the first married couple to win the Nobel Prize, launching the Curie family legacy of five Nobel Prizes. She was, in 1906, the first woman to become a professor at the University of Paris.",
+          "abstract_text": "Maria Salomea Skłodowska Curie, better known as Marie Curie, was a Polish and naturalised-French physicist and chemist. She shared the 1903 Nobel Prize in Physics with her husband, Pierre Curie, \"for their joint researches on the radioactivity phenomena discovered by Professor Henri Becquerel\". She won the 1911 Nobel Prize in Chemistry \"[for] the discovery of the elements radium and polonium, by the isolation of radium and the study of the nature and compounds of this remarkable element\". Curie was the first woman to win a Nobel Prize, the first person to win a Nobel Prize twice and the only person to win a Nobel Prize in two different scientific fields. She and Pierre were the first married couple to win the Nobel Prize, launching the Curie family legacy of five Nobel Prizes. She was, in 1906, the first woman to become a professor at the University of Paris.",
+          "abstract_source": "Wikipedia",
+          "abstract_url": "https://en.wikipedia.org/wiki/Marie_Curie",
+          "answer": null,
+          "answer_type": null,
+          "entity": "scientist",
+          "type": "A",
+          "image": "/i/7c1fd95d93050f37.jpg",
+          "image_width": 471,
+          "image_height": 640,
+          "infobox_content": [
+            {
+              "data_type": "string",
+              "label": "Born",
+              "sort_order": "1",
+              "wiki_order": 0,
+              "value": "Maria Salomea Skłodowska, November 7, 1867, Warsaw, Congress Poland, Russian Empire"
+            },
+            {
+              "data_type": "string",
+              "label": "Age at death",
+              "sort_order": null,
+              "wiki_order": 0,
+              "value": "66 years"
+            },
+            {
+              "data_type": "string",
+              "label": "Died",
+              "sort_order": "1",
+              "wiki_order": 1,
+              "value": "July 4, 1934, Passy, Haute-Savoie, France, Aplastic anaemia"
+            },
+            {
+              "data_type": "string",
+              "label": "Citizenship",
+              "sort_order": "1000",
+              "wiki_order": 2,
+              "value": "Russian Empire (until 1895), France (from 1895)"
+            },
+            {
+              "data_type": "string",
+              "label": "Fields",
+              "sort_order": "1",
+              "wiki_order": 3,
+              "value": "Physics, Chemistry"
+            },
+            {
+              "data_type": "string",
+              "label": "Institutions",
+              "sort_order": "1",
+              "wiki_order": 4,
+              "value": "University of Paris, Institut du Radium, École normale supérieure, French Academy of Medicine, International Committee on Intellectual Cooperation"
+            },
+            {
+              "data_type": "string",
+              "label": "Education",
+              "sort_order": "1001",
+              "wiki_order": 5,
+              "value": "University of Paris"
+            },
+            {
+              "data_type": "string",
+              "label": "Thesis",
+              "sort_order": "2",
+              "wiki_order": 6,
+              "value": "Recherches sur les substances radioactives (Research on Radioactive Substances) (1903)"
+            },
+            {
+              "data_type": "string",
+              "label": "Doctoral students",
+              "sort_order": "1002",
+              "wiki_order": 7,
+              "value": "André-Louis Debierne, Gioacchino Failla, Ladislas Goldstein, Émile Henriot, Irène Joliot-Curie, Óscar Moreno, Marguerite Perey, Francis Perrin"
+            },
+            {
+              "data_type": "string",
+              "label": "Known for",
+              "sort_order": "1",
+              "wiki_order": 8,
+              "value": "Discovering polonium and radium (with Pierre), Researching radioactivity"
+            },
+            {
+              "data_type": "string",
+              "label": "Notable awards",
+              "sort_order": "1",
+              "wiki_order": 9,
+              "value": "Davy Medal (1903), Nobel Prize in Physics (1903), Matteucci Medal (1904), Actonian Prize (1907), Elliott Cresson Medal (1909), Albert Medal (1910), Nobel Prize in Chemistry (1911), Willard Gibbs Award (1921), John Scott Medal (1921), Cameron Prize for Therapeutics of the University of Edinburgh (1931)"
+            },
+            {
+              "data_type": "string",
+              "label": "Spouse",
+              "sort_order": "4",
+              "wiki_order": 10,
+              "value": "Pierre Curie"
+            },
+            {
+              "data_type": "string",
+              "label": "Children",
+              "sort_order": "4",
+              "wiki_order": 11,
+              "value": "Irène, Ève"
+            },
+            {
+              "data_type": "imdb_id",
+              "label": "IMDb ID",
+              "sort_order": null,
+              "wiki_order": 106,
+              "value": "nm1792513"
+            },
+            {
+              "data_type": "instance",
+              "label": "Instance of",
+              "sort_order": null,
+              "wiki_order": 207,
+              "value": "{\"entity-type\":\"item\",\"id\":\"Q5\",\"numeric-id\":5}"
+            },
+            {
+              "data_type": "date_of_birth",
+              "label": "Born",
+              "sort_order": null,
+              "wiki_order": 209,
+              "value": "{\"after\":0,\"before\":0,\"calendarmodel\":\"http://www.wikidata.org/entity/Q1985727\",\"precision\":11,\"time\":\"+1867-11-07T00:00:00Z\",\"timezone\":0}"
+            },
+            {
+              "data_type": "date_of_death",
+              "label": "Died",
+              "sort_order": null,
+              "wiki_order": 210,
+              "value": "{\"after\":0,\"before\":0,\"calendarmodel\":\"http://www.wikidata.org/entity/Q1985727\",\"precision\":11,\"time\":\"+1934-07-04T00:00:00Z\",\"timezone\":0}"
+            },
+            {
+              "data_type": "wd_description",
+              "label": "Wikidata description",
+              "sort_order": null,
+              "wiki_order": 210,
+              "value": "Polish-born French physicist and chemist (1867–1934)"
+            },
+            {
+              "data_type": "wikidata_id",
+              "label": "Wikidata id",
+              "sort_order": null,
+              "wiki_order": 211,
+              "value": "Q7186"
+            }
+          ],
+          "related_topics": [
+            {
+              "id": "https://duckduckgo.com/c/Marie_Curie",
+              "text": "Marie Curie Category"
+            },
+            {
+              "id": "https://duckduckgo.com/Spiritualism_(movement)",
+              "text": "Eusapia Palladino: Spiritualist medium whose Paris séances were attended by an intrigued Pierre Curie and a sceptical Marie Curie."
+            },
+            {
+              "id": "https://duckduckgo.com/Sk%C5%82odowski_family",
+              "text": "Skłodowski family - The Skłodowski family is a Polish noble family, members of whom variously used the Jastrzębiec and Dołęga coats of arms."
+            },
+            {
+              "id": "https://duckduckgo.com/Timeline_of_women_in_science",
+              "text": "Timeline of women in science - This is a timeline of women in science, spanning from ancient history up to the 21st century."
+            },
+            {
+              "id": "https://duckduckgo.com/Treatise_on_Radioactivity",
+              "text": "Treatise on Radioactivity , by Marie Curie."
+            },
+            {
+              "id": "https://duckduckgo.com/Women_in_chemistry",
+              "text": "Women in chemistry - This is a list of women chemists. It should include those who have been important to the development or practice of chemistry. Their research or application has made significant contributions in the area of basic or applied chemistry."
+            },
+            {
+              "id": "https://duckduckgo.com/Women_in_physics",
+              "text": "Women in physics - This article discusses women who have made an important contribution to the field of physics."
+            },
+            {
+              "id": "https://duckduckgo.com/c/Curie_family",
+              "text": "Curie family"
+            },
+            {
+              "id": "https://duckduckgo.com/c/Polish_nuclear_physicists",
+              "text": "Polish nuclear physicists"
+            },
+            {
+              "id": "https://duckduckgo.com/c/Polish_Nobel_laureates",
+              "text": "Polish Nobel laureates"
+            },
+            {
+              "id": "https://duckduckgo.com/c/Polish_agnostics",
+              "text": "Polish agnostics"
+            },
+            {
+              "id": "https://duckduckgo.com/c/Nobel_laureates_with_multiple_Nobel_awards",
+              "text": "Nobel laureates with multiple Nobel awards"
+            },
+            {
+              "id": "https://duckduckgo.com/c/French_nuclear_physicists",
+              "text": "French nuclear physicists"
+            },
+            {
+              "id": "https://duckduckgo.com/c/French_agnostics",
+              "text": "French agnostics"
+            },
+            {
+              "id": "https://duckduckgo.com/c/Members_of_the_Lw%C3%B3w_Scientific_Society",
+              "text": "Members of the Lwów Scientific Society"
+            },
+            {
+              "id": "https://duckduckgo.com/c/Nuclear_chemists",
+              "text": "Nuclear chemists"
+            },
+            {
+              "id": "https://duckduckgo.com/c/Women_Nobel_laureates",
+              "text": "Women Nobel laureates"
+            },
+            {
+              "id": "https://duckduckgo.com/c/French_Nobel_laureates",
+              "text": "French Nobel laureates"
+            },
+            {
+              "id": "https://duckduckgo.com/c/Burials_at_the_Panth%C3%A9on%2C_Paris",
+              "text": "Burials at the Panthéon, Paris"
+            },
+            {
+              "id": "https://duckduckgo.com/c/Polish_atheists",
+              "text": "Polish atheists"
+            },
+            {
+              "id": "https://duckduckgo.com/c/Discoverers_of_chemical_elements",
+              "text": "Discoverers of chemical elements"
+            },
+            {
+              "id": "https://duckduckgo.com/c/French_atheists",
+              "text": "French atheists"
+            },
+            {
+              "id": "https://duckduckgo.com/c/Nobel_laureates_in_Chemistry",
+              "text": "Nobel laureates in Chemistry"
+            },
+            {
+              "id": "https://duckduckgo.com/c/Nobel_laureates_in_Physics",
+              "text": "Nobel laureates in Physics"
+            },
+            {
+              "id": "https://duckduckgo.com/c/Corresponding_Members_of_the_USSR_Academy_of_Sciences",
+              "text": "Corresponding Members of the USSR Academy of Sciences"
+            },
+            {
+              "id": "https://duckduckgo.com/c/Experimental_physicists",
+              "text": "Experimental physicists"
+            }
+          ],
+          "meta_id": "wikipedia_fathead",
+          "meta_source_name": "Wikipedia",
+          "meta_source_domain": "en.wikipedia.org",
+          "meta_src_id": 1
+        },
+        "target_requests": 1
+      }
+    }
+  ],
+  "expected": {
+    "result": {
+      "kind": "outcome",
+      "outcome_id": "get_instant_answer_result",
+      "outcome_class": "success",
+      "case_id": "get_instant_answer_ok",
+      "data": {
+        "heading": "Marie Curie",
+        "abstract": "Maria Salomea Skłodowska Curie, better known as Marie Curie, was a Polish and naturalised-French physicist and chemist. She shared the 1903 Nobel Prize in Physics with her husband, Pierre Curie, \"for their joint researches on the radioactivity phenomena discovered by Professor Henri Becquerel\". She won the 1911 Nobel Prize in Chemistry \"[for] the discovery of the elements radium and polonium, by the isolation of radium and the study of the nature and compounds of this remarkable element\". Curie was the first woman to win a Nobel Prize, the first person to win a Nobel Prize twice and the only person to win a Nobel Prize in two different scientific fields. She and Pierre were the first married couple to win the Nobel Prize, launching the Curie family legacy of five Nobel Prizes. She was, in 1906, the first woman to become a professor at the University of Paris.",
+        "abstract_text": "Maria Salomea Skłodowska Curie, better known as Marie Curie, was a Polish and naturalised-French physicist and chemist. She shared the 1903 Nobel Prize in Physics with her husband, Pierre Curie, \"for their joint researches on the radioactivity phenomena discovered by Professor Henri Becquerel\". She won the 1911 Nobel Prize in Chemistry \"[for] the discovery of the elements radium and polonium, by the isolation of radium and the study of the nature and compounds of this remarkable element\". Curie was the first woman to win a Nobel Prize, the first person to win a Nobel Prize twice and the only person to win a Nobel Prize in two different scientific fields. She and Pierre were the first married couple to win the Nobel Prize, launching the Curie family legacy of five Nobel Prizes. She was, in 1906, the first woman to become a professor at the University of Paris.",
+        "abstract_source": "Wikipedia",
+        "abstract_url": "https://en.wikipedia.org/wiki/Marie_Curie",
+        "entity": "scientist",
+        "type": "A",
+        "image": "/i/7c1fd95d93050f37.jpg",
+        "image_width": 471,
+        "image_height": 640,
+        "infobox_content": [
+          {
+            "data_type": "string",
+            "label": "Born",
+            "sort_order": "1",
+            "wiki_order": 0,
+            "value": "Maria Salomea Skłodowska, November 7, 1867, Warsaw, Congress Poland, Russian Empire"
+          },
+          {
+            "data_type": "string",
+            "label": "Age at death",
+            "sort_order": null,
+            "wiki_order": 0,
+            "value": "66 years"
+          },
+          {
+            "data_type": "string",
+            "label": "Died",
+            "sort_order": "1",
+            "wiki_order": 1,
+            "value": "July 4, 1934, Passy, Haute-Savoie, France, Aplastic anaemia"
+          },
+          {
+            "data_type": "string",
+            "label": "Citizenship",
+            "sort_order": "1000",
+            "wiki_order": 2,
+            "value": "Russian Empire (until 1895), France (from 1895)"
+          },
+          {
+            "data_type": "string",
+            "label": "Fields",
+            "sort_order": "1",
+            "wiki_order": 3,
+            "value": "Physics, Chemistry"
+          },
+          {
+            "data_type": "string",
+            "label": "Institutions",
+            "sort_order": "1",
+            "wiki_order": 4,
+            "value": "University of Paris, Institut du Radium, École normale supérieure, French Academy of Medicine, International Committee on Intellectual Cooperation"
+          },
+          {
+            "data_type": "string",
+            "label": "Education",
+            "sort_order": "1001",
+            "wiki_order": 5,
+            "value": "University of Paris"
+          },
+          {
+            "data_type": "string",
+            "label": "Thesis",
+            "sort_order": "2",
+            "wiki_order": 6,
+            "value": "Recherches sur les substances radioactives (Research on Radioactive Substances) (1903)"
+          },
+          {
+            "data_type": "string",
+            "label": "Doctoral students",
+            "sort_order": "1002",
+            "wiki_order": 7,
+            "value": "André-Louis Debierne, Gioacchino Failla, Ladislas Goldstein, Émile Henriot, Irène Joliot-Curie, Óscar Moreno, Marguerite Perey, Francis Perrin"
+          },
+          {
+            "data_type": "string",
+            "label": "Known for",
+            "sort_order": "1",
+            "wiki_order": 8,
+            "value": "Discovering polonium and radium (with Pierre), Researching radioactivity"
+          },
+          {
+            "data_type": "string",
+            "label": "Notable awards",
+            "sort_order": "1",
+            "wiki_order": 9,
+            "value": "Davy Medal (1903), Nobel Prize in Physics (1903), Matteucci Medal (1904), Actonian Prize (1907), Elliott Cresson Medal (1909), Albert Medal (1910), Nobel Prize in Chemistry (1911), Willard Gibbs Award (1921), John Scott Medal (1921), Cameron Prize for Therapeutics of the University of Edinburgh (1931)"
+          },
+          {
+            "data_type": "string",
+            "label": "Spouse",
+            "sort_order": "4",
+            "wiki_order": 10,
+            "value": "Pierre Curie"
+          },
+          {
+            "data_type": "string",
+            "label": "Children",
+            "sort_order": "4",
+            "wiki_order": 11,
+            "value": "Irène, Ève"
+          },
+          {
+            "data_type": "imdb_id",
+            "label": "IMDb ID",
+            "sort_order": null,
+            "wiki_order": 106,
+            "value": "nm1792513"
+          },
+          {
+            "data_type": "instance",
+            "label": "Instance of",
+            "sort_order": null,
+            "wiki_order": 207,
+            "value": "{\"entity-type\":\"item\",\"id\":\"Q5\",\"numeric-id\":5}"
+          },
+          {
+            "data_type": "date_of_birth",
+            "label": "Born",
+            "sort_order": null,
+            "wiki_order": 209,
+            "value": "{\"after\":0,\"before\":0,\"calendarmodel\":\"http://www.wikidata.org/entity/Q1985727\",\"precision\":11,\"time\":\"+1867-11-07T00:00:00Z\",\"timezone\":0}"
+          },
+          {
+            "data_type": "date_of_death",
+            "label": "Died",
+            "sort_order": null,
+            "wiki_order": 210,
+            "value": "{\"after\":0,\"before\":0,\"calendarmodel\":\"http://www.wikidata.org/entity/Q1985727\",\"precision\":11,\"time\":\"+1934-07-04T00:00:00Z\",\"timezone\":0}"
+          },
+          {
+            "data_type": "wd_description",
+            "label": "Wikidata description",
+            "sort_order": null,
+            "wiki_order": 210,
+            "value": "Polish-born French physicist and chemist (1867–1934)"
+          },
+          {
+            "data_type": "wikidata_id",
+            "label": "Wikidata id",
+            "sort_order": null,
+            "wiki_order": 211,
+            "value": "Q7186"
+          }
+        ],
+        "related_topics": [
+          {
+            "id": "https://duckduckgo.com/c/Marie_Curie",
+            "text": "Marie Curie Category"
+          },
+          {
+            "id": "https://duckduckgo.com/Spiritualism_(movement)",
+            "text": "Eusapia Palladino: Spiritualist medium whose Paris séances were attended by an intrigued Pierre Curie and a sceptical Marie Curie."
+          },
+          {
+            "id": "https://duckduckgo.com/Sk%C5%82odowski_family",
+            "text": "Skłodowski family - The Skłodowski family is a Polish noble family, members of whom variously used the Jastrzębiec and Dołęga coats of arms."
+          },
+          {
+            "id": "https://duckduckgo.com/Timeline_of_women_in_science",
+            "text": "Timeline of women in science - This is a timeline of women in science, spanning from ancient history up to the 21st century."
+          },
+          {
+            "id": "https://duckduckgo.com/Treatise_on_Radioactivity",
+            "text": "Treatise on Radioactivity , by Marie Curie."
+          },
+          {
+            "id": "https://duckduckgo.com/Women_in_chemistry",
+            "text": "Women in chemistry - This is a list of women chemists. It should include those who have been important to the development or practice of chemistry. Their research or application has made significant contributions in the area of basic or applied chemistry."
+          },
+          {
+            "id": "https://duckduckgo.com/Women_in_physics",
+            "text": "Women in physics - This article discusses women who have made an important contribution to the field of physics."
+          },
+          {
+            "id": "https://duckduckgo.com/c/Curie_family",
+            "text": "Curie family"
+          },
+          {
+            "id": "https://duckduckgo.com/c/Polish_nuclear_physicists",
+            "text": "Polish nuclear physicists"
+          },
+          {
+            "id": "https://duckduckgo.com/c/Polish_Nobel_laureates",
+            "text": "Polish Nobel laureates"
+          },
+          {
+            "id": "https://duckduckgo.com/c/Polish_agnostics",
+            "text": "Polish agnostics"
+          },
+          {
+            "id": "https://duckduckgo.com/c/Nobel_laureates_with_multiple_Nobel_awards",
+            "text": "Nobel laureates with multiple Nobel awards"
+          },
+          {
+            "id": "https://duckduckgo.com/c/French_nuclear_physicists",
+            "text": "French nuclear physicists"
+          },
+          {
+            "id": "https://duckduckgo.com/c/French_agnostics",
+            "text": "French agnostics"
+          },
+          {
+            "id": "https://duckduckgo.com/c/Members_of_the_Lw%C3%B3w_Scientific_Society",
+            "text": "Members of the Lwów Scientific Society"
+          },
+          {
+            "id": "https://duckduckgo.com/c/Nuclear_chemists",
+            "text": "Nuclear chemists"
+          },
+          {
+            "id": "https://duckduckgo.com/c/Women_Nobel_laureates",
+            "text": "Women Nobel laureates"
+          },
+          {
+            "id": "https://duckduckgo.com/c/French_Nobel_laureates",
+            "text": "French Nobel laureates"
+          },
+          {
+            "id": "https://duckduckgo.com/c/Burials_at_the_Panth%C3%A9on%2C_Paris",
+            "text": "Burials at the Panthéon, Paris"
+          },
+          {
+            "id": "https://duckduckgo.com/c/Polish_atheists",
+            "text": "Polish atheists"
+          },
+          {
+            "id": "https://duckduckgo.com/c/Discoverers_of_chemical_elements",
+            "text": "Discoverers of chemical elements"
+          },
+          {
+            "id": "https://duckduckgo.com/c/French_atheists",
+            "text": "French atheists"
+          },
+          {
+            "id": "https://duckduckgo.com/c/Nobel_laureates_in_Chemistry",
+            "text": "Nobel laureates in Chemistry"
+          },
+          {
+            "id": "https://duckduckgo.com/c/Nobel_laureates_in_Physics",
+            "text": "Nobel laureates in Physics"
+          },
+          {
+            "id": "https://duckduckgo.com/c/Corresponding_Members_of_the_USSR_Academy_of_Sciences",
+            "text": "Corresponding Members of the USSR Academy of Sciences"
+          },
+          {
+            "id": "https://duckduckgo.com/c/Experimental_physicists",
+            "text": "Experimental physicists"
+          }
+        ],
+        "meta_id": "wikipedia_fathead",
+        "meta_source_name": "Wikipedia",
+        "meta_source_domain": "en.wikipedia.org",
+        "meta_src_id": 1
+      },
+      "retry_after_ms": null,
+      "attempts": 1
+    }
+  },
+  "caller_bounds": null,
+  "input_mode_id": null
+}

@@ -1,0 +1,213 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "call",
+  "version": "0.1.2",
+  "capability": "list_category_jobs",
+  "input": {
+    "category": "remote-full-stack-programming-jobs",
+    "page": 1,
+    "page_size": 10
+  },
+  "responses": [
+    {
+      "strategy_id": "list_category_jobs_v1",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "media_type": "application/json",
+        "body_kind": "json_object",
+        "body": {
+          "category": "remote-full-stack-programming-jobs",
+          "page": 1,
+          "page_size": 10,
+          "total": 357,
+          "jobs": [
+            {
+              "job_id": "50564",
+              "job_url": "https://weworkremotely.com/remote-jobs/lemon-io-senior-net-developer",
+              "category_id": "2",
+              "title": "Senior .NET Developer",
+              "company": "Lemon.io",
+              "date": "New"
+            },
+            {
+              "job_id": "36637",
+              "job_url": "https://weworkremotely.com/remote-jobs/a-team-senior-independent-ai-engineer-architect",
+              "category_id": "2",
+              "title": "Senior Independent AI Engineer / Architect",
+              "company": "A.Team",
+              "date": "New"
+            },
+            {
+              "job_id": "36636",
+              "job_url": "https://weworkremotely.com/remote-jobs/a-team-senior-independent-software-developer-90-170-hr",
+              "category_id": "2",
+              "title": "Senior Independent Software Developer ($90-$170/hr)",
+              "company": "A.Team",
+              "date": "1d"
+            },
+            {
+              "job_id": "36400",
+              "job_url": "https://weworkremotely.com/remote-jobs/storetasker-senior-shopify-developer-remote-flexible-3",
+              "category_id": "2",
+              "title": "Senior Shopify Developer (Remote + Flexible)",
+              "company": "Storetasker",
+              "date": "6d"
+            },
+            {
+              "job_id": "50572",
+              "job_url": "https://weworkremotely.com/remote-jobs/climavision-data-platform-engineer",
+              "category_id": "2",
+              "title": "Data Platform Engineer",
+              "company": "Climavision",
+              "date": "New"
+            },
+            {
+              "job_id": "50570",
+              "job_url": "https://weworkremotely.com/remote-jobs/localize-senior-full-stack-product-engineer",
+              "category_id": "2",
+              "title": "Senior Full Stack Product Engineer",
+              "company": "Localize",
+              "date": "New"
+            },
+            {
+              "job_id": "50557",
+              "job_url": "https://weworkremotely.com/remote-jobs/clickhouse-langfuse-product-designer",
+              "category_id": "2",
+              "title": "Langfuse - Product Designer",
+              "company": "ClickHouse",
+              "date": "New"
+            },
+            {
+              "job_id": "50556",
+              "job_url": "https://weworkremotely.com/remote-jobs/clickhouse-senior-software-engineer-data-warehousing-transformation-ecosystem",
+              "category_id": "2",
+              "title": "Senior Software Engineer - Data Warehousing & Transformation Ecosystem",
+              "company": "ClickHouse",
+              "date": "New"
+            },
+            {
+              "job_id": "50554",
+              "job_url": "https://weworkremotely.com/remote-jobs/clickhouse-sr-software-engineer-control-plane-platform",
+              "category_id": "2",
+              "title": "Sr. Software Engineer - Control Plane Platform",
+              "company": "ClickHouse",
+              "date": "New"
+            },
+            {
+              "job_id": "50552",
+              "job_url": "https://weworkremotely.com/remote-jobs/reflect-health-lead-it-systems-engineer-remote",
+              "category_id": "2",
+              "title": "Lead IT Systems Engineer - REMOTE",
+              "company": "Reflect Health",
+              "date": "New"
+            }
+          ]
+        },
+        "target_requests": 1
+      }
+    }
+  ],
+  "expected": {
+    "result": {
+      "kind": "outcome",
+      "outcome_id": "list_category_jobs_result",
+      "outcome_class": "success",
+      "case_id": "list_category_jobs_ok",
+      "data": {
+        "category": "remote-full-stack-programming-jobs",
+        "page": 1,
+        "page_size": 10,
+        "total": 357,
+        "jobs": [
+          {
+            "job_id": "50564",
+            "job_url": "https://weworkremotely.com/remote-jobs/lemon-io-senior-net-developer",
+            "category_id": "2",
+            "title": "Senior .NET Developer",
+            "company": "Lemon.io",
+            "date": "New"
+          },
+          {
+            "job_id": "36637",
+            "job_url": "https://weworkremotely.com/remote-jobs/a-team-senior-independent-ai-engineer-architect",
+            "category_id": "2",
+            "title": "Senior Independent AI Engineer / Architect",
+            "company": "A.Team",
+            "date": "New"
+          },
+          {
+            "job_id": "36636",
+            "job_url": "https://weworkremotely.com/remote-jobs/a-team-senior-independent-software-developer-90-170-hr",
+            "category_id": "2",
+            "title": "Senior Independent Software Developer ($90-$170/hr)",
+            "company": "A.Team",
+            "date": "1d"
+          },
+          {
+            "job_id": "36400",
+            "job_url": "https://weworkremotely.com/remote-jobs/storetasker-senior-shopify-developer-remote-flexible-3",
+            "category_id": "2",
+            "title": "Senior Shopify Developer (Remote + Flexible)",
+            "company": "Storetasker",
+            "date": "6d"
+          },
+          {
+            "job_id": "50572",
+            "job_url": "https://weworkremotely.com/remote-jobs/climavision-data-platform-engineer",
+            "category_id": "2",
+            "title": "Data Platform Engineer",
+            "company": "Climavision",
+            "date": "New"
+          },
+          {
+            "job_id": "50570",
+            "job_url": "https://weworkremotely.com/remote-jobs/localize-senior-full-stack-product-engineer",
+            "category_id": "2",
+            "title": "Senior Full Stack Product Engineer",
+            "company": "Localize",
+            "date": "New"
+          },
+          {
+            "job_id": "50557",
+            "job_url": "https://weworkremotely.com/remote-jobs/clickhouse-langfuse-product-designer",
+            "category_id": "2",
+            "title": "Langfuse - Product Designer",
+            "company": "ClickHouse",
+            "date": "New"
+          },
+          {
+            "job_id": "50556",
+            "job_url": "https://weworkremotely.com/remote-jobs/clickhouse-senior-software-engineer-data-warehousing-transformation-ecosystem",
+            "category_id": "2",
+            "title": "Senior Software Engineer - Data Warehousing & Transformation Ecosystem",
+            "company": "ClickHouse",
+            "date": "New"
+          },
+          {
+            "job_id": "50554",
+            "job_url": "https://weworkremotely.com/remote-jobs/clickhouse-sr-software-engineer-control-plane-platform",
+            "category_id": "2",
+            "title": "Sr. Software Engineer - Control Plane Platform",
+            "company": "ClickHouse",
+            "date": "New"
+          },
+          {
+            "job_id": "50552",
+            "job_url": "https://weworkremotely.com/remote-jobs/reflect-health-lead-it-systems-engineer-remote",
+            "category_id": "2",
+            "title": "Lead IT Systems Engineer - REMOTE",
+            "company": "Reflect Health",
+            "date": "New"
+          }
+        ]
+      },
+      "retry_after_ms": null,
+      "attempts": 1
+    }
+  },
+  "caller_bounds": null,
+  "input_mode_id": null
+}
