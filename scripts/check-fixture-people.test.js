@@ -6,7 +6,12 @@ const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
 
-const { isPlaceholder, peopleIn, unexpectedPeople } = require('./check-fixture-people.js');
+const {
+  isPlaceholder,
+  markedIn,
+  peopleIn,
+  unexpectedPeople,
+} = require('./check-fixture-people.js');
 
 test('a reviewer, an account id and an avatar are found', () => {
   const found = peopleIn(
@@ -78,4 +83,35 @@ test('a listed field may name people, and nothing else in the package may', () =
 test('every published fixture passes with the listed fields', () => {
   const allowed = JSON.parse(fs.readFileSync(path.join(__dirname, 'fixture-people.json'), 'utf8'));
   assert.deepEqual(unexpectedPeople(path.join(__dirname, '..', 'tools'), allowed), []);
+});
+
+test('a field the schema marks personal must hold a placeholder, and a withheld one must be absent', () => {
+  const schema = {
+    type: 'object',
+    properties: {
+      reviews: {
+        type: 'array',
+        items: {
+          type: 'object',
+          properties: {
+            written_by: { type: 'string', privacy: 'personal' },
+            account: { type: 'string', privacy: 'withheld' },
+            rating: { type: 'number' },
+          },
+        },
+      },
+    },
+  };
+  const clean = {
+    reviews: [
+      { written_by: 'Member 1', rating: 4 },
+      { written_by: null, rating: 2 },
+    ],
+  };
+  assert.deepEqual(markedIn(clean, schema, 'list_reviews'), []);
+  const dirty = { reviews: [{ written_by: 'Someone Real', account: '10273', rating: 4 }] };
+  assert.deepEqual(markedIn(dirty, schema, 'list_reviews'), [
+    { field: 'list_reviews.reviews.written_by', kind: 'value the schema marks personal' },
+    { field: 'list_reviews.reviews.account', kind: 'value the schema marks withheld' },
+  ]);
 });
