@@ -77,6 +77,30 @@ klura run github.search_repositories --input '{"query":"web scraping"}' --output
 | Wikisource | `wikisource.search_texts`, `wikisource.get_text_content`, `wikisource.list_author_texts` | Text search, texts by author and one text | No |
 | Wikivoyage | `wikivoyage.list_region_destinations`, `wikivoyage.search_destinations`, `wikivoyage.get_destination_guide` | Destination search, destinations by region and one guide | No |
 | Wiktionary | `wiktionary.search_entries`, `wiktionary.list_entry_translations`, `wiktionary.get_entry_details` | Entry search, definitions and translations | No |
+| Bandcamp | `bandcamp.search_music`, `bandcamp.list_artist_releases`, `bandcamp.get_album_details` | Music search, an artist's releases and one album | No |
+| Biltema | `biltema.list_category_products`, `biltema.get_product_details`, `biltema.search_products` | Product search, category listings and one product | No |
+| CarWale | `carwale.get_car_variants` | A car model's variants and listed prices | No |
+| CoinMarketCap | `coinmarketcap.list_top_coins`, `coinmarketcap.get_coin_details`, `coinmarketcap.list_coin_markets` | Top coins, one coin's details and its markets | No |
+| Elgiganten | `elgiganten.find_stores` | Stores by town with addresses and opening hours | No |
+| ESPN | `espn.get_scoreboard`, `espn.get_team_schedule`, `espn.get_standings` | Scoreboard, team schedule and standings | No |
+| Finviz | `finviz.screen_stocks`, `finviz.list_ticker_news`, `finviz.get_quote` | Stock screener, one ticker's quote and headlines | No |
+| Google Play | `google-play.search_apps`, `google-play.get_app_details`, `google-play.list_app_reviews` | App search, app details and user reviews | No |
+| Indeed | `indeed.search_jobs`, `indeed.get_job` | Job search and one posting | No |
+| Indie Hackers | `indiehackers.get_post_content`, `indiehackers.list_posts` | Recent posts and one post with comments | No |
+| Letterboxd | `letterboxd.search_films`, `letterboxd.get_film_details`, `letterboxd.list_film_reviews` | Film search, film details and member reviews | No |
+| Marca | `marca.list_team_news` | Recent headlines for one club | No |
+| MarketWatch | `marketwatch.list_market_news` | Latest market headlines | No |
+| OpenWeatherMap (website) | `openweathermap-org.get_city_weather`, `openweathermap-org.list_city_forecast`, `openweathermap-org.search_cities` | City search, current weather and forecast | No |
+| Rightmove | `rightmove.search_properties` | Property listings by area | No |
+| Rotten Tomatoes | `rottentomatoes.search_titles`, `rottentomatoes.get_title_scores` | Title search and one title's scores | No |
+| Serious Eats | `seriouseats.search_recipes`, `seriouseats.get_recipe_details`, `seriouseats.get_article_content` | Recipe search, one recipe and one article | No |
+| Sofascore | `sofascore.get_live_events`, `sofascore.get_match_details`, `sofascore.get_team_fixtures` | Live matches, one match and a team's fixtures | No |
+| Stocktwits | `stocktwits.list_trending_symbols` | Trending symbols | No |
+| Thomann | `thomann.get_product_details`, `thomann.search_products`, `thomann.list_category_products` | Product search, category listings and one product | No |
+| Transfermarkt | `transfermarkt.search_players`, `transfermarkt.get_player_profile`, `transfermarkt.list_team_squad` | Player search, one player's profile and a club's squad | No |
+| Tripadvisor | `tripadvisor.search_locations`, `tripadvisor.get_location_details` | Place search and one place's profile | No |
+| WEBTOON | `webtoon.list_series_episodes` | A series' public episodes | No |
+| Yahoo Finance | `yahoo-finance.get_company_profile`, `yahoo-finance.get_quote`, `yahoo-finance.list_ticker_news` | One ticker's quote, company profile and news | No |
 
 Open a package directory under [`tools/`](tools/) to inspect its input/output contract, allowed origins, result verification, run limits, and sanitized fixtures. Public capabilities are the product surface; helper capabilities that implement pagination stay internal to their collection graph and cannot be installed or called directly.
 
