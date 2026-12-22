@@ -1,0 +1,317 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "call",
+  "version": "0.1.7",
+  "capability": "search_music",
+  "input": {
+    "query": "bohemian rhapsody"
+  },
+  "responses": [
+    {
+      "strategy_id": "search_music_v1",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "media_type": "application/json",
+        "body_kind": "json_object",
+        "body": {
+          "artists": [
+            {
+              "id": 2673705033,
+              "name": "Bohemian Rhapsody",
+              "url": "https://bohemianrhapsodyshow.bandcamp.com"
+            }
+          ],
+          "albums": [
+            {
+              "id": 4190681900,
+              "name": "Bohemian Rhapsody 2",
+              "url": "https://sugarcrushmusic.bandcamp.com/album/bohemian-rhapsody-2",
+              "band_id": 750783159,
+              "band_name": "Sugarcrush"
+            },
+            {
+              "id": 1475768544,
+              "name": "Bohemian Rhapsody",
+              "url": "https://michaelrainwater.bandcamp.com/album/bohemian-rhapsody",
+              "band_id": 2049285762,
+              "band_name": "Michael Rainwater"
+            },
+            {
+              "id": 2155097269,
+              "name": "Bohemian Rhapsody — Fingerstyle Sheet Music (PDF)",
+              "url": "https://dannytrentmusic.bandcamp.com/album/bohemian-rhapsody-fingerstyle-sheet-music-pdf",
+              "band_id": 3851531313,
+              "band_name": "Danny Trent"
+            },
+            {
+              "id": 3991659650,
+              "name": "Bohemian Rhapsody in Blue",
+              "url": "https://zebelheib.bandcamp.com/album/bohemian-rhapsody-in-blue",
+              "band_id": 3956373430,
+              "band_name": "Bartosz 'Heib' Micianiec"
+            },
+            {
+              "id": 1951262184,
+              "name": "Bohemian Rhapsody - Mark Brymer",
+              "url": "https://choralmusicpracticefiles.bandcamp.com/album/bohemian-rhapsody-mark-brymer",
+              "band_id": 2179304641,
+              "band_name": "Choral Music Practice Files"
+            },
+            {
+              "id": 2066986860,
+              "name": "A Tribute To Queen And Freddie Mercury",
+              "url": "https://bohemianrhapsodyshow.bandcamp.com/album/a-tribute-to-queen-and-freddie-mercury",
+              "band_id": 2673705033,
+              "band_name": "Bohemian Rhapsody"
+            },
+            {
+              "id": 790326447,
+              "name": "Bohemian Rhapsody",
+              "url": "https://therealrcjordan.bandcamp.com/album/bohemian-rhapsody",
+              "band_id": 4272941798,
+              "band_name": "Robert Cristian Jordan"
+            },
+            {
+              "id": 3572216070,
+              "name": "The Bohemian Rhapsody",
+              "url": "https://zippykidkinguz.bandcamp.com/album/the-bohemian-rhapsody",
+              "band_id": 2186756429,
+              "band_name": "Zippy Kid"
+            }
+          ],
+          "tracks": [
+            {
+              "id": 2756053614,
+              "name": "Bohemian Rhapsody",
+              "url": "https://michaelrainwater.bandcamp.com/track/bohemian-rhapsody",
+              "band_id": 2049285762,
+              "band_name": "Michael Rainwater",
+              "album_id": 1475768544,
+              "album_name": "Bohemian Rhapsody"
+            },
+            {
+              "id": 701673473,
+              "name": "Bohemian Rhapsody",
+              "url": "https://therealrcjordan.bandcamp.com/track/bohemian-rhapsody",
+              "band_id": 4272941798,
+              "band_name": "Robert Cristian Jordan",
+              "album_id": 790326447,
+              "album_name": "Bohemian Rhapsody"
+            },
+            {
+              "id": 1959049675,
+              "name": "Bohemian Rhapsody",
+              "url": "https://queenesther.bandcamp.com/track/bohemian-rhapsody",
+              "band_id": 960216608,
+              "band_name": "Queen Esther",
+              "album_id": 2275890765,
+              "album_name": "Rona"
+            },
+            {
+              "id": 2374029701,
+              "name": "The Bohemian Rhapsody",
+              "url": "https://zippykidkinguz.bandcamp.com/track/the-bohemian-rhapsody",
+              "band_id": 2186756429,
+              "band_name": "Zippy Kid",
+              "album_id": 3572216070,
+              "album_name": "The Bohemian Rhapsody"
+            },
+            {
+              "id": 761205205,
+              "name": "Bohemian Rhapsody",
+              "url": "https://randycoleman.bandcamp.com/track/bohemian-rhapsody",
+              "band_id": 1779411809,
+              "band_name": "Randy Coleman",
+              "album_id": null,
+              "album_name": null
+            },
+            {
+              "id": 874271181,
+              "name": "Bohemian Rhapsody",
+              "url": "https://chrismike.bandcamp.com/track/bohemian-rhapsody",
+              "band_id": 2090638982,
+              "band_name": "Chris Mike",
+              "album_id": null,
+              "album_name": null
+            },
+            {
+              "id": 571623708,
+              "name": "Bohemian Rhapsody",
+              "url": "https://reframeband.bandcamp.com/track/bohemian-rhapsody",
+              "band_id": 233480258,
+              "band_name": "ReFrame",
+              "album_id": null,
+              "album_name": null
+            },
+            {
+              "id": 4022377759,
+              "name": "2016 2 Bohemian Rhapsody",
+              "url": "https://ymmusic.bandcamp.com/track/2016-2-bohemian-rhapsody",
+              "band_id": 633755284,
+              "band_name": "Y.M",
+              "album_id": 1569995016,
+              "album_name": "Bohemian Rhapsody, Process 2016-"
+            }
+          ]
+        },
+        "target_requests": 1
+      }
+    }
+  ],
+  "expected": {
+    "result": {
+      "kind": "outcome",
+      "outcome_id": "search_music_result",
+      "outcome_class": "success",
+      "case_id": "search_music_ok",
+      "data": {
+        "artists": [
+          {
+            "id": 2673705033,
+            "name": "Bohemian Rhapsody",
+            "url": "https://bohemianrhapsodyshow.bandcamp.com"
+          }
+        ],
+        "albums": [
+          {
+            "id": 4190681900,
+            "name": "Bohemian Rhapsody 2",
+            "url": "https://sugarcrushmusic.bandcamp.com/album/bohemian-rhapsody-2",
+            "band_id": 750783159,
+            "band_name": "Sugarcrush"
+          },
+          {
+            "id": 1475768544,
+            "name": "Bohemian Rhapsody",
+            "url": "https://michaelrainwater.bandcamp.com/album/bohemian-rhapsody",
+            "band_id": 2049285762,
+            "band_name": "Michael Rainwater"
+          },
+          {
+            "id": 2155097269,
+            "name": "Bohemian Rhapsody — Fingerstyle Sheet Music (PDF)",
+            "url": "https://dannytrentmusic.bandcamp.com/album/bohemian-rhapsody-fingerstyle-sheet-music-pdf",
+            "band_id": 3851531313,
+            "band_name": "Danny Trent"
+          },
+          {
+            "id": 3991659650,
+            "name": "Bohemian Rhapsody in Blue",
+            "url": "https://zebelheib.bandcamp.com/album/bohemian-rhapsody-in-blue",
+            "band_id": 3956373430,
+            "band_name": "Bartosz 'Heib' Micianiec"
+          },
+          {
+            "id": 1951262184,
+            "name": "Bohemian Rhapsody - Mark Brymer",
+            "url": "https://choralmusicpracticefiles.bandcamp.com/album/bohemian-rhapsody-mark-brymer",
+            "band_id": 2179304641,
+            "band_name": "Choral Music Practice Files"
+          },
+          {
+            "id": 2066986860,
+            "name": "A Tribute To Queen And Freddie Mercury",
+            "url": "https://bohemianrhapsodyshow.bandcamp.com/album/a-tribute-to-queen-and-freddie-mercury",
+            "band_id": 2673705033,
+            "band_name": "Bohemian Rhapsody"
+          },
+          {
+            "id": 790326447,
+            "name": "Bohemian Rhapsody",
+            "url": "https://therealrcjordan.bandcamp.com/album/bohemian-rhapsody",
+            "band_id": 4272941798,
+            "band_name": "Robert Cristian Jordan"
+          },
+          {
+            "id": 3572216070,
+            "name": "The Bohemian Rhapsody",
+            "url": "https://zippykidkinguz.bandcamp.com/album/the-bohemian-rhapsody",
+            "band_id": 2186756429,
+            "band_name": "Zippy Kid"
+          }
+        ],
+        "tracks": [
+          {
+            "id": 2756053614,
+            "name": "Bohemian Rhapsody",
+            "url": "https://michaelrainwater.bandcamp.com/track/bohemian-rhapsody",
+            "band_id": 2049285762,
+            "band_name": "Michael Rainwater",
+            "album_id": 1475768544,
+            "album_name": "Bohemian Rhapsody"
+          },
+          {
+            "id": 701673473,
+            "name": "Bohemian Rhapsody",
+            "url": "https://therealrcjordan.bandcamp.com/track/bohemian-rhapsody",
+            "band_id": 4272941798,
+            "band_name": "Robert Cristian Jordan",
+            "album_id": 790326447,
+            "album_name": "Bohemian Rhapsody"
+          },
+          {
+            "id": 1959049675,
+            "name": "Bohemian Rhapsody",
+            "url": "https://queenesther.bandcamp.com/track/bohemian-rhapsody",
+            "band_id": 960216608,
+            "band_name": "Queen Esther",
+            "album_id": 2275890765,
+            "album_name": "Rona"
+          },
+          {
+            "id": 2374029701,
+            "name": "The Bohemian Rhapsody",
+            "url": "https://zippykidkinguz.bandcamp.com/track/the-bohemian-rhapsody",
+            "band_id": 2186756429,
+            "band_name": "Zippy Kid",
+            "album_id": 3572216070,
+            "album_name": "The Bohemian Rhapsody"
+          },
+          {
+            "id": 761205205,
+            "name": "Bohemian Rhapsody",
+            "url": "https://randycoleman.bandcamp.com/track/bohemian-rhapsody",
+            "band_id": 1779411809,
+            "band_name": "Randy Coleman",
+            "album_id": null,
+            "album_name": null
+          },
+          {
+            "id": 874271181,
+            "name": "Bohemian Rhapsody",
+            "url": "https://chrismike.bandcamp.com/track/bohemian-rhapsody",
+            "band_id": 2090638982,
+            "band_name": "Chris Mike",
+            "album_id": null,
+            "album_name": null
+          },
+          {
+            "id": 571623708,
+            "name": "Bohemian Rhapsody",
+            "url": "https://reframeband.bandcamp.com/track/bohemian-rhapsody",
+            "band_id": 233480258,
+            "band_name": "ReFrame",
+            "album_id": null,
+            "album_name": null
+          },
+          {
+            "id": 4022377759,
+            "name": "2016 2 Bohemian Rhapsody",
+            "url": "https://ymmusic.bandcamp.com/track/2016-2-bohemian-rhapsody",
+            "band_id": 633755284,
+            "band_name": "Y.M",
+            "album_id": 1569995016,
+            "album_name": "Bohemian Rhapsody, Process 2016-"
+          }
+        ]
+      },
+      "retry_after_ms": null,
+      "attempts": 1
+    }
+  },
+  "caller_bounds": null,
+  "input_mode_id": null
+}

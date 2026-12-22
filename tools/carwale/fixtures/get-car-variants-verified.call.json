@@ -1,0 +1,583 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "call",
+  "version": "0.1.0",
+  "capability": "get_car_variants",
+  "input": {
+    "url": "https://www.carwale.com/hyundai-cars/creta/"
+  },
+  "responses": [
+    {
+      "strategy_id": "get_car_variants_v1",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "media_type": "application/json",
+        "body_kind": "json_object",
+        "body": {
+          "modelId": 1729,
+          "modelName": "Creta",
+          "makeId": 8,
+          "makeName": "Hyundai",
+          "variants": [
+            {
+              "versionId": 9371,
+              "versionName": "E Petrol 1.5L Manual",
+              "trimName": "E",
+              "price": 1095700,
+              "formattedPrice": "Rs. 10.96 Lakh"
+            },
+            {
+              "versionId": 16213,
+              "versionName": "EX Petrol 1.5L Manual",
+              "trimName": "EX",
+              "price": 1211700,
+              "formattedPrice": "Rs. 12.12 Lakh"
+            },
+            {
+              "versionId": 9377,
+              "versionName": "E Diesel 1.5L Turbo Manual",
+              "trimName": "E",
+              "price": 1269000,
+              "formattedPrice": "Rs. 12.69 Lakh"
+            },
+            {
+              "versionId": 20041,
+              "versionName": "EX (O) Petrol 1.5L Manual",
+              "trimName": "EX (O)",
+              "price": 1319200,
+              "formattedPrice": "Rs. 13.19 Lakh"
+            },
+            {
+              "versionId": 16029,
+              "versionName": "EX Diesel 1.5L Turbo Manual",
+              "trimName": "EX",
+              "price": 1381000,
+              "formattedPrice": "Rs. 13.81 Lakh"
+            },
+            {
+              "versionId": 16005,
+              "versionName": "S (O) Petrol 1.5L Manual",
+              "trimName": "S (O)",
+              "price": 1425700,
+              "formattedPrice": "Rs. 14.26 Lakh"
+            },
+            {
+              "versionId": 18185,
+              "versionName": "S (O) Knight Petrol 1.5L Manual Knight Edition",
+              "trimName": "S (O) Knight",
+              "price": 1444200,
+              "formattedPrice": "Rs. 14.44 Lakh"
+            },
+            {
+              "versionId": 20045,
+              "versionName": "EX (O) Petrol 1.5L CVT Speed Automatic (CVT)",
+              "trimName": "EX (O)",
+              "price": 1454700,
+              "formattedPrice": "Rs. 14.55 Lakh"
+            },
+            {
+              "versionId": 20043,
+              "versionName": "EX (O) Diesel 1.5L Turbo Manual",
+              "trimName": "EX (O)",
+              "price": 1488200,
+              "formattedPrice": "Rs. 14.88 Lakh"
+            },
+            {
+              "versionId": 16007,
+              "versionName": "SX Petrol 1.5L Manual",
+              "trimName": "SX",
+              "price": 1509400,
+              "formattedPrice": "Rs. 15.09 Lakh"
+            },
+            {
+              "versionId": 16009,
+              "versionName": "SX Petrol 1.5L Manual Dual Tone",
+              "trimName": "SX",
+              "price": 1524400,
+              "formattedPrice": "Rs. 15.24 Lakh"
+            },
+            {
+              "versionId": 9373,
+              "versionName": "S (O) Petrol 1.5L CVT Speed Automatic (CVT)",
+              "trimName": "S (O)",
+              "price": 1570700,
+              "formattedPrice": "Rs. 15.71 Lakh"
+            },
+            {
+              "versionId": 16033,
+              "versionName": "S (O) Diesel 1.5L Turbo Manual",
+              "trimName": "S (O)",
+              "price": 1599700,
+              "formattedPrice": "Rs. 16.00 Lakh"
+            },
+            {
+              "versionId": 18193,
+              "versionName": "S (O) Knight Diesel 1.5L Turbo Manual Knight Edition",
+              "trimName": "S (O) Knight",
+              "price": 1618200,
+              "formattedPrice": "Rs. 16.18 Lakh"
+            },
+            {
+              "versionId": 20047,
+              "versionName": "EX (O) Diesel 1.5L Turbo Automatic (TC)",
+              "trimName": "EX (O)",
+              "price": 1623200,
+              "formattedPrice": "Rs. 16.23 Lakh"
+            },
+            {
+              "versionId": 20049,
+              "versionName": "SX Premium Petrol 1.5L Manual",
+              "trimName": "SX Premium",
+              "price": 1639200,
+              "formattedPrice": "Rs. 16.39 Lakh"
+            },
+            {
+              "versionId": 20928,
+              "versionName": "SX Premium Petrol 1.5L Manual Dual Tone",
+              "trimName": "SX Premium",
+              "price": 1654200,
+              "formattedPrice": "Rs. 16.54 Lakh"
+            },
+            {
+              "versionId": 21813,
+              "versionName": "King Edition Petrol 1.5L Manual",
+              "trimName": "King Edition",
+              "price": 1727800,
+              "formattedPrice": "Rs. 17.28 Lakh"
+            },
+            {
+              "versionId": 21903,
+              "versionName": "King Edition Petrol 1.5L Manual Dual Tone",
+              "trimName": "King Edition",
+              "price": 1742800,
+              "formattedPrice": "Rs. 17.43 Lakh"
+            },
+            {
+              "versionId": 9379,
+              "versionName": "S (O) Diesel 1.5L Turbo Automatic (TC)",
+              "trimName": "S (O)",
+              "price": 1744700,
+              "formattedPrice": "Rs. 17.45 Lakh"
+            },
+            {
+              "versionId": 24254,
+              "versionName": "SX Premium Petrol 1.5L CVT Speed Automatic (CVT)",
+              "trimName": "SX Premium",
+              "price": 1783700,
+              "formattedPrice": "Rs. 17.84 Lakh"
+            },
+            {
+              "versionId": 24256,
+              "versionName": "SX Premium Petrol 1.5L CVT Speed Automatic (CVT) Dual Tone",
+              "trimName": "SX Premium",
+              "price": 1798700,
+              "formattedPrice": "Rs. 17.99 Lakh"
+            },
+            {
+              "versionId": 24252,
+              "versionName": "SX Premium Diesel 1.5L Turbo Manual",
+              "trimName": "SX Premium",
+              "price": 1807700,
+              "formattedPrice": "Rs. 18.08 Lakh"
+            },
+            {
+              "versionId": 24258,
+              "versionName": "SX Premium Diesel 1.5L Turbo Manual Dual Tone",
+              "trimName": "SX Premium",
+              "price": 1822700,
+              "formattedPrice": "Rs. 18.23 Lakh"
+            },
+            {
+              "versionId": 21815,
+              "versionName": "King Edition Petrol 1.5L CVT Speed Automatic (CVT)",
+              "trimName": "King Edition",
+              "price": 1868800,
+              "formattedPrice": "Rs. 18.69 Lakh"
+            },
+            {
+              "versionId": 21823,
+              "versionName": "King Knight Edition Petrol 1.5L CVT Speed Automatic (CVT)",
+              "trimName": "King Knight Edition",
+              "price": 1883300,
+              "formattedPrice": "Rs. 18.83 Lakh"
+            },
+            {
+              "versionId": 25554,
+              "versionName": "King Knight Edition Petrol 1.5L CVT Speed Automatic (CVT) Dual Tone",
+              "trimName": "King Knight Edition",
+              "price": 1883800,
+              "formattedPrice": "Rs. 18.84 Lakh"
+            },
+            {
+              "versionId": 21817,
+              "versionName": "King Edition Diesel 1.5L Turbo Manual",
+              "trimName": "King Edition",
+              "price": 1895300,
+              "formattedPrice": "Rs. 18.95 Lakh"
+            },
+            {
+              "versionId": 21907,
+              "versionName": "King Edition Diesel 1.5L Turbo Manual Dual Tone",
+              "trimName": "King Edition",
+              "price": 1910300,
+              "formattedPrice": "Rs. 19.10 Lakh"
+            },
+            {
+              "versionId": 25530,
+              "versionName": "King Lounge Edition Petrol 1.5L CVT Speed Automatic (CVT)",
+              "trimName": "King Lounge Edition",
+              "price": 1921700,
+              "formattedPrice": "Rs. 19.22 Lakh"
+            },
+            {
+              "versionId": 25532,
+              "versionName": "King Lounge Edition Petrol 1.5L Automatic (CVT) Dual Tone",
+              "trimName": "King Lounge Edition",
+              "price": 1936700,
+              "formattedPrice": "Rs. 19.37 Lakh"
+            },
+            {
+              "versionId": 21819,
+              "versionName": "King Edition Diesel 1.5L Turbo Automatic (TC)",
+              "trimName": "King Edition",
+              "price": 1983300,
+              "formattedPrice": "Rs. 19.83 Lakh"
+            },
+            {
+              "versionId": 21821,
+              "versionName": "King Edition Petrol 1.5L Automatic (DCT)",
+              "trimName": "King Edition",
+              "price": 1991300,
+              "formattedPrice": "Rs. 19.91 Lakh"
+            },
+            {
+              "versionId": 21911,
+              "versionName": "King Edition Diesel 1.5L Turbo Automatic (TC) Dual Tone",
+              "trimName": "King Edition",
+              "price": 1998300,
+              "formattedPrice": "Rs. 19.98 Lakh"
+            },
+            {
+              "versionId": 21913,
+              "versionName": "King Edition Petrol 1.5L Turbo Automatic (DCT) Dual Tone",
+              "trimName": "King Edition",
+              "price": 2006300,
+              "formattedPrice": "Rs. 20.06 Lakh"
+            },
+            {
+              "versionId": 21825,
+              "versionName": "King Knight Edition Diesel 1.5L Turbo Automatic (TC)",
+              "trimName": "King Knight Edition",
+              "price": 2016800,
+              "formattedPrice": "Rs. 20.17 Lakh"
+            },
+            {
+              "versionId": 25534,
+              "versionName": "King Lounge Edition Diesel 1.5L Turbo Automatic (TC)",
+              "trimName": "King Lounge Edition",
+              "price": 2033200,
+              "formattedPrice": "Rs. 20.33 Lakh"
+            },
+            {
+              "versionId": 25536,
+              "versionName": "King Lounge Edition Diesel 1.5L Turbo Automatic (TC) Dual Tone",
+              "trimName": "King Lounge Edition",
+              "price": 2048200,
+              "formattedPrice": "Rs. 20.48 Lakh"
+            }
+          ]
+        },
+        "target_requests": 1
+      }
+    }
+  ],
+  "expected": {
+    "result": {
+      "kind": "outcome",
+      "outcome_id": "get_car_variants_result",
+      "outcome_class": "success",
+      "case_id": "get_car_variants_ok",
+      "data": {
+        "modelId": 1729,
+        "modelName": "Creta",
+        "makeId": 8,
+        "makeName": "Hyundai",
+        "variants": [
+          {
+            "versionId": 9371,
+            "versionName": "E Petrol 1.5L Manual",
+            "trimName": "E",
+            "price": 1095700,
+            "formattedPrice": "Rs. 10.96 Lakh"
+          },
+          {
+            "versionId": 16213,
+            "versionName": "EX Petrol 1.5L Manual",
+            "trimName": "EX",
+            "price": 1211700,
+            "formattedPrice": "Rs. 12.12 Lakh"
+          },
+          {
+            "versionId": 9377,
+            "versionName": "E Diesel 1.5L Turbo Manual",
+            "trimName": "E",
+            "price": 1269000,
+            "formattedPrice": "Rs. 12.69 Lakh"
+          },
+          {
+            "versionId": 20041,
+            "versionName": "EX (O) Petrol 1.5L Manual",
+            "trimName": "EX (O)",
+            "price": 1319200,
+            "formattedPrice": "Rs. 13.19 Lakh"
+          },
+          {
+            "versionId": 16029,
+            "versionName": "EX Diesel 1.5L Turbo Manual",
+            "trimName": "EX",
+            "price": 1381000,
+            "formattedPrice": "Rs. 13.81 Lakh"
+          },
+          {
+            "versionId": 16005,
+            "versionName": "S (O) Petrol 1.5L Manual",
+            "trimName": "S (O)",
+            "price": 1425700,
+            "formattedPrice": "Rs. 14.26 Lakh"
+          },
+          {
+            "versionId": 18185,
+            "versionName": "S (O) Knight Petrol 1.5L Manual Knight Edition",
+            "trimName": "S (O) Knight",
+            "price": 1444200,
+            "formattedPrice": "Rs. 14.44 Lakh"
+          },
+          {
+            "versionId": 20045,
+            "versionName": "EX (O) Petrol 1.5L CVT Speed Automatic (CVT)",
+            "trimName": "EX (O)",
+            "price": 1454700,
+            "formattedPrice": "Rs. 14.55 Lakh"
+          },
+          {
+            "versionId": 20043,
+            "versionName": "EX (O) Diesel 1.5L Turbo Manual",
+            "trimName": "EX (O)",
+            "price": 1488200,
+            "formattedPrice": "Rs. 14.88 Lakh"
+          },
+          {
+            "versionId": 16007,
+            "versionName": "SX Petrol 1.5L Manual",
+            "trimName": "SX",
+            "price": 1509400,
+            "formattedPrice": "Rs. 15.09 Lakh"
+          },
+          {
+            "versionId": 16009,
+            "versionName": "SX Petrol 1.5L Manual Dual Tone",
+            "trimName": "SX",
+            "price": 1524400,
+            "formattedPrice": "Rs. 15.24 Lakh"
+          },
+          {
+            "versionId": 9373,
+            "versionName": "S (O) Petrol 1.5L CVT Speed Automatic (CVT)",
+            "trimName": "S (O)",
+            "price": 1570700,
+            "formattedPrice": "Rs. 15.71 Lakh"
+          },
+          {
+            "versionId": 16033,
+            "versionName": "S (O) Diesel 1.5L Turbo Manual",
+            "trimName": "S (O)",
+            "price": 1599700,
+            "formattedPrice": "Rs. 16.00 Lakh"
+          },
+          {
+            "versionId": 18193,
+            "versionName": "S (O) Knight Diesel 1.5L Turbo Manual Knight Edition",
+            "trimName": "S (O) Knight",
+            "price": 1618200,
+            "formattedPrice": "Rs. 16.18 Lakh"
+          },
+          {
+            "versionId": 20047,
+            "versionName": "EX (O) Diesel 1.5L Turbo Automatic (TC)",
+            "trimName": "EX (O)",
+            "price": 1623200,
+            "formattedPrice": "Rs. 16.23 Lakh"
+          },
+          {
+            "versionId": 20049,
+            "versionName": "SX Premium Petrol 1.5L Manual",
+            "trimName": "SX Premium",
+            "price": 1639200,
+            "formattedPrice": "Rs. 16.39 Lakh"
+          },
+          {
+            "versionId": 20928,
+            "versionName": "SX Premium Petrol 1.5L Manual Dual Tone",
+            "trimName": "SX Premium",
+            "price": 1654200,
+            "formattedPrice": "Rs. 16.54 Lakh"
+          },
+          {
+            "versionId": 21813,
+            "versionName": "King Edition Petrol 1.5L Manual",
+            "trimName": "King Edition",
+            "price": 1727800,
+            "formattedPrice": "Rs. 17.28 Lakh"
+          },
+          {
+            "versionId": 21903,
+            "versionName": "King Edition Petrol 1.5L Manual Dual Tone",
+            "trimName": "King Edition",
+            "price": 1742800,
+            "formattedPrice": "Rs. 17.43 Lakh"
+          },
+          {
+            "versionId": 9379,
+            "versionName": "S (O) Diesel 1.5L Turbo Automatic (TC)",
+            "trimName": "S (O)",
+            "price": 1744700,
+            "formattedPrice": "Rs. 17.45 Lakh"
+          },
+          {
+            "versionId": 24254,
+            "versionName": "SX Premium Petrol 1.5L CVT Speed Automatic (CVT)",
+            "trimName": "SX Premium",
+            "price": 1783700,
+            "formattedPrice": "Rs. 17.84 Lakh"
+          },
+          {
+            "versionId": 24256,
+            "versionName": "SX Premium Petrol 1.5L CVT Speed Automatic (CVT) Dual Tone",
+            "trimName": "SX Premium",
+            "price": 1798700,
+            "formattedPrice": "Rs. 17.99 Lakh"
+          },
+          {
+            "versionId": 24252,
+            "versionName": "SX Premium Diesel 1.5L Turbo Manual",
+            "trimName": "SX Premium",
+            "price": 1807700,
+            "formattedPrice": "Rs. 18.08 Lakh"
+          },
+          {
+            "versionId": 24258,
+            "versionName": "SX Premium Diesel 1.5L Turbo Manual Dual Tone",
+            "trimName": "SX Premium",
+            "price": 1822700,
+            "formattedPrice": "Rs. 18.23 Lakh"
+          },
+          {
+            "versionId": 21815,
+            "versionName": "King Edition Petrol 1.5L CVT Speed Automatic (CVT)",
+            "trimName": "King Edition",
+            "price": 1868800,
+            "formattedPrice": "Rs. 18.69 Lakh"
+          },
+          {
+            "versionId": 21823,
+            "versionName": "King Knight Edition Petrol 1.5L CVT Speed Automatic (CVT)",
+            "trimName": "King Knight Edition",
+            "price": 1883300,
+            "formattedPrice": "Rs. 18.83 Lakh"
+          },
+          {
+            "versionId": 25554,
+            "versionName": "King Knight Edition Petrol 1.5L CVT Speed Automatic (CVT) Dual Tone",
+            "trimName": "King Knight Edition",
+            "price": 1883800,
+            "formattedPrice": "Rs. 18.84 Lakh"
+          },
+          {
+            "versionId": 21817,
+            "versionName": "King Edition Diesel 1.5L Turbo Manual",
+            "trimName": "King Edition",
+            "price": 1895300,
+            "formattedPrice": "Rs. 18.95 Lakh"
+          },
+          {
+            "versionId": 21907,
+            "versionName": "King Edition Diesel 1.5L Turbo Manual Dual Tone",
+            "trimName": "King Edition",
+            "price": 1910300,
+            "formattedPrice": "Rs. 19.10 Lakh"
+          },
+          {
+            "versionId": 25530,
+            "versionName": "King Lounge Edition Petrol 1.5L CVT Speed Automatic (CVT)",
+            "trimName": "King Lounge Edition",
+            "price": 1921700,
+            "formattedPrice": "Rs. 19.22 Lakh"
+          },
+          {
+            "versionId": 25532,
+            "versionName": "King Lounge Edition Petrol 1.5L Automatic (CVT) Dual Tone",
+            "trimName": "King Lounge Edition",
+            "price": 1936700,
+            "formattedPrice": "Rs. 19.37 Lakh"
+          },
+          {
+            "versionId": 21819,
+            "versionName": "King Edition Diesel 1.5L Turbo Automatic (TC)",
+            "trimName": "King Edition",
+            "price": 1983300,
+            "formattedPrice": "Rs. 19.83 Lakh"
+          },
+          {
+            "versionId": 21821,
+            "versionName": "King Edition Petrol 1.5L Automatic (DCT)",
+            "trimName": "King Edition",
+            "price": 1991300,
+            "formattedPrice": "Rs. 19.91 Lakh"
+          },
+          {
+            "versionId": 21911,
+            "versionName": "King Edition Diesel 1.5L Turbo Automatic (TC) Dual Tone",
+            "trimName": "King Edition",
+            "price": 1998300,
+            "formattedPrice": "Rs. 19.98 Lakh"
+          },
+          {
+            "versionId": 21913,
+            "versionName": "King Edition Petrol 1.5L Turbo Automatic (DCT) Dual Tone",
+            "trimName": "King Edition",
+            "price": 2006300,
+            "formattedPrice": "Rs. 20.06 Lakh"
+          },
+          {
+            "versionId": 21825,
+            "versionName": "King Knight Edition Diesel 1.5L Turbo Automatic (TC)",
+            "trimName": "King Knight Edition",
+            "price": 2016800,
+            "formattedPrice": "Rs. 20.17 Lakh"
+          },
+          {
+            "versionId": 25534,
+            "versionName": "King Lounge Edition Diesel 1.5L Turbo Automatic (TC)",
+            "trimName": "King Lounge Edition",
+            "price": 2033200,
+            "formattedPrice": "Rs. 20.33 Lakh"
+          },
+          {
+            "versionId": 25536,
+            "versionName": "King Lounge Edition Diesel 1.5L Turbo Automatic (TC) Dual Tone",
+            "trimName": "King Lounge Edition",
+            "price": 2048200,
+            "formattedPrice": "Rs. 20.48 Lakh"
+          }
+        ]
+      },
+      "retry_after_ms": null,
+      "attempts": 1
+    }
+  },
+  "caller_bounds": null,
+  "input_mode_id": null
+}

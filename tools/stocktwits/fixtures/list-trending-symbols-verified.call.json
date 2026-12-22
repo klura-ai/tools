@@ -1,0 +1,87 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "call",
+  "version": "0.1.0",
+  "capability": "list_trending_symbols",
+  "input": {
+    "limit": 5
+  },
+  "responses": [
+    {
+      "strategy_id": "list_trending_symbols_v1",
+      "response": {
+        "status": 200,
+        "headers": {},
+        "media_type": "application/json",
+        "body_kind": "json_array",
+        "body": [
+          {
+            "symbol": "NVDA",
+            "company_name": "NVIDIA Corp",
+            "rank": 1
+          },
+          {
+            "symbol": "QBTS",
+            "company_name": "D-Wave Quantum Inc",
+            "rank": 2
+          },
+          {
+            "symbol": "IONQ",
+            "company_name": "IonQ Inc",
+            "rank": 3
+          },
+          {
+            "symbol": "BTC.X",
+            "company_name": "Bitcoin",
+            "rank": 4
+          },
+          {
+            "symbol": "PANW",
+            "company_name": "Palo Alto Networks Inc",
+            "rank": 5
+          }
+        ],
+        "target_requests": 4
+      }
+    }
+  ],
+  "expected": {
+    "result": {
+      "kind": "outcome",
+      "outcome_id": "list_trending_symbols_result",
+      "outcome_class": "success",
+      "case_id": "list_trending_symbols_ok",
+      "data": [
+        {
+          "symbol": "NVDA",
+          "company_name": "NVIDIA Corp",
+          "rank": 1
+        },
+        {
+          "symbol": "QBTS",
+          "company_name": "D-Wave Quantum Inc",
+          "rank": 2
+        },
+        {
+          "symbol": "IONQ",
+          "company_name": "IonQ Inc",
+          "rank": 3
+        },
+        {
+          "symbol": "BTC.X",
+          "company_name": "Bitcoin",
+          "rank": 4
+        },
+        {
+          "symbol": "PANW",
+          "company_name": "Palo Alto Networks Inc",
+          "rank": 5
+        }
+      ],
+      "retry_after_ms": null,
+      "attempts": 4
+    }
+  },
+  "caller_bounds": null,
+  "input_mode_id": null
+}

@@ -1,0 +1,24 @@
+{
+  "registry_catalog_schema_version": 1,
+  "display_name": "Finviz",
+  "description": "Screen stocks and read a ticker's quote, fundamentals and headlines from Finviz locally.",
+  "domains": [
+    "finviz.com"
+  ],
+  "tags": [
+    "finance",
+    "stocks",
+    "screener"
+  ],
+  "stable_version": "0.1.5",
+  "releases": [
+    {
+      "source": "package.source.json",
+      "state": "installable",
+      "runtime_range": {
+        "minimum_inclusive": "0.7.10",
+        "maximum_exclusive": "0.8.0"
+      }
+    }
+  ]
+}

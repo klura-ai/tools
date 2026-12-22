@@ -1,0 +1,147 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "call",
+  "version": "0.1.3",
+  "capability": "list_app_reviews",
+  "input": {
+    "app_id": "com.spotify.music",
+    "page": 1,
+    "page_size": 5
+  },
+  "responses": [
+    {
+      "strategy_id": "list_app_reviews_v1",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "media_type": "application/json",
+        "body_kind": "json_object",
+        "body": {
+          "app": {
+            "id": "com.spotify.music",
+            "title": "Spotify: Music and Podcasts"
+          },
+          "page": 1,
+          "page_size": 5,
+          "reviews": [
+            {
+              "review_id": "2bc8756a-8a6c-46a7-a302-c464e67de970",
+              "author_id": "102736107429423294648",
+              "author": "Peter HS",
+              "rating": 1,
+              "text": "Too many ads on podcasts, even with premium. Getting FIVE ads in a row, even for short pods. Just now I had three ads in the beginning of a pod, and after two minutes of listening I got three more! Other than that the app is mostly great, but these ads are insane. Now smart shuffle doesn't even work, won't play my music only inspired by my playlist.",
+              "version": "9.1.62.1601",
+              "date": "2026-07-08T14:21:56.797Z"
+            },
+            {
+              "review_id": "163eb765-d7a4-4e73-8eb1-8ffd3a812867",
+              "author_id": "105166915245618613449",
+              "author": "Scott",
+              "rating": 5,
+              "text": "Best music streaming app out there in my opinion. Extensive library of music and podcasts is an understatement. When Google killed the old play music app and forced YouTube music on everyone, I wasn't paying more per month for their premium version when they've already ruined YouTube itself with so many ads.",
+              "version": "9.1.88.2204",
+              "date": "2026-10-02T16:11:49.375Z"
+            },
+            {
+              "review_id": "8ae1b45f-58ab-428c-8c2b-b1a1cbee28ad",
+              "author_id": "116516611718654947249",
+              "author": "A Google user",
+              "rating": 2,
+              "text": "I've been loyal to Spotify for over a decade. But it is not the same platform it used to be. It is impossible to discover small artists. My recommendations are clogged with popular sponsored artists, even ones I've BLOCKED. All the cool features and staff curated playlists are soulless AI garbage now that Spotify has laid off hundreds of employees. Adding songs to a playlist (my favorite feature) frequently crashes my phone. Premium rates rise. If I find a good alternative, I will switch.",
+              "version": "9.0.10.415",
+              "date": "2025-01-22T14:43:52.165Z"
+            },
+            {
+              "review_id": "07cc341f-a477-4189-a672-ae995751a767",
+              "author_id": "100301504257278881340",
+              "author": "gary johnson",
+              "rating": 2,
+              "text": "Updated review after TRYING to listen to audio books. you get 15 hours even with premium and have to pay a ridiculous amount of 13$ per 10hours. I took that 13$ to audible and finished the book I was listening to and got even better deals to continue the series. I spent 6 dollars for the 2nd book in the series that was over 20hrs long. I would have paid 4 times that to listen to it on spotify. I suggest either update the business model or get rid of it completely before you lose business.",
+              "version": "9.0.34.593",
+              "date": "2025-04-20T02:02:29.416Z"
+            },
+            {
+              "review_id": "5c1ef89b-0210-4d93-bf54-37b77226ca41",
+              "author_id": "107679776759851640043",
+              "author": "Brianna Mullen",
+              "rating": 1,
+              "text": "I'm not sure what caused this glitch to be happening constantly, but whenever I try to play something and then skip to the song I want to hear, it stops playing everything entirely and it is getting very annoying. I'm tired of not being able to listen to anything after I skip something. Please fix this or else I am uninstalling and switching to another music provider. I am SEVERELY disappointed.",
+              "version": "9.0.2.459",
+              "date": "2025-01-04T05:52:35.348Z"
+            }
+          ]
+        },
+        "target_requests": 1
+      }
+    }
+  ],
+  "expected": {
+    "result": {
+      "kind": "outcome",
+      "outcome_id": "list_app_reviews_result",
+      "outcome_class": "success",
+      "case_id": "list_app_reviews_ok",
+      "data": {
+        "app": {
+          "id": "com.spotify.music",
+          "title": "Spotify: Music and Podcasts"
+        },
+        "page": 1,
+        "page_size": 5,
+        "reviews": [
+          {
+            "review_id": "2bc8756a-8a6c-46a7-a302-c464e67de970",
+            "author_id": "102736107429423294648",
+            "author": "Peter HS",
+            "rating": 1,
+            "text": "Too many ads on podcasts, even with premium. Getting FIVE ads in a row, even for short pods. Just now I had three ads in the beginning of a pod, and after two minutes of listening I got three more! Other than that the app is mostly great, but these ads are insane. Now smart shuffle doesn't even work, won't play my music only inspired by my playlist.",
+            "version": "9.1.62.1601",
+            "date": "2026-07-08T14:21:56.797Z"
+          },
+          {
+            "review_id": "163eb765-d7a4-4e73-8eb1-8ffd3a812867",
+            "author_id": "105166915245618613449",
+            "author": "Scott",
+            "rating": 5,
+            "text": "Best music streaming app out there in my opinion. Extensive library of music and podcasts is an understatement. When Google killed the old play music app and forced YouTube music on everyone, I wasn't paying more per month for their premium version when they've already ruined YouTube itself with so many ads.",
+            "version": "9.1.88.2204",
+            "date": "2026-10-02T16:11:49.375Z"
+          },
+          {
+            "review_id": "8ae1b45f-58ab-428c-8c2b-b1a1cbee28ad",
+            "author_id": "116516611718654947249",
+            "author": "A Google user",
+            "rating": 2,
+            "text": "I've been loyal to Spotify for over a decade. But it is not the same platform it used to be. It is impossible to discover small artists. My recommendations are clogged with popular sponsored artists, even ones I've BLOCKED. All the cool features and staff curated playlists are soulless AI garbage now that Spotify has laid off hundreds of employees. Adding songs to a playlist (my favorite feature) frequently crashes my phone. Premium rates rise. If I find a good alternative, I will switch.",
+            "version": "9.0.10.415",
+            "date": "2025-01-22T14:43:52.165Z"
+          },
+          {
+            "review_id": "07cc341f-a477-4189-a672-ae995751a767",
+            "author_id": "100301504257278881340",
+            "author": "gary johnson",
+            "rating": 2,
+            "text": "Updated review after TRYING to listen to audio books. you get 15 hours even with premium and have to pay a ridiculous amount of 13$ per 10hours. I took that 13$ to audible and finished the book I was listening to and got even better deals to continue the series. I spent 6 dollars for the 2nd book in the series that was over 20hrs long. I would have paid 4 times that to listen to it on spotify. I suggest either update the business model or get rid of it completely before you lose business.",
+            "version": "9.0.34.593",
+            "date": "2025-04-20T02:02:29.416Z"
+          },
+          {
+            "review_id": "5c1ef89b-0210-4d93-bf54-37b77226ca41",
+            "author_id": "107679776759851640043",
+            "author": "Brianna Mullen",
+            "rating": 1,
+            "text": "I'm not sure what caused this glitch to be happening constantly, but whenever I try to play something and then skip to the song I want to hear, it stops playing everything entirely and it is getting very annoying. I'm tired of not being able to listen to anything after I skip something. Please fix this or else I am uninstalling and switching to another music provider. I am SEVERELY disappointed.",
+            "version": "9.0.2.459",
+            "date": "2025-01-04T05:52:35.348Z"
+          }
+        ]
+      },
+      "retry_after_ms": null,
+      "attempts": 1
+    }
+  },
+  "caller_bounds": null,
+  "input_mode_id": null
+}

@@ -1,0 +1,109 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "call",
+  "version": "0.1.3",
+  "capability": "get_scoreboard",
+  "input": {
+    "sport": "football",
+    "league": "nfl",
+    "date": "20260921"
+  },
+  "responses": [
+    {
+      "strategy_id": "get_scoreboard_v1",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "media_type": "application/json",
+        "body_kind": "json_object",
+        "body": {
+          "events": [
+            {
+              "id": "401872947",
+              "uid": "s:20~l:28~e:401872947",
+              "date": "2026-09-22T00:15Z",
+              "shortName": "NYG @ LAR",
+              "status": {
+                "state": "post",
+                "completed": true,
+                "description": "Final",
+                "detail": "Final"
+              },
+              "competitors": [
+                {
+                  "id": "14",
+                  "uid": "s:20~l:28~t:14",
+                  "homeAway": "home",
+                  "winner": true,
+                  "score": "28",
+                  "abbreviation": "LAR",
+                  "displayName": "Los Angeles Rams"
+                },
+                {
+                  "id": "19",
+                  "uid": "s:20~l:28~t:19",
+                  "homeAway": "away",
+                  "winner": false,
+                  "score": "6",
+                  "abbreviation": "NYG",
+                  "displayName": "New York Giants"
+                }
+              ]
+            }
+          ]
+        },
+        "target_requests": 1
+      }
+    }
+  ],
+  "expected": {
+    "result": {
+      "kind": "outcome",
+      "outcome_id": "get_scoreboard_result",
+      "outcome_class": "success",
+      "case_id": "get_scoreboard_ok",
+      "data": {
+        "events": [
+          {
+            "id": "401872947",
+            "uid": "s:20~l:28~e:401872947",
+            "date": "2026-09-22T00:15Z",
+            "shortName": "NYG @ LAR",
+            "status": {
+              "state": "post",
+              "completed": true,
+              "description": "Final",
+              "detail": "Final"
+            },
+            "competitors": [
+              {
+                "id": "14",
+                "uid": "s:20~l:28~t:14",
+                "homeAway": "home",
+                "winner": true,
+                "score": "28",
+                "abbreviation": "LAR",
+                "displayName": "Los Angeles Rams"
+              },
+              {
+                "id": "19",
+                "uid": "s:20~l:28~t:19",
+                "homeAway": "away",
+                "winner": false,
+                "score": "6",
+                "abbreviation": "NYG",
+                "displayName": "New York Giants"
+              }
+            ]
+          }
+        ]
+      },
+      "retry_after_ms": null,
+      "attempts": 1
+    }
+  },
+  "caller_bounds": null,
+  "input_mode_id": null
+}

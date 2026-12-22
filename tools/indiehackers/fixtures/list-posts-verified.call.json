@@ -1,0 +1,215 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "call",
+  "version": "0.1.2",
+  "capability": "list_posts",
+  "input": {},
+  "responses": [
+    {
+      "strategy_id": "list_posts_v1",
+      "response": {
+        "status": 200,
+        "headers": {},
+        "media_type": "application/json",
+        "body_kind": "json_array",
+        "body": [
+          {
+            "post_id": "zMUiWZGjbhQMjQlakJRn",
+            "post_url": "https://www.indiehackers.com/post/we-kept-hearing-the-same-thing-from-users-so-we-built-templates-we-call-them-recipes-zMUiWZGjbhQMjQlakJRn",
+            "title": "We kept hearing the same thing from users, so we built templates - we call them recipes :)",
+            "author": "sxm",
+            "author_id": "sxm",
+            "author_url": "https://www.indiehackers.com/sxm",
+            "group": "community",
+            "comment_count": 25
+          },
+          {
+            "post_id": "YpJxicdqxrXfZVb6xEcs",
+            "post_url": "https://www.indiehackers.com/post/day-17-no-go-785-on-youtube-ads-24-trials-0-sales-YpJxicdqxrXfZVb6xEcs",
+            "title": "Day 17, no-go. $785 on YouTube ads, 24 trials, 0 sales",
+            "author": "slapovski",
+            "author_id": "slapovski",
+            "author_url": "https://www.indiehackers.com/slapovski",
+            "group": "community",
+            "comment_count": 109
+          },
+          {
+            "post_id": "0BvPXQLNnR9F7g3F92Xy",
+            "post_url": "https://www.indiehackers.com/product/lume-iq?post=0BvPXQLNnR9F7g3F92Xy#post-0BvPXQLNnR9F7g3F92Xy",
+            "title": "Lume IQ: ChatGPT sends my side project 4x more users than Google, and I didn't plan for it",
+            "author": "airtonvancin",
+            "author_id": "airtonvancin",
+            "author_url": "https://www.indiehackers.com/airtonvancin",
+            "group": "products",
+            "comment_count": 46
+          },
+          {
+            "post_id": "pwkmA2P52udXMBf5Yf0S",
+            "post_url": "https://www.indiehackers.com/post/831-signups-58-paying-4-160-mrr-we-ran-the-cut-we-promised-and-the-second-platform-story-didnt-survive-it-pwkmA2P52udXMBf5Yf0S",
+            "title": "831 signups, 58 paying, $4,160 MRR. We ran the cut we promised, and the second-platform story didn't survive it.",
+            "author": "heyrepli",
+            "author_id": "heyrepli",
+            "author_url": "https://www.indiehackers.com/heyrepli",
+            "group": "community",
+            "comment_count": 45
+          },
+          {
+            "post_id": "OZMjGhZPTBRugO3PMt8i",
+            "post_url": "https://www.indiehackers.com/post/i-built-an-ai-support-bot-for-9-channels-no-customers-yet-heres-what-i-ve-learned-OZMjGhZPTBRugO3PMt8i",
+            "title": "I built an AI support bot for 9 channels. No customers yet, here's what I've learned",
+            "author": "Smartchatbotaipro",
+            "author_id": "Smartchatbotaipro",
+            "author_url": "https://www.indiehackers.com/Smartchatbotaipro",
+            "group": "community",
+            "comment_count": 118
+          },
+          {
+            "post_id": "o8bpjcSAdpqZLu2BUbLF",
+            "post_url": "https://www.indiehackers.com/post/4-months-3-advanced-llms-and-0-mrr-my-brutal-reality-check-on-building-with-ai-o8bpjcSAdpqZLu2BUbLF",
+            "title": "4 Months, 3 Advanced LLMs, and $0 MRR: My Brutal Reality Check on \"Building with AI\"",
+            "author": "Brasul",
+            "author_id": "Brasul",
+            "author_url": "https://www.indiehackers.com/Brasul",
+            "group": "community",
+            "comment_count": 151
+          },
+          {
+            "post_id": "XTUjvKXVEbzA5OPXcQWH",
+            "post_url": "https://www.indiehackers.com/post/we-cut-our-free-trial-from-7-days-to-3-every-paying-customer-had-paid-within-3-days-anyway-XTUjvKXVEbzA5OPXcQWH",
+            "title": "We cut our free trial from 7 days to 3. Every paying customer had paid within 3 days anyway",
+            "author": "wsieroci",
+            "author_id": "wsieroci",
+            "author_url": "https://www.indiehackers.com/wsieroci",
+            "group": "community",
+            "comment_count": 85
+          },
+          {
+            "post_id": "vQ3bhRKMriUo14vX281j",
+            "post_url": "https://www.indiehackers.com/post/7-founders-told-me-what-would-stop-them-trying-my-product-heres-the-list-vQ3bhRKMriUo14vX281j",
+            "title": "7 founders told me what would stop them trying my product. Here's the list.",
+            "author": "Smartchatbotaipro",
+            "author_id": "Smartchatbotaipro",
+            "author_url": "https://www.indiehackers.com/Smartchatbotaipro",
+            "group": "community",
+            "comment_count": 64
+          },
+          {
+            "post_id": "zAcGU57wUl2GnIf2QwSa",
+            "post_url": "https://www.indiehackers.com/post/after-an-ai-agent-run-how-do-you-know-what-it-actually-did-zAcGU57wUl2GnIf2QwSa",
+            "title": "After an AI agent run, how do you know what it actually did?",
+            "author": "GautamTalksDev",
+            "author_id": "GautamTalksDev",
+            "author_url": "https://www.indiehackers.com/GautamTalksDev",
+            "group": "community",
+            "comment_count": 94
+          }
+        ],
+        "target_requests": 1
+      }
+    }
+  ],
+  "expected": {
+    "result": {
+      "kind": "outcome",
+      "outcome_id": "list_posts_result",
+      "outcome_class": "success",
+      "case_id": "list_posts_ok",
+      "data": [
+        {
+          "post_id": "zMUiWZGjbhQMjQlakJRn",
+          "post_url": "https://www.indiehackers.com/post/we-kept-hearing-the-same-thing-from-users-so-we-built-templates-we-call-them-recipes-zMUiWZGjbhQMjQlakJRn",
+          "title": "We kept hearing the same thing from users, so we built templates - we call them recipes :)",
+          "author": "sxm",
+          "author_id": "sxm",
+          "author_url": "https://www.indiehackers.com/sxm",
+          "group": "community",
+          "comment_count": 25
+        },
+        {
+          "post_id": "YpJxicdqxrXfZVb6xEcs",
+          "post_url": "https://www.indiehackers.com/post/day-17-no-go-785-on-youtube-ads-24-trials-0-sales-YpJxicdqxrXfZVb6xEcs",
+          "title": "Day 17, no-go. $785 on YouTube ads, 24 trials, 0 sales",
+          "author": "slapovski",
+          "author_id": "slapovski",
+          "author_url": "https://www.indiehackers.com/slapovski",
+          "group": "community",
+          "comment_count": 109
+        },
+        {
+          "post_id": "0BvPXQLNnR9F7g3F92Xy",
+          "post_url": "https://www.indiehackers.com/product/lume-iq?post=0BvPXQLNnR9F7g3F92Xy#post-0BvPXQLNnR9F7g3F92Xy",
+          "title": "Lume IQ: ChatGPT sends my side project 4x more users than Google, and I didn't plan for it",
+          "author": "airtonvancin",
+          "author_id": "airtonvancin",
+          "author_url": "https://www.indiehackers.com/airtonvancin",
+          "group": "products",
+          "comment_count": 46
+        },
+        {
+          "post_id": "pwkmA2P52udXMBf5Yf0S",
+          "post_url": "https://www.indiehackers.com/post/831-signups-58-paying-4-160-mrr-we-ran-the-cut-we-promised-and-the-second-platform-story-didnt-survive-it-pwkmA2P52udXMBf5Yf0S",
+          "title": "831 signups, 58 paying, $4,160 MRR. We ran the cut we promised, and the second-platform story didn't survive it.",
+          "author": "heyrepli",
+          "author_id": "heyrepli",
+          "author_url": "https://www.indiehackers.com/heyrepli",
+          "group": "community",
+          "comment_count": 45
+        },
+        {
+          "post_id": "OZMjGhZPTBRugO3PMt8i",
+          "post_url": "https://www.indiehackers.com/post/i-built-an-ai-support-bot-for-9-channels-no-customers-yet-heres-what-i-ve-learned-OZMjGhZPTBRugO3PMt8i",
+          "title": "I built an AI support bot for 9 channels. No customers yet, here's what I've learned",
+          "author": "Smartchatbotaipro",
+          "author_id": "Smartchatbotaipro",
+          "author_url": "https://www.indiehackers.com/Smartchatbotaipro",
+          "group": "community",
+          "comment_count": 118
+        },
+        {
+          "post_id": "o8bpjcSAdpqZLu2BUbLF",
+          "post_url": "https://www.indiehackers.com/post/4-months-3-advanced-llms-and-0-mrr-my-brutal-reality-check-on-building-with-ai-o8bpjcSAdpqZLu2BUbLF",
+          "title": "4 Months, 3 Advanced LLMs, and $0 MRR: My Brutal Reality Check on \"Building with AI\"",
+          "author": "Brasul",
+          "author_id": "Brasul",
+          "author_url": "https://www.indiehackers.com/Brasul",
+          "group": "community",
+          "comment_count": 151
+        },
+        {
+          "post_id": "XTUjvKXVEbzA5OPXcQWH",
+          "post_url": "https://www.indiehackers.com/post/we-cut-our-free-trial-from-7-days-to-3-every-paying-customer-had-paid-within-3-days-anyway-XTUjvKXVEbzA5OPXcQWH",
+          "title": "We cut our free trial from 7 days to 3. Every paying customer had paid within 3 days anyway",
+          "author": "wsieroci",
+          "author_id": "wsieroci",
+          "author_url": "https://www.indiehackers.com/wsieroci",
+          "group": "community",
+          "comment_count": 85
+        },
+        {
+          "post_id": "vQ3bhRKMriUo14vX281j",
+          "post_url": "https://www.indiehackers.com/post/7-founders-told-me-what-would-stop-them-trying-my-product-heres-the-list-vQ3bhRKMriUo14vX281j",
+          "title": "7 founders told me what would stop them trying my product. Here's the list.",
+          "author": "Smartchatbotaipro",
+          "author_id": "Smartchatbotaipro",
+          "author_url": "https://www.indiehackers.com/Smartchatbotaipro",
+          "group": "community",
+          "comment_count": 64
+        },
+        {
+          "post_id": "zAcGU57wUl2GnIf2QwSa",
+          "post_url": "https://www.indiehackers.com/post/after-an-ai-agent-run-how-do-you-know-what-it-actually-did-zAcGU57wUl2GnIf2QwSa",
+          "title": "After an AI agent run, how do you know what it actually did?",
+          "author": "GautamTalksDev",
+          "author_id": "GautamTalksDev",
+          "author_url": "https://www.indiehackers.com/GautamTalksDev",
+          "group": "community",
+          "comment_count": 94
+        }
+      ],
+      "retry_after_ms": null,
+      "attempts": 1
+    }
+  },
+  "caller_bounds": null,
+  "input_mode_id": null
+}

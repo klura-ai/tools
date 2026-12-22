@@ -1,0 +1,899 @@
+{
+  "package_source_schema_version": 1,
+  "package": {
+    "package_schema_version": 1,
+    "package_id": "letterboxd",
+    "version": "0.1.3",
+    "authentication_contracts": {},
+    "capabilities": {
+      "search_films": {
+        "description": "Keyword search returning films with title, release year and director.",
+        "visibility": "public",
+        "effect": "read",
+        "authentication": {
+          "mode": "none"
+        },
+        "request_origins": [],
+        "navigation_origins": [
+          "https://letterboxd.com"
+        ],
+        "origin_traffic_policies": [
+          {
+            "origin": "https://letterboxd.com",
+            "max_concurrency": 1,
+            "requests_per_second": 1,
+            "burst": 1,
+            "min_delay_ms": 1000,
+            "max_redirect_hops": 2,
+            "circuit_breaker": {
+              "transient_failure_threshold": 2,
+              "transient_window_ms": 30000,
+              "cooldown_ms": 60000
+            }
+          }
+        ],
+        "browser_resources": {
+          "egress_rules": [
+            {
+              "rule_id": "navigation_root",
+              "phase": "navigation",
+              "origin": "https://letterboxd.com",
+              "methods": [
+                "GET"
+              ],
+              "route": {
+                "path": {
+                  "kind": "exact",
+                  "value": "/"
+                },
+                "query": {
+                  "kind": "none"
+                }
+              },
+              "resource_types": [
+                "document"
+              ],
+              "max_requests": 4,
+              "max_encoded_request_body_bytes": 0,
+              "max_encoded_response_bytes": 8388608
+            },
+            {
+              "rule_id": "page_script_s_search_films",
+              "phase": "page_script",
+              "origin": "https://letterboxd.com",
+              "methods": [
+                "GET"
+              ],
+              "route": {
+                "path": {
+                  "kind": "prefix",
+                  "value": "/s/search/films/"
+                },
+                "query": {
+                  "kind": "none"
+                }
+              },
+              "resource_types": [
+                "fetch",
+                "xhr"
+              ],
+              "max_requests": 6,
+              "max_encoded_request_body_bytes": 0,
+              "max_encoded_response_bytes": 8388608
+            }
+          ],
+          "max_requests_per_browser_task": 10,
+          "max_encoded_request_body_bytes_per_browser_task": 0,
+          "max_encoded_response_bytes_per_browser_task": 33554432,
+          "max_proxy_wire_bytes_per_browser_task": 67108864,
+          "max_single_request_body_bytes": 0,
+          "max_single_response_bytes": 8388608,
+          "service_workers": "block",
+          "downloads": "block",
+          "popups": "block",
+          "websockets": "block",
+          "webtransport": "block",
+          "webrtc_direct_egress": "block",
+          "browser_cache": "block"
+        },
+        "max_target_requests_per_call": 10,
+        "max_encoded_outcome_bytes": 16384,
+        "call_timeouts": {
+          "per_request_timeout_ms": 30000,
+          "total_timeout_ms": 90000
+        },
+        "call_retry_policy": {
+          "max_retries": 0,
+          "on": [],
+          "base_delay_ms": 100,
+          "max_delay_ms": 100,
+          "jitter_ratio": 0,
+          "honor_structural_retry_after": false
+        },
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "query": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "query"
+          ],
+          "additionalProperties": false
+        },
+        "outcomes": [
+          {
+            "outcome_id": "search_films_result",
+            "class": "success",
+            "output_schema": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "slug": {
+                    "type": "string"
+                  },
+                  "url": {
+                    "type": "string"
+                  },
+                  "identifier": {
+                    "type": "string",
+                    "nullable": true
+                  },
+                  "title": {
+                    "type": "string",
+                    "nullable": true
+                  },
+                  "year": {
+                    "type": "string",
+                    "nullable": true
+                  },
+                  "directors": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "nullable": true
+                  },
+                  "director_slugs": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "nullable": true
+                  }
+                },
+                "required": [
+                  "slug",
+                  "url"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "cases": [
+              {
+                "case_id": "search_films_ok",
+                "strategy_ids": [
+                  "search_films_v1"
+                ],
+                "matcher": {
+                  "op": "all",
+                  "items": [
+                    {
+                      "op": "status_in",
+                      "values": [
+                        200
+                      ]
+                    },
+                    {
+                      "op": "body_kind",
+                      "value": "json_array"
+                    }
+                  ]
+                },
+                "projection": {
+                  "kind": "body"
+                },
+                "assertions": [],
+                "retry_after": null
+              }
+            ]
+          }
+        ],
+        "control": null,
+        "collection": null,
+        "strategies": [
+          {
+            "kind": "browser_page_script",
+            "strategy_id": "search_films_v1",
+            "url": {
+              "op": "literal",
+              "value": "https://letterboxd.com/"
+            },
+            "wait": {
+              "kind": "dom_content_loaded"
+            },
+            "interaction": null,
+            "program": {
+              "source": "async (args) => { const res = await fetch('/s/search/films/' + encodeURIComponent(args.query) + '/', {headers: {'X-Requested-With': 'XMLHttpRequest'}}); const html = await res.text(); const doc = new DOMParser().parseFromString(html, 'text/html'); const items = Array.from(doc.querySelectorAll('li.search-result')); return items.map(function(li) { var comp = li.querySelector('[data-item-slug]'); var img = li.querySelector('img'); var yearEl = li.querySelector('small.metadata a'); var directorEls = Array.from(li.querySelectorAll('p.film-metadata a.text-slug')); return { slug: comp ? comp.getAttribute('data-item-slug') : null, url: comp ? comp.getAttribute('data-item-link') : null, identifier: comp ? comp.getAttribute('data-postered-identifier') : null, title: img ? img.getAttribute('alt') : null, year: yearEl ? yearEl.textContent.trim() : null, directors: directorEls.map(function(a){return a.textContent.trim();}), director_slugs: directorEls.map(function(a){return a.getAttribute('href');}) }; }); }",
+              "source_digest": null,
+              "arguments": {
+                "op": "object",
+                "fields": {
+                  "query": {
+                    "op": "to_string",
+                    "value": {
+                      "op": "input",
+                      "pointer": "/query"
+                    }
+                  }
+                }
+              },
+              "result_shape": {
+                "kind": "array",
+                "required_keys": []
+              },
+              "expect": {
+                "wait": null,
+                "egress_rule_ids": [
+                  "page_script_s_search_films"
+                ],
+                "minimum_matching_requests": 0,
+                "maximum_matching_requests": 6
+              },
+              "request_body_limits": {
+                "max_encoded_request_body_bytes_per_script": 0,
+                "max_single_request_body_bytes": 0,
+                "max_encoded_request_body_bytes_by_rule": {
+                  "page_script_s_search_films": 0
+                }
+              }
+            },
+            "prerequisites": [],
+            "replay": "safe_read"
+          }
+        ]
+      },
+      "get_film_details": {
+        "description": "One film with synopsis, director, cast, runtime, genres and average rating.",
+        "visibility": "public",
+        "effect": "read",
+        "authentication": {
+          "mode": "none"
+        },
+        "request_origins": [
+          "https://letterboxd.com"
+        ],
+        "navigation_origins": [],
+        "origin_traffic_policies": [
+          {
+            "origin": "https://letterboxd.com",
+            "max_concurrency": 1,
+            "requests_per_second": 1,
+            "burst": 1,
+            "min_delay_ms": 1000,
+            "max_redirect_hops": 2,
+            "circuit_breaker": {
+              "transient_failure_threshold": 2,
+              "transient_window_ms": 30000,
+              "cooldown_ms": 60000
+            }
+          }
+        ],
+        "browser_resources": null,
+        "max_target_requests_per_call": 2,
+        "max_encoded_outcome_bytes": 16384,
+        "call_timeouts": {
+          "per_request_timeout_ms": 15000,
+          "total_timeout_ms": 30000
+        },
+        "call_retry_policy": {
+          "max_retries": 1,
+          "on": [
+            "transport_failure"
+          ],
+          "base_delay_ms": 1000,
+          "max_delay_ms": 5000,
+          "jitter_ratio": 0.2,
+          "honor_structural_retry_after": true
+        },
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "slug": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "slug"
+          ],
+          "additionalProperties": false
+        },
+        "outcomes": [
+          {
+            "outcome_id": "get_film_details_result",
+            "class": "success",
+            "output_schema": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "year": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "filmIdentifier": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "synopsis": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "tagline": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "directors": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "slug": {
+                        "type": "string",
+                        "nullable": true
+                      }
+                    },
+                    "required": [],
+                    "additionalProperties": false
+                  }
+                },
+                "cast": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "slug": {
+                        "type": "string",
+                        "nullable": true
+                      }
+                    },
+                    "required": [],
+                    "additionalProperties": false
+                  }
+                },
+                "genres": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "slug": {
+                        "type": "string",
+                        "nullable": true
+                      }
+                    },
+                    "required": [],
+                    "additionalProperties": false
+                  }
+                },
+                "runtimeText": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "imdbUrl": {
+                  "type": "string"
+                },
+                "tmdbUrl": {
+                  "type": "string"
+                },
+                "averageRatingExact": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "jsonLd": {
+                  "type": "string",
+                  "nullable": true
+                }
+              },
+              "required": [
+                "directors",
+                "cast",
+                "genres",
+                "imdbUrl",
+                "tmdbUrl"
+              ],
+              "additionalProperties": false
+            },
+            "cases": [
+              {
+                "case_id": "get_film_details_ok",
+                "strategy_ids": [
+                  "get_film_details_v1"
+                ],
+                "matcher": {
+                  "op": "all",
+                  "items": [
+                    {
+                      "op": "status_in",
+                      "values": [
+                        200
+                      ]
+                    },
+                    {
+                      "op": "body_kind",
+                      "value": "json_object"
+                    }
+                  ]
+                },
+                "projection": {
+                  "kind": "body"
+                },
+                "assertions": [],
+                "retry_after": null
+              }
+            ]
+          }
+        ],
+        "control": null,
+        "collection": null,
+        "strategies": [
+          {
+            "kind": "http_request",
+            "context": "node",
+            "request": {
+              "strategy_id": "get_film_details_v1",
+              "method": "GET",
+              "base_url": "https://letterboxd.com",
+              "endpoint": {
+                "op": "concat",
+                "values": [
+                  {
+                    "op": "literal",
+                    "value": "/film/"
+                  },
+                  {
+                    "op": "to_string",
+                    "value": {
+                      "op": "input",
+                      "pointer": "/slug"
+                    }
+                  },
+                  {
+                    "op": "literal",
+                    "value": "/"
+                  }
+                ]
+              },
+              "headers": {},
+              "query": {},
+              "body": null,
+              "response_body_limit_bytes": 1000000
+            },
+            "projection": {
+              "kind": "html",
+              "extract": {
+                "title": {
+                  "selector": "h1.headline-1 .name",
+                  "attr": null,
+                  "multiple": false,
+                  "fields": null
+                },
+                "year": {
+                  "selector": "span.releasedate a",
+                  "attr": null,
+                  "multiple": false,
+                  "fields": null
+                },
+                "filmIdentifier": {
+                  "selector": "#js-poster-col .react-component[data-component-class=\"LazyPoster\"]",
+                  "attr": "data-postered-identifier",
+                  "multiple": false,
+                  "fields": null
+                },
+                "synopsis": {
+                  "selector": ".review.body-text .truncate p",
+                  "attr": null,
+                  "multiple": false,
+                  "fields": null
+                },
+                "tagline": {
+                  "selector": ".review.body-text h4.tagline",
+                  "attr": null,
+                  "multiple": false,
+                  "fields": null
+                },
+                "directors": {
+                  "selector": ".contributorlist a[href^=\"/director/\"]",
+                  "attr": null,
+                  "multiple": true,
+                  "fields": {
+                    "name": {
+                      "selector": ":scope",
+                      "attr": null,
+                      "multiple": false
+                    },
+                    "slug": {
+                      "selector": ":scope",
+                      "attr": "href",
+                      "multiple": false
+                    }
+                  }
+                },
+                "cast": {
+                  "selector": "#tab-panel-cast a.text-slug",
+                  "attr": null,
+                  "multiple": true,
+                  "fields": {
+                    "name": {
+                      "selector": ":scope",
+                      "attr": null,
+                      "multiple": false
+                    },
+                    "slug": {
+                      "selector": ":scope",
+                      "attr": "href",
+                      "multiple": false
+                    }
+                  }
+                },
+                "genres": {
+                  "selector": "#tab-panel-genres a[href*=\"/films/genre/\"]",
+                  "attr": null,
+                  "multiple": true,
+                  "fields": {
+                    "name": {
+                      "selector": ":scope",
+                      "attr": null,
+                      "multiple": false
+                    },
+                    "slug": {
+                      "selector": ":scope",
+                      "attr": "href",
+                      "multiple": false
+                    }
+                  }
+                },
+                "runtimeText": {
+                  "selector": "p.text-link.text-footer",
+                  "attr": null,
+                  "multiple": false,
+                  "fields": null
+                },
+                "imdbUrl": {
+                  "selector": "a[data-track-action=\"IMDb\"]",
+                  "attr": "href",
+                  "multiple": false,
+                  "fields": null
+                },
+                "tmdbUrl": {
+                  "selector": "a[data-track-action=\"TMDB\"]",
+                  "attr": "href",
+                  "multiple": false,
+                  "fields": null
+                },
+                "averageRatingExact": {
+                  "selector": "meta[name=\"twitter:data2\"]",
+                  "attr": "content",
+                  "multiple": false,
+                  "fields": null
+                },
+                "jsonLd": {
+                  "selector": "script[type=\"application/ld+json\"]",
+                  "attr": null,
+                  "multiple": false,
+                  "fields": null
+                }
+              }
+            },
+            "prerequisites": [],
+            "replay": "safe_read"
+          }
+        ]
+      },
+      "list_film_reviews": {
+        "description": "Member reviews for one film with rating, text and date.",
+        "visibility": "public",
+        "effect": "read",
+        "authentication": {
+          "mode": "none"
+        },
+        "request_origins": [],
+        "navigation_origins": [
+          "https://letterboxd.com"
+        ],
+        "origin_traffic_policies": [
+          {
+            "origin": "https://letterboxd.com",
+            "max_concurrency": 1,
+            "requests_per_second": 1,
+            "burst": 1,
+            "min_delay_ms": 1000,
+            "max_redirect_hops": 2,
+            "circuit_breaker": {
+              "transient_failure_threshold": 2,
+              "transient_window_ms": 30000,
+              "cooldown_ms": 60000
+            }
+          }
+        ],
+        "browser_resources": {
+          "egress_rules": [
+            {
+              "rule_id": "navigation_film_film_slug_reviews_page_page",
+              "phase": "navigation",
+              "origin": "https://letterboxd.com",
+              "methods": [
+                "GET"
+              ],
+              "route": {
+                "path": {
+                  "kind": "prefix",
+                  "value": "/film/"
+                },
+                "query": {
+                  "kind": "none"
+                }
+              },
+              "resource_types": [
+                "document"
+              ],
+              "max_requests": 4,
+              "max_encoded_request_body_bytes": 0,
+              "max_encoded_response_bytes": 8388608
+            }
+          ],
+          "max_requests_per_browser_task": 4,
+          "max_encoded_request_body_bytes_per_browser_task": 0,
+          "max_encoded_response_bytes_per_browser_task": 16777216,
+          "max_proxy_wire_bytes_per_browser_task": 33554432,
+          "max_single_request_body_bytes": 0,
+          "max_single_response_bytes": 8388608,
+          "service_workers": "block",
+          "downloads": "block",
+          "popups": "block",
+          "websockets": "block",
+          "webtransport": "block",
+          "webrtc_direct_egress": "block",
+          "browser_cache": "block"
+        },
+        "max_target_requests_per_call": 4,
+        "max_encoded_outcome_bytes": 4096,
+        "call_timeouts": {
+          "per_request_timeout_ms": 30000,
+          "total_timeout_ms": 90000
+        },
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "film_slug": {
+              "type": "string"
+            },
+            "page": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "film_slug",
+            "page"
+          ],
+          "additionalProperties": false
+        },
+        "call_retry_policy": {
+          "max_retries": 0,
+          "on": [],
+          "base_delay_ms": 100,
+          "max_delay_ms": 100,
+          "jitter_ratio": 0,
+          "honor_structural_retry_after": false
+        },
+        "outcomes": [
+          {
+            "outcome_id": "list_film_reviews_result",
+            "class": "success",
+            "output_schema": {
+              "type": "object",
+              "properties": {
+                "film_id": {
+                  "type": "string"
+                },
+                "film_name": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "film_year": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "page": {
+                  "type": "number"
+                },
+                "page_size": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "reviews": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "review_id": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "member_username_path": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "member_display_name": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "rating": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "text": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "date": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "entry_url": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "full_text_url": {
+                        "type": "string",
+                        "nullable": true
+                      }
+                    },
+                    "required": [],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "film_id",
+                "page",
+                "reviews"
+              ],
+              "additionalProperties": false
+            },
+            "cases": [
+              {
+                "case_id": "list_film_reviews_ok",
+                "strategy_ids": [
+                  "list_film_reviews_v1"
+                ],
+                "matcher": {
+                  "op": "all",
+                  "items": [
+                    {
+                      "op": "status_in",
+                      "values": [
+                        200
+                      ]
+                    },
+                    {
+                      "op": "body_kind",
+                      "value": "json_object"
+                    }
+                  ]
+                },
+                "projection": {
+                  "kind": "body"
+                },
+                "assertions": [],
+                "retry_after": null
+              }
+            ]
+          }
+        ],
+        "control": null,
+        "collection": null,
+        "strategies": [
+          {
+            "kind": "browser_page_script",
+            "strategy_id": "list_film_reviews_v1",
+            "url": {
+              "op": "concat",
+              "values": [
+                {
+                  "op": "literal",
+                  "value": "https://letterboxd.com/film/"
+                },
+                {
+                  "op": "to_string",
+                  "value": {
+                    "op": "input",
+                    "pointer": "/film_slug"
+                  }
+                },
+                {
+                  "op": "literal",
+                  "value": "/reviews/page/"
+                },
+                {
+                  "op": "to_string",
+                  "value": {
+                    "op": "input",
+                    "pointer": "/page"
+                  }
+                },
+                {
+                  "op": "literal",
+                  "value": "/"
+                }
+              ]
+            },
+            "wait": {
+              "kind": "dom_content_loaded"
+            },
+            "interaction": null,
+            "program": {
+              "source": "async (args) => await ((() => {\n  const rows = [...document.querySelectorAll('.viewing-list .listitem')].slice(0, 5);\n  const reviews = rows.map((node) => {\n    const body = node.querySelector('.js-review-body');\n    const fullTextUrl = body?.getAttribute('data-full-text-url') || '';\n    const likeableRaw = node.querySelector('[data-component-class=\"LikeComponent\"]')?.getAttribute('data-likeable-identifier') || '';\n    let reviewId = '';\n    try { reviewId = String(JSON.parse(likeableRaw).uid || ''); } catch {}\n    if (!reviewId) { const match = fullTextUrl.match(/viewing:\\d+/); reviewId = match ? match[0] : ''; }\n    return {review_id:reviewId,member_username_path:node.querySelector('a.avatar')?.getAttribute('href')||'',member_display_name:(node.querySelector('strong.displayname')?.textContent||'').trim(),rating:node.querySelector('svg.-rating')?.getAttribute('aria-label')||'',text:[...node.querySelectorAll('.js-review-body p')].map(p=>p.innerText.trim()).filter(Boolean).join('\\n\\n'),date:node.querySelector('time.timestamp')?.getAttribute('datetime')||'',entry_url:node.querySelector('a.context')?.getAttribute('href')||'',full_text_url:fullTextUrl};\n  });\n  return {film_id:document.querySelector('.backdrop[data-production-uid]')?.getAttribute('data-production-uid')||'',film_name:(document.querySelector('h1.primaryname a')?.textContent||'').trim(),film_year:(document.querySelector('span.releasedate a')?.textContent||'').trim(),page:Number(args.page),page_size:reviews.length,reviews};\n})())",
+              "source_digest": null,
+              "arguments": {
+                "op": "object",
+                "fields": {
+                  "film_slug": {
+                    "op": "to_string",
+                    "value": {
+                      "op": "input",
+                      "pointer": "/film_slug"
+                    }
+                  },
+                  "page": {
+                    "op": "to_string",
+                    "value": {
+                      "op": "input",
+                      "pointer": "/page"
+                    }
+                  }
+                }
+              },
+              "result_shape": {
+                "kind": "object",
+                "required_keys": [
+                  "film_id",
+                  "page",
+                  "reviews"
+                ]
+              },
+              "expect": {
+                "wait": null,
+                "egress_rule_ids": [],
+                "minimum_matching_requests": 0,
+                "maximum_matching_requests": 0
+              },
+              "request_body_limits": {
+                "max_encoded_request_body_bytes_per_script": 0,
+                "max_single_request_body_bytes": 0,
+                "max_encoded_request_body_bytes_by_rule": {}
+              }
+            },
+            "prerequisites": [],
+            "replay": "safe_read"
+          }
+        ]
+      }
+    }
+  }
+}

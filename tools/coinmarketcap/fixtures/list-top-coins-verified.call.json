@@ -1,0 +1,481 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "call",
+  "version": "0.1.5",
+  "capability": "list_top_coins",
+  "input": {
+    "start": "1",
+    "limit": "20",
+    "convert": "USD"
+  },
+  "responses": [
+    {
+      "strategy_id": "list_top_coins_v1",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "media_type": "application/json",
+        "body_kind": "json_array",
+        "body": [
+          {
+            "id": 1,
+            "name": "Bitcoin",
+            "symbol": "BTC",
+            "slug": "bitcoin",
+            "rank": 1,
+            "price": 63579.946079131194,
+            "marketCap": 1278989835994.5386,
+            "volume24h": 29287006771.590298,
+            "percentChange24h": 4.881680394889
+          },
+          {
+            "id": 1027,
+            "name": "Ethereum",
+            "symbol": "ETH",
+            "slug": "ethereum",
+            "rank": 2,
+            "price": 1817.202510677026,
+            "marketCap": 222143711282.42587,
+            "volume24h": 10138380775.701674,
+            "percentChange24h": 6.67984937376
+          },
+          {
+            "id": 825,
+            "name": "Tether USDt",
+            "symbol": "USDT",
+            "slug": "tether",
+            "rank": 3,
+            "price": 0.9992694535930529,
+            "marketCap": 174710773224.581,
+            "volume24h": 54146269746.32106,
+            "percentChange24h": 0.074026807485
+          },
+          {
+            "id": 1839,
+            "name": "BNB",
+            "symbol": "BNB",
+            "slug": "bnb",
+            "rank": 4,
+            "price": 580.1862385674691,
+            "marketCap": 76300338706.92557,
+            "volume24h": 938986058.1246431,
+            "percentChange24h": 4.492501643754
+          },
+          {
+            "id": 3408,
+            "name": "USDC",
+            "symbol": "USDC",
+            "slug": "usd-coin",
+            "rank": 5,
+            "price": 1.000186579973419,
+            "marketCap": 68668006416.25999,
+            "volume24h": 12438773597.163212,
+            "percentChange24h": 0.031031208172
+          },
+          {
+            "id": 52,
+            "name": "XRP",
+            "symbol": "XRP",
+            "slug": "xrp",
+            "rank": 6,
+            "price": 0.9977752030353819,
+            "marketCap": 63375295398.648125,
+            "volume24h": 1836154141.2466762,
+            "percentChange24h": 8.356069450365
+          },
+          {
+            "id": 5426,
+            "name": "Solana",
+            "symbol": "SOL",
+            "slug": "solana",
+            "rank": 7,
+            "price": 76.75492168063052,
+            "marketCap": 45440193701.98884,
+            "volume24h": 2485958378.296962,
+            "percentChange24h": 9.363064715847
+          },
+          {
+            "id": 1958,
+            "name": "TRON",
+            "symbol": "TRX",
+            "slug": "tron",
+            "rank": 8,
+            "price": 0.3102513364018253,
+            "marketCap": 29490745612.408756,
+            "volume24h": 379715711.05421615,
+            "percentChange24h": 1.706469973996
+          },
+          {
+            "id": 32196,
+            "name": "Hyperliquid",
+            "symbol": "HYPE",
+            "slug": "hyperliquid",
+            "rank": 9,
+            "price": 68.24831732408666,
+            "marketCap": 17211536247.55152,
+            "volume24h": 876215314.024832,
+            "percentChange24h": 9.011409058531
+          },
+          {
+            "id": 1437,
+            "name": "Zcash",
+            "symbol": "ZEC",
+            "slug": "zcash",
+            "rank": 10,
+            "price": 880.2546016998125,
+            "marketCap": 14946130422.169512,
+            "volume24h": 594175822.2404304,
+            "percentChange24h": 11.346255510956
+          },
+          {
+            "id": 328,
+            "name": "Monero",
+            "symbol": "XMR",
+            "slug": "monero",
+            "rank": 11,
+            "price": 512.9983458287928,
+            "marketCap": 9662216890.414553,
+            "volume24h": 106057573.83410989,
+            "percentChange24h": 4.640421827928
+          },
+          {
+            "id": 74,
+            "name": "Dogecoin",
+            "symbol": "DOGE",
+            "slug": "dogecoin",
+            "rank": 12,
+            "price": 0.059332831402688024,
+            "marketCap": 9307457772.549261,
+            "volume24h": 490063740.0985002,
+            "percentChange24h": 7.96020095224
+          },
+          {
+            "id": 3957,
+            "name": "UNUS SED LEO",
+            "symbol": "LEO",
+            "slug": "unus-sed-leo",
+            "rank": 13,
+            "price": 9.143898314108778,
+            "marketCap": 8411086661.208132,
+            "volume24h": 626971.6716978645,
+            "percentChange24h": -0.162056632729
+          },
+          {
+            "id": 1975,
+            "name": "Chainlink",
+            "symbol": "LINK",
+            "slug": "chainlink",
+            "rank": 14,
+            "price": 9.421996704504206,
+            "marketCap": 7225257894.192405,
+            "volume24h": 256846629.9477235,
+            "percentChange24h": 7.251657801916
+          },
+          {
+            "id": 2010,
+            "name": "Cardano",
+            "symbol": "ADA",
+            "slug": "cardano",
+            "rank": 15,
+            "price": 0.15421371379823914,
+            "marketCap": 5678854592.751448,
+            "volume24h": 251287654.57279295,
+            "percentChange24h": 6.69167868024
+          },
+          {
+            "id": 29470,
+            "name": "Ethena USDe",
+            "symbol": "USDe",
+            "slug": "ethena-usde",
+            "rank": 16,
+            "price": 1.0002065908590887,
+            "marketCap": 4869226036.649008,
+            "volume24h": 26784072.52218985,
+            "percentChange24h": 0.061166294455
+          },
+          {
+            "id": 512,
+            "name": "Stellar",
+            "symbol": "XLM",
+            "slug": "stellar",
+            "rank": 17,
+            "price": 0.13630406899454323,
+            "marketCap": 4831377956.615871,
+            "volume24h": 114243498.90127847,
+            "percentChange24h": 6.454448067237
+          },
+          {
+            "id": 4943,
+            "name": "Dai",
+            "symbol": "DAI",
+            "slug": "multi-collateral-dai",
+            "rank": 18,
+            "price": 0.9996553782619959,
+            "marketCap": 4367248634.947853,
+            "volume24h": 15021784.646443374,
+            "percentChange24h": -0.003343432119
+          },
+          {
+            "id": 6535,
+            "name": "NEAR Protocol",
+            "symbol": "NEAR",
+            "slug": "near-protocol",
+            "rank": 19,
+            "price": 3.246274094164722,
+            "marketCap": 4260732904.707512,
+            "volume24h": 535501964.25503874,
+            "percentChange24h": 7.271166601384
+          },
+          {
+            "id": 1831,
+            "name": "Bitcoin Cash",
+            "symbol": "BCH",
+            "slug": "bitcoin-cash",
+            "rank": 20,
+            "price": 210.02169201502858,
+            "marketCap": 4225789365.3868732,
+            "volume24h": 121980698.76133278,
+            "percentChange24h": 5.732507150595
+          }
+        ],
+        "target_requests": 1
+      }
+    }
+  ],
+  "expected": {
+    "result": {
+      "kind": "outcome",
+      "outcome_id": "list_top_coins_result",
+      "outcome_class": "success",
+      "case_id": "list_top_coins_ok",
+      "data": [
+        {
+          "id": 1,
+          "name": "Bitcoin",
+          "symbol": "BTC",
+          "slug": "bitcoin",
+          "rank": 1,
+          "price": 63579.946079131194,
+          "marketCap": 1278989835994.5386,
+          "volume24h": 29287006771.590298,
+          "percentChange24h": 4.881680394889
+        },
+        {
+          "id": 1027,
+          "name": "Ethereum",
+          "symbol": "ETH",
+          "slug": "ethereum",
+          "rank": 2,
+          "price": 1817.202510677026,
+          "marketCap": 222143711282.42587,
+          "volume24h": 10138380775.701674,
+          "percentChange24h": 6.67984937376
+        },
+        {
+          "id": 825,
+          "name": "Tether USDt",
+          "symbol": "USDT",
+          "slug": "tether",
+          "rank": 3,
+          "price": 0.9992694535930529,
+          "marketCap": 174710773224.581,
+          "volume24h": 54146269746.32106,
+          "percentChange24h": 0.074026807485
+        },
+        {
+          "id": 1839,
+          "name": "BNB",
+          "symbol": "BNB",
+          "slug": "bnb",
+          "rank": 4,
+          "price": 580.1862385674691,
+          "marketCap": 76300338706.92557,
+          "volume24h": 938986058.1246431,
+          "percentChange24h": 4.492501643754
+        },
+        {
+          "id": 3408,
+          "name": "USDC",
+          "symbol": "USDC",
+          "slug": "usd-coin",
+          "rank": 5,
+          "price": 1.000186579973419,
+          "marketCap": 68668006416.25999,
+          "volume24h": 12438773597.163212,
+          "percentChange24h": 0.031031208172
+        },
+        {
+          "id": 52,
+          "name": "XRP",
+          "symbol": "XRP",
+          "slug": "xrp",
+          "rank": 6,
+          "price": 0.9977752030353819,
+          "marketCap": 63375295398.648125,
+          "volume24h": 1836154141.2466762,
+          "percentChange24h": 8.356069450365
+        },
+        {
+          "id": 5426,
+          "name": "Solana",
+          "symbol": "SOL",
+          "slug": "solana",
+          "rank": 7,
+          "price": 76.75492168063052,
+          "marketCap": 45440193701.98884,
+          "volume24h": 2485958378.296962,
+          "percentChange24h": 9.363064715847
+        },
+        {
+          "id": 1958,
+          "name": "TRON",
+          "symbol": "TRX",
+          "slug": "tron",
+          "rank": 8,
+          "price": 0.3102513364018253,
+          "marketCap": 29490745612.408756,
+          "volume24h": 379715711.05421615,
+          "percentChange24h": 1.706469973996
+        },
+        {
+          "id": 32196,
+          "name": "Hyperliquid",
+          "symbol": "HYPE",
+          "slug": "hyperliquid",
+          "rank": 9,
+          "price": 68.24831732408666,
+          "marketCap": 17211536247.55152,
+          "volume24h": 876215314.024832,
+          "percentChange24h": 9.011409058531
+        },
+        {
+          "id": 1437,
+          "name": "Zcash",
+          "symbol": "ZEC",
+          "slug": "zcash",
+          "rank": 10,
+          "price": 880.2546016998125,
+          "marketCap": 14946130422.169512,
+          "volume24h": 594175822.2404304,
+          "percentChange24h": 11.346255510956
+        },
+        {
+          "id": 328,
+          "name": "Monero",
+          "symbol": "XMR",
+          "slug": "monero",
+          "rank": 11,
+          "price": 512.9983458287928,
+          "marketCap": 9662216890.414553,
+          "volume24h": 106057573.83410989,
+          "percentChange24h": 4.640421827928
+        },
+        {
+          "id": 74,
+          "name": "Dogecoin",
+          "symbol": "DOGE",
+          "slug": "dogecoin",
+          "rank": 12,
+          "price": 0.059332831402688024,
+          "marketCap": 9307457772.549261,
+          "volume24h": 490063740.0985002,
+          "percentChange24h": 7.96020095224
+        },
+        {
+          "id": 3957,
+          "name": "UNUS SED LEO",
+          "symbol": "LEO",
+          "slug": "unus-sed-leo",
+          "rank": 13,
+          "price": 9.143898314108778,
+          "marketCap": 8411086661.208132,
+          "volume24h": 626971.6716978645,
+          "percentChange24h": -0.162056632729
+        },
+        {
+          "id": 1975,
+          "name": "Chainlink",
+          "symbol": "LINK",
+          "slug": "chainlink",
+          "rank": 14,
+          "price": 9.421996704504206,
+          "marketCap": 7225257894.192405,
+          "volume24h": 256846629.9477235,
+          "percentChange24h": 7.251657801916
+        },
+        {
+          "id": 2010,
+          "name": "Cardano",
+          "symbol": "ADA",
+          "slug": "cardano",
+          "rank": 15,
+          "price": 0.15421371379823914,
+          "marketCap": 5678854592.751448,
+          "volume24h": 251287654.57279295,
+          "percentChange24h": 6.69167868024
+        },
+        {
+          "id": 29470,
+          "name": "Ethena USDe",
+          "symbol": "USDe",
+          "slug": "ethena-usde",
+          "rank": 16,
+          "price": 1.0002065908590887,
+          "marketCap": 4869226036.649008,
+          "volume24h": 26784072.52218985,
+          "percentChange24h": 0.061166294455
+        },
+        {
+          "id": 512,
+          "name": "Stellar",
+          "symbol": "XLM",
+          "slug": "stellar",
+          "rank": 17,
+          "price": 0.13630406899454323,
+          "marketCap": 4831377956.615871,
+          "volume24h": 114243498.90127847,
+          "percentChange24h": 6.454448067237
+        },
+        {
+          "id": 4943,
+          "name": "Dai",
+          "symbol": "DAI",
+          "slug": "multi-collateral-dai",
+          "rank": 18,
+          "price": 0.9996553782619959,
+          "marketCap": 4367248634.947853,
+          "volume24h": 15021784.646443374,
+          "percentChange24h": -0.003343432119
+        },
+        {
+          "id": 6535,
+          "name": "NEAR Protocol",
+          "symbol": "NEAR",
+          "slug": "near-protocol",
+          "rank": 19,
+          "price": 3.246274094164722,
+          "marketCap": 4260732904.707512,
+          "volume24h": 535501964.25503874,
+          "percentChange24h": 7.271166601384
+        },
+        {
+          "id": 1831,
+          "name": "Bitcoin Cash",
+          "symbol": "BCH",
+          "slug": "bitcoin-cash",
+          "rank": 20,
+          "price": 210.02169201502858,
+          "marketCap": 4225789365.3868732,
+          "volume24h": 121980698.76133278,
+          "percentChange24h": 5.732507150595
+        }
+      ],
+      "retry_after_ms": null,
+      "attempts": 1
+    }
+  },
+  "caller_bounds": null,
+  "input_mode_id": null
+}

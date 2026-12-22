@@ -1,0 +1,1014 @@
+{
+  "package_source_schema_version": 1,
+  "package": {
+    "package_schema_version": 1,
+    "package_id": "espn",
+    "version": "0.1.3",
+    "authentication_contracts": {},
+    "capabilities": {
+      "get_scoreboard": {
+        "description": "Games for one league and date with teams, score and status.",
+        "visibility": "public",
+        "effect": "read",
+        "authentication": {
+          "mode": "none"
+        },
+        "request_origins": [],
+        "navigation_origins": [
+          "https://site.api.espn.com"
+        ],
+        "origin_traffic_policies": [
+          {
+            "origin": "https://site.api.espn.com",
+            "max_concurrency": 1,
+            "requests_per_second": 1,
+            "burst": 1,
+            "min_delay_ms": 1000,
+            "max_redirect_hops": 2,
+            "circuit_breaker": {
+              "transient_failure_threshold": 2,
+              "transient_window_ms": 30000,
+              "cooldown_ms": 60000
+            }
+          }
+        ],
+        "browser_resources": {
+          "egress_rules": [
+            {
+              "rule_id": "navigation_apis_site_v2_sports_sport_league_scorebo",
+              "phase": "navigation",
+              "origin": "https://site.api.espn.com",
+              "methods": [
+                "GET"
+              ],
+              "route": {
+                "path": {
+                  "kind": "prefix",
+                  "value": "/apis/site/v2/sports/"
+                },
+                "query": {
+                  "kind": "keys",
+                  "required": [
+                    "dates"
+                  ],
+                  "allowed": [
+                    "dates"
+                  ]
+                }
+              },
+              "resource_types": [
+                "document"
+              ],
+              "max_requests": 4,
+              "max_encoded_request_body_bytes": 0,
+              "max_encoded_response_bytes": 8388608
+            }
+          ],
+          "max_requests_per_browser_task": 4,
+          "max_encoded_request_body_bytes_per_browser_task": 0,
+          "max_encoded_response_bytes_per_browser_task": 16777216,
+          "max_proxy_wire_bytes_per_browser_task": 33554432,
+          "max_single_request_body_bytes": 0,
+          "max_single_response_bytes": 8388608,
+          "service_workers": "block",
+          "downloads": "block",
+          "popups": "block",
+          "websockets": "block",
+          "webtransport": "block",
+          "webrtc_direct_egress": "block",
+          "browser_cache": "block"
+        },
+        "max_target_requests_per_call": 4,
+        "max_encoded_outcome_bytes": 4096,
+        "call_timeouts": {
+          "per_request_timeout_ms": 30000,
+          "total_timeout_ms": 90000
+        },
+        "call_retry_policy": {
+          "max_retries": 0,
+          "on": [],
+          "base_delay_ms": 100,
+          "max_delay_ms": 100,
+          "jitter_ratio": 0,
+          "honor_structural_retry_after": false
+        },
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "sport": {
+              "type": "string"
+            },
+            "league": {
+              "type": "string"
+            },
+            "date": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "sport",
+            "league",
+            "date"
+          ],
+          "additionalProperties": false
+        },
+        "outcomes": [
+          {
+            "outcome_id": "get_scoreboard_result",
+            "class": "success",
+            "output_schema": {
+              "type": "object",
+              "properties": {
+                "events": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "uid": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "date": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "shortName": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "status": {
+                        "type": "object",
+                        "properties": {
+                          "state": {
+                            "type": "string",
+                            "nullable": true
+                          },
+                          "completed": {
+                            "type": "boolean",
+                            "nullable": true
+                          },
+                          "description": {
+                            "type": "string",
+                            "nullable": true
+                          },
+                          "detail": {
+                            "type": "string",
+                            "nullable": true
+                          }
+                        },
+                        "required": [],
+                        "additionalProperties": false
+                      },
+                      "competitors": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "nullable": true
+                            },
+                            "uid": {
+                              "type": "string",
+                              "nullable": true
+                            },
+                            "homeAway": {
+                              "type": "string",
+                              "nullable": true
+                            },
+                            "winner": {
+                              "type": "boolean",
+                              "nullable": true
+                            },
+                            "score": {
+                              "type": "string",
+                              "nullable": true
+                            },
+                            "abbreviation": {
+                              "type": "string",
+                              "nullable": true
+                            },
+                            "displayName": {
+                              "type": "string",
+                              "nullable": true
+                            }
+                          },
+                          "required": [],
+                          "additionalProperties": false
+                        }
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "status",
+                      "competitors"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "events"
+              ],
+              "additionalProperties": false
+            },
+            "cases": [
+              {
+                "case_id": "get_scoreboard_ok",
+                "strategy_ids": [
+                  "get_scoreboard_v1"
+                ],
+                "matcher": {
+                  "op": "all",
+                  "items": [
+                    {
+                      "op": "status_in",
+                      "values": [
+                        200
+                      ]
+                    },
+                    {
+                      "op": "body_kind",
+                      "value": "json_object"
+                    }
+                  ]
+                },
+                "projection": {
+                  "kind": "body"
+                },
+                "assertions": [],
+                "retry_after": null
+              }
+            ]
+          }
+        ],
+        "control": null,
+        "collection": null,
+        "strategies": [
+          {
+            "kind": "browser_page_script",
+            "strategy_id": "get_scoreboard_v1",
+            "url": {
+              "op": "concat",
+              "values": [
+                {
+                  "op": "literal",
+                  "value": "https://site.api.espn.com/apis/site/v2/sports/"
+                },
+                {
+                  "op": "to_string",
+                  "value": {
+                    "op": "input",
+                    "pointer": "/sport"
+                  }
+                },
+                {
+                  "op": "literal",
+                  "value": "/"
+                },
+                {
+                  "op": "to_string",
+                  "value": {
+                    "op": "input",
+                    "pointer": "/league"
+                  }
+                },
+                {
+                  "op": "literal",
+                  "value": "/scoreboard?dates="
+                },
+                {
+                  "op": "url_encode",
+                  "value": {
+                    "op": "to_string",
+                    "value": {
+                      "op": "input",
+                      "pointer": "/date"
+                    }
+                  }
+                }
+              ]
+            },
+            "wait": {
+              "kind": "dom_content_loaded"
+            },
+            "interaction": null,
+            "program": {
+              "source": "async (args) => JSON.parse(await (async (args) => await ((() => { const j = JSON.parse(document.body.innerText || document.body.textContent); const events = (j.events || []).slice(0, 25).map(ev => { const comp = (ev.competitions && ev.competitions[0]) || {}; const competitors = (comp.competitors || []).map(c => ({ id: c.id, uid: c.team.uid, homeAway: c.homeAway, winner: !!c.winner, score: c.score, abbreviation: c.team.abbreviation, displayName: c.team.displayName })); const st = (ev.status && ev.status.type) || {}; return { id: ev.id, uid: ev.uid, date: ev.date, shortName: ev.shortName, status: { state: st.state, completed: st.completed, description: st.description, detail: st.detail }, competitors }; }); return JSON.stringify({ events }); })()))(args))",
+              "source_digest": null,
+              "arguments": {
+                "op": "object",
+                "fields": {}
+              },
+              "result_shape": {
+                "kind": "object",
+                "required_keys": []
+              },
+              "expect": {
+                "wait": null,
+                "egress_rule_ids": [],
+                "minimum_matching_requests": 0,
+                "maximum_matching_requests": 0
+              },
+              "request_body_limits": {
+                "max_encoded_request_body_bytes_per_script": 0,
+                "max_single_request_body_bytes": 0,
+                "max_encoded_request_body_bytes_by_rule": {}
+              }
+            },
+            "prerequisites": [],
+            "replay": "safe_read"
+          }
+        ]
+      },
+      "get_team_schedule": {
+        "description": "Schedule for one team with opponent, date and result.",
+        "visibility": "public",
+        "effect": "read",
+        "authentication": {
+          "mode": "none"
+        },
+        "request_origins": [],
+        "navigation_origins": [
+          "https://site.api.espn.com"
+        ],
+        "origin_traffic_policies": [
+          {
+            "origin": "https://site.api.espn.com",
+            "max_concurrency": 1,
+            "requests_per_second": 1,
+            "burst": 1,
+            "min_delay_ms": 1000,
+            "max_redirect_hops": 2,
+            "circuit_breaker": {
+              "transient_failure_threshold": 2,
+              "transient_window_ms": 30000,
+              "cooldown_ms": 60000
+            }
+          }
+        ],
+        "browser_resources": {
+          "egress_rules": [
+            {
+              "rule_id": "navigation_apis_site_v2_sports_sport_league_teams_t",
+              "phase": "navigation",
+              "origin": "https://site.api.espn.com",
+              "methods": [
+                "GET"
+              ],
+              "route": {
+                "path": {
+                  "kind": "prefix",
+                  "value": "/apis/site/v2/sports/"
+                },
+                "query": {
+                  "kind": "keys",
+                  "required": [],
+                  "allowed": [
+                    "season"
+                  ]
+                }
+              },
+              "resource_types": [
+                "document"
+              ],
+              "max_requests": 4,
+              "max_encoded_request_body_bytes": 0,
+              "max_encoded_response_bytes": 8388608
+            }
+          ],
+          "max_requests_per_browser_task": 4,
+          "max_encoded_request_body_bytes_per_browser_task": 0,
+          "max_encoded_response_bytes_per_browser_task": 16777216,
+          "max_proxy_wire_bytes_per_browser_task": 33554432,
+          "max_single_request_body_bytes": 0,
+          "max_single_response_bytes": 8388608,
+          "service_workers": "block",
+          "downloads": "block",
+          "popups": "block",
+          "websockets": "block",
+          "webtransport": "block",
+          "webrtc_direct_egress": "block",
+          "browser_cache": "block"
+        },
+        "max_target_requests_per_call": 4,
+        "max_encoded_outcome_bytes": 16384,
+        "call_timeouts": {
+          "per_request_timeout_ms": 30000,
+          "total_timeout_ms": 90000
+        },
+        "call_retry_policy": {
+          "max_retries": 0,
+          "on": [],
+          "base_delay_ms": 100,
+          "max_delay_ms": 100,
+          "jitter_ratio": 0,
+          "honor_structural_retry_after": false
+        },
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "sport": {
+              "type": "string"
+            },
+            "league": {
+              "type": "string"
+            },
+            "team": {
+              "type": "string"
+            },
+            "season": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "sport",
+            "league",
+            "team"
+          ],
+          "additionalProperties": false
+        },
+        "outcomes": [
+          {
+            "outcome_id": "get_team_schedule_result",
+            "class": "success",
+            "output_schema": {
+              "type": "object",
+              "properties": {
+                "team": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "abbreviation": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "displayName": {
+                      "type": "string",
+                      "nullable": true
+                    }
+                  },
+                  "required": [
+                    "id"
+                  ],
+                  "additionalProperties": false
+                },
+                "season": {
+                  "type": "object",
+                  "properties": {
+                    "year": {
+                      "type": "number",
+                      "nullable": true
+                    },
+                    "type": {
+                      "type": "number",
+                      "nullable": true
+                    },
+                    "name": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "displayName": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "half": {
+                      "type": "number",
+                      "nullable": true
+                    }
+                  },
+                  "required": [],
+                  "additionalProperties": false
+                },
+                "events": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "date": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "name": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "shortName": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "homeAway": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "opponent": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "nullable": true
+                          },
+                          "abbreviation": {
+                            "type": "string",
+                            "nullable": true
+                          },
+                          "displayName": {
+                            "type": "string",
+                            "nullable": true
+                          },
+                          "homeAway": {
+                            "type": "string",
+                            "nullable": true
+                          }
+                        },
+                        "required": [],
+                        "additionalProperties": false
+                      },
+                      "result": {
+                        "type": "object",
+                        "properties": {
+                          "completed": {
+                            "type": "boolean",
+                            "nullable": true
+                          },
+                          "outcome": {
+                            "type": "string",
+                            "nullable": true
+                          },
+                          "description": {
+                            "type": "string",
+                            "nullable": true
+                          },
+                          "detail": {
+                            "type": "string",
+                            "nullable": true
+                          },
+                          "teamScore": {
+                            "type": "number",
+                            "nullable": true
+                          },
+                          "opponentScore": {
+                            "type": "number",
+                            "nullable": true
+                          }
+                        },
+                        "required": [],
+                        "additionalProperties": false
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "opponent",
+                      "result"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "team",
+                "season",
+                "events"
+              ],
+              "additionalProperties": false
+            },
+            "cases": [
+              {
+                "case_id": "get_team_schedule_ok",
+                "strategy_ids": [
+                  "get_team_schedule_v1"
+                ],
+                "matcher": {
+                  "op": "all",
+                  "items": [
+                    {
+                      "op": "status_in",
+                      "values": [
+                        200
+                      ]
+                    },
+                    {
+                      "op": "body_kind",
+                      "value": "json_object"
+                    }
+                  ]
+                },
+                "projection": {
+                  "kind": "body"
+                },
+                "assertions": [],
+                "retry_after": null
+              }
+            ]
+          }
+        ],
+        "control": null,
+        "collection": null,
+        "strategies": [
+          {
+            "kind": "browser_page_script",
+            "strategy_id": "get_team_schedule_v1",
+            "url": {
+              "op": "concat",
+              "values": [
+                {
+                  "op": "literal",
+                  "value": "https://site.api.espn.com/apis/site/v2/sports/"
+                },
+                {
+                  "op": "to_string",
+                  "value": {
+                    "op": "input",
+                    "pointer": "/sport"
+                  }
+                },
+                {
+                  "op": "literal",
+                  "value": "/"
+                },
+                {
+                  "op": "to_string",
+                  "value": {
+                    "op": "input",
+                    "pointer": "/league"
+                  }
+                },
+                {
+                  "op": "literal",
+                  "value": "/teams/"
+                },
+                {
+                  "op": "to_string",
+                  "value": {
+                    "op": "input",
+                    "pointer": "/team"
+                  }
+                },
+                {
+                  "op": "literal",
+                  "value": "/schedule"
+                }
+              ]
+            },
+            "query_segments": [
+              {
+                "key": "season",
+                "optional_input": "season"
+              }
+            ],
+            "wait": {
+              "kind": "dom_content_loaded"
+            },
+            "interaction": null,
+            "program": {
+              "source": "async (args) => JSON.parse(await (async (args) => await ((() => { const j = JSON.parse(document.body.innerText || document.body.textContent); const teamId = j.team && j.team.id; const events = (j.events || []).slice(0, 30).map(ev => { const comp = (ev.competitions && ev.competitions[0]) || {}; const competitors = comp.competitors || []; const self = competitors.find(c => c.team && String(c.team.id) === String(teamId)) || competitors[0] || {}; const opp = competitors.find(c => c !== self) || {}; const st = (comp.status && comp.status.type) || {}; const selfScore = self.score ? self.score.value : null; const oppScore = opp.score ? opp.score.value : null; let outcome = null; if (st.completed) { if (self.winner === true) outcome = \"W\"; else if (opp.winner === true) outcome = \"L\"; else outcome = \"T\"; } return { id: ev.id, date: ev.date, name: ev.name, shortName: ev.shortName, homeAway: self.homeAway || null, opponent: { id: (opp.team && opp.team.id) || null, abbreviation: (opp.team && opp.team.abbreviation) || null, displayName: (opp.team && opp.team.displayName) || null, homeAway: opp.homeAway || null }, result: { completed: !!st.completed, outcome: outcome, description: st.description || null, detail: st.detail || null, teamScore: selfScore, opponentScore: oppScore } }; }); return JSON.stringify({ team: { id: j.team && j.team.id, abbreviation: j.team && j.team.abbreviation, displayName: j.team && j.team.displayName }, season: j.season, events: events }); })()))(args))",
+              "source_digest": null,
+              "arguments": {
+                "op": "object",
+                "fields": {}
+              },
+              "result_shape": {
+                "kind": "object",
+                "required_keys": []
+              },
+              "expect": {
+                "wait": null,
+                "egress_rule_ids": [],
+                "minimum_matching_requests": 0,
+                "maximum_matching_requests": 0
+              },
+              "request_body_limits": {
+                "max_encoded_request_body_bytes_per_script": 0,
+                "max_single_request_body_bytes": 0,
+                "max_encoded_request_body_bytes_by_rule": {}
+              }
+            },
+            "prerequisites": [],
+            "replay": "safe_read"
+          }
+        ]
+      },
+      "get_standings": {
+        "description": "Standings for one league with team, wins and losses.",
+        "visibility": "public",
+        "effect": "read",
+        "authentication": {
+          "mode": "none"
+        },
+        "request_origins": [],
+        "navigation_origins": [
+          "https://site.api.espn.com"
+        ],
+        "origin_traffic_policies": [
+          {
+            "origin": "https://site.api.espn.com",
+            "max_concurrency": 1,
+            "requests_per_second": 1,
+            "burst": 1,
+            "min_delay_ms": 1000,
+            "max_redirect_hops": 2,
+            "circuit_breaker": {
+              "transient_failure_threshold": 2,
+              "transient_window_ms": 30000,
+              "cooldown_ms": 60000
+            }
+          }
+        ],
+        "browser_resources": {
+          "egress_rules": [
+            {
+              "rule_id": "navigation_apis_v2_sports_sport_league_standings",
+              "phase": "navigation",
+              "origin": "https://site.api.espn.com",
+              "methods": [
+                "GET"
+              ],
+              "route": {
+                "path": {
+                  "kind": "prefix",
+                  "value": "/apis/v2/sports/"
+                },
+                "query": {
+                  "kind": "keys",
+                  "required": [
+                    "level"
+                  ],
+                  "allowed": [
+                    "level"
+                  ]
+                }
+              },
+              "resource_types": [
+                "document"
+              ],
+              "max_requests": 4,
+              "max_encoded_request_body_bytes": 0,
+              "max_encoded_response_bytes": 8388608
+            }
+          ],
+          "max_requests_per_browser_task": 4,
+          "max_encoded_request_body_bytes_per_browser_task": 0,
+          "max_encoded_response_bytes_per_browser_task": 16777216,
+          "max_proxy_wire_bytes_per_browser_task": 33554432,
+          "max_single_request_body_bytes": 0,
+          "max_single_response_bytes": 8388608,
+          "service_workers": "block",
+          "downloads": "block",
+          "popups": "block",
+          "websockets": "block",
+          "webtransport": "block",
+          "webrtc_direct_egress": "block",
+          "browser_cache": "block"
+        },
+        "max_target_requests_per_call": 4,
+        "max_encoded_outcome_bytes": 8192,
+        "call_timeouts": {
+          "per_request_timeout_ms": 30000,
+          "total_timeout_ms": 90000
+        },
+        "call_retry_policy": {
+          "max_retries": 0,
+          "on": [],
+          "base_delay_ms": 100,
+          "max_delay_ms": 100,
+          "jitter_ratio": 0,
+          "honor_structural_retry_after": false
+        },
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "sport": {
+              "type": "string"
+            },
+            "league": {
+              "type": "string"
+            },
+            "page": {
+              "type": "number"
+            },
+            "page_size": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "sport",
+            "league"
+          ],
+          "additionalProperties": false
+        },
+        "outcomes": [
+          {
+            "outcome_id": "get_standings_result",
+            "class": "success",
+            "output_schema": {
+              "type": "object",
+              "properties": {
+                "league": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "uid": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "name": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "season": {
+                      "type": "number",
+                      "nullable": true
+                    },
+                    "seasonType": {
+                      "type": "number",
+                      "nullable": true
+                    }
+                  },
+                  "required": [
+                    "id"
+                  ],
+                  "additionalProperties": false
+                },
+                "page": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "pageSize": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "total": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "teams": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "uid": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "abbreviation": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "displayName": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "wins": {
+                        "type": "number",
+                        "nullable": true
+                      },
+                      "losses": {
+                        "type": "number",
+                        "nullable": true
+                      },
+                      "ties": {
+                        "type": "number",
+                        "nullable": true
+                      }
+                    },
+                    "required": [
+                      "id"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "league",
+                "teams"
+              ],
+              "additionalProperties": false
+            },
+            "cases": [
+              {
+                "case_id": "get_standings_ok",
+                "strategy_ids": [
+                  "get_standings_v1"
+                ],
+                "matcher": {
+                  "op": "all",
+                  "items": [
+                    {
+                      "op": "status_in",
+                      "values": [
+                        200
+                      ]
+                    },
+                    {
+                      "op": "body_kind",
+                      "value": "json_object"
+                    }
+                  ]
+                },
+                "projection": {
+                  "kind": "body"
+                },
+                "assertions": [],
+                "retry_after": null
+              }
+            ]
+          }
+        ],
+        "control": null,
+        "collection": null,
+        "strategies": [
+          {
+            "kind": "browser_page_script",
+            "strategy_id": "get_standings_v1",
+            "url": {
+              "op": "concat",
+              "values": [
+                {
+                  "op": "literal",
+                  "value": "https://site.api.espn.com/apis/v2/sports/"
+                },
+                {
+                  "op": "to_string",
+                  "value": {
+                    "op": "input",
+                    "pointer": "/sport"
+                  }
+                },
+                {
+                  "op": "literal",
+                  "value": "/"
+                },
+                {
+                  "op": "to_string",
+                  "value": {
+                    "op": "input",
+                    "pointer": "/league"
+                  }
+                },
+                {
+                  "op": "literal",
+                  "value": "/standings?level=1"
+                }
+              ]
+            },
+            "wait": {
+              "kind": "dom_content_loaded"
+            },
+            "interaction": null,
+            "program": {
+              "source": "async (args) => JSON.parse(await (async (args) => await ((() => { const j = JSON.parse(document.body.innerText || document.body.textContent); const allEntries = (j.standings && j.standings.entries) || []; const page = Math.max(1, Number(args.page) || 1); const pageSize = Math.max(1, Math.min(100, Number(args.page_size) || 50)); const start = (page - 1) * pageSize; const slice = allEntries.slice(start, start + pageSize); const teams = slice.map(e => { const statsByType = {}; (e.stats || []).forEach(s => { statsByType[s.type] = s; }); const wins = statsByType.wins ? statsByType.wins.value : null; const losses = statsByType.losses ? statsByType.losses.value : null; const ties = statsByType.ties ? statsByType.ties.value : null; return { id: e.team.id, uid: e.team.uid, abbreviation: e.team.abbreviation, displayName: e.team.displayName, wins: wins, losses: losses, ties: ties }; }); return JSON.stringify({ league: { id: j.id, uid: j.uid, name: j.name, season: (j.standings && j.standings.season) || null, seasonType: (j.standings && j.standings.seasonType) || null }, page: page, pageSize: pageSize, total: allEntries.length, teams: teams }); })()))(args))",
+              "source_digest": null,
+              "arguments": {
+                "op": "object",
+                "fields": {
+                  "page": {
+                    "op": "input",
+                    "pointer": "/page"
+                  },
+                  "page_size": {
+                    "op": "input",
+                    "pointer": "/page_size"
+                  }
+                },
+                "omit_missing": [
+                  "page",
+                  "page_size"
+                ]
+              },
+              "result_shape": {
+                "kind": "object",
+                "required_keys": []
+              },
+              "expect": {
+                "wait": null,
+                "egress_rule_ids": [],
+                "minimum_matching_requests": 0,
+                "maximum_matching_requests": 0
+              },
+              "request_body_limits": {
+                "max_encoded_request_body_bytes_per_script": 0,
+                "max_single_request_body_bytes": 0,
+                "max_encoded_request_body_bytes_by_rule": {}
+              }
+            },
+            "prerequisites": [],
+            "replay": "safe_read"
+          }
+        ]
+      }
+    }
+  }
+}

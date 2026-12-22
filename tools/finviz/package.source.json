@@ -1,0 +1,886 @@
+{
+  "package_source_schema_version": 1,
+  "package": {
+    "package_schema_version": 1,
+    "package_id": "finviz",
+    "version": "0.1.5",
+    "authentication_contracts": {},
+    "capabilities": {
+      "screen_stocks": {
+        "description": "Screener results for filters with ticker, company, sector and price.",
+        "visibility": "public",
+        "effect": "read",
+        "authentication": {
+          "mode": "none"
+        },
+        "request_origins": [
+          "https://finviz.com"
+        ],
+        "navigation_origins": [],
+        "origin_traffic_policies": [
+          {
+            "origin": "https://finviz.com",
+            "max_concurrency": 1,
+            "requests_per_second": 1,
+            "burst": 1,
+            "min_delay_ms": 1000,
+            "max_redirect_hops": 2,
+            "circuit_breaker": {
+              "transient_failure_threshold": 2,
+              "transient_window_ms": 30000,
+              "cooldown_ms": 60000
+            }
+          }
+        ],
+        "browser_resources": null,
+        "max_target_requests_per_call": 2,
+        "max_encoded_outcome_bytes": 4096,
+        "call_timeouts": {
+          "per_request_timeout_ms": 15000,
+          "total_timeout_ms": 30000
+        },
+        "call_retry_policy": {
+          "max_retries": 1,
+          "on": [
+            "transport_failure"
+          ],
+          "base_delay_ms": 1000,
+          "max_delay_ms": 5000,
+          "jitter_ratio": 0.2,
+          "honor_structural_retry_after": true
+        },
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "filters": {
+              "type": "string"
+            },
+            "order": {
+              "type": "string"
+            },
+            "offset": {
+              "type": "string"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        },
+        "outcomes": [
+          {
+            "outcome_id": "screen_stocks_result",
+            "class": "success",
+            "output_schema": {
+              "type": "object",
+              "properties": {
+                "results": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "ticker": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "company": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "sector": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "price": {
+                        "type": "string",
+                        "nullable": true
+                      }
+                    },
+                    "required": [],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "results"
+              ],
+              "additionalProperties": false
+            },
+            "cases": [
+              {
+                "case_id": "screen_stocks_ok",
+                "strategy_ids": [
+                  "screen_stocks_v1"
+                ],
+                "matcher": {
+                  "op": "all",
+                  "items": [
+                    {
+                      "op": "status_in",
+                      "values": [
+                        200
+                      ]
+                    },
+                    {
+                      "op": "body_kind",
+                      "value": "json_object"
+                    }
+                  ]
+                },
+                "projection": {
+                  "kind": "body"
+                },
+                "assertions": [],
+                "retry_after": null
+              }
+            ]
+          }
+        ],
+        "control": null,
+        "collection": null,
+        "strategies": [
+          {
+            "kind": "http_request",
+            "context": "node",
+            "request": {
+              "strategy_id": "screen_stocks_v1",
+              "method": "GET",
+              "base_url": "https://finviz.com",
+              "endpoint": {
+                "op": "literal",
+                "value": "/screener/stocks?v=111"
+              },
+              "headers": {},
+              "query": {
+                "f": {
+                  "op": "optional_input",
+                  "pointer": "/filters"
+                },
+                "o": {
+                  "op": "optional_input",
+                  "pointer": "/order"
+                },
+                "r": {
+                  "op": "optional_input",
+                  "pointer": "/offset"
+                }
+              },
+              "body": null,
+              "response_body_limit_bytes": 1000000
+            },
+            "projection": {
+              "kind": "html",
+              "extract": {
+                "results": {
+                  "selector": ".fv-table_row[data-row-key]",
+                  "attr": null,
+                  "multiple": true,
+                  "fields": {
+                    "ticker": {
+                      "selector": "[data-column-id=\"ticker\"]",
+                      "attr": "data-ticker",
+                      "multiple": false
+                    },
+                    "company": {
+                      "selector": "[data-column-id=\"company\"]",
+                      "attr": null,
+                      "multiple": false
+                    },
+                    "sector": {
+                      "selector": "[data-column-id=\"sector\"]",
+                      "attr": null,
+                      "multiple": false
+                    },
+                    "price": {
+                      "selector": "[data-column-id=\"price\"]",
+                      "attr": null,
+                      "multiple": false
+                    }
+                  }
+                }
+              }
+            },
+            "prerequisites": [],
+            "replay": "safe_read"
+          }
+        ]
+      },
+      "list_ticker_news": {
+        "description": "Recent headlines for one ticker with source and time.",
+        "visibility": "public",
+        "effect": "read",
+        "authentication": {
+          "mode": "none"
+        },
+        "request_origins": [
+          "https://finviz.com"
+        ],
+        "navigation_origins": [],
+        "origin_traffic_policies": [
+          {
+            "origin": "https://finviz.com",
+            "max_concurrency": 1,
+            "requests_per_second": 1,
+            "burst": 1,
+            "min_delay_ms": 1000,
+            "max_redirect_hops": 2,
+            "circuit_breaker": {
+              "transient_failure_threshold": 2,
+              "transient_window_ms": 30000,
+              "cooldown_ms": 60000
+            }
+          }
+        ],
+        "browser_resources": null,
+        "max_target_requests_per_call": 2,
+        "max_encoded_outcome_bytes": 16384,
+        "call_timeouts": {
+          "per_request_timeout_ms": 15000,
+          "total_timeout_ms": 30000
+        },
+        "call_retry_policy": {
+          "max_retries": 1,
+          "on": [
+            "transport_failure"
+          ],
+          "base_delay_ms": 1000,
+          "max_delay_ms": 5000,
+          "jitter_ratio": 0.2,
+          "honor_structural_retry_after": true
+        },
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "ticker": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "ticker"
+          ],
+          "additionalProperties": false
+        },
+        "outcomes": [
+          {
+            "outcome_id": "list_ticker_news_result",
+            "class": "success",
+            "output_schema": {
+              "type": "object",
+              "properties": {
+                "queried_ticker": {
+                  "type": "string"
+                },
+                "articles": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "time": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "headline": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "url": {
+                        "type": "string"
+                      },
+                      "source": {
+                        "type": "string",
+                        "nullable": true
+                      }
+                    },
+                    "required": [
+                      "url"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "queried_ticker",
+                "articles"
+              ],
+              "additionalProperties": false
+            },
+            "cases": [
+              {
+                "case_id": "list_ticker_news_ok",
+                "strategy_ids": [
+                  "list_ticker_news_v1"
+                ],
+                "matcher": {
+                  "op": "all",
+                  "items": [
+                    {
+                      "op": "status_in",
+                      "values": [
+                        200
+                      ]
+                    },
+                    {
+                      "op": "body_kind",
+                      "value": "json_object"
+                    }
+                  ]
+                },
+                "projection": {
+                  "kind": "json_object",
+                  "entries": {
+                    "queried_ticker": {
+                      "kind": "json_pointer",
+                      "pointer": "/queried_ticker"
+                    },
+                    "articles": {
+                      "kind": "json_array_map",
+                      "items_pointer": "/articles",
+                      "include_when": null,
+                      "projection": {
+                        "op": "get",
+                        "from": "raw_item",
+                        "pointer": ""
+                      },
+                      "limit": 33
+                    }
+                  }
+                },
+                "assertions": [],
+                "retry_after": null
+              }
+            ]
+          }
+        ],
+        "control": null,
+        "collection": null,
+        "strategies": [
+          {
+            "kind": "http_request",
+            "context": "node",
+            "request": {
+              "strategy_id": "list_ticker_news_v1",
+              "method": "GET",
+              "base_url": "https://finviz.com",
+              "endpoint": {
+                "op": "concat",
+                "values": [
+                  {
+                    "op": "literal",
+                    "value": "/stock?t="
+                  },
+                  {
+                    "op": "to_string",
+                    "value": {
+                      "op": "input",
+                      "pointer": "/ticker"
+                    }
+                  }
+                ]
+              },
+              "headers": {},
+              "query": {},
+              "body": null,
+              "response_body_limit_bytes": 1000000
+            },
+            "projection": {
+              "kind": "html",
+              "extract": {
+                "queried_ticker": {
+                  "selector": "#news-table",
+                  "attr": "data-ticker",
+                  "multiple": false,
+                  "fields": null
+                },
+                "articles": {
+                  "selector": "#news-table tr",
+                  "attr": null,
+                  "multiple": true,
+                  "fields": {
+                    "time": {
+                      "selector": "td:nth-child(1)",
+                      "attr": null,
+                      "multiple": false
+                    },
+                    "headline": {
+                      "selector": "a.tab-link-news",
+                      "attr": null,
+                      "multiple": false
+                    },
+                    "url": {
+                      "selector": "a.tab-link-news",
+                      "attr": "href",
+                      "multiple": false
+                    },
+                    "source": {
+                      "selector": ".news-link-right span",
+                      "attr": null,
+                      "multiple": false
+                    }
+                  }
+                }
+              }
+            },
+            "prerequisites": [],
+            "replay": "safe_read"
+          }
+        ]
+      },
+      "get_quote": {
+        "description": "One ticker with price, change, volume, market cap, P/E and key fundamentals.",
+        "visibility": "public",
+        "effect": "read",
+        "authentication": {
+          "mode": "none"
+        },
+        "request_origins": [
+          "https://finviz.com"
+        ],
+        "navigation_origins": [],
+        "origin_traffic_policies": [
+          {
+            "origin": "https://finviz.com",
+            "max_concurrency": 1,
+            "requests_per_second": 1,
+            "burst": 1,
+            "min_delay_ms": 1000,
+            "max_redirect_hops": 2,
+            "circuit_breaker": {
+              "transient_failure_threshold": 2,
+              "transient_window_ms": 30000,
+              "cooldown_ms": 60000
+            }
+          }
+        ],
+        "browser_resources": null,
+        "max_target_requests_per_call": 2,
+        "max_encoded_outcome_bytes": 4096,
+        "call_timeouts": {
+          "per_request_timeout_ms": 15000,
+          "total_timeout_ms": 30000
+        },
+        "call_retry_policy": {
+          "max_retries": 1,
+          "on": [
+            "transport_failure"
+          ],
+          "base_delay_ms": 1000,
+          "max_delay_ms": 5000,
+          "jitter_ratio": 0.2,
+          "honor_structural_retry_after": true
+        },
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "ticker": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "ticker"
+          ],
+          "additionalProperties": false
+        },
+        "outcomes": [
+          {
+            "outcome_id": "get_quote_result",
+            "class": "success",
+            "output_schema": {
+              "type": "object",
+              "properties": {
+                "ticker": {
+                  "type": "string"
+                },
+                "company_name": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "exchange_code": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "sector_code": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "industry_code": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "country_code": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "market_cap_class_code": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "price": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "prev_close": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "change_pct": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "volume": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "avg_volume_3m": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "market_cap": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "enterprise_value": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "pe": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "forward_pe": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "peg": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "ps": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "pb": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "eps_ttm": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "eps_next_year": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "sales_ttm": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "income_ttm": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "roe": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "roa": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "profit_margin": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "gross_margin": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "debt_to_equity": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "insider_own": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "inst_own": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "shares_outstanding": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "employees": {
+                  "type": "string",
+                  "nullable": true
+                }
+              },
+              "required": [
+                "ticker"
+              ],
+              "additionalProperties": false
+            },
+            "cases": [
+              {
+                "case_id": "get_quote_ok",
+                "strategy_ids": [
+                  "get_quote_v1"
+                ],
+                "matcher": {
+                  "op": "all",
+                  "items": [
+                    {
+                      "op": "status_in",
+                      "values": [
+                        200
+                      ]
+                    },
+                    {
+                      "op": "body_kind",
+                      "value": "json_object"
+                    }
+                  ]
+                },
+                "projection": {
+                  "kind": "body"
+                },
+                "assertions": [],
+                "retry_after": null
+              }
+            ]
+          }
+        ],
+        "control": null,
+        "collection": null,
+        "strategies": [
+          {
+            "kind": "http_request",
+            "context": "node",
+            "request": {
+              "strategy_id": "get_quote_v1",
+              "method": "GET",
+              "base_url": "https://finviz.com",
+              "endpoint": {
+                "op": "concat",
+                "values": [
+                  {
+                    "op": "literal",
+                    "value": "/stock?t="
+                  },
+                  {
+                    "op": "to_string",
+                    "value": {
+                      "op": "input",
+                      "pointer": "/ticker"
+                    }
+                  }
+                ]
+              },
+              "headers": {},
+              "query": {},
+              "body": null,
+              "response_body_limit_bytes": 1000000
+            },
+            "projection": {
+              "kind": "html",
+              "extract": {
+                "ticker": {
+                  "selector": "h1.js-recent-quote-ticker",
+                  "attr": null,
+                  "multiple": false,
+                  "fields": null
+                },
+                "company_name": {
+                  "selector": "h2.quote-header_ticker-wrapper_company a",
+                  "attr": null,
+                  "multiple": false,
+                  "fields": null
+                },
+                "exchange_code": {
+                  "selector": "a[href^=\"screener?v=111&f=exch_\"]",
+                  "attr": "href",
+                  "multiple": false,
+                  "fields": null
+                },
+                "sector_code": {
+                  "selector": "a[href^=\"screener?v=111&f=sec_\"]",
+                  "attr": "href",
+                  "multiple": false,
+                  "fields": null
+                },
+                "industry_code": {
+                  "selector": "a[href^=\"screener?v=111&f=ind_\"]",
+                  "attr": "href",
+                  "multiple": false,
+                  "fields": null
+                },
+                "country_code": {
+                  "selector": "a[href^=\"screener?v=111&f=geo_\"]",
+                  "attr": "href",
+                  "multiple": false,
+                  "fields": null
+                },
+                "market_cap_class_code": {
+                  "selector": "a[href^=\"screener?v=111&f=cap_\"]",
+                  "attr": "href",
+                  "multiple": false,
+                  "fields": null
+                },
+                "price": {
+                  "selector": "td[data-boxover-html=\"Current stock price\"] + td b",
+                  "attr": null,
+                  "multiple": false,
+                  "fields": null
+                },
+                "prev_close": {
+                  "selector": "td[data-boxover-html=\"Previous close\"] + td b",
+                  "attr": null,
+                  "multiple": false,
+                  "fields": null
+                },
+                "change_pct": {
+                  "selector": "td[data-boxover-html=\"Performance (today)\"] + td b",
+                  "attr": null,
+                  "multiple": false,
+                  "fields": null
+                },
+                "volume": {
+                  "selector": "td[data-boxover-html=\"Volume\"] + td b",
+                  "attr": null,
+                  "multiple": false,
+                  "fields": null
+                },
+                "avg_volume_3m": {
+                  "selector": "td[data-boxover-html=\"Average volume (3 month)\"] + td b",
+                  "attr": null,
+                  "multiple": false,
+                  "fields": null
+                },
+                "market_cap": {
+                  "selector": "td[data-boxover-html=\"Market capitalization\"] + td b",
+                  "attr": null,
+                  "multiple": false,
+                  "fields": null
+                },
+                "enterprise_value": {
+                  "selector": "td[data-boxover-html=\"Enterprise Value\"] + td b",
+                  "attr": null,
+                  "multiple": false,
+                  "fields": null
+                },
+                "pe": {
+                  "selector": "td[data-boxover-html=\"Price-to-Earnings (ttm)\"] + td b",
+                  "attr": null,
+                  "multiple": false,
+                  "fields": null
+                },
+                "forward_pe": {
+                  "selector": "td[data-boxover-html=\"Forward Price-to-Earnings (next fiscal year)\"] + td b",
+                  "attr": null,
+                  "multiple": false,
+                  "fields": null
+                },
+                "peg": {
+                  "selector": "td[data-boxover-html=\"Price-to-Earnings-to-Growth\"] + td b",
+                  "attr": null,
+                  "multiple": false,
+                  "fields": null
+                },
+                "ps": {
+                  "selector": "td[data-boxover-html=\"Price-to-Sales (ttm)\"] + td b",
+                  "attr": null,
+                  "multiple": false,
+                  "fields": null
+                },
+                "pb": {
+                  "selector": "td[data-boxover-html=\"Price-to-Book (mrq)\"] + td b",
+                  "attr": null,
+                  "multiple": false,
+                  "fields": null
+                },
+                "eps_ttm": {
+                  "selector": "td[data-boxover-html=\"Diluted EPS (ttm)\"] + td b",
+                  "attr": null,
+                  "multiple": false,
+                  "fields": null
+                },
+                "eps_next_year": {
+                  "selector": "td[data-boxover-html=\"EPS estimate for next year\"] + td b",
+                  "attr": null,
+                  "multiple": false,
+                  "fields": null
+                },
+                "sales_ttm": {
+                  "selector": "td[data-boxover-html=\"Revenue (ttm)\"] + td b",
+                  "attr": null,
+                  "multiple": false,
+                  "fields": null
+                },
+                "income_ttm": {
+                  "selector": "td[data-boxover-html=\"Income (ttm)\"] + td b",
+                  "attr": null,
+                  "multiple": false,
+                  "fields": null
+                },
+                "roe": {
+                  "selector": "td[data-boxover-html=\"Return on Equity (ttm)\"] + td b",
+                  "attr": null,
+                  "multiple": false,
+                  "fields": null
+                },
+                "roa": {
+                  "selector": "td[data-boxover-html=\"Return on Assets (ttm)\"] + td b",
+                  "attr": null,
+                  "multiple": false,
+                  "fields": null
+                },
+                "profit_margin": {
+                  "selector": "td[data-boxover-html=\"Net Profit Margin (ttm)\"] + td b",
+                  "attr": null,
+                  "multiple": false,
+                  "fields": null
+                },
+                "gross_margin": {
+                  "selector": "td[data-boxover-html=\"Gross Margin (ttm)\"] + td b",
+                  "attr": null,
+                  "multiple": false,
+                  "fields": null
+                },
+                "debt_to_equity": {
+                  "selector": "td[data-boxover-html=\"Total Debt to Equity (mrq)\"] + td b",
+                  "attr": null,
+                  "multiple": false,
+                  "fields": null
+                },
+                "insider_own": {
+                  "selector": "td[data-boxover-html=\"Insider ownership\"] + td b",
+                  "attr": null,
+                  "multiple": false,
+                  "fields": null
+                },
+                "inst_own": {
+                  "selector": "td[data-boxover-html=\"Institutional ownership\"] + td b",
+                  "attr": null,
+                  "multiple": false,
+                  "fields": null
+                },
+                "shares_outstanding": {
+                  "selector": "td[data-boxover-html=\"Shares outstanding\"] + td b",
+                  "attr": null,
+                  "multiple": false,
+                  "fields": null
+                },
+                "employees": {
+                  "selector": "td[data-boxover-html=\"Full time employees\"] + td b",
+                  "attr": null,
+                  "multiple": false,
+                  "fields": null
+                }
+              }
+            },
+            "prerequisites": [],
+            "replay": "safe_read"
+          }
+        ]
+      }
+    }
+  }
+}

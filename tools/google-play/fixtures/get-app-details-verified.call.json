@@ -1,0 +1,112 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "call",
+  "version": "0.1.3",
+  "capability": "get_app_details",
+  "input": {
+    "appId": "com.spotify.music"
+  },
+  "responses": [
+    {
+      "strategy_id": "get_app_details_v1",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "media_type": "application/json",
+        "body_kind": "json_object",
+        "body": {
+          "ok": true,
+          "app": {
+            "appId": "com.spotify.music",
+            "name": "Spotify: Music and Podcasts",
+            "description": "Discover music, podcasts, and audiobooks you&#39;ll love with Spotify. Stream millions of songs and podcast titles, explore personalized recommendations, create playlists, and listen across your devices. Whether you&#39;re looking for a music streaming app, podcast app, audiobook app, playlist creator, or personalized listening experience, Spotify brings your favorite audio to you.<br><br>SPOTIFY FREE<br><br>Spotify Free is more than a music player. Discover new music, stream podcasts, explore personalized playlists, and enjoy audio entertainment designed around your taste.<br>• Stream millions of songs and podcasts for free<br>• Discover personalized playlists and recommendations<br>• Follow along to lyrics of songs <br>• Create, manage, and share playlists<br>• Explore new artists, albums, and releases<br>• Follow podcasts and build your podcast library<br>• Listen across devices<br><br>SPOTIFY PREMIUM<br><br>Get more from your listening experience with Spotify Premium.<br>• Listen to music, podcasts, and audiobooks* <br>• Enjoy ad-free music listening with no ad interruptions<br>• Play your favorites anytime, with full control over what plays next.<br>• Download music, podcasts, playlists, and audiobooks for offline listening with no internet connection<br>• Enjoy lossless, high-quality audio on supported devices<br>• Listen on desktop, phone, tablet, computer, smartwatch, and in the car<br>• Start a Jam and curate a listening session with friends in real time<br>• Cancel your Spotify Premium subscription whenever you want<br>__<br><br>DISCOVER MUSIC YOU&#39;LL LOVE<br><br>Looking for a music app that learns your taste and helps find something new? Spotify discovers songs, artists, albums, playlists, and podcasts tailored to your listening habits. <br>• Discover personalized recommendations tailored to your unique taste<br>• Explore Spotify&#39;s selection of specially crafted playlists<br>• Match your mood with music from any genre<br><br>MUSIC, PODCASTS, AND AUDIOBOOKS* IN ONE APP<br><br>Spotify brings together music, podcasts, and audiobooks* in a single listening experience.<br>• Discover new music, podcasts, and audiobooks in one place<br>• Listen to 100 million+ songs and 7 million podcast titles<br>• Explore 350,000+ audiobooks*<br><br>CREATE PLAYLISTS AND BUILD YOUR LIBRARY<br><br>Organize your listening experience your way.<br>• Save and organize your library with songs, playlists and podcasts<br>• Share songs and playlists with friends and family (feature restrictions may apply in some regions)<br>• Collaborate with friends to make playlists<br><br>FOLLOW YOUR FAVORITE ARTISTS<br><br>Spotify helps you stay connected to artists, creators, and communities you love.<br>• Discover nearby concerts, events, and gigs from your favorite artists<br>• Follow artists to stay informed about upcoming releases<br><br>LISTEN ANYWHERE, ANYTIME<br><br>Your audio follows you wherever you go.<br>• Stream music across your devices with Spotify<br>• Use Spotify Connect to listen on compatible smart speakers, desktop computers, laptops, smart TVs, Chromecast, PlayStation®, XBOX®, smartwatches, in the car, and more<br>• Enjoy music and podcasts at home, on the go, or in the car<br><br>GET IMMERSED IN AUDIOBOOKS<br><br>*Audiobooks are available in Premium, via Audiobooks+ paid add-on or direct purchase. Discover 350,000+ titles, spanning over 120 languages, and enjoy 15 hours of audiobook listening time each month, on eligible plans in selected markets. <br>• Jump back into stories with short audio summaries from your most recent listening point<br>• Use page match to seamlessly switch between a physical book and its audiobook for selected titles<br>• Find your next favorite title with Audiobook Charts<br>• Can’t get enough of audiobooks? Extend audiobook listening time with 15 extra hours with the Audiobooks+ paid add-on, where available<br><br>SPOTIFY ON WEAR OS<br>• Play music, podcasts, and audiobooks without your phone nearby<br>• Access Spotify with Tiles and Complications<br><br>Spotify helps you discover new music, find podcasts you&#39;ll love, create playlists for any moment, listen offline with Premium, and enjoy music, podcasts, and audiobooks in one app.",
+            "version": null,
+            "updatedOn": {
+              "text": "Nov 23, 2026",
+              "timestampSeconds": 1795425438
+            },
+            "rating": {
+              "value": 4.295321,
+              "valueRounded": "4.3",
+              "ratingCount": 36662099,
+              "reviewCount": 66926
+            },
+            "installs": {
+              "text": "1,000,000,000+",
+              "min": 1000000000,
+              "exact": 3204651632,
+              "shortText": "1B+"
+            },
+            "category": {
+              "name": "Music & Audio",
+              "id": "MUSIC_AND_AUDIO"
+            },
+            "developer": {
+              "id": "6523013212965523194",
+              "name": "Spotify AB",
+              "displayName": "Spotify AB",
+              "website": "https://www.spotify.com",
+              "supportEmail": "person@example.com",
+              "contactEmail": "person@example.com",
+              "address": "Regeringsgatan 19\n111 53 Stockholm\nSweden",
+              "phone": "+46 10 334 03 65"
+            }
+          }
+        },
+        "target_requests": 1
+      }
+    }
+  ],
+  "expected": {
+    "result": {
+      "kind": "outcome",
+      "outcome_id": "get_app_details_result",
+      "outcome_class": "success",
+      "case_id": "get_app_details_ok",
+      "data": {
+        "ok": true,
+        "app": {
+          "appId": "com.spotify.music",
+          "name": "Spotify: Music and Podcasts",
+          "description": "Discover music, podcasts, and audiobooks you&#39;ll love with Spotify. Stream millions of songs and podcast titles, explore personalized recommendations, create playlists, and listen across your devices. Whether you&#39;re looking for a music streaming app, podcast app, audiobook app, playlist creator, or personalized listening experience, Spotify brings your favorite audio to you.<br><br>SPOTIFY FREE<br><br>Spotify Free is more than a music player. Discover new music, stream podcasts, explore personalized playlists, and enjoy audio entertainment designed around your taste.<br>• Stream millions of songs and podcasts for free<br>• Discover personalized playlists and recommendations<br>• Follow along to lyrics of songs <br>• Create, manage, and share playlists<br>• Explore new artists, albums, and releases<br>• Follow podcasts and build your podcast library<br>• Listen across devices<br><br>SPOTIFY PREMIUM<br><br>Get more from your listening experience with Spotify Premium.<br>• Listen to music, podcasts, and audiobooks* <br>• Enjoy ad-free music listening with no ad interruptions<br>• Play your favorites anytime, with full control over what plays next.<br>• Download music, podcasts, playlists, and audiobooks for offline listening with no internet connection<br>• Enjoy lossless, high-quality audio on supported devices<br>• Listen on desktop, phone, tablet, computer, smartwatch, and in the car<br>• Start a Jam and curate a listening session with friends in real time<br>• Cancel your Spotify Premium subscription whenever you want<br>__<br><br>DISCOVER MUSIC YOU&#39;LL LOVE<br><br>Looking for a music app that learns your taste and helps find something new? Spotify discovers songs, artists, albums, playlists, and podcasts tailored to your listening habits. <br>• Discover personalized recommendations tailored to your unique taste<br>• Explore Spotify&#39;s selection of specially crafted playlists<br>• Match your mood with music from any genre<br><br>MUSIC, PODCASTS, AND AUDIOBOOKS* IN ONE APP<br><br>Spotify brings together music, podcasts, and audiobooks* in a single listening experience.<br>• Discover new music, podcasts, and audiobooks in one place<br>• Listen to 100 million+ songs and 7 million podcast titles<br>• Explore 350,000+ audiobooks*<br><br>CREATE PLAYLISTS AND BUILD YOUR LIBRARY<br><br>Organize your listening experience your way.<br>• Save and organize your library with songs, playlists and podcasts<br>• Share songs and playlists with friends and family (feature restrictions may apply in some regions)<br>• Collaborate with friends to make playlists<br><br>FOLLOW YOUR FAVORITE ARTISTS<br><br>Spotify helps you stay connected to artists, creators, and communities you love.<br>• Discover nearby concerts, events, and gigs from your favorite artists<br>• Follow artists to stay informed about upcoming releases<br><br>LISTEN ANYWHERE, ANYTIME<br><br>Your audio follows you wherever you go.<br>• Stream music across your devices with Spotify<br>• Use Spotify Connect to listen on compatible smart speakers, desktop computers, laptops, smart TVs, Chromecast, PlayStation®, XBOX®, smartwatches, in the car, and more<br>• Enjoy music and podcasts at home, on the go, or in the car<br><br>GET IMMERSED IN AUDIOBOOKS<br><br>*Audiobooks are available in Premium, via Audiobooks+ paid add-on or direct purchase. Discover 350,000+ titles, spanning over 120 languages, and enjoy 15 hours of audiobook listening time each month, on eligible plans in selected markets. <br>• Jump back into stories with short audio summaries from your most recent listening point<br>• Use page match to seamlessly switch between a physical book and its audiobook for selected titles<br>• Find your next favorite title with Audiobook Charts<br>• Can’t get enough of audiobooks? Extend audiobook listening time with 15 extra hours with the Audiobooks+ paid add-on, where available<br><br>SPOTIFY ON WEAR OS<br>• Play music, podcasts, and audiobooks without your phone nearby<br>• Access Spotify with Tiles and Complications<br><br>Spotify helps you discover new music, find podcasts you&#39;ll love, create playlists for any moment, listen offline with Premium, and enjoy music, podcasts, and audiobooks in one app.",
+          "updatedOn": {
+            "text": "Nov 23, 2026",
+            "timestampSeconds": 1795425438
+          },
+          "rating": {
+            "value": 4.295321,
+            "valueRounded": "4.3",
+            "ratingCount": 36662099,
+            "reviewCount": 66926
+          },
+          "installs": {
+            "text": "1,000,000,000+",
+            "min": 1000000000,
+            "exact": 3204651632,
+            "shortText": "1B+"
+          },
+          "category": {
+            "name": "Music & Audio",
+            "id": "MUSIC_AND_AUDIO"
+          },
+          "developer": {
+            "id": "6523013212965523194",
+            "name": "Spotify AB",
+            "displayName": "Spotify AB",
+            "website": "https://www.spotify.com",
+            "supportEmail": "person@example.com",
+            "contactEmail": "person@example.com",
+            "address": "Regeringsgatan 19\n111 53 Stockholm\nSweden",
+            "phone": "+46 10 334 03 65"
+          }
+        }
+      },
+      "retry_after_ms": null,
+      "attempts": 1
+    }
+  },
+  "caller_bounds": null,
+  "input_mode_id": null
+}

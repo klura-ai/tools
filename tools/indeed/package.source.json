@@ -1,0 +1,555 @@
+{
+  "package_source_schema_version": 1,
+  "package": {
+    "package_schema_version": 1,
+    "package_id": "indeed",
+    "version": "0.1.5",
+    "authentication_contracts": {},
+    "capabilities": {
+      "search_jobs": {
+        "description": "Role and location search returning job summaries.",
+        "visibility": "public",
+        "effect": "read",
+        "authentication": {
+          "mode": "none"
+        },
+        "request_origins": [],
+        "navigation_origins": [
+          "https://www.indeed.com"
+        ],
+        "origin_traffic_policies": [
+          {
+            "origin": "https://www.indeed.com",
+            "max_concurrency": 1,
+            "requests_per_second": 1,
+            "burst": 1,
+            "min_delay_ms": 1000,
+            "max_redirect_hops": 2,
+            "circuit_breaker": {
+              "transient_failure_threshold": 2,
+              "transient_window_ms": 30000,
+              "cooldown_ms": 60000
+            }
+          }
+        ],
+        "browser_resources": {
+          "egress_rules": [
+            {
+              "rule_id": "navigation_jobs",
+              "phase": "navigation",
+              "origin": "https://www.indeed.com",
+              "methods": [
+                "GET"
+              ],
+              "route": {
+                "path": {
+                  "kind": "exact",
+                  "value": "/jobs"
+                },
+                "query": {
+                  "kind": "keys",
+                  "required": [
+                    "l",
+                    "q"
+                  ],
+                  "allowed": [
+                    "l",
+                    "q"
+                  ]
+                }
+              },
+              "resource_types": [
+                "document"
+              ],
+              "max_requests": 4,
+              "max_encoded_request_body_bytes": 0,
+              "max_encoded_response_bytes": 8388608
+            }
+          ],
+          "max_requests_per_browser_task": 4,
+          "max_encoded_request_body_bytes_per_browser_task": 0,
+          "max_encoded_response_bytes_per_browser_task": 16777216,
+          "max_proxy_wire_bytes_per_browser_task": 33554432,
+          "max_single_request_body_bytes": 0,
+          "max_single_response_bytes": 8388608,
+          "service_workers": "block",
+          "downloads": "block",
+          "popups": "block",
+          "websockets": "block",
+          "webtransport": "block",
+          "webrtc_direct_egress": "block",
+          "browser_cache": "block"
+        },
+        "max_target_requests_per_call": 4,
+        "max_encoded_outcome_bytes": 16384,
+        "call_timeouts": {
+          "per_request_timeout_ms": 30000,
+          "total_timeout_ms": 90000
+        },
+        "call_retry_policy": {
+          "max_retries": 0,
+          "on": [],
+          "base_delay_ms": 100,
+          "max_delay_ms": 100,
+          "jitter_ratio": 0,
+          "honor_structural_retry_after": false
+        },
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "role": {
+              "type": "string"
+            },
+            "location": {
+              "type": "string"
+            },
+            "page_size": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "role",
+            "location",
+            "page_size"
+          ],
+          "additionalProperties": false
+        },
+        "outcomes": [
+          {
+            "outcome_id": "search_jobs_result",
+            "class": "success",
+            "output_schema": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "jobKey": {
+                    "type": "string",
+                    "nullable": true
+                  },
+                  "title": {
+                    "type": "string",
+                    "nullable": true
+                  },
+                  "company": {
+                    "type": "string",
+                    "nullable": true
+                  },
+                  "location": {
+                    "type": "string"
+                  },
+                  "isRemote": {
+                    "type": "boolean",
+                    "nullable": true
+                  },
+                  "salaryMin": {
+                    "type": "number",
+                    "nullable": true
+                  },
+                  "salaryMax": {
+                    "type": "number",
+                    "nullable": true
+                  },
+                  "salaryType": {
+                    "type": "string",
+                    "nullable": true
+                  },
+                  "postedAtEpochMs": {
+                    "type": "number",
+                    "nullable": true
+                  },
+                  "companyRating": {
+                    "type": "number",
+                    "nullable": true
+                  },
+                  "companyReviewCount": {
+                    "type": "number",
+                    "nullable": true
+                  },
+                  "sponsored": {
+                    "type": "boolean",
+                    "nullable": true
+                  },
+                  "snippetText": {
+                    "type": "string",
+                    "nullable": true
+                  },
+                  "viewJobUrl": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "location",
+                  "viewJobUrl"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "cases": [
+              {
+                "case_id": "search_jobs_ok",
+                "strategy_ids": [
+                  "search_jobs_v1"
+                ],
+                "matcher": {
+                  "op": "all",
+                  "items": [
+                    {
+                      "op": "status_in",
+                      "values": [
+                        200
+                      ]
+                    },
+                    {
+                      "op": "body_kind",
+                      "value": "json_array"
+                    }
+                  ]
+                },
+                "projection": {
+                  "kind": "body"
+                },
+                "assertions": [],
+                "retry_after": null
+              }
+            ]
+          }
+        ],
+        "control": null,
+        "collection": null,
+        "strategies": [
+          {
+            "kind": "browser_page_script",
+            "strategy_id": "search_jobs_v1",
+            "url": {
+              "op": "concat",
+              "values": [
+                {
+                  "op": "literal",
+                  "value": "https://www.indeed.com/jobs?q="
+                },
+                {
+                  "op": "url_encode",
+                  "value": {
+                    "op": "to_string",
+                    "value": {
+                      "op": "input",
+                      "pointer": "/role"
+                    }
+                  }
+                },
+                {
+                  "op": "literal",
+                  "value": "&l="
+                },
+                {
+                  "op": "url_encode",
+                  "value": {
+                    "op": "to_string",
+                    "value": {
+                      "op": "input",
+                      "pointer": "/location"
+                    }
+                  }
+                }
+              ]
+            },
+            "wait": {
+              "kind": "dom_content_loaded"
+            },
+            "interaction": null,
+            "program": {
+              "source": "async (args) => await ((() => { const provider = window.mosaic && window.mosaic.providerData && window.mosaic.providerData['mosaic-provider-jobcards']; const model = provider && provider.metaData && provider.metaData.mosaicProviderJobCardsModel; const results = (model && model.results) || []; const pageSize = Math.max(1, Math.min(20, parseInt(args.page_size, 10) || 10)); const stripHtml = (html) => { if (!html) return null; const text = String(html).replace(/<[^>]*>/g, ' ').replace(/\\s+/g, ' ').trim(); return text.length > 240 ? text.slice(0, 240) + '…' : text; }; return results.slice(0, pageSize).map(r => ({ jobKey: r.jobkey || null, title: r.title || r.displayTitle || null, company: r.company || null, location: r.formattedLocation || null, isRemote: !!r.remoteLocation, salaryMin: r.extractedSalary ? r.extractedSalary.min : null, salaryMax: r.extractedSalary ? r.extractedSalary.max : null, salaryType: r.extractedSalary ? r.extractedSalary.type : null, postedAtEpochMs: typeof r.pubDate === 'number' ? r.pubDate : null, companyRating: typeof r.companyRating === 'number' ? r.companyRating : null, companyReviewCount: typeof r.companyReviewCount === 'number' ? r.companyReviewCount : null, sponsored: !!r.sponsored, snippetText: stripHtml(r.snippet), viewJobUrl: r.jobkey ? ('https://www.indeed.com/viewjob?jk=' + r.jobkey) : null })); })())",
+              "source_digest": null,
+              "arguments": {
+                "op": "object",
+                "fields": {
+                  "page_size": {
+                    "op": "input",
+                    "pointer": "/page_size"
+                  }
+                }
+              },
+              "result_shape": {
+                "kind": "array",
+                "required_keys": []
+              },
+              "expect": {
+                "wait": null,
+                "egress_rule_ids": [],
+                "minimum_matching_requests": 0,
+                "maximum_matching_requests": 0
+              },
+              "request_body_limits": {
+                "max_encoded_request_body_bytes_per_script": 0,
+                "max_single_request_body_bytes": 0,
+                "max_encoded_request_body_bytes_by_rule": {}
+              }
+            },
+            "prerequisites": [],
+            "replay": "safe_read"
+          }
+        ]
+      },
+      "get_job": {
+        "description": "One job posting with title, company, location, salary and description.",
+        "visibility": "public",
+        "effect": "read",
+        "authentication": {
+          "mode": "none"
+        },
+        "request_origins": [],
+        "navigation_origins": [
+          "https://se.indeed.com"
+        ],
+        "origin_traffic_policies": [
+          {
+            "origin": "https://se.indeed.com",
+            "max_concurrency": 1,
+            "requests_per_second": 1,
+            "burst": 1,
+            "min_delay_ms": 1000,
+            "max_redirect_hops": 2,
+            "circuit_breaker": {
+              "transient_failure_threshold": 2,
+              "transient_window_ms": 30000,
+              "cooldown_ms": 60000
+            }
+          }
+        ],
+        "browser_resources": {
+          "egress_rules": [
+            {
+              "rule_id": "navigation_jobs",
+              "phase": "navigation",
+              "origin": "https://se.indeed.com",
+              "methods": [
+                "GET"
+              ],
+              "route": {
+                "path": {
+                  "kind": "exact",
+                  "value": "/jobs"
+                },
+                "query": {
+                  "kind": "keys",
+                  "required": [
+                    "l",
+                    "q"
+                  ],
+                  "allowed": [
+                    "l",
+                    "q"
+                  ]
+                }
+              },
+              "resource_types": [
+                "document"
+              ],
+              "max_requests": 1,
+              "max_encoded_request_body_bytes": 0,
+              "max_encoded_response_bytes": 8388608
+            }
+          ],
+          "max_requests_per_browser_task": 1,
+          "max_encoded_request_body_bytes_per_browser_task": 0,
+          "max_encoded_response_bytes_per_browser_task": 8388608,
+          "max_proxy_wire_bytes_per_browser_task": 16777216,
+          "max_single_request_body_bytes": 0,
+          "max_single_response_bytes": 8388608,
+          "service_workers": "block",
+          "downloads": "block",
+          "popups": "block",
+          "websockets": "block",
+          "webtransport": "block",
+          "webrtc_direct_egress": "block",
+          "browser_cache": "block"
+        },
+        "max_target_requests_per_call": 1,
+        "max_encoded_outcome_bytes": 8192,
+        "call_timeouts": {
+          "per_request_timeout_ms": 30000,
+          "total_timeout_ms": 90000
+        },
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "query": {
+              "type": "string"
+            },
+            "location": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "query",
+            "location"
+          ],
+          "additionalProperties": false
+        },
+        "call_retry_policy": {
+          "max_retries": 0,
+          "on": [],
+          "base_delay_ms": 100,
+          "max_delay_ms": 100,
+          "jitter_ratio": 0,
+          "honor_structural_retry_after": false
+        },
+        "outcomes": [
+          {
+            "outcome_id": "get_job_result",
+            "class": "success",
+            "output_schema": {
+              "type": "object",
+              "properties": {
+                "job_id": {
+                  "type": "string"
+                },
+                "title": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "company": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "location": {
+                  "type": "string"
+                },
+                "salary": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "description": {
+                  "type": "string",
+                  "nullable": true
+                }
+              },
+              "required": [
+                "job_id",
+                "location"
+              ],
+              "additionalProperties": false
+            },
+            "cases": [
+              {
+                "case_id": "get_job_ok",
+                "strategy_ids": [
+                  "get_job_v1"
+                ],
+                "matcher": {
+                  "op": "all",
+                  "items": [
+                    {
+                      "op": "status_in",
+                      "values": [
+                        200
+                      ]
+                    },
+                    {
+                      "op": "body_kind",
+                      "value": "json_object"
+                    }
+                  ]
+                },
+                "projection": {
+                  "kind": "body"
+                },
+                "assertions": [],
+                "retry_after": null
+              }
+            ]
+          }
+        ],
+        "control": null,
+        "collection": null,
+        "strategies": [
+          {
+            "kind": "browser_page_script",
+            "strategy_id": "get_job_v1",
+            "url": {
+              "op": "concat",
+              "values": [
+                {
+                  "op": "literal",
+                  "value": "https://se.indeed.com/jobs?q="
+                },
+                {
+                  "op": "url_encode",
+                  "value": {
+                    "op": "to_string",
+                    "value": {
+                      "op": "input",
+                      "pointer": "/query"
+                    }
+                  }
+                },
+                {
+                  "op": "literal",
+                  "value": "&l="
+                },
+                {
+                  "op": "url_encode",
+                  "value": {
+                    "op": "to_string",
+                    "value": {
+                      "op": "input",
+                      "pointer": "/location"
+                    }
+                  }
+                }
+              ]
+            },
+            "wait": {
+              "kind": "dom_content_loaded"
+            },
+            "interaction": null,
+            "program": {
+              "source": "async (args) => await ((async () => {const startMarker = /window\\._initialData\\s*=\\s*(?=\\{)/;\nconst source = Array.from(document.querySelectorAll('script:not([src])'))\n  .map(script => script.textContent || '').find(text => startMarker.test(text));\nconst match = source?.match(startMarker);\nif (!match) throw Error('The search page has no embedded job data');\nconst start = match.index + match[0].length;\nlet depth = 0, quoted = false, end;\nfor (let i = start; i < source.length; i++) {\n  const char = source[i];\n  if (quoted && char === '\\\\') i++;\n  else if (char === '\"') quoted = !quoted;\n  else if (!quoted && char === '{') depth++;\n  else if (!quoted && char === '}' && --depth === 0) {\n    end = i + 1;\n    break;\n  }\n}\nif (end === undefined) throw Error('Incomplete embedded job data');\nconst data = JSON.parse(source.slice(start, end));\nconst detail = data.autoOpenTwoPaneViewjobResponse?.body;\nconst job = detail?.jobInfoWrapperModel?.jobInfoModel;\nconst header = job?.jobInfoHeaderModel;\nconst jobId = detail?.jobKey;\nconst html = job?.sanitizedJobDescription;\nif (!/^[a-f0-9]{16}$/i.test(jobId || '') || jobId !== data.autoOpenJobAttributes?.jobKey ||\n    !header?.jobTitle || !header.companyName || !header.formattedLocation || !html) {\n  throw Error('The embedded job detail is incomplete');\n}\nconst doc = new DOMParser().parseFromString(html, 'text/html');\ndoc.querySelectorAll('script,style').forEach(node => node.remove());\nconst description = doc.body.textContent.replace(/\\s+/g, ' ').trim();\nif (!description) throw Error('The embedded job description is empty');\nconst salary = job.structuredDataJobSummaryModel?.salary;\nreturn {\n  job_id: jobId,\n  title: header.jobTitle.trim(),\n  company: header.companyName.trim(),\n  location: header.formattedLocation.trim(),\n  salary: typeof salary === 'string' ? salary.trim() : '',\n  description,\n};})())",
+              "source_digest": null,
+              "arguments": {
+                "op": "object",
+                "fields": {
+                  "query": {
+                    "op": "to_string",
+                    "value": {
+                      "op": "input",
+                      "pointer": "/query"
+                    }
+                  },
+                  "location": {
+                    "op": "to_string",
+                    "value": {
+                      "op": "input",
+                      "pointer": "/location"
+                    }
+                  }
+                }
+              },
+              "result_shape": {
+                "kind": "object",
+                "required_keys": [
+                  "job_id",
+                  "location"
+                ]
+              },
+              "expect": {
+                "wait": null,
+                "egress_rule_ids": [],
+                "minimum_matching_requests": 0,
+                "maximum_matching_requests": 0
+              },
+              "request_body_limits": {
+                "max_encoded_request_body_bytes_per_script": 0,
+                "max_single_request_body_bytes": 0,
+                "max_encoded_request_body_bytes_by_rule": {}
+              }
+            },
+            "prerequisites": [],
+            "replay": "safe_read"
+          }
+        ]
+      }
+    }
+  }
+}

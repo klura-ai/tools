@@ -1,0 +1,1270 @@
+{
+  "package_source_schema_version": 1,
+  "package": {
+    "package_schema_version": 1,
+    "package_id": "sofascore",
+    "version": "0.1.7",
+    "authentication_contracts": {},
+    "capabilities": {
+      "get_live_events": {
+        "description": "Live matches for one sport with teams, score and minute.",
+        "visibility": "public",
+        "effect": "read",
+        "authentication": {
+          "mode": "none"
+        },
+        "request_origins": [],
+        "navigation_origins": [
+          "https://www.sofascore.com"
+        ],
+        "origin_traffic_policies": [
+          {
+            "origin": "https://www.sofascore.com",
+            "max_concurrency": 1,
+            "requests_per_second": 1,
+            "burst": 1,
+            "min_delay_ms": 1000,
+            "max_redirect_hops": 2,
+            "circuit_breaker": {
+              "transient_failure_threshold": 2,
+              "transient_window_ms": 30000,
+              "cooldown_ms": 60000
+            }
+          }
+        ],
+        "browser_resources": {
+          "egress_rules": [
+            {
+              "rule_id": "navigation_root",
+              "phase": "navigation",
+              "origin": "https://www.sofascore.com",
+              "methods": [
+                "GET"
+              ],
+              "route": {
+                "path": {
+                  "kind": "exact",
+                  "value": "/"
+                },
+                "query": {
+                  "kind": "none"
+                }
+              },
+              "resource_types": [
+                "document"
+              ],
+              "max_requests": 4,
+              "max_encoded_request_body_bytes": 0,
+              "max_encoded_response_bytes": 8388608
+            },
+            {
+              "rule_id": "page_script_api_v1_sport",
+              "phase": "page_script",
+              "origin": "https://www.sofascore.com",
+              "methods": [
+                "GET"
+              ],
+              "route": {
+                "path": {
+                  "kind": "prefix",
+                  "value": "/api/v1/sport/"
+                },
+                "query": {
+                  "kind": "none"
+                }
+              },
+              "resource_types": [
+                "fetch",
+                "xhr"
+              ],
+              "max_requests": 6,
+              "max_encoded_request_body_bytes": 0,
+              "max_encoded_response_bytes": 8388608
+            }
+          ],
+          "max_requests_per_browser_task": 10,
+          "max_encoded_request_body_bytes_per_browser_task": 0,
+          "max_encoded_response_bytes_per_browser_task": 33554432,
+          "max_proxy_wire_bytes_per_browser_task": 67108864,
+          "max_single_request_body_bytes": 0,
+          "max_single_response_bytes": 8388608,
+          "service_workers": "block",
+          "downloads": "block",
+          "popups": "block",
+          "websockets": "block",
+          "webtransport": "block",
+          "webrtc_direct_egress": "block",
+          "browser_cache": "block"
+        },
+        "max_target_requests_per_call": 10,
+        "max_encoded_outcome_bytes": 8192,
+        "call_timeouts": {
+          "per_request_timeout_ms": 30000,
+          "total_timeout_ms": 90000
+        },
+        "call_retry_policy": {
+          "max_retries": 0,
+          "on": [],
+          "base_delay_ms": 100,
+          "max_delay_ms": 100,
+          "jitter_ratio": 0,
+          "honor_structural_retry_after": false
+        },
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "sport": {
+              "type": "string"
+            },
+            "page": {
+              "type": "number"
+            },
+            "page_size": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "sport",
+            "page",
+            "page_size"
+          ],
+          "additionalProperties": false
+        },
+        "outcomes": [
+          {
+            "outcome_id": "get_live_events_result",
+            "class": "success",
+            "output_schema": {
+              "type": "object",
+              "properties": {
+                "sport": {
+                  "type": "string"
+                },
+                "page": {
+                  "type": "number"
+                },
+                "page_size": {
+                  "type": "number"
+                },
+                "total": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "events": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "event_id": {
+                        "type": "number"
+                      },
+                      "tournament_id": {
+                        "type": "number"
+                      },
+                      "tournament_name": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "home_team_id": {
+                        "type": "number"
+                      },
+                      "home_team_name": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "away_team_id": {
+                        "type": "number"
+                      },
+                      "away_team_name": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "home_score": {
+                        "type": "number"
+                      },
+                      "away_score": {
+                        "type": "number"
+                      },
+                      "status": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "minute": {
+                        "type": "number",
+                        "nullable": true
+                      }
+                    },
+                    "required": [
+                      "event_id",
+                      "tournament_id",
+                      "home_team_id",
+                      "away_team_id",
+                      "home_score",
+                      "away_score"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "sport",
+                "page",
+                "page_size",
+                "events"
+              ],
+              "additionalProperties": false
+            },
+            "cases": [
+              {
+                "case_id": "get_live_events_ok",
+                "strategy_ids": [
+                  "get_live_events_v1"
+                ],
+                "matcher": {
+                  "op": "all",
+                  "items": [
+                    {
+                      "op": "status_in",
+                      "values": [
+                        200
+                      ]
+                    },
+                    {
+                      "op": "body_kind",
+                      "value": "json_object"
+                    }
+                  ]
+                },
+                "projection": {
+                  "kind": "body"
+                },
+                "assertions": [],
+                "retry_after": null
+              }
+            ]
+          }
+        ],
+        "control": null,
+        "collection": null,
+        "strategies": [
+          {
+            "kind": "browser_page_script",
+            "strategy_id": "get_live_events_v1",
+            "url": {
+              "op": "literal",
+              "value": "https://www.sofascore.com/"
+            },
+            "wait": {
+              "kind": "dom_content_loaded"
+            },
+            "interaction": null,
+            "program": {
+              "source": "async (args) => await ((async()=>{const sport=String(args.sport),page=Math.max(1,Number(args.page)),size=Math.max(1,Math.min(25,Number(args.page_size)));const d=await (await fetch('/api/v1/sport/'+encodeURIComponent(sport)+'/events/live')).json(),start=(page-1)*size;return {sport,page,page_size:size,total:d.events.length,events:d.events.slice(start,start+size).map(e=>({event_id:e.id,tournament_id:e.tournament?.id??0,tournament_name:e.tournament?.name??'',home_team_id:e.homeTeam?.id??0,home_team_name:e.homeTeam?.name??'',away_team_id:e.awayTeam?.id??0,away_team_name:e.awayTeam?.name??'',home_score:e.homeScore?.current??0,away_score:e.awayScore?.current??0,status:e.status?.type??'',minute:e.time?.currentPeriodStartTimestamp?Math.max(0,Math.floor((Date.now()/1000-e.time.currentPeriodStartTimestamp)/60)+Math.floor((e.time?.initial??0)/60)):Math.floor((e.time?.current??0)/60)}))}})())",
+              "source_digest": null,
+              "arguments": {
+                "op": "object",
+                "fields": {
+                  "sport": {
+                    "op": "to_string",
+                    "value": {
+                      "op": "input",
+                      "pointer": "/sport"
+                    }
+                  },
+                  "page": {
+                    "op": "input",
+                    "pointer": "/page"
+                  },
+                  "page_size": {
+                    "op": "input",
+                    "pointer": "/page_size"
+                  }
+                }
+              },
+              "result_shape": {
+                "kind": "object",
+                "required_keys": [
+                  "events",
+                  "page",
+                  "page_size",
+                  "sport"
+                ]
+              },
+              "expect": {
+                "wait": null,
+                "egress_rule_ids": [
+                  "page_script_api_v1_sport"
+                ],
+                "minimum_matching_requests": 0,
+                "maximum_matching_requests": 6
+              },
+              "request_body_limits": {
+                "max_encoded_request_body_bytes_per_script": 0,
+                "max_single_request_body_bytes": 0,
+                "max_encoded_request_body_bytes_by_rule": {
+                  "page_script_api_v1_sport": 0
+                }
+              }
+            },
+            "prerequisites": [],
+            "replay": "safe_read"
+          }
+        ]
+      },
+      "get_match_details": {
+        "description": "One match with lineups, score, statistics and incidents.",
+        "visibility": "public",
+        "effect": "read",
+        "authentication": {
+          "mode": "none"
+        },
+        "request_origins": [],
+        "navigation_origins": [
+          "https://www.sofascore.com"
+        ],
+        "origin_traffic_policies": [
+          {
+            "origin": "https://www.sofascore.com",
+            "max_concurrency": 1,
+            "requests_per_second": 1,
+            "burst": 1,
+            "min_delay_ms": 1000,
+            "max_redirect_hops": 2,
+            "circuit_breaker": {
+              "transient_failure_threshold": 2,
+              "transient_window_ms": 30000,
+              "cooldown_ms": 60000
+            }
+          }
+        ],
+        "browser_resources": {
+          "egress_rules": [
+            {
+              "rule_id": "navigation_root",
+              "phase": "navigation",
+              "origin": "https://www.sofascore.com",
+              "methods": [
+                "GET"
+              ],
+              "route": {
+                "path": {
+                  "kind": "exact",
+                  "value": "/"
+                },
+                "query": {
+                  "kind": "none"
+                }
+              },
+              "resource_types": [
+                "document"
+              ],
+              "max_requests": 4,
+              "max_encoded_request_body_bytes": 0,
+              "max_encoded_response_bytes": 8388608
+            },
+            {
+              "rule_id": "page_script_api_v1_event",
+              "phase": "page_script",
+              "origin": "https://www.sofascore.com",
+              "methods": [
+                "GET"
+              ],
+              "route": {
+                "path": {
+                  "kind": "prefix",
+                  "value": "/api/v1/event/"
+                },
+                "query": {
+                  "kind": "none"
+                }
+              },
+              "resource_types": [
+                "fetch",
+                "xhr"
+              ],
+              "max_requests": 6,
+              "max_encoded_request_body_bytes": 0,
+              "max_encoded_response_bytes": 8388608
+            }
+          ],
+          "max_requests_per_browser_task": 10,
+          "max_encoded_request_body_bytes_per_browser_task": 0,
+          "max_encoded_response_bytes_per_browser_task": 33554432,
+          "max_proxy_wire_bytes_per_browser_task": 67108864,
+          "max_single_request_body_bytes": 0,
+          "max_single_response_bytes": 8388608,
+          "service_workers": "block",
+          "downloads": "block",
+          "popups": "block",
+          "websockets": "block",
+          "webtransport": "block",
+          "webrtc_direct_egress": "block",
+          "browser_cache": "block"
+        },
+        "max_target_requests_per_call": 10,
+        "max_encoded_outcome_bytes": 16384,
+        "call_timeouts": {
+          "per_request_timeout_ms": 30000,
+          "total_timeout_ms": 90000
+        },
+        "call_retry_policy": {
+          "max_retries": 0,
+          "on": [],
+          "base_delay_ms": 100,
+          "max_delay_ms": 100,
+          "jitter_ratio": 0,
+          "honor_structural_retry_after": false
+        },
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "match_id": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "match_id"
+          ],
+          "additionalProperties": false
+        },
+        "outcomes": [
+          {
+            "outcome_id": "get_match_details_result",
+            "class": "success",
+            "output_schema": {
+              "type": "object",
+              "properties": {
+                "match": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "number"
+                    },
+                    "custom_id": {
+                      "type": "string"
+                    },
+                    "slug": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "start_timestamp": {
+                      "type": "number",
+                      "nullable": true
+                    },
+                    "home_team": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "number",
+                          "nullable": true
+                        },
+                        "name": {
+                          "type": "string",
+                          "nullable": true
+                        }
+                      },
+                      "required": [],
+                      "additionalProperties": false
+                    },
+                    "away_team": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "number",
+                          "nullable": true
+                        },
+                        "name": {
+                          "type": "string",
+                          "nullable": true
+                        }
+                      },
+                      "required": [],
+                      "additionalProperties": false
+                    },
+                    "score": {
+                      "type": "object",
+                      "properties": {
+                        "home": {
+                          "type": "number",
+                          "nullable": true
+                        },
+                        "away": {
+                          "type": "number",
+                          "nullable": true
+                        }
+                      },
+                      "required": [],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "custom_id",
+                    "slug",
+                    "home_team",
+                    "away_team",
+                    "score"
+                  ],
+                  "additionalProperties": false
+                },
+                "lineups": {
+                  "type": "object",
+                  "properties": {
+                    "confirmed": {
+                      "type": "boolean",
+                      "nullable": true
+                    },
+                    "home": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "number"
+                          },
+                          "sofascore_id": {
+                            "type": "string"
+                          },
+                          "name": {
+                            "type": "string",
+                            "nullable": true
+                          },
+                          "position": {
+                            "type": "string",
+                            "nullable": true
+                          },
+                          "shirt_number": {
+                            "type": "number",
+                            "nullable": true
+                          },
+                          "substitute": {
+                            "type": "boolean",
+                            "nullable": true
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "sofascore_id"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "away": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "number"
+                          },
+                          "sofascore_id": {
+                            "type": "string"
+                          },
+                          "name": {
+                            "type": "string",
+                            "nullable": true
+                          },
+                          "position": {
+                            "type": "string",
+                            "nullable": true
+                          },
+                          "shirt_number": {
+                            "type": "number",
+                            "nullable": true
+                          },
+                          "substitute": {
+                            "type": "boolean",
+                            "nullable": true
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "sofascore_id"
+                        ],
+                        "additionalProperties": false
+                      }
+                    }
+                  },
+                  "required": [
+                    "home",
+                    "away"
+                  ],
+                  "additionalProperties": false
+                },
+                "statistics": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "group": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "items": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "name": {
+                              "type": "string",
+                              "nullable": true
+                            },
+                            "home_value": {
+                              "type": "number",
+                              "nullable": true
+                            },
+                            "away_value": {
+                              "type": "number",
+                              "nullable": true
+                            }
+                          },
+                          "required": [],
+                          "additionalProperties": false
+                        }
+                      }
+                    },
+                    "required": [
+                      "items"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "incidents": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "number",
+                        "nullable": true
+                      },
+                      "type": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "class": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "time": {
+                        "type": "number",
+                        "nullable": true
+                      },
+                      "is_home": {
+                        "type": "boolean",
+                        "nullable": true
+                      },
+                      "home_score": {
+                        "type": "number",
+                        "nullable": true
+                      },
+                      "away_score": {
+                        "type": "number",
+                        "nullable": true
+                      },
+                      "player_id": {
+                        "type": "number",
+                        "nullable": true
+                      },
+                      "player_name": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "player_in_id": {
+                        "type": "number",
+                        "nullable": true
+                      },
+                      "player_out_id": {
+                        "type": "number",
+                        "nullable": true
+                      }
+                    },
+                    "required": [],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "match",
+                "lineups",
+                "statistics",
+                "incidents"
+              ],
+              "additionalProperties": false
+            },
+            "cases": [
+              {
+                "case_id": "get_match_details_ok",
+                "strategy_ids": [
+                  "get_match_details_v1"
+                ],
+                "matcher": {
+                  "op": "all",
+                  "items": [
+                    {
+                      "op": "status_in",
+                      "values": [
+                        200
+                      ]
+                    },
+                    {
+                      "op": "body_kind",
+                      "value": "json_object"
+                    }
+                  ]
+                },
+                "projection": {
+                  "kind": "body"
+                },
+                "assertions": [],
+                "retry_after": null
+              }
+            ]
+          }
+        ],
+        "control": null,
+        "collection": null,
+        "strategies": [
+          {
+            "kind": "browser_page_script",
+            "strategy_id": "get_match_details_v1",
+            "url": {
+              "op": "literal",
+              "value": "https://www.sofascore.com/"
+            },
+            "wait": {
+              "kind": "dom_content_loaded"
+            },
+            "interaction": null,
+            "program": {
+              "source": "async (args) => { const id=Number(args.match_id);const base='/api/v1/event/'+id;const paths=['','/lineups','/statistics','/incidents'];const rs=await Promise.all(paths.map(p=>fetch(base+p)));for(let i=0;i<rs.length;i++)if(!rs[i].ok)throw new Error(paths[i]+': HTTP '+rs[i].status);const[d,l,s,n]=await Promise.all(rs.map(r=>r.json())),e=d.event,p=x=>({id:x.player.id,sofascore_id:x.player.sofascoreId??null,name:x.player.name,position:x.position??x.player.position??null,shirt_number:x.shirtNumber??null,substitute:Boolean(x.substitute)}),all=(s.statistics||[]).find(x=>x.period==='ALL');return{match:{id:e.id,custom_id:e.customId??null,slug:e.slug,status:e.status?.type??null,start_timestamp:e.startTimestamp,home_team:{id:e.homeTeam.id,name:e.homeTeam.name},away_team:{id:e.awayTeam.id,name:e.awayTeam.name},score:{home:e.homeScore?.current??null,away:e.awayScore?.current??null}},lineups:{confirmed:Boolean(l.confirmed),home:(l.home?.players||[]).map(p),away:(l.away?.players||[]).map(p)},statistics:(all?.groups||[]).map(g=>({group:g.groupName,items:(g.statisticsItems||[]).map(i=>({name:i.name,home_value:i.homeValue??null,away_value:i.awayValue??null}))})),incidents:(n.incidents||[]).map(i=>({id:i.id??null,type:i.incidentType??null,class:i.incidentClass??null,time:i.time??null,is_home:i.isHome??null,home_score:i.homeScore??null,away_score:i.awayScore??null,player_id:i.player?.id??null,player_name:i.player?.name??null,player_in_id:i.playerIn?.id??null,player_out_id:i.playerOut?.id??null}))}; }",
+              "source_digest": null,
+              "arguments": {
+                "op": "object",
+                "fields": {
+                  "match_id": {
+                    "op": "input",
+                    "pointer": "/match_id"
+                  }
+                }
+              },
+              "result_shape": {
+                "kind": "object",
+                "required_keys": [
+                  "incidents",
+                  "lineups",
+                  "match",
+                  "statistics"
+                ]
+              },
+              "expect": {
+                "wait": null,
+                "egress_rule_ids": [
+                  "page_script_api_v1_event"
+                ],
+                "minimum_matching_requests": 0,
+                "maximum_matching_requests": 6
+              },
+              "request_body_limits": {
+                "max_encoded_request_body_bytes_per_script": 0,
+                "max_single_request_body_bytes": 0,
+                "max_encoded_request_body_bytes_by_rule": {
+                  "page_script_api_v1_event": 0
+                }
+              }
+            },
+            "prerequisites": [],
+            "replay": "safe_read"
+          }
+        ]
+      },
+      "get_team_fixtures": {
+        "description": "Upcoming and past matches for one team with opponent and date.",
+        "visibility": "public",
+        "effect": "read",
+        "authentication": {
+          "mode": "none"
+        },
+        "request_origins": [],
+        "navigation_origins": [
+          "https://www.sofascore.com"
+        ],
+        "origin_traffic_policies": [
+          {
+            "origin": "https://www.sofascore.com",
+            "max_concurrency": 1,
+            "requests_per_second": 1,
+            "burst": 1,
+            "min_delay_ms": 1000,
+            "max_redirect_hops": 2,
+            "circuit_breaker": {
+              "transient_failure_threshold": 2,
+              "transient_window_ms": 30000,
+              "cooldown_ms": 60000
+            }
+          }
+        ],
+        "browser_resources": {
+          "egress_rules": [
+            {
+              "rule_id": "navigation_root",
+              "phase": "navigation",
+              "origin": "https://www.sofascore.com",
+              "methods": [
+                "GET"
+              ],
+              "route": {
+                "path": {
+                  "kind": "exact",
+                  "value": "/"
+                },
+                "query": {
+                  "kind": "none"
+                }
+              },
+              "resource_types": [
+                "document"
+              ],
+              "max_requests": 4,
+              "max_encoded_request_body_bytes": 0,
+              "max_encoded_response_bytes": 8388608
+            },
+            {
+              "rule_id": "page_script_api_v1_team",
+              "phase": "page_script",
+              "origin": "https://www.sofascore.com",
+              "methods": [
+                "GET"
+              ],
+              "route": {
+                "path": {
+                  "kind": "prefix",
+                  "value": "/api/v1/team/"
+                },
+                "query": {
+                  "kind": "none"
+                }
+              },
+              "resource_types": [
+                "fetch",
+                "xhr"
+              ],
+              "max_requests": 6,
+              "max_encoded_request_body_bytes": 0,
+              "max_encoded_response_bytes": 8388608
+            }
+          ],
+          "max_requests_per_browser_task": 10,
+          "max_encoded_request_body_bytes_per_browser_task": 0,
+          "max_encoded_response_bytes_per_browser_task": 33554432,
+          "max_proxy_wire_bytes_per_browser_task": 67108864,
+          "max_single_request_body_bytes": 0,
+          "max_single_response_bytes": 8388608,
+          "service_workers": "block",
+          "downloads": "block",
+          "popups": "block",
+          "websockets": "block",
+          "webtransport": "block",
+          "webrtc_direct_egress": "block",
+          "browser_cache": "block"
+        },
+        "max_target_requests_per_call": 10,
+        "max_encoded_outcome_bytes": 8192,
+        "call_timeouts": {
+          "per_request_timeout_ms": 30000,
+          "total_timeout_ms": 90000
+        },
+        "call_retry_policy": {
+          "max_retries": 0,
+          "on": [],
+          "base_delay_ms": 100,
+          "max_delay_ms": 100,
+          "jitter_ratio": 0,
+          "honor_structural_retry_after": false
+        },
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "team_id": {
+              "type": "number"
+            },
+            "page": {
+              "type": "number"
+            },
+            "page_size": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "team_id",
+            "page",
+            "page_size"
+          ],
+          "additionalProperties": false
+        },
+        "outcomes": [
+          {
+            "outcome_id": "get_team_fixtures_result",
+            "class": "success",
+            "output_schema": {
+              "type": "object",
+              "properties": {
+                "team": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "number"
+                    },
+                    "name": {
+                      "type": "string",
+                      "nullable": true
+                    }
+                  },
+                  "required": [
+                    "id"
+                  ],
+                  "additionalProperties": false
+                },
+                "page": {
+                  "type": "number"
+                },
+                "page_size": {
+                  "type": "number"
+                },
+                "past": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "event_id": {
+                        "type": "number"
+                      },
+                      "start_timestamp": {
+                        "type": "number",
+                        "nullable": true
+                      },
+                      "start_time": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "home_team": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "number"
+                          },
+                          "name": {
+                            "type": "string",
+                            "nullable": true
+                          }
+                        },
+                        "required": [
+                          "id"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "away_team": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "number"
+                          },
+                          "name": {
+                            "type": "string",
+                            "nullable": true
+                          }
+                        },
+                        "required": [
+                          "id"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "opponent": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "number",
+                            "nullable": true
+                          },
+                          "name": {
+                            "type": "string",
+                            "nullable": true
+                          }
+                        },
+                        "required": [],
+                        "additionalProperties": false
+                      },
+                      "tournament": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "number",
+                            "nullable": true
+                          },
+                          "name": {
+                            "type": "string",
+                            "nullable": true
+                          }
+                        },
+                        "required": [],
+                        "additionalProperties": false
+                      },
+                      "status": {
+                        "type": "object",
+                        "properties": {
+                          "type": {
+                            "type": "string",
+                            "nullable": true
+                          },
+                          "description": {
+                            "type": "string",
+                            "nullable": true
+                          }
+                        },
+                        "required": [],
+                        "additionalProperties": false
+                      },
+                      "home_score": {
+                        "type": "number"
+                      },
+                      "away_score": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "event_id",
+                      "home_team",
+                      "away_team",
+                      "opponent",
+                      "tournament",
+                      "status",
+                      "home_score",
+                      "away_score"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "upcoming": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "event_id": {
+                        "type": "number"
+                      },
+                      "start_timestamp": {
+                        "type": "number",
+                        "nullable": true
+                      },
+                      "start_time": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "home_team": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "number"
+                          },
+                          "name": {
+                            "type": "string",
+                            "nullable": true
+                          }
+                        },
+                        "required": [
+                          "id"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "away_team": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "number"
+                          },
+                          "name": {
+                            "type": "string",
+                            "nullable": true
+                          }
+                        },
+                        "required": [
+                          "id"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "opponent": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "number",
+                            "nullable": true
+                          },
+                          "name": {
+                            "type": "string",
+                            "nullable": true
+                          }
+                        },
+                        "required": [],
+                        "additionalProperties": false
+                      },
+                      "tournament": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "number",
+                            "nullable": true
+                          },
+                          "name": {
+                            "type": "string",
+                            "nullable": true
+                          }
+                        },
+                        "required": [],
+                        "additionalProperties": false
+                      },
+                      "status": {
+                        "type": "object",
+                        "properties": {
+                          "type": {
+                            "type": "string",
+                            "nullable": true
+                          },
+                          "description": {
+                            "type": "string",
+                            "nullable": true
+                          }
+                        },
+                        "required": [],
+                        "additionalProperties": false
+                      }
+                    },
+                    "required": [
+                      "event_id",
+                      "home_team",
+                      "away_team",
+                      "opponent",
+                      "tournament",
+                      "status"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "has_previous": {
+                  "type": "boolean",
+                  "nullable": true
+                },
+                "has_next": {
+                  "type": "boolean",
+                  "nullable": true
+                }
+              },
+              "required": [
+                "team",
+                "page",
+                "page_size",
+                "past",
+                "upcoming"
+              ],
+              "additionalProperties": false
+            },
+            "cases": [
+              {
+                "case_id": "get_team_fixtures_ok",
+                "strategy_ids": [
+                  "get_team_fixtures_v1"
+                ],
+                "matcher": {
+                  "op": "all",
+                  "items": [
+                    {
+                      "op": "status_in",
+                      "values": [
+                        200
+                      ]
+                    },
+                    {
+                      "op": "body_kind",
+                      "value": "json_object"
+                    }
+                  ]
+                },
+                "projection": {
+                  "kind": "body"
+                },
+                "assertions": [],
+                "retry_after": null
+              }
+            ]
+          }
+        ],
+        "control": null,
+        "collection": null,
+        "strategies": [
+          {
+            "kind": "browser_page_script",
+            "strategy_id": "get_team_fixtures_v1",
+            "url": {
+              "op": "literal",
+              "value": "https://www.sofascore.com/"
+            },
+            "wait": {
+              "kind": "dom_content_loaded"
+            },
+            "interaction": null,
+            "program": {
+              "source": "async (args) => { const teamId=Number(args.team_id),page=Number(args.page),pageSize=Math.min(10,Math.max(1,Number(args.page_size)));const o=location.origin;const [tr,pr,ur]=await Promise.all([fetch(o+'/api/v1/team/'+teamId),fetch(o+'/api/v1/team/'+teamId+'/events/last/'+page),fetch(o+'/api/v1/team/'+teamId+'/events/next/'+page)]);if(!tr.ok||!pr.ok||!ur.ok)throw new Error('SofaScore fixtures read failed');const [td,pd,ud]=await Promise.all([tr.json(),pr.json(),ur.json()]);const map=(e,includeScore)=>{const r={event_id:e.id,start_timestamp:e.startTimestamp,start_time:new Date(e.startTimestamp*1000).toISOString(),home_team:{id:e.homeTeam.id,name:e.homeTeam.name},away_team:{id:e.awayTeam.id,name:e.awayTeam.name},opponent:{id:e.homeTeam.id===td.team.id?e.awayTeam.id:e.homeTeam.id,name:e.homeTeam.id===td.team.id?e.awayTeam.name:e.homeTeam.name},tournament:{id:e.tournament.id,name:e.tournament.name},status:{type:e.status.type,description:e.status.description}};if(includeScore){r.home_score=typeof e.homeScore?.current==='number'?e.homeScore.current:null;r.away_score=typeof e.awayScore?.current==='number'?e.awayScore.current:null}return r};return {team:{id:td.team.id,name:td.team.name},page,page_size:pageSize,past:(pd.events||[]).slice(0,pageSize).map(e=>map(e,true)),upcoming:(ud.events||[]).slice(0,pageSize).map(e=>map(e,false)),has_previous:!!pd.hasPreviousPage,has_next:!!ud.hasNextPage}; }",
+              "source_digest": null,
+              "arguments": {
+                "op": "object",
+                "fields": {
+                  "team_id": {
+                    "op": "input",
+                    "pointer": "/team_id"
+                  },
+                  "page": {
+                    "op": "input",
+                    "pointer": "/page"
+                  },
+                  "page_size": {
+                    "op": "input",
+                    "pointer": "/page_size"
+                  }
+                }
+              },
+              "result_shape": {
+                "kind": "object",
+                "required_keys": [
+                  "page",
+                  "page_size",
+                  "past",
+                  "team",
+                  "upcoming"
+                ]
+              },
+              "expect": {
+                "wait": null,
+                "egress_rule_ids": [
+                  "page_script_api_v1_team"
+                ],
+                "minimum_matching_requests": 0,
+                "maximum_matching_requests": 6
+              },
+              "request_body_limits": {
+                "max_encoded_request_body_bytes_per_script": 0,
+                "max_single_request_body_bytes": 0,
+                "max_encoded_request_body_bytes_by_rule": {
+                  "page_script_api_v1_team": 0
+                }
+              }
+            },
+            "prerequisites": [],
+            "replay": "safe_read"
+          }
+        ]
+      }
+    }
+  }
+}

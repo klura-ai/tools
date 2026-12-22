@@ -1,0 +1,229 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "call",
+  "version": "0.1.5",
+  "capability": "search_players",
+  "input": {
+    "query": "Messi",
+    "page": 1,
+    "page_size": 10
+  },
+  "responses": [
+    {
+      "strategy_id": "search_players_v1",
+      "response": {
+        "status": 200,
+        "headers": {},
+        "media_type": "application/json",
+        "body_kind": "json_object",
+        "body": {
+          "query": "Messi",
+          "page": 1,
+          "page_size": 10,
+          "players": [
+            {
+              "player_id": "28003",
+              "name": "Lionel Messi",
+              "club_id": "69261",
+              "club": "Inter Miami CF",
+              "position": "RW",
+              "market_value_eur": 15000000,
+              "market_value_available": true
+            },
+            {
+              "player_id": "113586",
+              "name": "Manoel",
+              "club_id": "2863",
+              "club": "América Futebol Clube (MG)",
+              "position": "CB",
+              "market_value_eur": 50000,
+              "market_value_available": true
+            },
+            {
+              "player_id": "449151",
+              "name": "Junior Messias",
+              "club_id": "252",
+              "club": "Genoa CFC",
+              "position": "RW",
+              "market_value_eur": 1100000,
+              "market_value_available": true
+            },
+            {
+              "player_id": "744024",
+              "name": "João Marcelo",
+              "club_id": "609",
+              "club": "Cruzeiro Esporte Clube",
+              "position": "CB",
+              "market_value_eur": 3000000,
+              "market_value_available": true
+            },
+            {
+              "player_id": "173617",
+              "name": "Fabrício",
+              "club_id": "8433",
+              "club": "Esporte Clube São Bento (SP)",
+              "position": "CF",
+              "market_value_eur": 0,
+              "market_value_available": false
+            },
+            {
+              "player_id": "1075590",
+              "name": "Rayane Messi",
+              "club_id": "7732",
+              "club": "Al-Ettifaq FC",
+              "position": "LW",
+              "market_value_eur": 2800000,
+              "market_value_available": true
+            },
+            {
+              "player_id": "1185913",
+              "name": "Pierre Mounguengue",
+              "club_id": "338",
+              "club": "Dynamo Kyiv",
+              "position": "CF",
+              "market_value_eur": 2000000,
+              "market_value_available": true
+            },
+            {
+              "player_id": "13810",
+              "name": "Alexandre Rotweiller",
+              "club_id": "",
+              "club": "",
+              "position": "DM",
+              "market_value_eur": 0,
+              "market_value_available": false
+            },
+            {
+              "player_id": "393581",
+              "name": "Bruno Almeida",
+              "club_id": "786",
+              "club": "AEL Limassol",
+              "position": "RW",
+              "market_value_eur": 300000,
+              "market_value_available": true
+            },
+            {
+              "player_id": "76071",
+              "name": "Leandro",
+              "club_id": "",
+              "club": "",
+              "position": "LB",
+              "market_value_eur": 0,
+              "market_value_available": false
+            }
+          ]
+        },
+        "target_requests": 2
+      }
+    }
+  ],
+  "expected": {
+    "result": {
+      "kind": "outcome",
+      "outcome_id": "search_players_result",
+      "outcome_class": "success",
+      "case_id": "search_players_ok",
+      "data": {
+        "query": "Messi",
+        "page": 1,
+        "page_size": 10,
+        "players": [
+          {
+            "player_id": "28003",
+            "name": "Lionel Messi",
+            "club_id": "69261",
+            "club": "Inter Miami CF",
+            "position": "RW",
+            "market_value_eur": 15000000,
+            "market_value_available": true
+          },
+          {
+            "player_id": "113586",
+            "name": "Manoel",
+            "club_id": "2863",
+            "club": "América Futebol Clube (MG)",
+            "position": "CB",
+            "market_value_eur": 50000,
+            "market_value_available": true
+          },
+          {
+            "player_id": "449151",
+            "name": "Junior Messias",
+            "club_id": "252",
+            "club": "Genoa CFC",
+            "position": "RW",
+            "market_value_eur": 1100000,
+            "market_value_available": true
+          },
+          {
+            "player_id": "744024",
+            "name": "João Marcelo",
+            "club_id": "609",
+            "club": "Cruzeiro Esporte Clube",
+            "position": "CB",
+            "market_value_eur": 3000000,
+            "market_value_available": true
+          },
+          {
+            "player_id": "173617",
+            "name": "Fabrício",
+            "club_id": "8433",
+            "club": "Esporte Clube São Bento (SP)",
+            "position": "CF",
+            "market_value_eur": 0,
+            "market_value_available": false
+          },
+          {
+            "player_id": "1075590",
+            "name": "Rayane Messi",
+            "club_id": "7732",
+            "club": "Al-Ettifaq FC",
+            "position": "LW",
+            "market_value_eur": 2800000,
+            "market_value_available": true
+          },
+          {
+            "player_id": "1185913",
+            "name": "Pierre Mounguengue",
+            "club_id": "338",
+            "club": "Dynamo Kyiv",
+            "position": "CF",
+            "market_value_eur": 2000000,
+            "market_value_available": true
+          },
+          {
+            "player_id": "13810",
+            "name": "Alexandre Rotweiller",
+            "club_id": "",
+            "club": "",
+            "position": "DM",
+            "market_value_eur": 0,
+            "market_value_available": false
+          },
+          {
+            "player_id": "393581",
+            "name": "Bruno Almeida",
+            "club_id": "786",
+            "club": "AEL Limassol",
+            "position": "RW",
+            "market_value_eur": 300000,
+            "market_value_available": true
+          },
+          {
+            "player_id": "76071",
+            "name": "Leandro",
+            "club_id": "",
+            "club": "",
+            "position": "LB",
+            "market_value_eur": 0,
+            "market_value_available": false
+          }
+        ]
+      },
+      "retry_after_ms": null,
+      "attempts": 2
+    }
+  },
+  "caller_bounds": null,
+  "input_mode_id": null
+}

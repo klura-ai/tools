@@ -1,0 +1,298 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "call",
+  "version": "0.1.7",
+  "capability": "get_album_details",
+  "input": {
+    "band_id": "1604844455",
+    "album_id": "4132886486"
+  },
+  "responses": [
+    {
+      "strategy_id": "get_album_details_v1",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "media_type": "application/json",
+        "body_kind": "json_object",
+        "body": {
+          "album_id": 4132886486,
+          "band_id": 1604844455,
+          "title": "Reda Henkesh Live",
+          "artist": {
+            "name": "The Henkesh Brothers",
+            "band_name": "Sands of Time Music"
+          },
+          "release_date": 1616284800,
+          "price": 10,
+          "currency": "USD",
+          "track_count": 12,
+          "tracklist": [
+            {
+              "track_id": 1064614905,
+              "track_num": 1,
+              "title": "Tableti",
+              "duration": 287.682
+            },
+            {
+              "track_id": 1806127150,
+              "track_num": 2,
+              "title": "Shake It out Warm Up (Live)",
+              "duration": 423.125
+            },
+            {
+              "track_id": 181702347,
+              "track_num": 3,
+              "title": "Trading Riffs in Cairo",
+              "duration": 629.596
+            },
+            {
+              "track_id": 491581333,
+              "track_num": 4,
+              "title": "Rattle and Roll (Live)",
+              "duration": 209.195
+            },
+            {
+              "track_id": 1001940151,
+              "track_num": 5,
+              "title": "River City Improv (Live)",
+              "duration": 760.441
+            },
+            {
+              "track_id": 1249133692,
+              "track_num": 6,
+              "title": "Tremolo Treat (Live)",
+              "duration": 347.39
+            },
+            {
+              "track_id": 2796712186,
+              "track_num": 7,
+              "title": "Gateway Gallop (Live)",
+              "duration": 891.653
+            },
+            {
+              "track_id": 2159468199,
+              "track_num": 8,
+              "title": "Shake Shimmy and Shine (Live)",
+              "duration": 298.201
+            },
+            {
+              "track_id": 1286446600,
+              "track_num": 9,
+              "title": "Miasia Madness (Live)",
+              "duration": 574.061
+            },
+            {
+              "track_id": 2359046051,
+              "track_num": 10,
+              "title": "The Big Easy (Live)",
+              "duration": 762
+            },
+            {
+              "track_id": 3221630553,
+              "track_num": 11,
+              "title": "Jiggle Therapy (Live)",
+              "duration": 1211.57
+            },
+            {
+              "track_id": 3748610884,
+              "track_num": 12,
+              "title": "One One One (Live)",
+              "duration": 698.363
+            }
+          ],
+          "tags": [
+            {
+              "name": "Egypt",
+              "norm_name": "egypt",
+              "is_location": false,
+              "location_id": null,
+              "geoname_id": null
+            },
+            {
+              "name": "belly dance",
+              "norm_name": "belly-dance",
+              "is_location": false,
+              "location_id": null,
+              "geoname_id": null
+            },
+            {
+              "name": "bellydance",
+              "norm_name": "bellydance",
+              "is_location": false,
+              "location_id": null,
+              "geoname_id": null
+            },
+            {
+              "name": "drums",
+              "norm_name": "drums",
+              "is_location": false,
+              "location_id": null,
+              "geoname_id": null
+            },
+            {
+              "name": "tabla",
+              "norm_name": "tabla",
+              "is_location": false,
+              "location_id": null,
+              "geoname_id": null
+            },
+            {
+              "name": "Bethesda",
+              "norm_name": "bethesda",
+              "is_location": true,
+              "location_id": 2431779263,
+              "geoname_id": 4348599
+            }
+          ]
+        },
+        "target_requests": 1
+      }
+    }
+  ],
+  "expected": {
+    "result": {
+      "kind": "outcome",
+      "outcome_id": "get_album_details_result",
+      "outcome_class": "success",
+      "case_id": "get_album_details_ok",
+      "data": {
+        "album_id": 4132886486,
+        "band_id": 1604844455,
+        "title": "Reda Henkesh Live",
+        "artist": {
+          "name": "The Henkesh Brothers",
+          "band_name": "Sands of Time Music"
+        },
+        "release_date": 1616284800,
+        "price": 10,
+        "currency": "USD",
+        "track_count": 12,
+        "tracklist": [
+          {
+            "track_id": 1064614905,
+            "track_num": 1,
+            "title": "Tableti",
+            "duration": 287.682
+          },
+          {
+            "track_id": 1806127150,
+            "track_num": 2,
+            "title": "Shake It out Warm Up (Live)",
+            "duration": 423.125
+          },
+          {
+            "track_id": 181702347,
+            "track_num": 3,
+            "title": "Trading Riffs in Cairo",
+            "duration": 629.596
+          },
+          {
+            "track_id": 491581333,
+            "track_num": 4,
+            "title": "Rattle and Roll (Live)",
+            "duration": 209.195
+          },
+          {
+            "track_id": 1001940151,
+            "track_num": 5,
+            "title": "River City Improv (Live)",
+            "duration": 760.441
+          },
+          {
+            "track_id": 1249133692,
+            "track_num": 6,
+            "title": "Tremolo Treat (Live)",
+            "duration": 347.39
+          },
+          {
+            "track_id": 2796712186,
+            "track_num": 7,
+            "title": "Gateway Gallop (Live)",
+            "duration": 891.653
+          },
+          {
+            "track_id": 2159468199,
+            "track_num": 8,
+            "title": "Shake Shimmy and Shine (Live)",
+            "duration": 298.201
+          },
+          {
+            "track_id": 1286446600,
+            "track_num": 9,
+            "title": "Miasia Madness (Live)",
+            "duration": 574.061
+          },
+          {
+            "track_id": 2359046051,
+            "track_num": 10,
+            "title": "The Big Easy (Live)",
+            "duration": 762
+          },
+          {
+            "track_id": 3221630553,
+            "track_num": 11,
+            "title": "Jiggle Therapy (Live)",
+            "duration": 1211.57
+          },
+          {
+            "track_id": 3748610884,
+            "track_num": 12,
+            "title": "One One One (Live)",
+            "duration": 698.363
+          }
+        ],
+        "tags": [
+          {
+            "name": "Egypt",
+            "norm_name": "egypt",
+            "is_location": false,
+            "location_id": null,
+            "geoname_id": null
+          },
+          {
+            "name": "belly dance",
+            "norm_name": "belly-dance",
+            "is_location": false,
+            "location_id": null,
+            "geoname_id": null
+          },
+          {
+            "name": "bellydance",
+            "norm_name": "bellydance",
+            "is_location": false,
+            "location_id": null,
+            "geoname_id": null
+          },
+          {
+            "name": "drums",
+            "norm_name": "drums",
+            "is_location": false,
+            "location_id": null,
+            "geoname_id": null
+          },
+          {
+            "name": "tabla",
+            "norm_name": "tabla",
+            "is_location": false,
+            "location_id": null,
+            "geoname_id": null
+          },
+          {
+            "name": "Bethesda",
+            "norm_name": "bethesda",
+            "is_location": true,
+            "location_id": 2431779263,
+            "geoname_id": 4348599
+          }
+        ]
+      },
+      "retry_after_ms": null,
+      "attempts": 1
+    }
+  },
+  "caller_bounds": null,
+  "input_mode_id": null
+}

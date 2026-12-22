@@ -1,0 +1,932 @@
+{
+  "package_source_schema_version": 1,
+  "package": {
+    "package_schema_version": 1,
+    "package_id": "coinmarketcap",
+    "version": "0.1.5",
+    "authentication_contracts": {},
+    "capabilities": {
+      "list_top_coins": {
+        "description": "Ranked cryptocurrencies with price, market cap, volume and 24h change.",
+        "visibility": "public",
+        "effect": "read",
+        "authentication": {
+          "mode": "none"
+        },
+        "request_origins": [],
+        "navigation_origins": [
+          "https://api.coinmarketcap.com"
+        ],
+        "origin_traffic_policies": [
+          {
+            "origin": "https://api.coinmarketcap.com",
+            "max_concurrency": 1,
+            "requests_per_second": 1,
+            "burst": 1,
+            "min_delay_ms": 1000,
+            "max_redirect_hops": 2,
+            "circuit_breaker": {
+              "transient_failure_threshold": 2,
+              "transient_window_ms": 30000,
+              "cooldown_ms": 60000
+            }
+          }
+        ],
+        "browser_resources": {
+          "egress_rules": [
+            {
+              "rule_id": "navigation_data_api_v3_cryptocurrency_listing",
+              "phase": "navigation",
+              "origin": "https://api.coinmarketcap.com",
+              "methods": [
+                "GET"
+              ],
+              "route": {
+                "path": {
+                  "kind": "exact",
+                  "value": "/data-api/v3/cryptocurrency/listing"
+                },
+                "query": {
+                  "kind": "keys",
+                  "required": [
+                    "audited",
+                    "convert",
+                    "cryptoType",
+                    "limit",
+                    "sortBy",
+                    "sortType",
+                    "start",
+                    "tagType"
+                  ],
+                  "allowed": [
+                    "audited",
+                    "convert",
+                    "cryptoType",
+                    "limit",
+                    "sortBy",
+                    "sortType",
+                    "start",
+                    "tagType"
+                  ]
+                }
+              },
+              "resource_types": [
+                "document"
+              ],
+              "max_requests": 4,
+              "max_encoded_request_body_bytes": 0,
+              "max_encoded_response_bytes": 8388608
+            }
+          ],
+          "max_requests_per_browser_task": 4,
+          "max_encoded_request_body_bytes_per_browser_task": 0,
+          "max_encoded_response_bytes_per_browser_task": 16777216,
+          "max_proxy_wire_bytes_per_browser_task": 33554432,
+          "max_single_request_body_bytes": 0,
+          "max_single_response_bytes": 8388608,
+          "service_workers": "block",
+          "downloads": "block",
+          "popups": "block",
+          "websockets": "block",
+          "webtransport": "block",
+          "webrtc_direct_egress": "block",
+          "browser_cache": "block"
+        },
+        "max_target_requests_per_call": 4,
+        "max_encoded_outcome_bytes": 8192,
+        "call_timeouts": {
+          "per_request_timeout_ms": 30000,
+          "total_timeout_ms": 90000
+        },
+        "call_retry_policy": {
+          "max_retries": 0,
+          "on": [],
+          "base_delay_ms": 100,
+          "max_delay_ms": 100,
+          "jitter_ratio": 0,
+          "honor_structural_retry_after": false
+        },
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "start": {
+              "type": "string"
+            },
+            "limit": {
+              "type": "string"
+            },
+            "convert": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "start",
+            "limit",
+            "convert"
+          ],
+          "additionalProperties": false
+        },
+        "outcomes": [
+          {
+            "outcome_id": "list_top_coins_result",
+            "class": "success",
+            "output_schema": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "number"
+                  },
+                  "name": {
+                    "type": "string",
+                    "nullable": true
+                  },
+                  "symbol": {
+                    "type": "string",
+                    "nullable": true
+                  },
+                  "slug": {
+                    "type": "string"
+                  },
+                  "rank": {
+                    "type": "number"
+                  },
+                  "price": {
+                    "type": "number",
+                    "nullable": true
+                  },
+                  "marketCap": {
+                    "type": "number",
+                    "nullable": true
+                  },
+                  "volume24h": {
+                    "type": "number",
+                    "nullable": true
+                  },
+                  "percentChange24h": {
+                    "type": "number",
+                    "nullable": true
+                  }
+                },
+                "required": [
+                  "id",
+                  "slug",
+                  "rank"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "cases": [
+              {
+                "case_id": "list_top_coins_ok",
+                "strategy_ids": [
+                  "list_top_coins_v1"
+                ],
+                "matcher": {
+                  "op": "all",
+                  "items": [
+                    {
+                      "op": "status_in",
+                      "values": [
+                        200
+                      ]
+                    },
+                    {
+                      "op": "body_kind",
+                      "value": "json_array"
+                    }
+                  ]
+                },
+                "projection": {
+                  "kind": "body"
+                },
+                "assertions": [],
+                "retry_after": null
+              }
+            ]
+          }
+        ],
+        "control": null,
+        "collection": null,
+        "strategies": [
+          {
+            "kind": "browser_page_script",
+            "strategy_id": "list_top_coins_v1",
+            "url": {
+              "op": "concat",
+              "values": [
+                {
+                  "op": "literal",
+                  "value": "https://api.coinmarketcap.com/data-api/v3/cryptocurrency/listing?start="
+                },
+                {
+                  "op": "url_encode",
+                  "value": {
+                    "op": "to_string",
+                    "value": {
+                      "op": "input",
+                      "pointer": "/start"
+                    }
+                  }
+                },
+                {
+                  "op": "literal",
+                  "value": "&limit="
+                },
+                {
+                  "op": "url_encode",
+                  "value": {
+                    "op": "to_string",
+                    "value": {
+                      "op": "input",
+                      "pointer": "/limit"
+                    }
+                  }
+                },
+                {
+                  "op": "literal",
+                  "value": "&sortBy=rank&sortType=desc&convert="
+                },
+                {
+                  "op": "url_encode",
+                  "value": {
+                    "op": "to_string",
+                    "value": {
+                      "op": "input",
+                      "pointer": "/convert"
+                    }
+                  }
+                },
+                {
+                  "op": "literal",
+                  "value": "&cryptoType=all&tagType=all&audited=false"
+                }
+              ]
+            },
+            "wait": {
+              "kind": "dom_content_loaded"
+            },
+            "interaction": null,
+            "program": {
+              "source": "async (args) => { const txt = document.body.innerText || document.body.textContent; const j = JSON.parse(txt); const list = (j.data && j.data.cryptoCurrencyList) || []; return list.filter(c => typeof c.cmcRank === 'number').map(c => { const q = (c.quotes && c.quotes[0]) || {}; return {id: c.id, name: c.name, symbol: c.symbol, slug: c.slug, rank: c.cmcRank, price: q.price, marketCap: q.marketCap, volume24h: q.volume24h, percentChange24h: q.percentChange24h}; }); }",
+              "source_digest": null,
+              "arguments": {
+                "op": "object",
+                "fields": {}
+              },
+              "result_shape": {
+                "kind": "array",
+                "required_keys": []
+              },
+              "expect": {
+                "wait": null,
+                "egress_rule_ids": [],
+                "minimum_matching_requests": 0,
+                "maximum_matching_requests": 0
+              },
+              "request_body_limits": {
+                "max_encoded_request_body_bytes_per_script": 0,
+                "max_single_request_body_bytes": 0,
+                "max_encoded_request_body_bytes_by_rule": {}
+              }
+            },
+            "prerequisites": [],
+            "replay": "safe_read"
+          }
+        ]
+      },
+      "get_coin_details": {
+        "description": "One coin with price, supply, market cap, rank and links.",
+        "visibility": "public",
+        "effect": "read",
+        "authentication": {
+          "mode": "none"
+        },
+        "request_origins": [],
+        "navigation_origins": [
+          "https://api.coinmarketcap.com"
+        ],
+        "origin_traffic_policies": [
+          {
+            "origin": "https://api.coinmarketcap.com",
+            "max_concurrency": 1,
+            "requests_per_second": 1,
+            "burst": 1,
+            "min_delay_ms": 1000,
+            "max_redirect_hops": 2,
+            "circuit_breaker": {
+              "transient_failure_threshold": 2,
+              "transient_window_ms": 30000,
+              "cooldown_ms": 60000
+            }
+          }
+        ],
+        "browser_resources": {
+          "egress_rules": [
+            {
+              "rule_id": "navigation_data_api_v3_cryptocurrency_detail",
+              "phase": "navigation",
+              "origin": "https://api.coinmarketcap.com",
+              "methods": [
+                "GET"
+              ],
+              "route": {
+                "path": {
+                  "kind": "exact",
+                  "value": "/data-api/v3/cryptocurrency/detail"
+                },
+                "query": {
+                  "kind": "keys",
+                  "required": [
+                    "slug"
+                  ],
+                  "allowed": [
+                    "slug"
+                  ]
+                }
+              },
+              "resource_types": [
+                "document"
+              ],
+              "max_requests": 4,
+              "max_encoded_request_body_bytes": 0,
+              "max_encoded_response_bytes": 8388608
+            }
+          ],
+          "max_requests_per_browser_task": 4,
+          "max_encoded_request_body_bytes_per_browser_task": 0,
+          "max_encoded_response_bytes_per_browser_task": 16777216,
+          "max_proxy_wire_bytes_per_browser_task": 33554432,
+          "max_single_request_body_bytes": 0,
+          "max_single_response_bytes": 8388608,
+          "service_workers": "block",
+          "downloads": "block",
+          "popups": "block",
+          "websockets": "block",
+          "webtransport": "block",
+          "webrtc_direct_egress": "block",
+          "browser_cache": "block"
+        },
+        "max_target_requests_per_call": 4,
+        "max_encoded_outcome_bytes": 4096,
+        "call_timeouts": {
+          "per_request_timeout_ms": 30000,
+          "total_timeout_ms": 90000
+        },
+        "call_retry_policy": {
+          "max_retries": 0,
+          "on": [],
+          "base_delay_ms": 100,
+          "max_delay_ms": 100,
+          "jitter_ratio": 0,
+          "honor_structural_retry_after": false
+        },
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "slug": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "slug"
+          ],
+          "additionalProperties": false
+        },
+        "outcomes": [
+          {
+            "outcome_id": "get_coin_details_result",
+            "class": "success",
+            "output_schema": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "number"
+                },
+                "name": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "symbol": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "slug": {
+                  "type": "string"
+                },
+                "rank": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "price": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "marketCap": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "fullyDilutedMarketCap": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "circulatingSupply": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "totalSupply": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "maxSupply": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "urls": {
+                  "type": "object",
+                  "properties": {
+                    "website": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "nullable": true
+                    },
+                    "technical_doc": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "nullable": true
+                    },
+                    "explorer": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "nullable": true
+                    },
+                    "source_code": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "nullable": true
+                    },
+                    "message_board": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "nullable": true
+                    },
+                    "chat": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "nullable": true
+                    },
+                    "announcement": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "nullable": true
+                    },
+                    "reddit": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "nullable": true
+                    },
+                    "facebook": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "nullable": true
+                    },
+                    "twitter": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "nullable": true
+                    }
+                  },
+                  "required": [],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "id",
+                "slug",
+                "urls"
+              ],
+              "additionalProperties": false
+            },
+            "cases": [
+              {
+                "case_id": "get_coin_details_ok",
+                "strategy_ids": [
+                  "get_coin_details_v1"
+                ],
+                "matcher": {
+                  "op": "all",
+                  "items": [
+                    {
+                      "op": "status_in",
+                      "values": [
+                        200
+                      ]
+                    },
+                    {
+                      "op": "body_kind",
+                      "value": "json_object"
+                    }
+                  ]
+                },
+                "projection": {
+                  "kind": "body"
+                },
+                "assertions": [],
+                "retry_after": null
+              }
+            ]
+          }
+        ],
+        "control": null,
+        "collection": null,
+        "strategies": [
+          {
+            "kind": "browser_page_script",
+            "strategy_id": "get_coin_details_v1",
+            "url": {
+              "op": "concat",
+              "values": [
+                {
+                  "op": "literal",
+                  "value": "https://api.coinmarketcap.com/data-api/v3/cryptocurrency/detail?slug="
+                },
+                {
+                  "op": "url_encode",
+                  "value": {
+                    "op": "to_string",
+                    "value": {
+                      "op": "input",
+                      "pointer": "/slug"
+                    }
+                  }
+                }
+              ]
+            },
+            "wait": {
+              "kind": "dom_content_loaded"
+            },
+            "interaction": null,
+            "program": {
+              "source": "async (args) => { const txt = document.body.innerText || document.body.textContent; const j = JSON.parse(txt); const d = (j && j.data) || {}; const s = d.statistics || {}; const u = d.urls || {}; const sd = d.supplyDetails || {}; const maxSupply = (sd.maxSupply && typeof sd.maxSupply.value === 'number') ? sd.maxSupply.value : null; return { id: d.id, name: d.name, symbol: d.symbol, slug: d.slug, rank: s.rank, price: s.price, marketCap: s.marketCap, fullyDilutedMarketCap: s.fullyDilutedMarketCap, circulatingSupply: s.circulatingSupply, totalSupply: s.totalSupply, maxSupply: maxSupply, urls: { website: u.website || [], technical_doc: u.technical_doc || [], explorer: u.explorer || [], source_code: u.source_code || [], message_board: u.message_board || [], chat: u.chat || [], announcement: u.announcement || [], reddit: u.reddit || [], facebook: u.facebook || [], twitter: u.twitter || [] } }; }",
+              "source_digest": null,
+              "arguments": {
+                "op": "object",
+                "fields": {}
+              },
+              "result_shape": {
+                "kind": "object",
+                "required_keys": []
+              },
+              "expect": {
+                "wait": null,
+                "egress_rule_ids": [],
+                "minimum_matching_requests": 0,
+                "maximum_matching_requests": 0
+              },
+              "request_body_limits": {
+                "max_encoded_request_body_bytes_per_script": 0,
+                "max_single_request_body_bytes": 0,
+                "max_encoded_request_body_bytes_by_rule": {}
+              }
+            },
+            "prerequisites": [],
+            "replay": "safe_read"
+          }
+        ]
+      },
+      "list_coin_markets": {
+        "description": "Exchange markets for one coin with pair, price and volume.",
+        "visibility": "public",
+        "effect": "read",
+        "authentication": {
+          "mode": "none"
+        },
+        "request_origins": [],
+        "navigation_origins": [
+          "https://api.coinmarketcap.com"
+        ],
+        "origin_traffic_policies": [
+          {
+            "origin": "https://api.coinmarketcap.com",
+            "max_concurrency": 1,
+            "requests_per_second": 1,
+            "burst": 1,
+            "min_delay_ms": 1000,
+            "max_redirect_hops": 2,
+            "circuit_breaker": {
+              "transient_failure_threshold": 2,
+              "transient_window_ms": 30000,
+              "cooldown_ms": 60000
+            }
+          }
+        ],
+        "browser_resources": {
+          "egress_rules": [
+            {
+              "rule_id": "navigation_root",
+              "phase": "navigation",
+              "origin": "https://api.coinmarketcap.com",
+              "methods": [
+                "GET"
+              ],
+              "route": {
+                "path": {
+                  "kind": "exact",
+                  "value": "/"
+                },
+                "query": {
+                  "kind": "none"
+                }
+              },
+              "resource_types": [
+                "document"
+              ],
+              "max_requests": 4,
+              "max_encoded_request_body_bytes": 0,
+              "max_encoded_response_bytes": 8388608
+            },
+            {
+              "rule_id": "page_script_aggr_v3_1_cryptocurrency_market_pairs_la",
+              "phase": "page_script",
+              "origin": "https://api.coinmarketcap.com",
+              "methods": [
+                "GET"
+              ],
+              "route": {
+                "path": {
+                  "kind": "exact",
+                  "value": "/aggr/v3.1/cryptocurrency/market-pairs/latest"
+                },
+                "query": {
+                  "kind": "keys",
+                  "required": [],
+                  "allowed": [
+                    "category",
+                    "centerType",
+                    "direction",
+                    "id",
+                    "isMobile",
+                    "limit",
+                    "sort",
+                    "spotUntracked",
+                    "start"
+                  ]
+                }
+              },
+              "resource_types": [
+                "fetch",
+                "xhr"
+              ],
+              "max_requests": 6,
+              "max_encoded_request_body_bytes": 0,
+              "max_encoded_response_bytes": 8388608
+            }
+          ],
+          "max_requests_per_browser_task": 10,
+          "max_encoded_request_body_bytes_per_browser_task": 0,
+          "max_encoded_response_bytes_per_browser_task": 33554432,
+          "max_proxy_wire_bytes_per_browser_task": 67108864,
+          "max_single_request_body_bytes": 0,
+          "max_single_response_bytes": 8388608,
+          "service_workers": "block",
+          "downloads": "block",
+          "popups": "block",
+          "websockets": "block",
+          "webtransport": "block",
+          "webrtc_direct_egress": "block",
+          "browser_cache": "block"
+        },
+        "max_target_requests_per_call": 10,
+        "max_encoded_outcome_bytes": 8192,
+        "call_timeouts": {
+          "per_request_timeout_ms": 30000,
+          "total_timeout_ms": 90000
+        },
+        "call_retry_policy": {
+          "max_retries": 0,
+          "on": [],
+          "base_delay_ms": 100,
+          "max_delay_ms": 100,
+          "jitter_ratio": 0,
+          "honor_structural_retry_after": false
+        },
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "coin_id": {
+              "type": "number"
+            },
+            "page": {
+              "type": "number"
+            },
+            "page_size": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "coin_id",
+            "page",
+            "page_size"
+          ],
+          "additionalProperties": false
+        },
+        "outcomes": [
+          {
+            "outcome_id": "list_coin_markets_result",
+            "class": "success",
+            "output_schema": {
+              "type": "object",
+              "properties": {
+                "coin_id": {
+                  "type": "number"
+                },
+                "coin_name": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "coin_symbol": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "total_market_pairs": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "markets": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "rank": {
+                        "type": "number"
+                      },
+                      "market_id": {
+                        "type": "number",
+                        "nullable": true
+                      },
+                      "exchange_id": {
+                        "type": "number",
+                        "nullable": true
+                      },
+                      "exchange_name": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "exchange_slug": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "pair": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "base_currency_id": {
+                        "type": "number"
+                      },
+                      "quote_currency_id": {
+                        "type": "number",
+                        "nullable": true
+                      },
+                      "price": {
+                        "type": "number",
+                        "nullable": true
+                      },
+                      "volume_usd_24h": {
+                        "type": "number",
+                        "nullable": true
+                      },
+                      "last_updated": {
+                        "type": "string",
+                        "nullable": true
+                      }
+                    },
+                    "required": [
+                      "rank",
+                      "base_currency_id"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "coin_id",
+                "markets"
+              ],
+              "additionalProperties": false
+            },
+            "cases": [
+              {
+                "case_id": "list_coin_markets_ok",
+                "strategy_ids": [
+                  "list_coin_markets_v1"
+                ],
+                "matcher": {
+                  "op": "all",
+                  "items": [
+                    {
+                      "op": "status_in",
+                      "values": [
+                        200
+                      ]
+                    },
+                    {
+                      "op": "body_kind",
+                      "value": "json_object"
+                    }
+                  ]
+                },
+                "projection": {
+                  "kind": "body"
+                },
+                "assertions": [],
+                "retry_after": null
+              }
+            ]
+          }
+        ],
+        "control": null,
+        "collection": null,
+        "strategies": [
+          {
+            "kind": "browser_page_script",
+            "strategy_id": "list_coin_markets_v1",
+            "url": {
+              "op": "literal",
+              "value": "https://api.coinmarketcap.com/"
+            },
+            "wait": {
+              "kind": "dom_content_loaded"
+            },
+            "interaction": null,
+            "program": {
+              "source": "async (args) => { const q=new URLSearchParams({isMobile:\"false\",id:String(args.coin_id),start:String(args.page),limit:String(args.page_size),category:\"spot\",centerType:\"all\",sort:\"cmc_rank_advanced\",direction:\"desc\",spotUntracked:\"true\"});const r=await fetch(\"/aggr/v3.1/cryptocurrency/market-pairs/latest?\"+q,{headers:{Accept:\"application/json\",platform:\"web\"}});if(!r.ok)throw new Error(\"HTTP \"+r.status);const j=await r.json();const d=j.data;return {coin_id:d.id,coin_name:d.name,coin_symbol:d.symbol,total_market_pairs:d.numMarketPairs,markets:d.marketPairs.map(x=>({rank:x.rank,market_id:x.marketId,exchange_id:x.exchangeId,exchange_name:x.exchangeName,exchange_slug:x.exchangeSlug,pair:x.marketPair,base_currency_id:x.baseCurrencyId,quote_currency_id:x.quoteCurrencyId,price:x.price,volume_usd_24h:x.volumeUsd,last_updated:x.lastUpdated}))}; }",
+              "source_digest": null,
+              "arguments": {
+                "op": "object",
+                "fields": {
+                  "coin_id": {
+                    "op": "input",
+                    "pointer": "/coin_id"
+                  },
+                  "page": {
+                    "op": "input",
+                    "pointer": "/page"
+                  },
+                  "page_size": {
+                    "op": "input",
+                    "pointer": "/page_size"
+                  }
+                }
+              },
+              "result_shape": {
+                "kind": "object",
+                "required_keys": [
+                  "coin_id",
+                  "markets"
+                ]
+              },
+              "expect": {
+                "wait": null,
+                "egress_rule_ids": [
+                  "page_script_aggr_v3_1_cryptocurrency_market_pairs_la"
+                ],
+                "minimum_matching_requests": 0,
+                "maximum_matching_requests": 6
+              },
+              "request_body_limits": {
+                "max_encoded_request_body_bytes_per_script": 0,
+                "max_single_request_body_bytes": 0,
+                "max_encoded_request_body_bytes_by_rule": {
+                  "page_script_aggr_v3_1_cryptocurrency_market_pairs_la": 0
+                }
+              }
+            },
+            "prerequisites": [],
+            "replay": "safe_read"
+          }
+        ]
+      }
+    }
+  }
+}

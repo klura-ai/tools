@@ -1,0 +1,261 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "call",
+  "version": "0.1.2",
+  "capability": "get_company_profile",
+  "input": {
+    "ticker": "AAPL"
+  },
+  "responses": [
+    {
+      "strategy_id": "get_company_profile_v1",
+      "response": {
+        "status": 200,
+        "headers": {},
+        "media_type": "application/json",
+        "body_kind": "json_object",
+        "body": {
+          "ticker": "AAPL",
+          "company_name": "Apple Inc.",
+          "exchange": "NMS",
+          "quote_type": "EQUITY",
+          "sector": "Technology",
+          "sector_key": "technology",
+          "industry": "Consumer Electronics",
+          "industry_key": "consumer-electronics",
+          "headcount": 167000,
+          "description": "Apple Inc. designs, manufactures, and markets smartphones, personal computers, tablets, wearables, and accessories. The company offers iPhone, a line of smartphones; Mac, a line of personal computers; iPad, a line of multi-purpose tablets; and wearables, home, and accessories, including Apple Watch, AirPods, Beats products, Apple Vision Pro, Apple TV 4K, HomePod, and Apple HomeView, as well as Apple branded and third-party accessories. It also provides advertising services comprising third-party licensing arrangements and own advertising platforms; AppleCare and cloud services; and payment services, including Apple Card and Apple Pay. In addition, the company operates App Store that allow customers to discover and download applications and digital content, such as books, music, video, games, and podcasts. Further, it provides digital content through subscription-based services, including Apple Arcade, a game service; Apple Fitness+, a personalized fitness service; Apple Music, which offers users a curated listening experience; Apple News+, a news and magazine service; and Apple TV, which offers original content and live sports. The company sells its products and resells third-party products through its retail and online stores, and direct sales force; its services through its various service platforms; and third-party cellular network carriers and other resellers. It serves consumer, small and mid-sized business, education, enterprise, and government markets. The company operates in North and South America, European countries, India, the Middle East, Africa, China mainland, Hong Kong, Taiwan, Japan, Australia, New Zealand, and rest of Asia. The company was formerly known as Apple Computer, Inc. and changed its name to Apple Inc. in January 2007. Apple Inc. was founded in 1976 and is headquartered in Cupertino, California.",
+          "officers": [
+            {
+              "name": "Mr. Kevan  Parekh",
+              "title": "Senior VP & CFO",
+              "age": 53,
+              "year_born": 1972,
+              "fiscal_year": 2025,
+              "total_pay": 4034174,
+              "exercised_value": 0,
+              "unexercised_value": 0
+            },
+            {
+              "name": "Mr. Sabih  Khan",
+              "title": "Senior VP & Chief Operating Officer",
+              "age": 58,
+              "year_born": 1967,
+              "fiscal_year": 2025,
+              "total_pay": 5021905,
+              "exercised_value": 0,
+              "unexercised_value": 0
+            },
+            {
+              "name": "Ms. Deirdre  O'Brien",
+              "title": "Senior Vice President of Retail & People",
+              "age": 58,
+              "year_born": 1967,
+              "fiscal_year": 2025,
+              "total_pay": 5037867,
+              "exercised_value": 0,
+              "unexercised_value": 0
+            },
+            {
+              "name": "Ms. Katherine L. Adams",
+              "title": "Secretary",
+              "age": 61,
+              "year_born": 1964,
+              "fiscal_year": 2025,
+              "total_pay": 5022482,
+              "exercised_value": 0,
+              "unexercised_value": 0
+            },
+            {
+              "name": "Mr. John  Ternus",
+              "title": "CEO & Director",
+              "age": 49,
+              "year_born": 1976,
+              "fiscal_year": 2025,
+              "total_pay": null,
+              "exercised_value": 0,
+              "unexercised_value": 0
+            },
+            {
+              "name": "Mr. Ben  Borders",
+              "title": "Principal Accounting Officer",
+              "age": 44,
+              "year_born": 1981,
+              "fiscal_year": 2025,
+              "total_pay": null,
+              "exercised_value": 0,
+              "unexercised_value": 0
+            },
+            {
+              "name": "Suhasini  Chandramouli",
+              "title": "Director of Investor Relations",
+              "age": null,
+              "year_born": null,
+              "fiscal_year": 2025,
+              "total_pay": null,
+              "exercised_value": 0,
+              "unexercised_value": 0
+            },
+            {
+              "name": "Ms. Jennifer G. Newstead J.D.",
+              "title": "Senior VP of Government Affairs & General Counsel",
+              "age": 55,
+              "year_born": 1970,
+              "fiscal_year": 2025,
+              "total_pay": null,
+              "exercised_value": 0,
+              "unexercised_value": 0
+            },
+            {
+              "name": "Ms. Kristin Huguet Quayle",
+              "title": "Vice President of Worldwide Communications",
+              "age": null,
+              "year_born": null,
+              "fiscal_year": 2025,
+              "total_pay": null,
+              "exercised_value": 0,
+              "unexercised_value": 0
+            },
+            {
+              "name": "Mr. Greg  Joswiak",
+              "title": "Senior Vice President of Worldwide Marketing",
+              "age": null,
+              "year_born": null,
+              "fiscal_year": 2025,
+              "total_pay": null,
+              "exercised_value": 0,
+              "unexercised_value": 0
+            }
+          ]
+        },
+        "target_requests": 2
+      }
+    }
+  ],
+  "expected": {
+    "result": {
+      "kind": "outcome",
+      "outcome_id": "get_company_profile_result",
+      "outcome_class": "success",
+      "case_id": "get_company_profile_ok",
+      "data": {
+        "ticker": "AAPL",
+        "company_name": "Apple Inc.",
+        "exchange": "NMS",
+        "quote_type": "EQUITY",
+        "sector": "Technology",
+        "sector_key": "technology",
+        "industry": "Consumer Electronics",
+        "industry_key": "consumer-electronics",
+        "headcount": 167000,
+        "description": "Apple Inc. designs, manufactures, and markets smartphones, personal computers, tablets, wearables, and accessories. The company offers iPhone, a line of smartphones; Mac, a line of personal computers; iPad, a line of multi-purpose tablets; and wearables, home, and accessories, including Apple Watch, AirPods, Beats products, Apple Vision Pro, Apple TV 4K, HomePod, and Apple HomeView, as well as Apple branded and third-party accessories. It also provides advertising services comprising third-party licensing arrangements and own advertising platforms; AppleCare and cloud services; and payment services, including Apple Card and Apple Pay. In addition, the company operates App Store that allow customers to discover and download applications and digital content, such as books, music, video, games, and podcasts. Further, it provides digital content through subscription-based services, including Apple Arcade, a game service; Apple Fitness+, a personalized fitness service; Apple Music, which offers users a curated listening experience; Apple News+, a news and magazine service; and Apple TV, which offers original content and live sports. The company sells its products and resells third-party products through its retail and online stores, and direct sales force; its services through its various service platforms; and third-party cellular network carriers and other resellers. It serves consumer, small and mid-sized business, education, enterprise, and government markets. The company operates in North and South America, European countries, India, the Middle East, Africa, China mainland, Hong Kong, Taiwan, Japan, Australia, New Zealand, and rest of Asia. The company was formerly known as Apple Computer, Inc. and changed its name to Apple Inc. in January 2007. Apple Inc. was founded in 1976 and is headquartered in Cupertino, California.",
+        "officers": [
+          {
+            "name": "Mr. Kevan  Parekh",
+            "title": "Senior VP & CFO",
+            "age": 53,
+            "year_born": 1972,
+            "fiscal_year": 2025,
+            "total_pay": 4034174,
+            "exercised_value": 0,
+            "unexercised_value": 0
+          },
+          {
+            "name": "Mr. Sabih  Khan",
+            "title": "Senior VP & Chief Operating Officer",
+            "age": 58,
+            "year_born": 1967,
+            "fiscal_year": 2025,
+            "total_pay": 5021905,
+            "exercised_value": 0,
+            "unexercised_value": 0
+          },
+          {
+            "name": "Ms. Deirdre  O'Brien",
+            "title": "Senior Vice President of Retail & People",
+            "age": 58,
+            "year_born": 1967,
+            "fiscal_year": 2025,
+            "total_pay": 5037867,
+            "exercised_value": 0,
+            "unexercised_value": 0
+          },
+          {
+            "name": "Ms. Katherine L. Adams",
+            "title": "Secretary",
+            "age": 61,
+            "year_born": 1964,
+            "fiscal_year": 2025,
+            "total_pay": 5022482,
+            "exercised_value": 0,
+            "unexercised_value": 0
+          },
+          {
+            "name": "Mr. John  Ternus",
+            "title": "CEO & Director",
+            "age": 49,
+            "year_born": 1976,
+            "fiscal_year": 2025,
+            "total_pay": null,
+            "exercised_value": 0,
+            "unexercised_value": 0
+          },
+          {
+            "name": "Mr. Ben  Borders",
+            "title": "Principal Accounting Officer",
+            "age": 44,
+            "year_born": 1981,
+            "fiscal_year": 2025,
+            "total_pay": null,
+            "exercised_value": 0,
+            "unexercised_value": 0
+          },
+          {
+            "name": "Suhasini  Chandramouli",
+            "title": "Director of Investor Relations",
+            "age": null,
+            "year_born": null,
+            "fiscal_year": 2025,
+            "total_pay": null,
+            "exercised_value": 0,
+            "unexercised_value": 0
+          },
+          {
+            "name": "Ms. Jennifer G. Newstead J.D.",
+            "title": "Senior VP of Government Affairs & General Counsel",
+            "age": 55,
+            "year_born": 1970,
+            "fiscal_year": 2025,
+            "total_pay": null,
+            "exercised_value": 0,
+            "unexercised_value": 0
+          },
+          {
+            "name": "Ms. Kristin Huguet Quayle",
+            "title": "Vice President of Worldwide Communications",
+            "age": null,
+            "year_born": null,
+            "fiscal_year": 2025,
+            "total_pay": null,
+            "exercised_value": 0,
+            "unexercised_value": 0
+          },
+          {
+            "name": "Mr. Greg  Joswiak",
+            "title": "Senior Vice President of Worldwide Marketing",
+            "age": null,
+            "year_born": null,
+            "fiscal_year": 2025,
+            "total_pay": null,
+            "exercised_value": 0,
+            "unexercised_value": 0
+          }
+        ]
+      },
+      "retry_after_ms": null,
+      "attempts": 2
+    }
+  },
+  "caller_bounds": null,
+  "input_mode_id": null
+}

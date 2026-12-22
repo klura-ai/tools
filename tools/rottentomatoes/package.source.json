@@ -1,0 +1,508 @@
+{
+  "package_source_schema_version": 1,
+  "package": {
+    "package_schema_version": 1,
+    "package_id": "rottentomatoes",
+    "version": "0.1.2",
+    "authentication_contracts": {},
+    "capabilities": {
+      "search_titles": {
+        "description": "Keyword search returning movies and shows with title, year and Tomatometer.",
+        "visibility": "public",
+        "effect": "read",
+        "authentication": {
+          "mode": "none"
+        },
+        "request_origins": [],
+        "navigation_origins": [
+          "https://www.rottentomatoes.com"
+        ],
+        "origin_traffic_policies": [
+          {
+            "origin": "https://www.rottentomatoes.com",
+            "max_concurrency": 1,
+            "requests_per_second": 1,
+            "burst": 1,
+            "min_delay_ms": 1000,
+            "max_redirect_hops": 2,
+            "circuit_breaker": {
+              "transient_failure_threshold": 2,
+              "transient_window_ms": 30000,
+              "cooldown_ms": 60000
+            }
+          }
+        ],
+        "browser_resources": {
+          "egress_rules": [
+            {
+              "rule_id": "navigation_search",
+              "phase": "navigation",
+              "origin": "https://www.rottentomatoes.com",
+              "methods": [
+                "GET"
+              ],
+              "route": {
+                "path": {
+                  "kind": "exact",
+                  "value": "/search"
+                },
+                "query": {
+                  "kind": "keys",
+                  "required": [
+                    "search"
+                  ],
+                  "allowed": [
+                    "search"
+                  ]
+                }
+              },
+              "resource_types": [
+                "document"
+              ],
+              "max_requests": 4,
+              "max_encoded_request_body_bytes": 0,
+              "max_encoded_response_bytes": 8388608
+            }
+          ],
+          "max_requests_per_browser_task": 4,
+          "max_encoded_request_body_bytes_per_browser_task": 0,
+          "max_encoded_response_bytes_per_browser_task": 16777216,
+          "max_proxy_wire_bytes_per_browser_task": 33554432,
+          "max_single_request_body_bytes": 0,
+          "max_single_response_bytes": 8388608,
+          "service_workers": "block",
+          "downloads": "block",
+          "popups": "block",
+          "websockets": "block",
+          "webtransport": "block",
+          "webrtc_direct_egress": "block",
+          "browser_cache": "block"
+        },
+        "max_target_requests_per_call": 4,
+        "max_encoded_outcome_bytes": 4096,
+        "call_timeouts": {
+          "per_request_timeout_ms": 30000,
+          "total_timeout_ms": 90000
+        },
+        "call_retry_policy": {
+          "max_retries": 0,
+          "on": [],
+          "base_delay_ms": 100,
+          "max_delay_ms": 100,
+          "jitter_ratio": 0,
+          "honor_structural_retry_after": false
+        },
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "keyword": {
+              "type": "string"
+            },
+            "page": {
+              "type": "number"
+            },
+            "page_size": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "keyword",
+            "page",
+            "page_size"
+          ],
+          "additionalProperties": false
+        },
+        "outcomes": [
+          {
+            "outcome_id": "search_titles_result",
+            "class": "success",
+            "output_schema": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "type": {
+                    "type": "string",
+                    "nullable": true
+                  },
+                  "title": {
+                    "type": "string",
+                    "nullable": true
+                  },
+                  "year": {
+                    "type": "number",
+                    "nullable": true
+                  },
+                  "tomatometer": {
+                    "type": "number",
+                    "nullable": true
+                  }
+                },
+                "required": [
+                  "id"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "cases": [
+              {
+                "case_id": "search_titles_ok",
+                "strategy_ids": [
+                  "search_titles_v1"
+                ],
+                "matcher": {
+                  "op": "all",
+                  "items": [
+                    {
+                      "op": "status_in",
+                      "values": [
+                        200
+                      ]
+                    },
+                    {
+                      "op": "body_kind",
+                      "value": "json_array"
+                    }
+                  ]
+                },
+                "projection": {
+                  "kind": "body"
+                },
+                "assertions": [],
+                "retry_after": null
+              }
+            ]
+          }
+        ],
+        "control": null,
+        "collection": null,
+        "strategies": [
+          {
+            "kind": "browser_page_script",
+            "strategy_id": "search_titles_v1",
+            "url": {
+              "op": "concat",
+              "values": [
+                {
+                  "op": "literal",
+                  "value": "https://www.rottentomatoes.com/search?search="
+                },
+                {
+                  "op": "url_encode",
+                  "value": {
+                    "op": "to_string",
+                    "value": {
+                      "op": "input",
+                      "pointer": "/keyword"
+                    }
+                  }
+                }
+              ]
+            },
+            "wait": {
+              "kind": "dom_content_loaded"
+            },
+            "interaction": null,
+            "program": {
+              "source": "async (args) => await ((() => { const rows=[...document.querySelectorAll('search-page-media-row[data-qa=\"data-row\"]')].map(row=>{const a=row.querySelector('a[data-qa=\"info-name\"]'),u=new URL(a.href),p=u.pathname.split('/').filter(Boolean),y=row.getAttribute('release-year')||row.getAttribute('start-year')||'',s=row.getAttribute('tomatometer-score')||'';return {id:u.pathname,type:p[0]==='tv'?'show':'movie',title:a.textContent.trim(),year:y?Number(y):null,tomatometer:s?Number(s):null};}),movies=rows.filter(x=>x.type==='movie'),shows=rows.filter(x=>x.type==='show'),all=[];while(movies.length||shows.length){if(movies.length)all.push(movies.shift());if(shows.length)all.push(shows.shift());}const page=Math.max(1,Number(args.page)||1),size=Math.max(1,Math.min(20,Number(args.page_size)||10));return all.slice((page-1)*size,page*size);})())",
+              "source_digest": null,
+              "arguments": {
+                "op": "object",
+                "fields": {
+                  "page": {
+                    "op": "input",
+                    "pointer": "/page"
+                  },
+                  "page_size": {
+                    "op": "input",
+                    "pointer": "/page_size"
+                  }
+                }
+              },
+              "result_shape": {
+                "kind": "array",
+                "required_keys": []
+              },
+              "expect": {
+                "wait": null,
+                "egress_rule_ids": [],
+                "minimum_matching_requests": 0,
+                "maximum_matching_requests": 0
+              },
+              "request_body_limits": {
+                "max_encoded_request_body_bytes_per_script": 0,
+                "max_single_request_body_bytes": 0,
+                "max_encoded_request_body_bytes_by_rule": {}
+              }
+            },
+            "prerequisites": [],
+            "replay": "safe_read"
+          }
+        ]
+      },
+      "get_title_scores": {
+        "description": "One title with Tomatometer, audience score, critic consensus and rating.",
+        "visibility": "public",
+        "effect": "read",
+        "authentication": {
+          "mode": "none"
+        },
+        "request_origins": [],
+        "navigation_origins": [
+          "https://www.rottentomatoes.com"
+        ],
+        "origin_traffic_policies": [
+          {
+            "origin": "https://www.rottentomatoes.com",
+            "max_concurrency": 1,
+            "requests_per_second": 1,
+            "burst": 1,
+            "min_delay_ms": 1000,
+            "max_redirect_hops": 2,
+            "circuit_breaker": {
+              "transient_failure_threshold": 2,
+              "transient_window_ms": 30000,
+              "cooldown_ms": 60000
+            }
+          }
+        ],
+        "browser_resources": {
+          "egress_rules": [
+            {
+              "rule_id": "navigation_title_id",
+              "phase": "navigation",
+              "origin": "https://www.rottentomatoes.com",
+              "methods": [
+                "GET"
+              ],
+              "route": {
+                "path": {
+                  "kind": "prefix",
+                  "value": "/"
+                },
+                "query": {
+                  "kind": "none"
+                }
+              },
+              "resource_types": [
+                "document"
+              ],
+              "max_requests": 4,
+              "max_encoded_request_body_bytes": 0,
+              "max_encoded_response_bytes": 8388608
+            }
+          ],
+          "max_requests_per_browser_task": 4,
+          "max_encoded_request_body_bytes_per_browser_task": 0,
+          "max_encoded_response_bytes_per_browser_task": 16777216,
+          "max_proxy_wire_bytes_per_browser_task": 33554432,
+          "max_single_request_body_bytes": 0,
+          "max_single_response_bytes": 8388608,
+          "service_workers": "block",
+          "downloads": "block",
+          "popups": "block",
+          "websockets": "block",
+          "webtransport": "block",
+          "webrtc_direct_egress": "block",
+          "browser_cache": "block"
+        },
+        "max_target_requests_per_call": 4,
+        "max_encoded_outcome_bytes": 4096,
+        "call_timeouts": {
+          "per_request_timeout_ms": 30000,
+          "total_timeout_ms": 90000
+        },
+        "call_retry_policy": {
+          "max_retries": 0,
+          "on": [],
+          "base_delay_ms": 100,
+          "max_delay_ms": 100,
+          "jitter_ratio": 0,
+          "honor_structural_retry_after": false
+        },
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "title_id": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "title_id"
+          ],
+          "additionalProperties": false
+        },
+        "outcomes": [
+          {
+            "outcome_id": "get_title_scores_result",
+            "class": "success",
+            "output_schema": {
+              "type": "object",
+              "properties": {
+                "site_title_id": {
+                  "type": "string"
+                },
+                "title_path": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "title": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "title_type": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "tomatometer": {
+                  "type": "object",
+                  "properties": {
+                    "score_percent": {
+                      "type": "number",
+                      "nullable": true
+                    },
+                    "average_rating": {
+                      "type": "number",
+                      "nullable": true
+                    },
+                    "rating_count": {
+                      "type": "number",
+                      "nullable": true
+                    },
+                    "review_count": {
+                      "type": "number",
+                      "nullable": true
+                    },
+                    "certified": {
+                      "type": "boolean",
+                      "nullable": true
+                    }
+                  },
+                  "required": [],
+                  "additionalProperties": false
+                },
+                "audience_score": {
+                  "type": "object",
+                  "properties": {
+                    "score_percent": {
+                      "type": "number",
+                      "nullable": true
+                    },
+                    "average_rating": {
+                      "type": "number",
+                      "nullable": true
+                    }
+                  },
+                  "required": [],
+                  "additionalProperties": false
+                },
+                "critic_consensus": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "rating": {
+                  "type": "string",
+                  "nullable": true
+                }
+              },
+              "required": [
+                "site_title_id",
+                "tomatometer",
+                "audience_score"
+              ],
+              "additionalProperties": false
+            },
+            "cases": [
+              {
+                "case_id": "get_title_scores_ok",
+                "strategy_ids": [
+                  "get_title_scores_v1"
+                ],
+                "matcher": {
+                  "op": "all",
+                  "items": [
+                    {
+                      "op": "status_in",
+                      "values": [
+                        200
+                      ]
+                    },
+                    {
+                      "op": "body_kind",
+                      "value": "json_object"
+                    }
+                  ]
+                },
+                "projection": {
+                  "kind": "body"
+                },
+                "assertions": [],
+                "retry_after": null
+              }
+            ]
+          }
+        ],
+        "control": null,
+        "collection": null,
+        "strategies": [
+          {
+            "kind": "browser_page_script",
+            "strategy_id": "get_title_scores_v1",
+            "url": {
+              "op": "concat",
+              "values": [
+                {
+                  "op": "literal",
+                  "value": "https://www.rottentomatoes.com/"
+                },
+                {
+                  "op": "to_string",
+                  "value": {
+                    "op": "input",
+                    "pointer": "/title_id"
+                  }
+                }
+              ]
+            },
+            "wait": {
+              "kind": "dom_content_loaded"
+            },
+            "interaction": null,
+            "program": {
+              "source": "async (args) => await ((()=>{const score=JSON.parse(document.querySelector('#media-scorecard-json').textContent);const ld=[...document.querySelectorAll('script[type=\"application/ld+json\"]')].map(x=>{try{return JSON.parse(x.textContent)}catch{return null}}).find(x=>x&&['Movie','TVSeries'].includes(x['@type']));const dtm=window.RottenTomatoes?.dtmData||{};const consensus=document.querySelector('#critics-consensus p')?.textContent?.trim()||document.querySelector('#critics-consensus')?.textContent?.replace(/^Critics Consensus:?\\s*/i,'').trim()||null;return {site_title_id:dtm.titleId||dtm.emsID,title_path:location.pathname,title:dtm.titleName||ld?.name||null,title_type:dtm.titleType||ld?.['@type']||null,tomatometer:score.criticsScore?{score_percent:parseInt(score.criticsScore.scorePercent,10),average_rating:score.criticsScore.averageRating?Number(score.criticsScore.averageRating):null,rating_count:score.criticsScore.ratingCount??null,review_count:score.criticsScore.reviewCount??null,certified:!!score.criticsScore.certified}:null,audience_score:score.audienceScore?{score_percent:parseInt(score.audienceScore.scorePercent,10),average_rating:score.audienceScore.averageRating?Number(score.audienceScore.averageRating):null}:null,critic_consensus:consensus,rating:ld?.contentRating||null}})())",
+              "source_digest": null,
+              "arguments": {
+                "op": "object",
+                "fields": {}
+              },
+              "result_shape": {
+                "kind": "object",
+                "required_keys": [
+                  "audience_score",
+                  "site_title_id",
+                  "tomatometer"
+                ]
+              },
+              "expect": {
+                "wait": null,
+                "egress_rule_ids": [],
+                "minimum_matching_requests": 0,
+                "maximum_matching_requests": 0
+              },
+              "request_body_limits": {
+                "max_encoded_request_body_bytes_per_script": 0,
+                "max_single_request_body_bytes": 0,
+                "max_encoded_request_body_bytes_by_rule": {}
+              }
+            },
+            "prerequisites": [],
+            "replay": "safe_read"
+          }
+        ]
+      }
+    }
+  }
+}

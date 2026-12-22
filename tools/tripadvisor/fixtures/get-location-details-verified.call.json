@@ -1,0 +1,47 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "call",
+  "version": "0.1.4",
+  "capability": "get_location_details",
+  "input": {
+    "url": "https://www.tripadvisor.com/Tourism-g187147-Paris_Ile_de_France-Vacations.html"
+  },
+  "responses": [
+    {
+      "strategy_id": "get_location_details_v1",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "media_type": "application/json",
+        "body_kind": "json_object",
+        "body": {
+          "name": "tripadvisor.com",
+          "address": null,
+          "category": null,
+          "rating": null,
+          "url": "https://www.tripadvisor.com/Tourism-g187147-Paris_Ile_de_France-Vacations.html",
+          "priceBand": null
+        },
+        "target_requests": 1
+      }
+    }
+  ],
+  "expected": {
+    "result": {
+      "kind": "outcome",
+      "outcome_id": "get_location_details_result",
+      "outcome_class": "success",
+      "case_id": "get_location_details_ok",
+      "data": {
+        "name": "tripadvisor.com",
+        "url": "https://www.tripadvisor.com/Tourism-g187147-Paris_Ile_de_France-Vacations.html"
+      },
+      "retry_after_ms": null,
+      "attempts": 1
+    }
+  },
+  "caller_bounds": null,
+  "input_mode_id": null
+}

@@ -1,0 +1,50 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "call",
+  "version": "0.1.5",
+  "capability": "get_job",
+  "input": {
+    "query": "software engineer",
+    "location": "Stockholm"
+  },
+  "responses": [
+    {
+      "strategy_id": "get_job_v1",
+      "response": {
+        "status": 200,
+        "headers": {},
+        "media_type": "application/json",
+        "body_kind": "json_object",
+        "body": {
+          "job_id": "7558d97056fc7b31",
+          "title": "Junior Software Developer - Sweden",
+          "company": "Cisco Systems",
+          "location": "Stockholm",
+          "salary": "",
+          "description": "Please note this posting is to advertise potential job opportunities. This exact role may not be open today but could open in the near future. When you apply, a Cisco representative may contact you directly if a relevant position opens. Meet the Team We develop the Crosswork Network Services Orchestrator (NSO), and our team is composed of experienced and talented engineers with extensive backgrounds in computer science and functional programming. We utilize agile methodologies to innovate in the network automation field. Roles and responsibilities You will be part of one of our development teams within the engineering organization, focusing on the development of NSO, primarily working with Erlang. In addition, you will work with Python, C and Java, and should be comfortable working in a Linux environment. While experience in these languages is beneficial, it is not required; you will have the opportunity to learn on the job. Your Impact Develop and own software components within NSO Work directly with stakeholders for requirements gathering and development goals. Deliver high quality code with a pragmatic mindset Participate in code reviews, both contributing and receiving feedback Minimum Qualifications Bachelor’s degree or higher in Computer Science or related field, or equivalent work experience Must have legal right to work in Sweden without visa sponsorship. Experience with Unix/Linux environments Fluent in English Preferred Qualifications Functional programming experience is a plus Strong collaboration and communication skills Ability to thrive in a fast-paced environment Exposure to a product or system in production What we offer Open and relaxed company culture Experienced and passionate colleagues Many end users of your code Global customers and partners Competitive salary and bonus Extensive benefit package including private medical healthcare, insurance, pension scheme and more. Office in central Stockholm Why Cisco? At Cisco, we’re revolutionizing how data and infrastructure connect and protect organizations in the AI era – and beyond. We’ve been innovating fearlessly for 40 years to create solutions that power how humans and technology work together across the physical and digital worlds. These solutions provide customers with unparalleled security, visibility, and insights across the entire digital footprint. Fueled by the depth and breadth of our technology, we experiment and create meaningful solutions. Add to that our worldwide network of doers and experts, and you’ll see that the opportunities to grow and build are limitless. We work as a team, collaborating with empathy to make really big things happen on a global scale. Because our solutions are everywhere, our impact is everywhere. We are Cisco, and our power starts with you."
+        },
+        "target_requests": 1
+      }
+    }
+  ],
+  "expected": {
+    "result": {
+      "kind": "outcome",
+      "outcome_id": "get_job_result",
+      "outcome_class": "success",
+      "case_id": "get_job_ok",
+      "data": {
+        "job_id": "7558d97056fc7b31",
+        "title": "Junior Software Developer - Sweden",
+        "company": "Cisco Systems",
+        "location": "Stockholm",
+        "salary": "",
+        "description": "Please note this posting is to advertise potential job opportunities. This exact role may not be open today but could open in the near future. When you apply, a Cisco representative may contact you directly if a relevant position opens. Meet the Team We develop the Crosswork Network Services Orchestrator (NSO), and our team is composed of experienced and talented engineers with extensive backgrounds in computer science and functional programming. We utilize agile methodologies to innovate in the network automation field. Roles and responsibilities You will be part of one of our development teams within the engineering organization, focusing on the development of NSO, primarily working with Erlang. In addition, you will work with Python, C and Java, and should be comfortable working in a Linux environment. While experience in these languages is beneficial, it is not required; you will have the opportunity to learn on the job. Your Impact Develop and own software components within NSO Work directly with stakeholders for requirements gathering and development goals. Deliver high quality code with a pragmatic mindset Participate in code reviews, both contributing and receiving feedback Minimum Qualifications Bachelor’s degree or higher in Computer Science or related field, or equivalent work experience Must have legal right to work in Sweden without visa sponsorship. Experience with Unix/Linux environments Fluent in English Preferred Qualifications Functional programming experience is a plus Strong collaboration and communication skills Ability to thrive in a fast-paced environment Exposure to a product or system in production What we offer Open and relaxed company culture Experienced and passionate colleagues Many end users of your code Global customers and partners Competitive salary and bonus Extensive benefit package including private medical healthcare, insurance, pension scheme and more. Office in central Stockholm Why Cisco? At Cisco, we’re revolutionizing how data and infrastructure connect and protect organizations in the AI era – and beyond. We’ve been innovating fearlessly for 40 years to create solutions that power how humans and technology work together across the physical and digital worlds. These solutions provide customers with unparalleled security, visibility, and insights across the entire digital footprint. Fueled by the depth and breadth of our technology, we experiment and create meaningful solutions. Add to that our worldwide network of doers and experts, and you’ll see that the opportunities to grow and build are limitless. We work as a team, collaborating with empathy to make really big things happen on a global scale. Because our solutions are everywhere, our impact is everywhere. We are Cisco, and our power starts with you."
+      },
+      "retry_after_ms": null,
+      "attempts": 1
+    }
+  },
+  "caller_bounds": null,
+  "input_mode_id": null
+}

@@ -1,0 +1,821 @@
+{
+  "package_source_schema_version": 1,
+  "package": {
+    "package_schema_version": 1,
+    "package_id": "transfermarkt",
+    "version": "0.1.5",
+    "authentication_contracts": {},
+    "capabilities": {
+      "search_players": {
+        "description": "Name search returning players with club, position and market value.",
+        "visibility": "public",
+        "effect": "read",
+        "authentication": {
+          "mode": "none"
+        },
+        "request_origins": [],
+        "navigation_origins": [
+          "https://www.transfermarkt.com"
+        ],
+        "origin_traffic_policies": [
+          {
+            "origin": "https://www.transfermarkt.com",
+            "max_concurrency": 1,
+            "requests_per_second": 1,
+            "burst": 1,
+            "min_delay_ms": 1000,
+            "max_redirect_hops": 2,
+            "circuit_breaker": {
+              "transient_failure_threshold": 2,
+              "transient_window_ms": 30000,
+              "cooldown_ms": 60000
+            }
+          }
+        ],
+        "browser_resources": {
+          "egress_rules": [
+            {
+              "rule_id": "navigation_root",
+              "phase": "navigation",
+              "origin": "https://www.transfermarkt.com",
+              "methods": [
+                "GET"
+              ],
+              "route": {
+                "path": {
+                  "kind": "exact",
+                  "value": "/"
+                },
+                "query": {
+                  "kind": "none"
+                }
+              },
+              "resource_types": [
+                "document"
+              ],
+              "max_requests": 4,
+              "max_encoded_request_body_bytes": 0,
+              "max_encoded_response_bytes": 8388608
+            },
+            {
+              "rule_id": "page_script_schnellsuche_ergebnis_schnellsuche",
+              "phase": "page_script",
+              "origin": "https://www.transfermarkt.com",
+              "methods": [
+                "GET"
+              ],
+              "route": {
+                "path": {
+                  "kind": "exact",
+                  "value": "/schnellsuche/ergebnis/schnellsuche"
+                },
+                "query": {
+                  "kind": "keys",
+                  "required": [],
+                  "allowed": [
+                    "query"
+                  ]
+                }
+              },
+              "resource_types": [
+                "fetch",
+                "xhr"
+              ],
+              "max_requests": 6,
+              "max_encoded_request_body_bytes": 0,
+              "max_encoded_response_bytes": 8388608
+            }
+          ],
+          "max_requests_per_browser_task": 10,
+          "max_encoded_request_body_bytes_per_browser_task": 0,
+          "max_encoded_response_bytes_per_browser_task": 33554432,
+          "max_proxy_wire_bytes_per_browser_task": 67108864,
+          "max_single_request_body_bytes": 0,
+          "max_single_response_bytes": 8388608,
+          "service_workers": "block",
+          "downloads": "block",
+          "popups": "block",
+          "websockets": "block",
+          "webtransport": "block",
+          "webrtc_direct_egress": "block",
+          "browser_cache": "block"
+        },
+        "max_target_requests_per_call": 10,
+        "max_encoded_outcome_bytes": 4096,
+        "call_timeouts": {
+          "per_request_timeout_ms": 30000,
+          "total_timeout_ms": 90000
+        },
+        "call_retry_policy": {
+          "max_retries": 0,
+          "on": [],
+          "base_delay_ms": 100,
+          "max_delay_ms": 100,
+          "jitter_ratio": 0,
+          "honor_structural_retry_after": false
+        },
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "query": {
+              "type": "string"
+            },
+            "page": {
+              "type": "number"
+            },
+            "page_size": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "query",
+            "page",
+            "page_size"
+          ],
+          "additionalProperties": false
+        },
+        "outcomes": [
+          {
+            "outcome_id": "search_players_result",
+            "class": "success",
+            "output_schema": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                },
+                "page": {
+                  "type": "number"
+                },
+                "page_size": {
+                  "type": "number"
+                },
+                "players": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "player_id": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "club_id": {
+                        "type": "string"
+                      },
+                      "club": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "position": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "market_value_eur": {
+                        "type": "number",
+                        "nullable": true
+                      },
+                      "market_value_available": {
+                        "type": "boolean",
+                        "nullable": true
+                      }
+                    },
+                    "required": [
+                      "player_id",
+                      "club_id"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "query",
+                "page",
+                "page_size",
+                "players"
+              ],
+              "additionalProperties": false
+            },
+            "cases": [
+              {
+                "case_id": "search_players_ok",
+                "strategy_ids": [
+                  "search_players_v1"
+                ],
+                "matcher": {
+                  "op": "all",
+                  "items": [
+                    {
+                      "op": "status_in",
+                      "values": [
+                        200
+                      ]
+                    },
+                    {
+                      "op": "body_kind",
+                      "value": "json_object"
+                    }
+                  ]
+                },
+                "projection": {
+                  "kind": "body"
+                },
+                "assertions": [],
+                "retry_after": null
+              }
+            ]
+          }
+        ],
+        "control": null,
+        "collection": null,
+        "strategies": [
+          {
+            "kind": "browser_page_script",
+            "strategy_id": "search_players_v1",
+            "url": {
+              "op": "literal",
+              "value": "https://www.transfermarkt.com/"
+            },
+            "wait": {
+              "kind": "dom_content_loaded"
+            },
+            "interaction": null,
+            "program": {
+              "source": "async (args) => { const u=new URL(\"/schnellsuche/ergebnis/schnellsuche\",location.origin);u.searchParams.set(\"query\",String(args.query));if(Number(args.page)>1)u.searchParams.set(\"Spieler_page\",String(args.page));const html=await fetch(u,{credentials:\"include\"}).then(r=>{if(!r.ok)throw new Error(\"HTTP \"+r.status);return r.text()});const d=new DOMParser().parseFromString(html,\"text/html\");const rows=Array.from(d.querySelectorAll(\"main table.items > tbody > tr\")).slice(0,Math.max(1,Math.min(25,Number(args.page_size)||10)));const id=(href,re)=>{const m=(href||\"\").match(re);return m?m[1]:\"\"};const value=s=>{s=s.trim();if(s===\"-\"||!s)return 0;const m=s.replace(/,/g,\".\").match(/([0-9.]+)\\s*([KMB])?/i);if(!m)return 0;return Math.round(Number(m[1])*({K:1e3,M:1e6,B:1e9}[String(m[2]||\"\").toUpperCase()]||1))};return {query:String(args.query),page:Number(args.page),page_size:Number(args.page_size),players:rows.map(tr=>{const c=tr.children;const p=c[0]?.querySelector('a[href*=\"/profil/spieler/\"]');const club=c[2]?.querySelector('a[href*=\"/verein/\"]')||c[0]?.querySelector('a[href*=\"/verein/\"]');const raw=c[5]?.textContent?.trim()||\"\";return {player_id:id(p?.getAttribute(\"href\"),/\\/spieler\\/(\\d+)/),name:p?.textContent?.trim()||\"\",club_id:id(club?.getAttribute(\"href\"),/\\/verein\\/(\\d+)/),club:club?.getAttribute(\"title\")||club?.textContent?.trim()||c[2]?.textContent?.trim()||\"\",position:c[1]?.textContent?.trim()||\"\",market_value_eur:value(raw),market_value_available:raw!==\"\"&&raw!==\"-\"};})} }",
+              "source_digest": null,
+              "arguments": {
+                "op": "object",
+                "fields": {
+                  "query": {
+                    "op": "to_string",
+                    "value": {
+                      "op": "input",
+                      "pointer": "/query"
+                    }
+                  },
+                  "page": {
+                    "op": "input",
+                    "pointer": "/page"
+                  },
+                  "page_size": {
+                    "op": "input",
+                    "pointer": "/page_size"
+                  }
+                }
+              },
+              "result_shape": {
+                "kind": "object",
+                "required_keys": [
+                  "page",
+                  "page_size",
+                  "players",
+                  "query"
+                ]
+              },
+              "expect": {
+                "wait": null,
+                "egress_rule_ids": [
+                  "page_script_schnellsuche_ergebnis_schnellsuche"
+                ],
+                "minimum_matching_requests": 0,
+                "maximum_matching_requests": 6
+              },
+              "request_body_limits": {
+                "max_encoded_request_body_bytes_per_script": 0,
+                "max_single_request_body_bytes": 0,
+                "max_encoded_request_body_bytes_by_rule": {
+                  "page_script_schnellsuche_ergebnis_schnellsuche": 0
+                }
+              }
+            },
+            "prerequisites": [],
+            "replay": "safe_read"
+          }
+        ]
+      },
+      "get_player_profile": {
+        "description": "One player with club, contract, position, height, foot and market value.",
+        "visibility": "public",
+        "effect": "read",
+        "authentication": {
+          "mode": "none"
+        },
+        "request_origins": [],
+        "navigation_origins": [
+          "https://www.transfermarkt.com"
+        ],
+        "origin_traffic_policies": [
+          {
+            "origin": "https://www.transfermarkt.com",
+            "max_concurrency": 1,
+            "requests_per_second": 1,
+            "burst": 1,
+            "min_delay_ms": 1000,
+            "max_redirect_hops": 2,
+            "circuit_breaker": {
+              "transient_failure_threshold": 2,
+              "transient_window_ms": 30000,
+              "cooldown_ms": 60000
+            }
+          }
+        ],
+        "browser_resources": {
+          "egress_rules": [
+            {
+              "rule_id": "navigation_player_profile",
+              "phase": "navigation",
+              "origin": "https://www.transfermarkt.com",
+              "methods": [
+                "GET"
+              ],
+              "route": {
+                "path": {
+                  "kind": "template",
+                  "value": "/:slug/profil/spieler/:digits"
+                },
+                "query": {
+                  "kind": "none"
+                }
+              },
+              "resource_types": [
+                "document"
+              ],
+              "max_requests": 2,
+              "max_encoded_request_body_bytes": 0,
+              "max_encoded_response_bytes": 8388608
+            }
+          ],
+          "max_requests_per_browser_task": 2,
+          "max_encoded_request_body_bytes_per_browser_task": 0,
+          "max_encoded_response_bytes_per_browser_task": 16777216,
+          "max_proxy_wire_bytes_per_browser_task": 33554432,
+          "max_single_request_body_bytes": 0,
+          "max_single_response_bytes": 8388608,
+          "service_workers": "block",
+          "downloads": "block",
+          "popups": "block",
+          "websockets": "block",
+          "webtransport": "block",
+          "webrtc_direct_egress": "block",
+          "browser_cache": "block"
+        },
+        "max_target_requests_per_call": 2,
+        "max_encoded_outcome_bytes": 4096,
+        "call_timeouts": {
+          "per_request_timeout_ms": 30000,
+          "total_timeout_ms": 90000
+        },
+        "call_retry_policy": {
+          "max_retries": 0,
+          "on": [],
+          "base_delay_ms": 100,
+          "max_delay_ms": 100,
+          "jitter_ratio": 0,
+          "honor_structural_retry_after": false
+        },
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "player_id": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "player_id"
+          ],
+          "additionalProperties": false
+        },
+        "outcomes": [
+          {
+            "outcome_id": "get_player_profile_result",
+            "class": "success",
+            "output_schema": {
+              "type": "object",
+              "properties": {
+                "player_id": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "club": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "name": {
+                      "type": "string",
+                      "nullable": true
+                    }
+                  },
+                  "required": [],
+                  "additionalProperties": false
+                },
+                "contract_expires": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "position": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "height_m": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "foot": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "market_value": {
+                  "type": "object",
+                  "properties": {
+                    "currency": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "amount": {
+                      "type": "number",
+                      "nullable": true
+                    },
+                    "display": {
+                      "type": "string",
+                      "nullable": true
+                    }
+                  },
+                  "required": [],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "player_id",
+                "club",
+                "market_value"
+              ],
+              "additionalProperties": false
+            },
+            "cases": [
+              {
+                "case_id": "get_player_profile_ok",
+                "strategy_ids": [
+                  "get_player_profile_v1"
+                ],
+                "matcher": {
+                  "op": "all",
+                  "items": [
+                    {
+                      "op": "status_in",
+                      "values": [
+                        200
+                      ]
+                    },
+                    {
+                      "op": "body_kind",
+                      "value": "json_object"
+                    }
+                  ]
+                },
+                "projection": {
+                  "kind": "body"
+                },
+                "assertions": [],
+                "retry_after": null
+              }
+            ]
+          }
+        ],
+        "control": null,
+        "collection": null,
+        "strategies": [
+          {
+            "kind": "browser_page_script",
+            "strategy_id": "get_player_profile_v1",
+            "url": {
+              "op": "concat",
+              "values": [
+                {
+                  "op": "literal",
+                  "value": "https://www.transfermarkt.com/-/profil/spieler/"
+                },
+                {
+                  "op": "to_string",
+                  "value": {
+                    "op": "input",
+                    "pointer": "/player_id"
+                  }
+                }
+              ]
+            },
+            "wait": {
+              "kind": "dom_content_loaded"
+            },
+            "interaction": null,
+            "program": {
+              "source": "async (args) => await ((()=>{const text=e=>e?.textContent?.trim().replace(/\\s+/g,' ')||'';const cells=[...document.querySelectorAll('.info-table__content')];const val=label=>{const i=cells.findIndex(e=>text(e)===label);return i>=0?text(cells[i+1]):''};const clubCell=cells.find(e=>text(e)==='Current club:')?.nextElementSibling;const clubA=clubCell?.querySelector('a[href*=\"/verein/\"]');const mvA=document.querySelector('a.data-header__market-value-wrapper[href*=\"/spieler/\"]');const playerHref=mvA?.getAttribute('href')||'';const clubHref=clubA?.getAttribute('href')||'';const mvText=text(mvA).replace(/Last update:.*/,'').trim();const mm=mvText.match(/([\\d.,]+)\\s*([KMB])?/i);const mult={K:1e3,M:1e6,B:1e9};const amount=mm?Math.round(parseFloat(mm[1].replace(',','.'))*(mult[(mm[2]||'').toUpperCase()]||1)):null;const h=val('Height:');return {player_id:(playerHref.match(/\\/spieler\\/(\\d+)/)||[])[1]||'',name:text(document.querySelector('h1')).replace(/^#\\d+\\s*/,''),club:{id:(clubHref.match(/\\/verein\\/(\\d+)/)||[])[1]||'',name:clubA?.getAttribute('title')||text(clubCell)},contract_expires:val('Contract expires:'),position:val('Position:'),height_m:parseFloat(h.replace(',','.')),foot:val('Foot:'),market_value:{currency:mvText.includes('€')?'EUR':mvText.includes('£')?'GBP':mvText.includes('$')?'USD':'',amount,display:mvText}}})())",
+              "source_digest": null,
+              "arguments": {
+                "op": "object",
+                "fields": {
+                  "player_id": {
+                    "op": "to_string",
+                    "value": {
+                      "op": "input",
+                      "pointer": "/player_id"
+                    }
+                  }
+                }
+              },
+              "result_shape": {
+                "kind": "object",
+                "required_keys": [
+                  "club",
+                  "market_value",
+                  "player_id"
+                ]
+              },
+              "expect": {
+                "wait": null,
+                "egress_rule_ids": [],
+                "minimum_matching_requests": 0,
+                "maximum_matching_requests": 0
+              },
+              "request_body_limits": {
+                "max_encoded_request_body_bytes_per_script": 0,
+                "max_single_request_body_bytes": 0,
+                "max_encoded_request_body_bytes_by_rule": {}
+              }
+            },
+            "prerequisites": [],
+            "replay": "safe_read"
+          }
+        ]
+      },
+      "list_team_squad": {
+        "description": "Squad for one club with player, age, position and value.",
+        "visibility": "public",
+        "effect": "read",
+        "authentication": {
+          "mode": "none"
+        },
+        "request_origins": [],
+        "navigation_origins": [
+          "https://www.transfermarkt.com"
+        ],
+        "origin_traffic_policies": [
+          {
+            "origin": "https://www.transfermarkt.com",
+            "max_concurrency": 1,
+            "requests_per_second": 1,
+            "burst": 1,
+            "min_delay_ms": 1000,
+            "max_redirect_hops": 2,
+            "circuit_breaker": {
+              "transient_failure_threshold": 2,
+              "transient_window_ms": 30000,
+              "cooldown_ms": 60000
+            }
+          }
+        ],
+        "browser_resources": {
+          "egress_rules": [
+            {
+              "rule_id": "navigation_kader_verein_club_id",
+              "phase": "navigation",
+              "origin": "https://www.transfermarkt.com",
+              "methods": [
+                "GET"
+              ],
+              "route": {
+                "path": {
+                  "kind": "prefix",
+                  "value": "/-/kader/verein/"
+                },
+                "query": {
+                  "kind": "none"
+                }
+              },
+              "resource_types": [
+                "document"
+              ],
+              "max_requests": 4,
+              "max_encoded_request_body_bytes": 0,
+              "max_encoded_response_bytes": 8388608
+            }
+          ],
+          "max_requests_per_browser_task": 4,
+          "max_encoded_request_body_bytes_per_browser_task": 0,
+          "max_encoded_response_bytes_per_browser_task": 16777216,
+          "max_proxy_wire_bytes_per_browser_task": 33554432,
+          "max_single_request_body_bytes": 0,
+          "max_single_response_bytes": 8388608,
+          "service_workers": "block",
+          "downloads": "block",
+          "popups": "block",
+          "websockets": "block",
+          "webtransport": "block",
+          "webrtc_direct_egress": "block",
+          "browser_cache": "block"
+        },
+        "max_target_requests_per_call": 4,
+        "max_encoded_outcome_bytes": 4096,
+        "call_timeouts": {
+          "per_request_timeout_ms": 30000,
+          "total_timeout_ms": 90000
+        },
+        "call_retry_policy": {
+          "max_retries": 0,
+          "on": [],
+          "base_delay_ms": 100,
+          "max_delay_ms": 100,
+          "jitter_ratio": 0,
+          "honor_structural_retry_after": false
+        },
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "club_id": {
+              "type": "number"
+            },
+            "page": {
+              "type": "number"
+            },
+            "page_size": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "club_id",
+            "page",
+            "page_size"
+          ],
+          "additionalProperties": false
+        },
+        "outcomes": [
+          {
+            "outcome_id": "list_team_squad_result",
+            "class": "success",
+            "output_schema": {
+              "type": "object",
+              "properties": {
+                "club_id": {
+                  "type": "number"
+                },
+                "club": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "page": {
+                  "type": "number"
+                },
+                "page_size": {
+                  "type": "number"
+                },
+                "total_players": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "players": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "player_id": {
+                        "type": "number",
+                        "nullable": true
+                      },
+                      "player": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "age": {
+                        "type": "number",
+                        "nullable": true
+                      },
+                      "position": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "value_eur": {
+                        "type": "number",
+                        "nullable": true
+                      }
+                    },
+                    "required": [],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "club_id",
+                "page",
+                "page_size",
+                "players"
+              ],
+              "additionalProperties": false
+            },
+            "cases": [
+              {
+                "case_id": "list_team_squad_ok",
+                "strategy_ids": [
+                  "list_team_squad_v1"
+                ],
+                "matcher": {
+                  "op": "all",
+                  "items": [
+                    {
+                      "op": "status_in",
+                      "values": [
+                        200
+                      ]
+                    },
+                    {
+                      "op": "body_kind",
+                      "value": "json_object"
+                    }
+                  ]
+                },
+                "projection": {
+                  "kind": "body"
+                },
+                "assertions": [],
+                "retry_after": null
+              }
+            ]
+          }
+        ],
+        "control": null,
+        "collection": null,
+        "strategies": [
+          {
+            "kind": "browser_page_script",
+            "strategy_id": "list_team_squad_v1",
+            "url": {
+              "op": "concat",
+              "values": [
+                {
+                  "op": "literal",
+                  "value": "https://www.transfermarkt.com/-/kader/verein/"
+                },
+                {
+                  "op": "to_string",
+                  "value": {
+                    "op": "input",
+                    "pointer": "/club_id"
+                  }
+                }
+              ]
+            },
+            "wait": {
+              "kind": "dom_content_loaded"
+            },
+            "interaction": null,
+            "program": {
+              "source": "async (args) => { const parseValue = (s) => {\n  const t = (s || '').replace(/\\s/g, '').replace(/€/g, '').replace(/,/g, '.');\n  const m = t.match(/^([0-9]+(?:\\.[0-9]+)?)([KMB])?$/i);\n  if (!m) return 0;\n  const scale = {K:1e3,M:1e6,B:1e9}[((m[2] || '')).toUpperCase()] || 1;\n  return Math.round(Number(m[1]) * scale);\n};\nconst all = [...document.querySelectorAll('table.items > tbody > tr')].map(row => {\n  const profile = row.querySelector('td.posrela a[href*=\"/profil/spieler/\"]');\n  const href = profile?.getAttribute('href') || '';\n  const cells = row.querySelectorAll(':scope > td');\n  const position = row.querySelector('td.posrela table.inline-table tr:nth-child(2) td')?.textContent.trim() || '';\n  const valueText = row.querySelector('td.rechts.hauptlink')?.textContent.trim() || '';\n  const playerMatch = href.match(/\\/spieler\\/(\\d+)/);\n  return {\n    player_id: Number(playerMatch ? playerMatch[1] : 0),\n    player: profile?.textContent.trim() || '',\n    age: Number(cells[2]?.textContent.trim() || 0),\n    position,\n    value_eur: parseValue(valueText)\n  };\n}).filter(x => x.player_id > 0);\nconst canonical = document.querySelector('link[rel=\"canonical\"]')?.href || location.href;\nconst clubMatch = canonical.match(/\\/verein\\/(\\d+)/);\nconst page = Math.max(1, Number(args.page) || 1);\nconst pageSize = Math.min(50, Math.max(1, Number(args.page_size) || 10));\nconst start = (page - 1) * pageSize;\nreturn {\n  club_id: Number(clubMatch ? clubMatch[1] : 0),\n  club: document.querySelector('h1')?.textContent.trim() || '',\n  page,\n  page_size: pageSize,\n  total_players: all.length,\n  players: all.slice(start, start + pageSize)\n}; }",
+              "source_digest": null,
+              "arguments": {
+                "op": "object",
+                "fields": {
+                  "page": {
+                    "op": "input",
+                    "pointer": "/page"
+                  },
+                  "page_size": {
+                    "op": "input",
+                    "pointer": "/page_size"
+                  }
+                }
+              },
+              "result_shape": {
+                "kind": "object",
+                "required_keys": [
+                  "club_id",
+                  "page",
+                  "page_size",
+                  "players"
+                ]
+              },
+              "expect": {
+                "wait": null,
+                "egress_rule_ids": [],
+                "minimum_matching_requests": 0,
+                "maximum_matching_requests": 0
+              },
+              "request_body_limits": {
+                "max_encoded_request_body_bytes_per_script": 0,
+                "max_single_request_body_bytes": 0,
+                "max_encoded_request_body_bytes_by_rule": {}
+              }
+            },
+            "prerequisites": [],
+            "replay": "safe_read"
+          }
+        ]
+      }
+    }
+  }
+}

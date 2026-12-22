@@ -1,0 +1,226 @@
+{
+  "package_source_schema_version": 1,
+  "package": {
+    "package_schema_version": 1,
+    "package_id": "marca",
+    "version": "0.1.0",
+    "authentication_contracts": {},
+    "capabilities": {
+      "list_team_news": {
+        "description": "List recent sports headlines from a given club page with dates and links.",
+        "visibility": "public",
+        "effect": "read",
+        "authentication": {
+          "mode": "none"
+        },
+        "request_origins": [],
+        "navigation_origins": [
+          "https://www.marca.com"
+        ],
+        "origin_traffic_policies": [
+          {
+            "origin": "https://www.marca.com",
+            "max_concurrency": 1,
+            "requests_per_second": 1,
+            "burst": 1,
+            "min_delay_ms": 1000,
+            "max_redirect_hops": 2,
+            "circuit_breaker": {
+              "transient_failure_threshold": 2,
+              "transient_window_ms": 30000,
+              "cooldown_ms": 60000
+            }
+          }
+        ],
+        "browser_resources": {
+          "egress_rules": [
+            {
+              "rule_id": "navigation_futbol_team_html",
+              "phase": "navigation",
+              "origin": "https://www.marca.com",
+              "methods": [
+                "GET"
+              ],
+              "route": {
+                "path": {
+                  "kind": "prefix",
+                  "value": "/futbol/"
+                },
+                "query": {
+                  "kind": "none"
+                }
+              },
+              "resource_types": [
+                "document"
+              ],
+              "max_requests": 4,
+              "max_encoded_request_body_bytes": 0,
+              "max_encoded_response_bytes": 8388608
+            }
+          ],
+          "max_requests_per_browser_task": 4,
+          "max_encoded_request_body_bytes_per_browser_task": 0,
+          "max_encoded_response_bytes_per_browser_task": 16777216,
+          "max_proxy_wire_bytes_per_browser_task": 33554432,
+          "max_single_request_body_bytes": 0,
+          "max_single_response_bytes": 8388608,
+          "service_workers": "block",
+          "downloads": "block",
+          "popups": "block",
+          "websockets": "block",
+          "webtransport": "block",
+          "webrtc_direct_egress": "block",
+          "browser_cache": "block"
+        },
+        "max_target_requests_per_call": 4,
+        "max_encoded_outcome_bytes": 16384,
+        "call_timeouts": {
+          "per_request_timeout_ms": 30000,
+          "total_timeout_ms": 90000
+        },
+        "call_retry_policy": {
+          "max_retries": 0,
+          "on": [],
+          "base_delay_ms": 100,
+          "max_delay_ms": 100,
+          "jitter_ratio": 0,
+          "honor_structural_retry_after": false
+        },
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "team": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "team"
+          ],
+          "additionalProperties": false
+        },
+        "outcomes": [
+          {
+            "outcome_id": "list_team_news_result",
+            "class": "success",
+            "output_schema": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "title": {
+                    "type": "string",
+                    "nullable": true
+                  },
+                  "url": {
+                    "type": "string"
+                  },
+                  "date": {
+                    "type": "string",
+                    "nullable": true
+                  }
+                },
+                "required": [
+                  "url"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "cases": [
+              {
+                "case_id": "list_team_news_ok",
+                "strategy_ids": [
+                  "list_team_news_v1"
+                ],
+                "matcher": {
+                  "op": "all",
+                  "items": [
+                    {
+                      "op": "status_in",
+                      "values": [
+                        200
+                      ]
+                    },
+                    {
+                      "op": "body_kind",
+                      "value": "json_array"
+                    }
+                  ]
+                },
+                "projection": {
+                  "kind": "body"
+                },
+                "assertions": [],
+                "retry_after": null
+              }
+            ]
+          }
+        ],
+        "control": null,
+        "collection": null,
+        "strategies": [
+          {
+            "kind": "browser_page_script",
+            "strategy_id": "list_team_news_v1",
+            "url": {
+              "op": "concat",
+              "values": [
+                {
+                  "op": "literal",
+                  "value": "https://www.marca.com/futbol/"
+                },
+                {
+                  "op": "to_string",
+                  "value": {
+                    "op": "input",
+                    "pointer": "/team"
+                  }
+                },
+                {
+                  "op": "literal",
+                  "value": ".html"
+                }
+              ]
+            },
+            "wait": {
+              "kind": "dom_content_loaded"
+            },
+            "interaction": null,
+            "program": {
+              "source": "async (args) => { const teamSlug = args.team; const url = `https://www.marca.com/futbol/${teamSlug}.html`; if (window.location.href !== url) { window.location.href = url; await new Promise(r => setTimeout(r, 2000)); } const scripts = Array.from(document.querySelectorAll('script[type=\"application/ld+json\"]')); const collectionPage = scripts.find(s => s.textContent.includes('CollectionPage')); const jsonUrls = new Set(); if (collectionPage) { const data = JSON.parse(collectionPage.textContent); const items = data.mainEntity?.itemListElement || []; items.forEach(item => jsonUrls.add(item.url)); } const articles = Array.from(document.querySelectorAll('article')).map(a => { const link = a.querySelector('a[href]'); const heading = a.querySelector('h2'); if (link && heading) { return { url: link.href, title: heading.textContent }; } return null; }).filter(a => a && jsonUrls.has(a.url)); const result = articles.map(a => { const url = a.url; const match = url.match(/\\/(\\d{4})\\/(\\d{2})\\/(\\d{2})\\//); const date = match ? `${match[1]}-${match[2]}-${match[3]}` : null; return { title: a.title, url: a.url, date: date }; }); return result; }",
+              "source_digest": null,
+              "arguments": {
+                "op": "object",
+                "fields": {
+                  "team": {
+                    "op": "to_string",
+                    "value": {
+                      "op": "input",
+                      "pointer": "/team"
+                    }
+                  }
+                }
+              },
+              "result_shape": {
+                "kind": "array",
+                "required_keys": []
+              },
+              "expect": {
+                "wait": null,
+                "egress_rule_ids": [],
+                "minimum_matching_requests": 0,
+                "maximum_matching_requests": 0
+              },
+              "request_body_limits": {
+                "max_encoded_request_body_bytes_per_script": 0,
+                "max_single_request_body_bytes": 0,
+                "max_encoded_request_body_bytes_by_rule": {}
+              }
+            },
+            "prerequisites": [],
+            "replay": "safe_read"
+          }
+        ]
+      }
+    }
+  }
+}

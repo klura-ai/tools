@@ -1,0 +1,125 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "call",
+  "version": "0.1.5",
+  "capability": "list_team_squad",
+  "input": {
+    "club_id": 11,
+    "page": 1,
+    "page_size": 5
+  },
+  "responses": [
+    {
+      "strategy_id": "list_team_squad_v1",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "media_type": "application/json",
+        "body_kind": "json_object",
+        "body": {
+          "club_id": 11,
+          "club": "Arsenal FC",
+          "page": 1,
+          "page_size": 5,
+          "total_players": 24,
+          "players": [
+            {
+              "player_id": 262749,
+              "player": "David Raya",
+              "age": 31,
+              "position": "Goalkeeper",
+              "value_eur": 30000000
+            },
+            {
+              "player_id": 542586,
+              "player": "Illan Meslier",
+              "age": 26,
+              "position": "Goalkeeper",
+              "value_eur": 6000000
+            },
+            {
+              "player_id": 192279,
+              "player": "Kepa Arrizabalaga",
+              "age": 32,
+              "position": "Goalkeeper",
+              "value_eur": 5000000
+            },
+            {
+              "player_id": 495666,
+              "player": "William Saliba",
+              "age": 25,
+              "position": "Centre-Back",
+              "value_eur": 100000000
+            },
+            {
+              "player_id": 435338,
+              "player": "Gabriel",
+              "age": 28,
+              "position": "Centre-Back",
+              "value_eur": 75000000
+            }
+          ]
+        },
+        "target_requests": 1
+      }
+    }
+  ],
+  "expected": {
+    "result": {
+      "kind": "outcome",
+      "outcome_id": "list_team_squad_result",
+      "outcome_class": "success",
+      "case_id": "list_team_squad_ok",
+      "data": {
+        "club_id": 11,
+        "club": "Arsenal FC",
+        "page": 1,
+        "page_size": 5,
+        "total_players": 24,
+        "players": [
+          {
+            "player_id": 262749,
+            "player": "David Raya",
+            "age": 31,
+            "position": "Goalkeeper",
+            "value_eur": 30000000
+          },
+          {
+            "player_id": 542586,
+            "player": "Illan Meslier",
+            "age": 26,
+            "position": "Goalkeeper",
+            "value_eur": 6000000
+          },
+          {
+            "player_id": 192279,
+            "player": "Kepa Arrizabalaga",
+            "age": 32,
+            "position": "Goalkeeper",
+            "value_eur": 5000000
+          },
+          {
+            "player_id": 495666,
+            "player": "William Saliba",
+            "age": 25,
+            "position": "Centre-Back",
+            "value_eur": 100000000
+          },
+          {
+            "player_id": 435338,
+            "player": "Gabriel",
+            "age": 28,
+            "position": "Centre-Back",
+            "value_eur": 75000000
+          }
+        ]
+      },
+      "retry_after_ms": null,
+      "attempts": 1
+    }
+  },
+  "caller_bounds": null,
+  "input_mode_id": null
+}

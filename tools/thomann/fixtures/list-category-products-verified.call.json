@@ -1,0 +1,121 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "call",
+  "version": "0.1.2",
+  "capability": "list_category_products",
+  "input": {
+    "category_id": "e-gitarren",
+    "page": 1,
+    "page_size": 5
+  },
+  "responses": [
+    {
+      "strategy_id": "list_category_products_v1",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "media_type": "application/json",
+        "body_kind": "json_object",
+        "body": {
+          "category_id": "e-gitarren",
+          "page": 1,
+          "page_size": 5,
+          "products": [
+            {
+              "product_id": "392208",
+              "listing_id": "292467",
+              "name": "Harley Benton BM-75 Trans Red Deluxe Series",
+              "price_amount": 269,
+              "currency": "EUR"
+            },
+            {
+              "product_id": "549486",
+              "listing_id": "450144",
+              "name": "Harley Benton Electric Guitar Kit HB35-Style",
+              "price_amount": 149,
+              "currency": "EUR"
+            },
+            {
+              "product_id": "115992",
+              "listing_id": "92709",
+              "name": "Harley Benton Electric Guitar Kit Single Cut",
+              "price_amount": 89,
+              "currency": "EUR"
+            },
+            {
+              "product_id": "608649",
+              "listing_id": "509307",
+              "name": "ESP LTD Arrow-1000 CARS Fluence",
+              "price_amount": 1169,
+              "currency": "EUR"
+            },
+            {
+              "product_id": "449491",
+              "listing_id": "349910",
+              "name": "Harley Benton ST-20HSS SBK Standard Series",
+              "price_amount": 111,
+              "currency": "EUR"
+            }
+          ]
+        },
+        "target_requests": 1
+      }
+    }
+  ],
+  "expected": {
+    "result": {
+      "kind": "outcome",
+      "outcome_id": "list_category_products_result",
+      "outcome_class": "success",
+      "case_id": "list_category_products_ok",
+      "data": {
+        "category_id": "e-gitarren",
+        "page": 1,
+        "page_size": 5,
+        "products": [
+          {
+            "product_id": "392208",
+            "listing_id": "292467",
+            "name": "Harley Benton BM-75 Trans Red Deluxe Series",
+            "price_amount": 269,
+            "currency": "EUR"
+          },
+          {
+            "product_id": "549486",
+            "listing_id": "450144",
+            "name": "Harley Benton Electric Guitar Kit HB35-Style",
+            "price_amount": 149,
+            "currency": "EUR"
+          },
+          {
+            "product_id": "115992",
+            "listing_id": "92709",
+            "name": "Harley Benton Electric Guitar Kit Single Cut",
+            "price_amount": 89,
+            "currency": "EUR"
+          },
+          {
+            "product_id": "608649",
+            "listing_id": "509307",
+            "name": "ESP LTD Arrow-1000 CARS Fluence",
+            "price_amount": 1169,
+            "currency": "EUR"
+          },
+          {
+            "product_id": "449491",
+            "listing_id": "349910",
+            "name": "Harley Benton ST-20HSS SBK Standard Series",
+            "price_amount": 111,
+            "currency": "EUR"
+          }
+        ]
+      },
+      "retry_after_ms": null,
+      "attempts": 1
+    }
+  },
+  "caller_bounds": null,
+  "input_mode_id": null
+}
