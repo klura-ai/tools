@@ -3,7 +3,13 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 
-const { plannedCalls, failureOf, summary, reportIssues } = require('./live-check.js');
+const {
+  plannedCalls,
+  failureOf,
+  summary,
+  reportIssues,
+  unreadableOutput,
+} = require('./live-check.js');
 
 test('every public capability in the catalog has a fixture input to call it with', () => {
   const packages = plannedCalls();
@@ -64,4 +70,11 @@ test('issues open for a newly failing package, continue while it fails and close
     return args[1] === 'list' ? JSON.stringify([{ number: 9, title: 'Live check failing: alpha' }]) : '';
   };
   assert.deepEqual(reportIssues(rows, stillOpen), ['commented #9 alpha']);
+});
+
+test('output that is not a JSON answer is described by size and never quoted', () => {
+  assert.equal(unreadableOutput(''), 'no output');
+  const described = unreadableOutput('{"reviews":[{"author":"Someone Real"');
+  assert.equal(described, 'no JSON answer in 36 bytes of output');
+  assert.ok(!described.includes('Someone'));
 });

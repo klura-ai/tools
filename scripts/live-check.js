@@ -79,10 +79,18 @@ function runCli(args, home, timeoutMs) {
       try {
         resolve(JSON.parse(output));
       } catch {
-        resolve({ kind: 'cli_failure', reason: output.trim().slice(0, 300) });
+        // The output can hold what the site returned, and this text ends up in a
+        // public log and issue, so say only how much there was.
+        resolve({ kind: 'cli_failure', reason: unreadableOutput(output) });
       }
     });
   });
+}
+
+/** Describes output that was not a JSON answer without repeating any of it. */
+function unreadableOutput(output) {
+  const bytes = Buffer.byteLength(output);
+  return bytes === 0 ? 'no output' : `no JSON answer in ${bytes} bytes of output`;
 }
 
 const pause = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
@@ -261,4 +269,11 @@ if (require.main === module) {
   });
 }
 
-module.exports = { plannedCalls, failureOf, failuresByPackage, summary, reportIssues };
+module.exports = {
+  unreadableOutput,
+  plannedCalls,
+  failureOf,
+  failuresByPackage,
+  summary,
+  reportIssues,
+};
