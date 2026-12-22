@@ -1,0 +1,241 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "call",
+  "version": "0.2.0",
+  "capability": "list_tag_stories",
+  "input": {
+    "tag": "programming"
+  },
+  "responses": [
+    {
+      "strategy_id": "list_tag_stories_v2",
+      "response": {
+        "status": 200,
+        "headers": {},
+        "media_type": "application/json",
+        "body_kind": "json_object",
+        "body": {
+          "stories": [
+            {
+              "author_id": "member1",
+              "author_name": "Member 1",
+              "slug": "50-years-of-the-tree-swing-meme-what-has-ai-changed",
+              "story_id": "6b12360d7ec4ce5a78825525",
+              "title": "50 Years of the Tree Swing Meme: What Has AI Changed?"
+            },
+            {
+              "author_id": "member2",
+              "author_name": "Member 2",
+              "slug": "how-to-turn-a-zoom-meeting-into-a-wi-fi-access-point-placement-map-with-ai",
+              "story_id": "6b09beeadeaf3abeeb54a17a",
+              "title": "How to Turn a Zoom Meeting Into a Wi-Fi Access Point Placement Map With AI"
+            },
+            {
+              "author_id": "member3",
+              "author_name": "Member 3",
+              "slug": "7-git-mistakes-beginners-make-and-how-to-fix-each-one-in-two-minutes",
+              "story_id": "6afee831e7b018e962338f88",
+              "title": "7 Git Mistakes Beginners Make (and How to Fix Each One in Two Minutes)"
+            },
+            {
+              "author_id": "member4",
+              "author_name": "Member 4",
+              "slug": "the-mcp-tool-your-ai-agent-trusts-may-no-longer-be-the-same-tool",
+              "story_id": "6b12f1ae7ec4ce5a788ad548",
+              "title": "The MCP Tool Your AI Agent Trusts May No Longer Be the Same Tool"
+            },
+            {
+              "author_id": "member5",
+              "author_name": "Member 5",
+              "slug": "ai-coding-tip-044-turn-each-requirement-into-an-executable-acceptance-test",
+              "story_id": "6b145d447ec4ce5a7899e76e",
+              "title": "AI Coding Tip 044 - Turn Each Requirement Into an Executable Acceptance Test"
+            },
+            {
+              "author_id": "member6",
+              "author_name": "Member 6",
+              "slug": "meet-the-writer-hacker-noons-contributor-ilia-zherlitsin-c-and-unreal-engine-developer",
+              "story_id": "6aea9200c1bba1a5c2e648c1",
+              "title": "Meet the Writer: Hacker Noon's Contributor Ilia Zherlitsin, [C++ & Unreal Engine Developer]"
+            },
+            {
+              "author_id": "member7",
+              "author_name": "Member 7",
+              "slug": "i-thought-ai-had-replaced-me-before-my-tech-career-even-began",
+              "story_id": "6b15e7217ec4ce5a78a636e9",
+              "title": "I Thought AI Had Replaced Me Before My Tech Career Even Began"
+            },
+            {
+              "author_id": "member8",
+              "author_name": "Member 8",
+              "slug": "i-tested-17-decision-models-against-6-llms-heres-what-actually-works",
+              "story_id": "6b0edd81cfc0d33ddb99f6d4",
+              "title": "I Tested 17 Decision Models Against 6 LLMs: Here’s What Actually Works"
+            },
+            {
+              "author_id": "member9",
+              "author_name": "Member 9",
+              "slug": "ai-is-everywhere-but-where-are-the-productivity-gains",
+              "story_id": "6b059d035a7e3230735ae294",
+              "title": "AI Is Everywhere, but Where Are the Productivity Gains?"
+            },
+            {
+              "author_id": "member10",
+              "author_name": "Member 10",
+              "slug": "is-ai-going-to-replace-programming-in-2027",
+              "story_id": "6b043ba3b99e6b07af343d3c",
+              "title": "Is AI Going to Replace Programming in 2027?"
+            },
+            {
+              "author_id": "member8",
+              "author_name": "Member 8",
+              "slug": "how-stale-postgresql-statistics-made-a-query-580-times-slower",
+              "story_id": "6afc50831dd2fe9f7b9da9c2",
+              "title": "How Stale PostgreSQL Statistics Made a Query 580 Times Slower"
+            },
+            {
+              "author_id": "member5",
+              "author_name": "Member 5",
+              "slug": "ai-coding-tip-042-reject-any-vibe-coded-diff-that-goes-beyond-the-spec",
+              "story_id": "6b01ad7b1cf363fafdb4a41b",
+              "title": "AI Coding Tip 042 - Reject Any Vibe-coded Diff That Goes Beyond the Spec"
+            },
+            {
+              "author_id": "member11",
+              "author_name": "Member 11",
+              "slug": "lumi-4b-ai-model-everything-you-need-to-know",
+              "story_id": "6af8743f2d86d3326355dcd3",
+              "title": "Lumi-4B AI Model: Everything You Need to Know"
+            },
+            {
+              "author_id": "member9",
+              "author_name": "Member 9",
+              "slug": "vibe-coding-is-repeating-the-history-of-spreadsheets-only-much-faster",
+              "story_id": "6afc62580f8df60842527ee0",
+              "title": "Vibe Coding Is Repeating the History of Spreadsheets, Only Much Faster"
+            }
+          ],
+          "tag": "programming",
+          "total_stories": 7975
+        },
+        "target_requests": 1
+      }
+    }
+  ],
+  "expected": {
+    "result": {
+      "kind": "outcome",
+      "outcome_id": "list_tag_stories_result",
+      "outcome_class": "success",
+      "case_id": "list_tag_stories_ok",
+      "data": {
+        "stories": [
+          {
+            "author_id": "member1",
+            "author_name": "Member 1",
+            "slug": "50-years-of-the-tree-swing-meme-what-has-ai-changed",
+            "story_id": "6b12360d7ec4ce5a78825525",
+            "title": "50 Years of the Tree Swing Meme: What Has AI Changed?"
+          },
+          {
+            "author_id": "member2",
+            "author_name": "Member 2",
+            "slug": "how-to-turn-a-zoom-meeting-into-a-wi-fi-access-point-placement-map-with-ai",
+            "story_id": "6b09beeadeaf3abeeb54a17a",
+            "title": "How to Turn a Zoom Meeting Into a Wi-Fi Access Point Placement Map With AI"
+          },
+          {
+            "author_id": "member3",
+            "author_name": "Member 3",
+            "slug": "7-git-mistakes-beginners-make-and-how-to-fix-each-one-in-two-minutes",
+            "story_id": "6afee831e7b018e962338f88",
+            "title": "7 Git Mistakes Beginners Make (and How to Fix Each One in Two Minutes)"
+          },
+          {
+            "author_id": "member4",
+            "author_name": "Member 4",
+            "slug": "the-mcp-tool-your-ai-agent-trusts-may-no-longer-be-the-same-tool",
+            "story_id": "6b12f1ae7ec4ce5a788ad548",
+            "title": "The MCP Tool Your AI Agent Trusts May No Longer Be the Same Tool"
+          },
+          {
+            "author_id": "member5",
+            "author_name": "Member 5",
+            "slug": "ai-coding-tip-044-turn-each-requirement-into-an-executable-acceptance-test",
+            "story_id": "6b145d447ec4ce5a7899e76e",
+            "title": "AI Coding Tip 044 - Turn Each Requirement Into an Executable Acceptance Test"
+          },
+          {
+            "author_id": "member6",
+            "author_name": "Member 6",
+            "slug": "meet-the-writer-hacker-noons-contributor-ilia-zherlitsin-c-and-unreal-engine-developer",
+            "story_id": "6aea9200c1bba1a5c2e648c1",
+            "title": "Meet the Writer: Hacker Noon's Contributor Ilia Zherlitsin, [C++ & Unreal Engine Developer]"
+          },
+          {
+            "author_id": "member7",
+            "author_name": "Member 7",
+            "slug": "i-thought-ai-had-replaced-me-before-my-tech-career-even-began",
+            "story_id": "6b15e7217ec4ce5a78a636e9",
+            "title": "I Thought AI Had Replaced Me Before My Tech Career Even Began"
+          },
+          {
+            "author_id": "member8",
+            "author_name": "Member 8",
+            "slug": "i-tested-17-decision-models-against-6-llms-heres-what-actually-works",
+            "story_id": "6b0edd81cfc0d33ddb99f6d4",
+            "title": "I Tested 17 Decision Models Against 6 LLMs: Here’s What Actually Works"
+          },
+          {
+            "author_id": "member9",
+            "author_name": "Member 9",
+            "slug": "ai-is-everywhere-but-where-are-the-productivity-gains",
+            "story_id": "6b059d035a7e3230735ae294",
+            "title": "AI Is Everywhere, but Where Are the Productivity Gains?"
+          },
+          {
+            "author_id": "member10",
+            "author_name": "Member 10",
+            "slug": "is-ai-going-to-replace-programming-in-2027",
+            "story_id": "6b043ba3b99e6b07af343d3c",
+            "title": "Is AI Going to Replace Programming in 2027?"
+          },
+          {
+            "author_id": "member8",
+            "author_name": "Member 8",
+            "slug": "how-stale-postgresql-statistics-made-a-query-580-times-slower",
+            "story_id": "6afc50831dd2fe9f7b9da9c2",
+            "title": "How Stale PostgreSQL Statistics Made a Query 580 Times Slower"
+          },
+          {
+            "author_id": "member5",
+            "author_name": "Member 5",
+            "slug": "ai-coding-tip-042-reject-any-vibe-coded-diff-that-goes-beyond-the-spec",
+            "story_id": "6b01ad7b1cf363fafdb4a41b",
+            "title": "AI Coding Tip 042 - Reject Any Vibe-coded Diff That Goes Beyond the Spec"
+          },
+          {
+            "author_id": "member11",
+            "author_name": "Member 11",
+            "slug": "lumi-4b-ai-model-everything-you-need-to-know",
+            "story_id": "6af8743f2d86d3326355dcd3",
+            "title": "Lumi-4B AI Model: Everything You Need to Know"
+          },
+          {
+            "author_id": "member9",
+            "author_name": "Member 9",
+            "slug": "vibe-coding-is-repeating-the-history-of-spreadsheets-only-much-faster",
+            "story_id": "6afc62580f8df60842527ee0",
+            "title": "Vibe Coding Is Repeating the History of Spreadsheets, Only Much Faster"
+          }
+        ],
+        "tag": "programming",
+        "total_stories": 7975
+      },
+      "retry_after_ms": null,
+      "attempts": 1
+    }
+  },
+  "caller_bounds": null,
+  "input_mode_id": null
+}
