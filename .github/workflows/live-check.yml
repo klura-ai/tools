@@ -6,9 +6,6 @@ on:
   schedule:
     - cron: '41 5 * * *'
   workflow_dispatch:
-  push:
-    branches:
-      - daily-live-check
 
 permissions:
   contents: read
