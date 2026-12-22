@@ -1,0 +1,67 @@
+'use strict';
+
+const test = require('node:test');
+const assert = require('node:assert/strict');
+
+const { plannedCalls, failureOf, summary, reportIssues } = require('./live-check.js');
+
+test('every public capability in the catalog has a fixture input to call it with', () => {
+  const packages = plannedCalls();
+  assert.ok(packages.length >= 27);
+  const missing = packages.flatMap(({ packageId, calls }) =>
+    calls.filter((call) => call.input === undefined).map((call) => `${packageId}.${call.capability}`),
+  );
+  assert.deepEqual(missing, []);
+  const github = packages.find(({ packageId }) => packageId === 'github');
+  assert.ok(github.calls.some((call) => call.capability === 'get_repository'));
+});
+
+test('only a success outcome passes', () => {
+  const outcome = { kind: 'outcome', outcome_class: 'success', data: {} };
+  assert.equal(failureOf({ kind: 'call', result: outcome }), null);
+  assert.equal(
+    failureOf({ result: { kind: 'failure', code: 'request_timeout', reason: 'deadline expired' } }),
+    'request_timeout: deadline expired',
+  );
+  assert.equal(failureOf({ result: { kind: 'outcome', outcome_class: 'domain_error' } }), 'outcome');
+  assert.equal(failureOf({ kind: 'cli_failure', reason: 'boom' }), 'cli_failure: boom');
+});
+
+const rows = [
+  { packageId: 'alpha', capability: 'search', failure: null, attempts: 1 },
+  { packageId: 'alpha', capability: 'get', failure: 'request_blocked: outside policy', attempts: 2 },
+  { packageId: 'beta', capability: 'search', failure: null, attempts: 2 },
+  { packageId: 'gamma', capability: 'search', failure: null, attempts: 1 },
+];
+
+test('the summary counts capabilities and packages and names what failed', () => {
+  const text = summary(rows);
+  assert.match(text, /3 of 4 capabilities answered; 2 of 3 packages are fully working\./);
+  assert.match(text, /Passed on the second attempt: `beta\.search`\./);
+  assert.match(text, /\| `alpha\.get` \| request_blocked: outside policy \|/);
+});
+
+test('issues open for a newly failing package, continue while it fails and close when it works', () => {
+  const calls = [];
+  const open = [
+    { number: 4, title: 'Live check failing: beta' },
+    { number: 5, title: 'Live check failing: delta' },
+    { number: 6, title: 'Static registry release failed' },
+  ];
+  const run = (args) => {
+    calls.push(args);
+    return args[1] === 'list' ? JSON.stringify(open) : '';
+  };
+  assert.deepEqual(reportIssues(rows, run), ['opened alpha', 'closed #4 beta']);
+  assert.deepEqual(calls[1].slice(0, 4), ['issue', 'create', '--title', 'Live check failing: alpha']);
+  assert.deepEqual(calls[2].slice(0, 3), ['issue', 'close', '4']);
+  // delta was not checked in this run, so its issue is left alone.
+  assert.equal(calls.length, 3);
+
+  const again = [];
+  const stillOpen = (args) => {
+    again.push(args);
+    return args[1] === 'list' ? JSON.stringify([{ number: 9, title: 'Live check failing: alpha' }]) : '';
+  };
+  assert.deepEqual(reportIssues(rows, stillOpen), ['commented #9 alpha']);
+});
