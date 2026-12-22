@@ -1,0 +1,368 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "call",
+  "version": "0.1.2",
+  "capability": "list_category_products",
+  "input": {
+    "category_path": "mobilt/powerbank",
+    "page": "1"
+  },
+  "responses": [
+    {
+      "strategy_id": "list_category_products_v1",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "media_type": "application/json",
+        "body_kind": "json_object",
+        "body": {
+          "category_name": "Powerbank",
+          "total_product_count": 51,
+          "products": [
+            {
+              "id": "88996",
+              "name": "Linocell Powerbank 165 W PD 27 600 mAh",
+              "price_incl_vat": 699,
+              "price_excl_vat": 559.2,
+              "currency": "SEK",
+              "url": "https://www.kjell.com/se/produkter/mobilt/powerbank/linocell-powerbank-165-w-pd-27-600-mah-p88996"
+            },
+            {
+              "id": "88985",
+              "name": "Anker Powerbank 165 W 25000 mAh med kablar",
+              "price_incl_vat": 1199,
+              "price_excl_vat": 959.2,
+              "currency": "SEK",
+              "url": "https://www.kjell.com/se/produkter/mobilt/powerbank/anker-powerbank-165-w-25000-mah-med-kablar-p88985"
+            },
+            {
+              "id": "80205",
+              "name": "Linocell Powerbank 5000 mAh Svart",
+              "price_incl_vat": 149.9,
+              "price_excl_vat": 119.92,
+              "currency": "SEK",
+              "url": "https://www.kjell.com/se/produkter/mobilt/powerbank/linocell-powerbank-5000-mah-svart-p80205"
+            },
+            {
+              "id": "20622",
+              "name": "Linocell Magnetisk powerbank 5000 mAh",
+              "price_incl_vat": 149,
+              "price_excl_vat": 119.2,
+              "currency": "SEK",
+              "url": "https://www.kjell.com/se/produkter/mobilt/powerbank/linocell-magnetisk-powerbank-5000-mah-p20622"
+            },
+            {
+              "id": "20695",
+              "name": "Linocell Magnetisk powerbank 5000 mAh",
+              "price_incl_vat": 199.9,
+              "price_excl_vat": 159.92,
+              "currency": "SEK",
+              "url": "https://www.kjell.com/se/produkter/mobilt/powerbank/linocell-magnetisk-powerbank-5000-mah-p20695"
+            },
+            {
+              "id": "20693",
+              "name": "Linocell Premium Ultra-slim magnetisk powerbank 20 W PD 5000 mAh",
+              "price_incl_vat": 499,
+              "price_excl_vat": 399.2,
+              "currency": "SEK",
+              "url": "https://www.kjell.com/se/produkter/mobilt/powerbank/linocell-premium-ultra-slim-magnetisk-powerbank-20-w-pd-5000-mah-p20693"
+            },
+            {
+              "id": "20694",
+              "name": "Linocell Premium Slim magnetisk powerbank 20 W PD 10000 mAh",
+              "price_incl_vat": 699,
+              "price_excl_vat": 559.2,
+              "currency": "SEK",
+              "url": "https://www.kjell.com/se/produkter/mobilt/powerbank/linocell-premium-slim-magnetisk-powerbank-20-w-pd-10000-mah-p20694"
+            },
+            {
+              "id": "20623",
+              "name": "Linocell Magnetisk powerbank 10 000 mAh",
+              "price_incl_vat": 199,
+              "price_excl_vat": 159.2,
+              "currency": "SEK",
+              "url": "https://www.kjell.com/se/produkter/mobilt/powerbank/linocell-magnetisk-powerbank-10-000-mah-p20623"
+            },
+            {
+              "id": "80235",
+              "name": "Anker Nano powerbank 30 W 10000 mAh Svart",
+              "price_incl_vat": 390,
+              "price_excl_vat": 312,
+              "currency": "SEK",
+              "url": "https://www.kjell.com/se/produkter/mobilt/powerbank/anker-nano-powerbank-30-w-10000-mah-svart-p80235"
+            },
+            {
+              "id": "80207",
+              "name": "Linocell Powerbank 20000 mAh med 20W laddning Svart",
+              "price_incl_vat": 349.9,
+              "price_excl_vat": 279.92,
+              "currency": "SEK",
+              "url": "https://www.kjell.com/se/produkter/mobilt/powerbank/linocell-powerbank-20000-mah-med-20w-laddning-svart-p80207"
+            },
+            {
+              "id": "80236",
+              "name": "Anker Nano powerbank 30 W 10000 mAh Grön",
+              "price_incl_vat": 390,
+              "price_excl_vat": 312,
+              "currency": "SEK",
+              "url": "https://www.kjell.com/se/produkter/mobilt/powerbank/anker-nano-powerbank-30-w-10000-mah-gron-p80236"
+            },
+            {
+              "id": "80206",
+              "name": "Linocell Powerbank 10000 mAh med 20W laddning Svart",
+              "price_incl_vat": 249.9,
+              "price_excl_vat": 199.92,
+              "currency": "SEK",
+              "url": "https://www.kjell.com/se/produkter/mobilt/powerbank/linocell-powerbank-10000-mah-med-20w-laddning-svart-p80206"
+            },
+            {
+              "id": "20640",
+              "name": "Handvärmare med powerbank",
+              "price_incl_vat": 199.9,
+              "price_excl_vat": 159.92,
+              "currency": "SEK",
+              "url": "https://www.kjell.com/se/produkter/mobilt/powerbank/handvarmare-med-powerbank-p20640"
+            },
+            {
+              "id": "20696",
+              "name": "Linocell Magnetisk powerbank 10000 mAh",
+              "price_incl_vat": 299,
+              "price_excl_vat": 239.2,
+              "currency": "SEK",
+              "url": "https://www.kjell.com/se/produkter/mobilt/powerbank/linocell-magnetisk-powerbank-10000-mah-p20696"
+            },
+            {
+              "id": "21296",
+              "name": "Ugreen Nexode powerbank 20 000 mAh 165 W med inbyggd kabel",
+              "price_incl_vat": 699,
+              "price_excl_vat": 559.2,
+              "currency": "SEK",
+              "url": "https://www.kjell.com/se/produkter/mobilt/powerbank/ugreen-nexode-powerbank-20-000-mah-165-w-med-inbyggd-kabel-p21296"
+            },
+            {
+              "id": "69564",
+              "name": "Ugreen Nexode powerbank 25 000 mAh med TFT-display",
+              "price_incl_vat": 990,
+              "price_excl_vat": 792,
+              "currency": "SEK",
+              "url": "https://www.kjell.com/se/produkter/mobilt/powerbank/ugreen-nexode-powerbank-25-000-mah-med-tft-display-p69564"
+            },
+            {
+              "id": "89361",
+              "name": "Linocell Premium Powerbank 100 W 20000 mAh",
+              "price_incl_vat": 699,
+              "price_excl_vat": 559.2,
+              "currency": "SEK",
+              "url": "https://www.kjell.com/se/produkter/mobilt/powerbank/linocell-premium-powerbank-100-w-20000-mah-p89361"
+            },
+            {
+              "id": "88922",
+              "name": "Denver Powerbank med solpanel och ficklampa 20 000 mAh",
+              "price_incl_vat": 499,
+              "price_excl_vat": 399.2,
+              "currency": "SEK",
+              "url": "https://www.kjell.com/se/produkter/mobilt/powerbank/denver-powerbank-med-solpanel-och-ficklampa-20-000-mah-p88922"
+            },
+            {
+              "id": "80238",
+              "name": "Anker MagGo Powerbank Slim 10000mah Qi2",
+              "price_incl_vat": 949,
+              "price_excl_vat": 759.2,
+              "currency": "SEK",
+              "url": "https://www.kjell.com/se/produkter/mobilt/powerbank/anker-maggo-powerbank-slim-10000mah-qi2-p80238"
+            },
+            {
+              "id": "22739",
+              "name": "Linocell Powerbank med solcellsladdning 16000 mAh",
+              "price_incl_vat": 699,
+              "price_excl_vat": 559.2,
+              "currency": "SEK",
+              "url": "https://www.kjell.com/se/produkter/mobilt/powerbank/linocell-powerbank-med-solcellsladdning-16000-mah-p22739"
+            }
+          ]
+        },
+        "target_requests": 1
+      }
+    }
+  ],
+  "expected": {
+    "result": {
+      "kind": "outcome",
+      "outcome_id": "list_category_products_result",
+      "outcome_class": "success",
+      "case_id": "list_category_products_ok",
+      "data": {
+        "category_name": "Powerbank",
+        "total_product_count": 51,
+        "products": [
+          {
+            "id": "88996",
+            "name": "Linocell Powerbank 165 W PD 27 600 mAh",
+            "price_incl_vat": 699,
+            "price_excl_vat": 559.2,
+            "currency": "SEK",
+            "url": "https://www.kjell.com/se/produkter/mobilt/powerbank/linocell-powerbank-165-w-pd-27-600-mah-p88996"
+          },
+          {
+            "id": "88985",
+            "name": "Anker Powerbank 165 W 25000 mAh med kablar",
+            "price_incl_vat": 1199,
+            "price_excl_vat": 959.2,
+            "currency": "SEK",
+            "url": "https://www.kjell.com/se/produkter/mobilt/powerbank/anker-powerbank-165-w-25000-mah-med-kablar-p88985"
+          },
+          {
+            "id": "80205",
+            "name": "Linocell Powerbank 5000 mAh Svart",
+            "price_incl_vat": 149.9,
+            "price_excl_vat": 119.92,
+            "currency": "SEK",
+            "url": "https://www.kjell.com/se/produkter/mobilt/powerbank/linocell-powerbank-5000-mah-svart-p80205"
+          },
+          {
+            "id": "20622",
+            "name": "Linocell Magnetisk powerbank 5000 mAh",
+            "price_incl_vat": 149,
+            "price_excl_vat": 119.2,
+            "currency": "SEK",
+            "url": "https://www.kjell.com/se/produkter/mobilt/powerbank/linocell-magnetisk-powerbank-5000-mah-p20622"
+          },
+          {
+            "id": "20695",
+            "name": "Linocell Magnetisk powerbank 5000 mAh",
+            "price_incl_vat": 199.9,
+            "price_excl_vat": 159.92,
+            "currency": "SEK",
+            "url": "https://www.kjell.com/se/produkter/mobilt/powerbank/linocell-magnetisk-powerbank-5000-mah-p20695"
+          },
+          {
+            "id": "20693",
+            "name": "Linocell Premium Ultra-slim magnetisk powerbank 20 W PD 5000 mAh",
+            "price_incl_vat": 499,
+            "price_excl_vat": 399.2,
+            "currency": "SEK",
+            "url": "https://www.kjell.com/se/produkter/mobilt/powerbank/linocell-premium-ultra-slim-magnetisk-powerbank-20-w-pd-5000-mah-p20693"
+          },
+          {
+            "id": "20694",
+            "name": "Linocell Premium Slim magnetisk powerbank 20 W PD 10000 mAh",
+            "price_incl_vat": 699,
+            "price_excl_vat": 559.2,
+            "currency": "SEK",
+            "url": "https://www.kjell.com/se/produkter/mobilt/powerbank/linocell-premium-slim-magnetisk-powerbank-20-w-pd-10000-mah-p20694"
+          },
+          {
+            "id": "20623",
+            "name": "Linocell Magnetisk powerbank 10 000 mAh",
+            "price_incl_vat": 199,
+            "price_excl_vat": 159.2,
+            "currency": "SEK",
+            "url": "https://www.kjell.com/se/produkter/mobilt/powerbank/linocell-magnetisk-powerbank-10-000-mah-p20623"
+          },
+          {
+            "id": "80235",
+            "name": "Anker Nano powerbank 30 W 10000 mAh Svart",
+            "price_incl_vat": 390,
+            "price_excl_vat": 312,
+            "currency": "SEK",
+            "url": "https://www.kjell.com/se/produkter/mobilt/powerbank/anker-nano-powerbank-30-w-10000-mah-svart-p80235"
+          },
+          {
+            "id": "80207",
+            "name": "Linocell Powerbank 20000 mAh med 20W laddning Svart",
+            "price_incl_vat": 349.9,
+            "price_excl_vat": 279.92,
+            "currency": "SEK",
+            "url": "https://www.kjell.com/se/produkter/mobilt/powerbank/linocell-powerbank-20000-mah-med-20w-laddning-svart-p80207"
+          },
+          {
+            "id": "80236",
+            "name": "Anker Nano powerbank 30 W 10000 mAh Grön",
+            "price_incl_vat": 390,
+            "price_excl_vat": 312,
+            "currency": "SEK",
+            "url": "https://www.kjell.com/se/produkter/mobilt/powerbank/anker-nano-powerbank-30-w-10000-mah-gron-p80236"
+          },
+          {
+            "id": "80206",
+            "name": "Linocell Powerbank 10000 mAh med 20W laddning Svart",
+            "price_incl_vat": 249.9,
+            "price_excl_vat": 199.92,
+            "currency": "SEK",
+            "url": "https://www.kjell.com/se/produkter/mobilt/powerbank/linocell-powerbank-10000-mah-med-20w-laddning-svart-p80206"
+          },
+          {
+            "id": "20640",
+            "name": "Handvärmare med powerbank",
+            "price_incl_vat": 199.9,
+            "price_excl_vat": 159.92,
+            "currency": "SEK",
+            "url": "https://www.kjell.com/se/produkter/mobilt/powerbank/handvarmare-med-powerbank-p20640"
+          },
+          {
+            "id": "20696",
+            "name": "Linocell Magnetisk powerbank 10000 mAh",
+            "price_incl_vat": 299,
+            "price_excl_vat": 239.2,
+            "currency": "SEK",
+            "url": "https://www.kjell.com/se/produkter/mobilt/powerbank/linocell-magnetisk-powerbank-10000-mah-p20696"
+          },
+          {
+            "id": "21296",
+            "name": "Ugreen Nexode powerbank 20 000 mAh 165 W med inbyggd kabel",
+            "price_incl_vat": 699,
+            "price_excl_vat": 559.2,
+            "currency": "SEK",
+            "url": "https://www.kjell.com/se/produkter/mobilt/powerbank/ugreen-nexode-powerbank-20-000-mah-165-w-med-inbyggd-kabel-p21296"
+          },
+          {
+            "id": "69564",
+            "name": "Ugreen Nexode powerbank 25 000 mAh med TFT-display",
+            "price_incl_vat": 990,
+            "price_excl_vat": 792,
+            "currency": "SEK",
+            "url": "https://www.kjell.com/se/produkter/mobilt/powerbank/ugreen-nexode-powerbank-25-000-mah-med-tft-display-p69564"
+          },
+          {
+            "id": "89361",
+            "name": "Linocell Premium Powerbank 100 W 20000 mAh",
+            "price_incl_vat": 699,
+            "price_excl_vat": 559.2,
+            "currency": "SEK",
+            "url": "https://www.kjell.com/se/produkter/mobilt/powerbank/linocell-premium-powerbank-100-w-20000-mah-p89361"
+          },
+          {
+            "id": "88922",
+            "name": "Denver Powerbank med solpanel och ficklampa 20 000 mAh",
+            "price_incl_vat": 499,
+            "price_excl_vat": 399.2,
+            "currency": "SEK",
+            "url": "https://www.kjell.com/se/produkter/mobilt/powerbank/denver-powerbank-med-solpanel-och-ficklampa-20-000-mah-p88922"
+          },
+          {
+            "id": "80238",
+            "name": "Anker MagGo Powerbank Slim 10000mah Qi2",
+            "price_incl_vat": 949,
+            "price_excl_vat": 759.2,
+            "currency": "SEK",
+            "url": "https://www.kjell.com/se/produkter/mobilt/powerbank/anker-maggo-powerbank-slim-10000mah-qi2-p80238"
+          },
+          {
+            "id": "22739",
+            "name": "Linocell Powerbank med solcellsladdning 16000 mAh",
+            "price_incl_vat": 699,
+            "price_excl_vat": 559.2,
+            "currency": "SEK",
+            "url": "https://www.kjell.com/se/produkter/mobilt/powerbank/linocell-powerbank-med-solcellsladdning-16000-mah-p22739"
+          }
+        ]
+      },
+      "retry_after_ms": null,
+      "attempts": 1
+    }
+  },
+  "caller_bounds": null,
+  "input_mode_id": null
+}

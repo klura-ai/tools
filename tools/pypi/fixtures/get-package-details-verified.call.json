@@ -1,0 +1,83 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "call",
+  "version": "0.1.0",
+  "capability": "get_package_details",
+  "input": {
+    "package_name": "requests"
+  },
+  "responses": [
+    {
+      "strategy_id": "get_package_details_v1",
+      "response": {
+        "status": 200,
+        "headers": {},
+        "media_type": "application/json",
+        "body_kind": "json_object",
+        "body": {
+          "name": "requests",
+          "version": "2.34.2",
+          "package_url": "https://pypi.org/project/requests/",
+          "last_serial": 37059094,
+          "summary": "Python HTTP for Humans.",
+          "author": null,
+          "author_email": "Kenneth Reitz <maintainer@example.com>",
+          "maintainer": null,
+          "maintainer_email": "Ian Stapleton Cordasco <maintainer@example.com>, Nate Prewitt <maintainer@example.com>",
+          "license": "Apache-2.0",
+          "license_expression": null,
+          "requires_dist": [
+            "charset_normalizer<4,>=2",
+            "idna<4,>=2.5",
+            "urllib3<3,>=1.26",
+            "certifi>=2023.5.7",
+            "PySocks!=1.5.7,>=1.5.6; extra == \"socks\"",
+            "chardet<8,>=3.0.2; extra == \"use-chardet-on-py3\""
+          ],
+          "requires_python": ">=3.10",
+          "home_page": null,
+          "project_urls": {
+            "Documentation": "https://requests.readthedocs.io",
+            "Source": "https://github.com/psf/requests"
+          }
+        },
+        "target_requests": 1
+      }
+    }
+  ],
+  "expected": {
+    "result": {
+      "kind": "outcome",
+      "outcome_id": "get_package_details_result",
+      "outcome_class": "success",
+      "case_id": "get_package_details_ok",
+      "data": {
+        "name": "requests",
+        "version": "2.34.2",
+        "package_url": "https://pypi.org/project/requests/",
+        "last_serial": 37059094,
+        "summary": "Python HTTP for Humans.",
+        "author_email": "Kenneth Reitz <maintainer@example.com>",
+        "maintainer_email": "Ian Stapleton Cordasco <maintainer@example.com>, Nate Prewitt <maintainer@example.com>",
+        "license": "Apache-2.0",
+        "requires_dist": [
+          "charset_normalizer<4,>=2",
+          "idna<4,>=2.5",
+          "urllib3<3,>=1.26",
+          "certifi>=2023.5.7",
+          "PySocks!=1.5.7,>=1.5.6; extra == \"socks\"",
+          "chardet<8,>=3.0.2; extra == \"use-chardet-on-py3\""
+        ],
+        "requires_python": ">=3.10",
+        "project_urls": {
+          "Documentation": "https://requests.readthedocs.io",
+          "Source": "https://github.com/psf/requests"
+        }
+      },
+      "retry_after_ms": null,
+      "attempts": 1
+    }
+  },
+  "caller_bounds": null,
+  "input_mode_id": null
+}

@@ -1,0 +1,995 @@
+{
+  "package_source_schema_version": 1,
+  "package": {
+    "package_schema_version": 1,
+    "package_id": "mdn-web-docs",
+    "version": "1.0.4",
+    "authentication_contracts": {},
+    "capabilities": {
+      "get_page_metadata": {
+        "description": "Title, description, canonical URL and last-updated date for one page.",
+        "visibility": "public",
+        "effect": "read",
+        "authentication": {
+          "mode": "none"
+        },
+        "request_origins": [
+          "https://developer.mozilla.org"
+        ],
+        "navigation_origins": [],
+        "origin_traffic_policies": [
+          {
+            "origin": "https://developer.mozilla.org",
+            "max_concurrency": 1,
+            "requests_per_second": 1,
+            "burst": 1,
+            "min_delay_ms": 1000,
+            "max_redirect_hops": 2,
+            "circuit_breaker": {
+              "transient_failure_threshold": 2,
+              "transient_window_ms": 30000,
+              "cooldown_ms": 60000
+            }
+          }
+        ],
+        "browser_resources": null,
+        "max_target_requests_per_call": 2,
+        "max_encoded_outcome_bytes": 16384,
+        "call_timeouts": {
+          "per_request_timeout_ms": 15000,
+          "total_timeout_ms": 30000
+        },
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            }
+          },
+          "required": [
+            "path"
+          ],
+          "additionalProperties": false
+        },
+        "call_retry_policy": {
+          "max_retries": 1,
+          "on": [
+            "transport_failure"
+          ],
+          "base_delay_ms": 1000,
+          "max_delay_ms": 5000,
+          "jitter_ratio": 0.2,
+          "honor_structural_retry_after": true
+        },
+        "outcomes": [
+          {
+            "outcome_id": "page",
+            "class": "success",
+            "output_schema": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "short_title": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "mdn_url": {
+                  "type": "string"
+                },
+                "summary": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "locale": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "page_type": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "modified": {
+                  "type": "string",
+                  "nullable": true
+                }
+              },
+              "required": [
+                "mdn_url"
+              ],
+              "additionalProperties": false
+            },
+            "cases": [
+              {
+                "case_id": "page_read",
+                "strategy_ids": [
+                  "get_page_metadata_v1"
+                ],
+                "matcher": {
+                  "op": "all",
+                  "items": [
+                    {
+                      "op": "status_in",
+                      "values": [
+                        200
+                      ]
+                    },
+                    {
+                      "op": "body_kind",
+                      "value": "json_object"
+                    },
+                    {
+                      "op": "json_pointer",
+                      "pointer": "/doc/title",
+                      "test": "type",
+                      "value": null,
+                      "expected_type": "string"
+                    }
+                  ]
+                },
+                "projection": {
+                  "kind": "json_object",
+                  "entries": {
+                    "title": {
+                      "kind": "json_pointer",
+                      "pointer": "/doc/title"
+                    },
+                    "short_title": {
+                      "kind": "json_pointer",
+                      "pointer": "/doc/short_title"
+                    },
+                    "mdn_url": {
+                      "kind": "json_pointer",
+                      "pointer": "/doc/mdn_url"
+                    },
+                    "summary": {
+                      "kind": "json_pointer",
+                      "pointer": "/doc/summary"
+                    },
+                    "locale": {
+                      "kind": "json_pointer",
+                      "pointer": "/doc/locale"
+                    },
+                    "page_type": {
+                      "kind": "json_pointer",
+                      "pointer": "/doc/pageType"
+                    },
+                    "modified": {
+                      "kind": "json_pointer",
+                      "pointer": "/doc/modified"
+                    }
+                  }
+                },
+                "assertions": [],
+                "retry_after": null
+              }
+            ]
+          },
+          {
+            "outcome_id": "page_missing",
+            "class": "domain_error",
+            "output_schema": null,
+            "cases": [
+              {
+                "case_id": "not_found",
+                "strategy_ids": [
+                  "get_page_metadata_v1"
+                ],
+                "matcher": {
+                  "op": "all",
+                  "items": [
+                    {
+                      "op": "status_in",
+                      "values": [
+                        404
+                      ]
+                    }
+                  ]
+                },
+                "projection": {
+                  "kind": "none"
+                },
+                "assertions": [],
+                "retry_after": null
+              }
+            ]
+          }
+        ],
+        "control": null,
+        "collection": null,
+        "strategies": [
+          {
+            "kind": "http_request",
+            "context": "node",
+            "request": {
+              "strategy_id": "get_page_metadata_v1",
+              "method": "GET",
+              "base_url": "https://developer.mozilla.org",
+              "endpoint": {
+                "op": "concat",
+                "values": [
+                  {
+                    "op": "to_string",
+                    "value": {
+                      "op": "input",
+                      "pointer": "/path"
+                    }
+                  },
+                  {
+                    "op": "literal",
+                    "value": "/index.json"
+                  }
+                ]
+              },
+              "headers": {
+                "accept": {
+                  "op": "literal",
+                  "value": "application/json"
+                }
+              },
+              "query": {},
+              "body": null,
+              "response_body_limit_bytes": 1000000
+            },
+            "projection": {
+              "kind": "json"
+            },
+            "prerequisites": [],
+            "replay": "safe_read"
+          }
+        ]
+      },
+      "list_page_links": {
+        "description": "The first 100 in-site links on one MDN page, with their link text, for following within the documentation.",
+        "visibility": "public",
+        "effect": "read",
+        "authentication": {
+          "mode": "none"
+        },
+        "request_origins": [
+          "https://developer.mozilla.org"
+        ],
+        "navigation_origins": [],
+        "origin_traffic_policies": [
+          {
+            "origin": "https://developer.mozilla.org",
+            "max_concurrency": 1,
+            "requests_per_second": 2,
+            "burst": 2,
+            "min_delay_ms": 0,
+            "max_redirect_hops": 2,
+            "circuit_breaker": {
+              "transient_failure_threshold": 2,
+              "transient_window_ms": 30000,
+              "cooldown_ms": 60000
+            }
+          }
+        ],
+        "browser_resources": null,
+        "max_target_requests_per_call": 1,
+        "max_encoded_outcome_bytes": 16384,
+        "call_timeouts": {
+          "per_request_timeout_ms": 15000,
+          "total_timeout_ms": 20000
+        },
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            }
+          },
+          "required": [
+            "path"
+          ],
+          "additionalProperties": false
+        },
+        "call_retry_policy": {
+          "max_retries": 0,
+          "on": [],
+          "base_delay_ms": 100,
+          "max_delay_ms": 100,
+          "jitter_ratio": 0,
+          "honor_structural_retry_after": false
+        },
+        "outcomes": [
+          {
+            "outcome_id": "links",
+            "class": "success",
+            "output_schema": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "href": {
+                    "type": "string"
+                  },
+                  "text": {
+                    "type": "string",
+                    "nullable": true
+                  }
+                },
+                "required": [
+                  "href"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "cases": [
+              {
+                "case_id": "links_read",
+                "strategy_ids": [
+                  "mdn_list_page_links"
+                ],
+                "matcher": {
+                  "op": "all",
+                  "items": [
+                    {
+                      "op": "status_in",
+                      "values": [
+                        200
+                      ]
+                    },
+                    {
+                      "op": "body_kind",
+                      "value": "json_object"
+                    }
+                  ]
+                },
+                "projection": {
+                  "kind": "json_array_map",
+                  "items_pointer": "/links",
+                  "include_when": null,
+                  "projection": {
+                    "op": "object",
+                    "entries": {
+                      "href": {
+                        "op": "get",
+                        "from": "raw_item",
+                        "pointer": "/href"
+                      },
+                      "text": {
+                        "op": "get",
+                        "from": "raw_item",
+                        "pointer": "/text"
+                      }
+                    }
+                  },
+                  "limit": 100
+                },
+                "assertions": [],
+                "retry_after": null
+              }
+            ]
+          },
+          {
+            "outcome_id": "page_missing",
+            "class": "domain_error",
+            "output_schema": null,
+            "cases": [
+              {
+                "case_id": "not_found",
+                "strategy_ids": [
+                  "mdn_list_page_links"
+                ],
+                "matcher": {
+                  "op": "all",
+                  "items": [
+                    {
+                      "op": "status_in",
+                      "values": [
+                        404
+                      ]
+                    }
+                  ]
+                },
+                "projection": {
+                  "kind": "none"
+                },
+                "assertions": [],
+                "retry_after": null
+              }
+            ]
+          }
+        ],
+        "control": null,
+        "collection": null,
+        "strategies": [
+          {
+            "kind": "http_request",
+            "context": "node",
+            "request": {
+              "strategy_id": "mdn_list_page_links",
+              "method": "GET",
+              "base_url": "https://developer.mozilla.org",
+              "endpoint": {
+                "op": "input",
+                "pointer": "/path"
+              },
+              "headers": {},
+              "query": {},
+              "body": null,
+              "response_body_limit_bytes": 2097152
+            },
+            "projection": {
+              "kind": "html",
+              "extract": {
+                "links": {
+                  "selector": "a[href^=\"/\"]",
+                  "attr": null,
+                  "multiple": true,
+                  "fields": {
+                    "href": {
+                      "selector": ":scope",
+                      "attr": "href",
+                      "multiple": false
+                    },
+                    "text": {
+                      "selector": ":scope",
+                      "attr": null,
+                      "multiple": false
+                    }
+                  }
+                }
+              }
+            },
+            "prerequisites": [],
+            "replay": "safe_read"
+          }
+        ]
+      },
+      "crawl_section": {
+        "description": "Enumerate page URLs under one documentation section.",
+        "visibility": "public",
+        "effect": "read",
+        "authentication": {
+          "mode": "none"
+        },
+        "request_origins": [],
+        "navigation_origins": [
+          "https://developer.mozilla.org"
+        ],
+        "origin_traffic_policies": [
+          {
+            "origin": "https://developer.mozilla.org",
+            "max_concurrency": 1,
+            "requests_per_second": 1,
+            "burst": 1,
+            "min_delay_ms": 1000,
+            "max_redirect_hops": 2,
+            "circuit_breaker": {
+              "transient_failure_threshold": 2,
+              "transient_window_ms": 30000,
+              "cooldown_ms": 60000
+            }
+          }
+        ],
+        "browser_resources": {
+          "egress_rules": [
+            {
+              "rule_id": "navigation_en_us_docs_web",
+              "phase": "navigation",
+              "origin": "https://developer.mozilla.org",
+              "methods": [
+                "GET"
+              ],
+              "route": {
+                "path": {
+                  "kind": "exact",
+                  "value": "/en-US/docs/Web"
+                },
+                "query": {
+                  "kind": "none"
+                }
+              },
+              "resource_types": [
+                "document"
+              ],
+              "max_requests": 4,
+              "max_encoded_request_body_bytes": 0,
+              "max_encoded_response_bytes": 8388608
+            },
+            {
+              "rule_id": "page_script_sitemaps_en_us_sitemap_xml_gz",
+              "phase": "page_script",
+              "origin": "https://developer.mozilla.org",
+              "methods": [
+                "GET"
+              ],
+              "route": {
+                "path": {
+                  "kind": "exact",
+                  "value": "/sitemaps/en-us/sitemap.xml.gz"
+                },
+                "query": {
+                  "kind": "none"
+                }
+              },
+              "resource_types": [
+                "fetch",
+                "xhr"
+              ],
+              "max_requests": 6,
+              "max_encoded_request_body_bytes": 0,
+              "max_encoded_response_bytes": 8388608
+            }
+          ],
+          "max_requests_per_browser_task": 10,
+          "max_encoded_request_body_bytes_per_browser_task": 0,
+          "max_encoded_response_bytes_per_browser_task": 33554432,
+          "max_proxy_wire_bytes_per_browser_task": 67108864,
+          "max_single_request_body_bytes": 0,
+          "max_single_response_bytes": 8388608,
+          "service_workers": "block",
+          "downloads": "block",
+          "popups": "block",
+          "websockets": "block",
+          "webtransport": "block",
+          "webrtc_direct_egress": "block",
+          "browser_cache": "block"
+        },
+        "max_target_requests_per_call": 10,
+        "max_encoded_outcome_bytes": 8192,
+        "call_timeouts": {
+          "per_request_timeout_ms": 30000,
+          "total_timeout_ms": 90000
+        },
+        "call_retry_policy": {
+          "max_retries": 0,
+          "on": [],
+          "base_delay_ms": 100,
+          "max_delay_ms": 100,
+          "jitter_ratio": 0,
+          "honor_structural_retry_after": false
+        },
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "section": {
+              "type": "string"
+            },
+            "locale": {
+              "type": "string"
+            },
+            "page": {
+              "type": "number"
+            },
+            "page_size": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "section"
+          ],
+          "additionalProperties": false
+        },
+        "outcomes": [
+          {
+            "outcome_id": "crawl_section_result",
+            "class": "success",
+            "output_schema": {
+              "type": "object",
+              "properties": {
+                "total": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "page": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "page_size": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "items": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "url": {
+                        "type": "string"
+                      },
+                      "slug": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "url",
+                      "slug"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "items"
+              ],
+              "additionalProperties": false
+            },
+            "cases": [
+              {
+                "case_id": "crawl_section_ok",
+                "strategy_ids": [
+                  "crawl_section_v1"
+                ],
+                "matcher": {
+                  "op": "all",
+                  "items": [
+                    {
+                      "op": "status_in",
+                      "values": [
+                        200
+                      ]
+                    },
+                    {
+                      "op": "body_kind",
+                      "value": "json_object"
+                    }
+                  ]
+                },
+                "projection": {
+                  "kind": "body"
+                },
+                "assertions": [],
+                "retry_after": null
+              }
+            ]
+          }
+        ],
+        "control": null,
+        "collection": null,
+        "strategies": [
+          {
+            "kind": "browser_page_script",
+            "strategy_id": "crawl_section_v1",
+            "url": {
+              "op": "literal",
+              "value": "https://developer.mozilla.org/en-US/docs/Web"
+            },
+            "wait": {
+              "kind": "dom_content_loaded"
+            },
+            "interaction": null,
+            "program": {
+              "source": "async (args) => { for (const k of [\"locale\",\"page\",\"page_size\"]) { if (args[k] === '' || args[k] === null) delete args[k]; } return (async (args) => { const sitemapLocale = String(args.locale || 'en-US').toLowerCase();\nconst res = await fetch(`https://developer.mozilla.org/sitemaps/${sitemapLocale}/sitemap.xml.gz`);\nif (!res.ok) { throw new Error('sitemap fetch failed: ' + res.status); }\nconst text = await res.text();\nconst locs = [...text.matchAll(/<loc>(.*?)<\\/loc>/g)].map(m => m[1]);\nconst docLocale = args.locale || 'en-US';\nconst section = String(args.section || '').replace(/^\\/+|\\/+$/g, '');\nconst base = `https://developer.mozilla.org/${docLocale}/docs/${section}`;\nconst prefix = base + '/';\nconst seen = new Set();\nconst matched = [];\nfor (const u of locs) {\n  if (u === base || u.startsWith(prefix)) {\n    if (!seen.has(u)) { seen.add(u); matched.push({ url: u, slug: u.slice(u.indexOf('/docs/') + 6) }); }\n  }\n}\nconst total = matched.length;\nlet pageSize = Number(args.page_size) || 20;\nif (!(pageSize >= 1)) pageSize = 20;\nif (pageSize > 50) pageSize = 50;\nlet page = Number(args.page) || 1;\nif (!(page >= 1)) page = 1;\nconst start = (page - 1) * pageSize;\nconst items = matched.slice(start, start + pageSize);\nreturn { total, page, page_size: pageSize, items }; })(args); }",
+              "source_digest": null,
+              "arguments": {
+                "op": "input",
+                "pointer": ""
+              },
+              "result_shape": {
+                "kind": "object",
+                "required_keys": []
+              },
+              "expect": {
+                "wait": null,
+                "egress_rule_ids": [
+                  "page_script_sitemaps_en_us_sitemap_xml_gz"
+                ],
+                "minimum_matching_requests": 0,
+                "maximum_matching_requests": 6
+              },
+              "request_body_limits": {
+                "max_encoded_request_body_bytes_per_script": 0,
+                "max_single_request_body_bytes": 0,
+                "max_encoded_request_body_bytes_by_rule": {
+                  "page_script_sitemaps_en_us_sitemap_xml_gz": 0
+                }
+              }
+            },
+            "prerequisites": [],
+            "replay": "safe_read"
+          }
+        ]
+      },
+      "get_page_content": {
+        "description": "Clean article text and markdown for one page.",
+        "visibility": "public",
+        "effect": "read",
+        "authentication": {
+          "mode": "none"
+        },
+        "request_origins": [],
+        "navigation_origins": [
+          "https://developer.mozilla.org"
+        ],
+        "origin_traffic_policies": [
+          {
+            "origin": "https://developer.mozilla.org",
+            "max_concurrency": 1,
+            "requests_per_second": 1,
+            "burst": 1,
+            "min_delay_ms": 1000,
+            "max_redirect_hops": 2,
+            "circuit_breaker": {
+              "transient_failure_threshold": 2,
+              "transient_window_ms": 30000,
+              "cooldown_ms": 60000
+            }
+          }
+        ],
+        "browser_resources": {
+          "egress_rules": [
+            {
+              "rule_id": "navigation_en_us_docs_web",
+              "phase": "navigation",
+              "origin": "https://developer.mozilla.org",
+              "methods": [
+                "GET"
+              ],
+              "route": {
+                "path": {
+                  "kind": "exact",
+                  "value": "/en-US/docs/Web"
+                },
+                "query": {
+                  "kind": "none"
+                }
+              },
+              "resource_types": [
+                "document"
+              ],
+              "max_requests": 4,
+              "max_encoded_request_body_bytes": 0,
+              "max_encoded_response_bytes": 8388608
+            },
+            {
+              "rule_id": "page_script_root",
+              "phase": "page_script",
+              "origin": "https://developer.mozilla.org",
+              "methods": [
+                "GET"
+              ],
+              "route": {
+                "path": {
+                  "kind": "prefix",
+                  "value": "/"
+                },
+                "query": {
+                  "kind": "none"
+                }
+              },
+              "resource_types": [
+                "fetch",
+                "xhr"
+              ],
+              "max_requests": 6,
+              "max_encoded_request_body_bytes": 0,
+              "max_encoded_response_bytes": 8388608
+            }
+          ],
+          "max_requests_per_browser_task": 10,
+          "max_encoded_request_body_bytes_per_browser_task": 0,
+          "max_encoded_response_bytes_per_browser_task": 33554432,
+          "max_proxy_wire_bytes_per_browser_task": 67108864,
+          "max_single_request_body_bytes": 0,
+          "max_single_response_bytes": 8388608,
+          "service_workers": "block",
+          "downloads": "block",
+          "popups": "block",
+          "websockets": "block",
+          "webtransport": "block",
+          "webrtc_direct_egress": "block",
+          "browser_cache": "block"
+        },
+        "max_target_requests_per_call": 10,
+        "max_encoded_outcome_bytes": 16384,
+        "call_timeouts": {
+          "per_request_timeout_ms": 30000,
+          "total_timeout_ms": 90000
+        },
+        "call_retry_policy": {
+          "max_retries": 0,
+          "on": [],
+          "base_delay_ms": 100,
+          "max_delay_ms": 100,
+          "jitter_ratio": 0,
+          "honor_structural_retry_after": false
+        },
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "string"
+            },
+            "offset": {
+              "type": "number"
+            },
+            "length": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "path"
+          ],
+          "additionalProperties": false
+        },
+        "outcomes": [
+          {
+            "outcome_id": "get_page_content_result",
+            "class": "success",
+            "output_schema": {
+              "type": "object",
+              "properties": {
+                "mdn_url": {
+                  "type": "string"
+                },
+                "locale": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "title": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "summary": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "modified": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "popularity": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "source": {
+                  "type": "object",
+                  "properties": {
+                    "folder": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "github_url": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "last_commit_url": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "filename": {
+                      "type": "string",
+                      "nullable": true
+                    }
+                  },
+                  "required": [],
+                  "additionalProperties": false
+                },
+                "toc": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "text": {
+                        "type": "string",
+                        "nullable": true
+                      }
+                    },
+                    "required": [],
+                    "additionalProperties": false
+                  }
+                },
+                "total_markdown_length": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "offset": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "length": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "has_more": {
+                  "type": "boolean",
+                  "nullable": true
+                },
+                "next_offset": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "markdown": {
+                  "type": "string",
+                  "nullable": true
+                }
+              },
+              "required": [
+                "mdn_url",
+                "source",
+                "toc"
+              ],
+              "additionalProperties": false
+            },
+            "cases": [
+              {
+                "case_id": "get_page_content_ok",
+                "strategy_ids": [
+                  "get_page_content_v1"
+                ],
+                "matcher": {
+                  "op": "all",
+                  "items": [
+                    {
+                      "op": "status_in",
+                      "values": [
+                        200
+                      ]
+                    },
+                    {
+                      "op": "body_kind",
+                      "value": "json_object"
+                    }
+                  ]
+                },
+                "projection": {
+                  "kind": "body"
+                },
+                "assertions": [],
+                "retry_after": null
+              }
+            ]
+          }
+        ],
+        "control": null,
+        "collection": null,
+        "strategies": [
+          {
+            "kind": "browser_page_script",
+            "strategy_id": "get_page_content_v1",
+            "url": {
+              "op": "literal",
+              "value": "https://developer.mozilla.org/en-US/docs/Web"
+            },
+            "wait": {
+              "kind": "dom_content_loaded"
+            },
+            "interaction": null,
+            "program": {
+              "source": "async (args) => { for (const k of [\"offset\",\"length\"]) { if (args[k] === '' || args[k] === null) delete args[k]; } return (async (args) => { function h2m(html,base){const r=document.createElement('div');r.innerHTML=html;const BLK=new Set(['P','DIV','LI','DT','DD','TR','TABLE','UL','OL','PRE','H1','H2','H3','H4','H5','H6','BLOCKQUOTE']);\nfunction w(n){let o='';for(const c of n.childNodes){if(c.nodeType===3){o+=c.textContent;continue;}if(c.nodeType!==1)continue;const t=c.tagName;\nif(t==='INTERACTIVE-EXAMPLE'||t==='SCRIPT'||t==='STYLE')continue;\nif(t==='BR'){o+='\\n';continue;}\nif(t==='STRONG'||t==='B'){o+='**'+w(c).trim()+'**';continue;}\nif(t==='EM'||t==='I'){o+='*'+w(c).trim()+'*';continue;}\nif(t==='CODE'&&c.parentElement&&c.parentElement.tagName==='PRE'){o+=w(c);continue;}\nif(t==='CODE'){o+='`'+c.textContent+'`';continue;}\nif(t==='PRE'){o+='\\n```\\n'+c.textContent.replace(/\\n$/,'')+'\\n```\\n';continue;}\nif(t==='A'){let hr=c.getAttribute('href')||'';try{hr=new URL(hr,base).href;}catch(e){}o+='['+w(c).trim()+']('+hr+')';continue;}\nif(t==='UL'||t==='OL'){let i=0;for(const li of c.children){i++;o+=(t==='OL'?(i+'. '):'- ')+w(li).trim().replace(/\\n+/g,' ')+'\\n';}o+='\\n';continue;}\nif(t==='DL'){for(const el of c.children){if(el.tagName==='DT')o+='- **'+w(el).trim()+'**';else if(el.tagName==='DD')o+=': '+w(el).trim().replace(/\\n+/g,' ')+'\\n';}o+='\\n';continue;}\nif(t==='TABLE'){const rows=[...c.querySelectorAll('tr')];rows.forEach((tr,ri)=>{const cells=[...tr.children].map(x=>w(x).trim().replace(/\\n+/g,' '));o+='| '+cells.join(' | ')+' |\\n';if(ri===0)o+='|'+cells.map(()=>' --- ').join('|')+'|\\n';});o+='\\n';continue;}\nif(/^H[1-6]$/.test(t)){o+='\\n'+'#'.repeat(Number(t[1]))+' '+w(c).trim()+'\\n\\n';continue;}\nconst inner=w(c);o+=inner;if(BLK.has(t))o+='\\n\\n';}\nreturn o;}\nlet md=w(r);md=md.replace(/[ \\t]+\\n/g,'\\n').replace(/\\n{3,}/g,'\\n\\n').trim();return md;}\nconst path=String(args.path||'').trim();\nif(!path)throw new Error('path is required');\nconst res=await fetch('https://developer.mozilla.org'+path+'/index.json');\nif(!res.ok)throw new Error('fetch failed: '+res.status);\nconst json=await res.json();\nconst doc=json.doc;\nconst base='https://developer.mozilla.org'+doc.mdn_url+'/';\nconst parts=[];\nfor(const b of doc.body){if(b.type!=='prose'&&b.type!=='specifications')continue;const v=b.value;if(v.title)parts.push((v.isH3?'### ':'## ')+v.title);parts.push(h2m(v.content||'',base));}\nconst full=parts.join('\\n\\n').trim();\nlet offset=Number(args.offset);if(!(offset>=0))offset=0;\nlet length=Number(args.length);if(!(length>0))length=8000;if(length>12000)length=12000;\nconst slice=full.slice(offset,offset+length);\nreturn {mdn_url:doc.mdn_url,locale:doc.locale,title:doc.title,summary:doc.summary,modified:doc.modified,popularity:doc.popularity,source:doc.source,toc:(doc.toc||[]).map(t=>({id:t.id,text:t.text})),total_markdown_length:full.length,offset:offset,length:slice.length,has_more:(offset+slice.length)<full.length,next_offset:((offset+slice.length)<full.length)?(offset+slice.length):null,markdown:slice}; })(args); }",
+              "source_digest": null,
+              "arguments": {
+                "op": "input",
+                "pointer": ""
+              },
+              "result_shape": {
+                "kind": "object",
+                "required_keys": []
+              },
+              "expect": {
+                "wait": null,
+                "egress_rule_ids": [
+                  "page_script_root"
+                ],
+                "minimum_matching_requests": 0,
+                "maximum_matching_requests": 6
+              },
+              "request_body_limits": {
+                "max_encoded_request_body_bytes_per_script": 0,
+                "max_single_request_body_bytes": 0,
+                "max_encoded_request_body_bytes_by_rule": {
+                  "page_script_root": 0
+                }
+              }
+            },
+            "prerequisites": [],
+            "replay": "safe_read"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "call",
+  "version": "0.1.2",
+  "capability": "search_jobs",
+  "input": {
+    "keyword": "ruby"
+  },
+  "responses": [
+    {
+      "strategy_id": "search_jobs_v1",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "media_type": "application/json",
+        "body_kind": "json_object",
+        "body": {
+          "jobs": [
+            {
+              "job_id": "48889",
+              "url": "https://weworkremotely.com/remote-jobs/gitlab-backend-engineer-ruby-plan-spec-driven-development-1",
+              "title": "Backend Engineer (Ruby), Plan: Spec-Driven Development",
+              "company": "GitLab",
+              "category_id": "18",
+              "category": "Back-End Programming Jobs"
+            },
+            {
+              "job_id": "48887",
+              "url": "https://weworkremotely.com/remote-jobs/gitlab-backend-engineer-ruby-plan-spec-driven-development",
+              "title": "Backend Engineer (Ruby), Plan: Spec-Driven Development",
+              "company": "GitLab",
+              "category_id": "18",
+              "category": "Back-End Programming Jobs"
+            },
+            {
+              "job_id": "48846",
+              "url": "https://weworkremotely.com/remote-jobs/gitlab-backend-engineer-ruby-ai-engineering-ai-catalog",
+              "title": "Backend Engineer (Ruby), AI Engineering: AI Catalog",
+              "company": "GitLab",
+              "category_id": "18",
+              "category": "Back-End Programming Jobs"
+            }
+          ]
+        },
+        "target_requests": 1
+      }
+    }
+  ],
+  "expected": {
+    "result": {
+      "kind": "outcome",
+      "outcome_id": "search_jobs_result",
+      "outcome_class": "success",
+      "case_id": "search_jobs_ok",
+      "data": {
+        "jobs": [
+          {
+            "job_id": "48889",
+            "url": "https://weworkremotely.com/remote-jobs/gitlab-backend-engineer-ruby-plan-spec-driven-development-1",
+            "title": "Backend Engineer (Ruby), Plan: Spec-Driven Development",
+            "company": "GitLab",
+            "category_id": "18",
+            "category": "Back-End Programming Jobs"
+          },
+          {
+            "job_id": "48887",
+            "url": "https://weworkremotely.com/remote-jobs/gitlab-backend-engineer-ruby-plan-spec-driven-development",
+            "title": "Backend Engineer (Ruby), Plan: Spec-Driven Development",
+            "company": "GitLab",
+            "category_id": "18",
+            "category": "Back-End Programming Jobs"
+          },
+          {
+            "job_id": "48846",
+            "url": "https://weworkremotely.com/remote-jobs/gitlab-backend-engineer-ruby-ai-engineering-ai-catalog",
+            "title": "Backend Engineer (Ruby), AI Engineering: AI Catalog",
+            "company": "GitLab",
+            "category_id": "18",
+            "category": "Back-End Programming Jobs"
+          }
+        ]
+      },
+      "retry_after_ms": null,
+      "attempts": 1
+    }
+  },
+  "caller_bounds": null,
+  "input_mode_id": null
+}

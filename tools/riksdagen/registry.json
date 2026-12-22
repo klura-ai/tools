@@ -1,0 +1,24 @@
+{
+  "registry_catalog_schema_version": 1,
+  "display_name": "Sveriges riksdag",
+  "description": "Search documents from the Swedish parliament, list a member's documents and read one document locally.",
+  "domains": [
+    "data.riksdagen.se"
+  ],
+  "tags": [
+    "government",
+    "sweden",
+    "open-data"
+  ],
+  "stable_version": "0.1.1",
+  "releases": [
+    {
+      "source": "package.source.json",
+      "state": "installable",
+      "runtime_range": {
+        "minimum_inclusive": "0.7.10",
+        "maximum_exclusive": "0.8.0"
+      }
+    }
+  ]
+}

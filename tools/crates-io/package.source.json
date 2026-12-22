@@ -1,0 +1,921 @@
+{
+  "package_source_schema_version": 1,
+  "package": {
+    "package_schema_version": 1,
+    "package_id": "crates-io",
+    "version": "0.1.1",
+    "authentication_contracts": {},
+    "capabilities": {
+      "get_crate_details": {
+        "description": "One crate with description, license, repository, owners and recent downloads.",
+        "visibility": "public",
+        "effect": "read",
+        "authentication": {
+          "mode": "none"
+        },
+        "request_origins": [],
+        "navigation_origins": [
+          "https://crates.io"
+        ],
+        "origin_traffic_policies": [
+          {
+            "origin": "https://crates.io",
+            "max_concurrency": 1,
+            "requests_per_second": 1,
+            "burst": 1,
+            "min_delay_ms": 1000,
+            "max_redirect_hops": 2,
+            "circuit_breaker": {
+              "transient_failure_threshold": 2,
+              "transient_window_ms": 30000,
+              "cooldown_ms": 60000
+            }
+          }
+        ],
+        "browser_resources": {
+          "egress_rules": [
+            {
+              "rule_id": "navigation_root",
+              "phase": "navigation",
+              "origin": "https://crates.io",
+              "methods": [
+                "GET"
+              ],
+              "route": {
+                "path": {
+                  "kind": "exact",
+                  "value": "/"
+                },
+                "query": {
+                  "kind": "none"
+                }
+              },
+              "resource_types": [
+                "document"
+              ],
+              "max_requests": 4,
+              "max_encoded_request_body_bytes": 0,
+              "max_encoded_response_bytes": 8388608
+            },
+            {
+              "rule_id": "page_script_api_v1_crates",
+              "phase": "page_script",
+              "origin": "https://crates.io",
+              "methods": [
+                "GET"
+              ],
+              "route": {
+                "path": {
+                  "kind": "prefix",
+                  "value": "/api/v1/crates/"
+                },
+                "query": {
+                  "kind": "keys",
+                  "required": [],
+                  "allowed": [
+                    "include"
+                  ]
+                }
+              },
+              "resource_types": [
+                "fetch",
+                "xhr"
+              ],
+              "max_requests": 6,
+              "max_encoded_request_body_bytes": 0,
+              "max_encoded_response_bytes": 8388608
+            }
+          ],
+          "max_requests_per_browser_task": 10,
+          "max_encoded_request_body_bytes_per_browser_task": 0,
+          "max_encoded_response_bytes_per_browser_task": 33554432,
+          "max_proxy_wire_bytes_per_browser_task": 67108864,
+          "max_single_request_body_bytes": 0,
+          "max_single_response_bytes": 8388608,
+          "service_workers": "block",
+          "downloads": "block",
+          "popups": "block",
+          "websockets": "block",
+          "webtransport": "block",
+          "webrtc_direct_egress": "block",
+          "browser_cache": "block"
+        },
+        "max_target_requests_per_call": 10,
+        "max_encoded_outcome_bytes": 4096,
+        "call_timeouts": {
+          "per_request_timeout_ms": 30000,
+          "total_timeout_ms": 90000
+        },
+        "call_retry_policy": {
+          "max_retries": 0,
+          "on": [],
+          "base_delay_ms": 100,
+          "max_delay_ms": 100,
+          "jitter_ratio": 0,
+          "honor_structural_retry_after": false
+        },
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "crate_name": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "crate_name"
+          ],
+          "additionalProperties": false
+        },
+        "outcomes": [
+          {
+            "outcome_id": "get_crate_details_result",
+            "class": "success",
+            "output_schema": {
+              "type": "object",
+              "properties": {
+                "crate_id": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "repository": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "homepage": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "license": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "default_version": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "total_downloads": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "recent_downloads": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "created_at": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "updated_at": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "owners": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "number",
+                        "nullable": true
+                      },
+                      "kind": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "login": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "name": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "url": {
+                        "type": "string",
+                        "nullable": true
+                      }
+                    },
+                    "required": [],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "crate_id",
+                "name",
+                "owners"
+              ],
+              "additionalProperties": false
+            },
+            "cases": [
+              {
+                "case_id": "get_crate_details_ok",
+                "strategy_ids": [
+                  "get_crate_details_v1"
+                ],
+                "matcher": {
+                  "op": "all",
+                  "items": [
+                    {
+                      "op": "status_in",
+                      "values": [
+                        200
+                      ]
+                    },
+                    {
+                      "op": "body_kind",
+                      "value": "json_object"
+                    }
+                  ]
+                },
+                "projection": {
+                  "kind": "body"
+                },
+                "assertions": [],
+                "retry_after": null
+              }
+            ]
+          }
+        ],
+        "control": null,
+        "collection": null,
+        "strategies": [
+          {
+            "kind": "browser_page_script",
+            "strategy_id": "get_crate_details_v1",
+            "url": {
+              "op": "literal",
+              "value": "https://crates.io/"
+            },
+            "wait": {
+              "kind": "dom_content_loaded"
+            },
+            "interaction": null,
+            "program": {
+              "source": "async (args) => JSON.parse(await (async (args) => { const crateName = args.crate_name; const [crateRes, ownersRes] = await Promise.all([fetch(`https://crates.io/api/v1/crates/${encodeURIComponent(crateName)}?include=downloads,default_version`, {headers: {Accept: 'application/json'}}), fetch(`https://crates.io/api/v1/crates/${encodeURIComponent(crateName)}/owners`, {headers: {Accept: 'application/json'}})]); const crateJson = await crateRes.json(); const ownersJson = await ownersRes.json(); const c = crateJson.crate || {}; const v = (crateJson.versions && crateJson.versions[0]) || {}; return JSON.stringify({crate_id: c.id, name: c.name, description: c.description, repository: c.repository, homepage: c.homepage, documentation: c.documentation, license: v.license, default_version: c.default_version, total_downloads: c.downloads, recent_downloads: c.recent_downloads, created_at: c.created_at, updated_at: c.updated_at, owners: (ownersJson.users || []).map(o => ({id: o.id, kind: o.kind, login: o.login, name: o.name, url: o.url}))}); })(args))",
+              "source_digest": null,
+              "arguments": {
+                "op": "object",
+                "fields": {
+                  "crate_name": {
+                    "op": "to_string",
+                    "value": {
+                      "op": "input",
+                      "pointer": "/crate_name"
+                    }
+                  }
+                }
+              },
+              "result_shape": {
+                "kind": "object",
+                "required_keys": []
+              },
+              "expect": {
+                "wait": null,
+                "egress_rule_ids": [
+                  "page_script_api_v1_crates"
+                ],
+                "minimum_matching_requests": 0,
+                "maximum_matching_requests": 6
+              },
+              "request_body_limits": {
+                "max_encoded_request_body_bytes_per_script": 0,
+                "max_single_request_body_bytes": 0,
+                "max_encoded_request_body_bytes_by_rule": {
+                  "page_script_api_v1_crates": 0
+                }
+              }
+            },
+            "prerequisites": [],
+            "replay": "safe_read"
+          }
+        ]
+      },
+      "search_crates": {
+        "description": "Keyword search returning crates with description, downloads and version.",
+        "visibility": "public",
+        "effect": "read",
+        "authentication": {
+          "mode": "none"
+        },
+        "request_origins": [],
+        "navigation_origins": [
+          "https://crates.io"
+        ],
+        "origin_traffic_policies": [
+          {
+            "origin": "https://crates.io",
+            "max_concurrency": 1,
+            "requests_per_second": 1,
+            "burst": 1,
+            "min_delay_ms": 1000,
+            "max_redirect_hops": 2,
+            "circuit_breaker": {
+              "transient_failure_threshold": 2,
+              "transient_window_ms": 30000,
+              "cooldown_ms": 60000
+            }
+          }
+        ],
+        "browser_resources": {
+          "egress_rules": [
+            {
+              "rule_id": "navigation_root",
+              "phase": "navigation",
+              "origin": "https://crates.io",
+              "methods": [
+                "GET"
+              ],
+              "route": {
+                "path": {
+                  "kind": "exact",
+                  "value": "/"
+                },
+                "query": {
+                  "kind": "none"
+                }
+              },
+              "resource_types": [
+                "document"
+              ],
+              "max_requests": 4,
+              "max_encoded_request_body_bytes": 0,
+              "max_encoded_response_bytes": 8388608
+            },
+            {
+              "rule_id": "page_script_api_v1_crates",
+              "phase": "page_script",
+              "origin": "https://crates.io",
+              "methods": [
+                "GET"
+              ],
+              "route": {
+                "path": {
+                  "kind": "exact",
+                  "value": "/api/v1/crates"
+                },
+                "query": {
+                  "kind": "keys",
+                  "required": [],
+                  "allowed": [
+                    "page",
+                    "per_page",
+                    "q",
+                    "sort"
+                  ]
+                }
+              },
+              "resource_types": [
+                "fetch",
+                "xhr"
+              ],
+              "max_requests": 6,
+              "max_encoded_request_body_bytes": 0,
+              "max_encoded_response_bytes": 8388608
+            }
+          ],
+          "max_requests_per_browser_task": 10,
+          "max_encoded_request_body_bytes_per_browser_task": 0,
+          "max_encoded_response_bytes_per_browser_task": 33554432,
+          "max_proxy_wire_bytes_per_browser_task": 67108864,
+          "max_single_request_body_bytes": 0,
+          "max_single_response_bytes": 8388608,
+          "service_workers": "block",
+          "downloads": "block",
+          "popups": "block",
+          "websockets": "block",
+          "webtransport": "block",
+          "webrtc_direct_egress": "block",
+          "browser_cache": "block"
+        },
+        "max_target_requests_per_call": 10,
+        "max_encoded_outcome_bytes": 8192,
+        "call_timeouts": {
+          "per_request_timeout_ms": 30000,
+          "total_timeout_ms": 90000
+        },
+        "call_retry_policy": {
+          "max_retries": 0,
+          "on": [],
+          "base_delay_ms": 100,
+          "max_delay_ms": 100,
+          "jitter_ratio": 0,
+          "honor_structural_retry_after": false
+        },
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "keyword": {
+              "type": "string"
+            },
+            "page": {
+              "type": "string"
+            },
+            "per_page": {
+              "type": "string"
+            },
+            "sort": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "keyword",
+            "page",
+            "per_page",
+            "sort"
+          ],
+          "additionalProperties": false
+        },
+        "outcomes": [
+          {
+            "outcome_id": "search_crates_result",
+            "class": "success",
+            "output_schema": {
+              "type": "object",
+              "properties": {
+                "crates": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "description": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "downloads": {
+                        "type": "number",
+                        "nullable": true
+                      },
+                      "recent_downloads": {
+                        "type": "number",
+                        "nullable": true
+                      },
+                      "newest_version": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "max_stable_version": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "default_version": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "num_versions": {
+                        "type": "number",
+                        "nullable": true
+                      },
+                      "exact_match": {
+                        "type": "boolean",
+                        "nullable": true
+                      },
+                      "created_at": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "updated_at": {
+                        "type": "string",
+                        "nullable": true
+                      }
+                    },
+                    "required": [
+                      "id"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "total": {
+                  "type": "number",
+                  "nullable": true
+                }
+              },
+              "required": [
+                "crates"
+              ],
+              "additionalProperties": false
+            },
+            "cases": [
+              {
+                "case_id": "search_crates_ok",
+                "strategy_ids": [
+                  "search_crates_v1"
+                ],
+                "matcher": {
+                  "op": "all",
+                  "items": [
+                    {
+                      "op": "status_in",
+                      "values": [
+                        200
+                      ]
+                    },
+                    {
+                      "op": "body_kind",
+                      "value": "json_object"
+                    }
+                  ]
+                },
+                "projection": {
+                  "kind": "body"
+                },
+                "assertions": [],
+                "retry_after": null
+              }
+            ]
+          }
+        ],
+        "control": null,
+        "collection": null,
+        "strategies": [
+          {
+            "kind": "browser_page_script",
+            "strategy_id": "search_crates_v1",
+            "url": {
+              "op": "literal",
+              "value": "https://crates.io/"
+            },
+            "wait": {
+              "kind": "dom_content_loaded"
+            },
+            "interaction": null,
+            "program": {
+              "source": "async (args) => JSON.parse(await (async (args) => { const q = args.keyword; const page = args.page || 1; const perPage = args.per_page || 10; const sort = args.sort || 'downloads'; const url = `https://crates.io/api/v1/crates?q=${encodeURIComponent(q)}&page=${encodeURIComponent(page)}&per_page=${encodeURIComponent(perPage)}&sort=${encodeURIComponent(sort)}`; const res = await fetch(url, {headers: {Accept: 'application/json'}}); const json = await res.json(); const crates = (json.crates || []).map(c => ({id: c.id, name: c.name, description: c.description, downloads: c.downloads, recent_downloads: c.recent_downloads, newest_version: c.newest_version, max_stable_version: c.max_stable_version, default_version: c.default_version, num_versions: c.num_versions, exact_match: c.exact_match, created_at: c.created_at, updated_at: c.updated_at})); return JSON.stringify({crates, total: (json.meta && json.meta.total)}); })(args))",
+              "source_digest": null,
+              "arguments": {
+                "op": "object",
+                "fields": {
+                  "keyword": {
+                    "op": "to_string",
+                    "value": {
+                      "op": "input",
+                      "pointer": "/keyword"
+                    }
+                  },
+                  "page": {
+                    "op": "to_string",
+                    "value": {
+                      "op": "input",
+                      "pointer": "/page"
+                    }
+                  },
+                  "per_page": {
+                    "op": "to_string",
+                    "value": {
+                      "op": "input",
+                      "pointer": "/per_page"
+                    }
+                  },
+                  "sort": {
+                    "op": "to_string",
+                    "value": {
+                      "op": "input",
+                      "pointer": "/sort"
+                    }
+                  }
+                }
+              },
+              "result_shape": {
+                "kind": "object",
+                "required_keys": []
+              },
+              "expect": {
+                "wait": null,
+                "egress_rule_ids": [
+                  "page_script_api_v1_crates"
+                ],
+                "minimum_matching_requests": 0,
+                "maximum_matching_requests": 6
+              },
+              "request_body_limits": {
+                "max_encoded_request_body_bytes_per_script": 0,
+                "max_single_request_body_bytes": 0,
+                "max_encoded_request_body_bytes_by_rule": {
+                  "page_script_api_v1_crates": 0
+                }
+              }
+            },
+            "prerequisites": [],
+            "replay": "safe_read"
+          }
+        ]
+      },
+      "list_crate_versions": {
+        "description": "Published versions for one crate with number and release date.",
+        "visibility": "public",
+        "effect": "read",
+        "authentication": {
+          "mode": "none"
+        },
+        "request_origins": [],
+        "navigation_origins": [
+          "https://crates.io"
+        ],
+        "origin_traffic_policies": [
+          {
+            "origin": "https://crates.io",
+            "max_concurrency": 1,
+            "requests_per_second": 1,
+            "burst": 1,
+            "min_delay_ms": 1000,
+            "max_redirect_hops": 2,
+            "circuit_breaker": {
+              "transient_failure_threshold": 2,
+              "transient_window_ms": 30000,
+              "cooldown_ms": 60000
+            }
+          }
+        ],
+        "browser_resources": {
+          "egress_rules": [
+            {
+              "rule_id": "navigation_crates_crate_versions",
+              "phase": "navigation",
+              "origin": "https://crates.io",
+              "methods": [
+                "GET"
+              ],
+              "route": {
+                "path": {
+                  "kind": "prefix",
+                  "value": "/crates/"
+                },
+                "query": {
+                  "kind": "none"
+                }
+              },
+              "resource_types": [
+                "document"
+              ],
+              "max_requests": 4,
+              "max_encoded_request_body_bytes": 0,
+              "max_encoded_response_bytes": 8388608
+            },
+            {
+              "rule_id": "page_script_api_v1_crates",
+              "phase": "page_script",
+              "origin": "https://crates.io",
+              "methods": [
+                "GET"
+              ],
+              "route": {
+                "path": {
+                  "kind": "prefix",
+                  "value": "/api/v1/crates/"
+                },
+                "query": {
+                  "kind": "keys",
+                  "required": [],
+                  "allowed": [
+                    "include",
+                    "per_page",
+                    "sort"
+                  ]
+                }
+              },
+              "resource_types": [
+                "fetch",
+                "xhr"
+              ],
+              "max_requests": 6,
+              "max_encoded_request_body_bytes": 0,
+              "max_encoded_response_bytes": 8388608
+            }
+          ],
+          "max_requests_per_browser_task": 10,
+          "max_encoded_request_body_bytes_per_browser_task": 0,
+          "max_encoded_response_bytes_per_browser_task": 33554432,
+          "max_proxy_wire_bytes_per_browser_task": 67108864,
+          "max_single_request_body_bytes": 0,
+          "max_single_response_bytes": 8388608,
+          "service_workers": "block",
+          "downloads": "block",
+          "popups": "block",
+          "websockets": "block",
+          "webtransport": "block",
+          "webrtc_direct_egress": "block",
+          "browser_cache": "block"
+        },
+        "max_target_requests_per_call": 10,
+        "max_encoded_outcome_bytes": 4096,
+        "call_timeouts": {
+          "per_request_timeout_ms": 30000,
+          "total_timeout_ms": 90000
+        },
+        "call_retry_policy": {
+          "max_retries": 0,
+          "on": [],
+          "base_delay_ms": 100,
+          "max_delay_ms": 100,
+          "jitter_ratio": 0,
+          "honor_structural_retry_after": false
+        },
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "crate": {
+              "type": "string"
+            },
+            "page": {
+              "type": "number"
+            },
+            "page_size": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "crate",
+            "page",
+            "page_size"
+          ],
+          "additionalProperties": false
+        },
+        "outcomes": [
+          {
+            "outcome_id": "list_crate_versions_result",
+            "class": "success",
+            "output_schema": {
+              "type": "object",
+              "properties": {
+                "crate": {
+                  "type": "string"
+                },
+                "page": {
+                  "type": "number"
+                },
+                "page_size": {
+                  "type": "number"
+                },
+                "total": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "next_seek": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "versions": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "number"
+                      },
+                      "crate_id": {
+                        "type": "string"
+                      },
+                      "number": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "release_date": {
+                        "type": "string",
+                        "nullable": true
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "crate_id"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "crate",
+                "page",
+                "page_size",
+                "versions"
+              ],
+              "additionalProperties": false
+            },
+            "cases": [
+              {
+                "case_id": "list_crate_versions_ok",
+                "strategy_ids": [
+                  "list_crate_versions_v1"
+                ],
+                "matcher": {
+                  "op": "all",
+                  "items": [
+                    {
+                      "op": "status_in",
+                      "values": [
+                        200
+                      ]
+                    },
+                    {
+                      "op": "body_kind",
+                      "value": "json_object"
+                    }
+                  ]
+                },
+                "projection": {
+                  "kind": "body"
+                },
+                "assertions": [],
+                "retry_after": null
+              }
+            ]
+          }
+        ],
+        "control": null,
+        "collection": null,
+        "strategies": [
+          {
+            "kind": "browser_page_script",
+            "strategy_id": "list_crate_versions_v1",
+            "url": {
+              "op": "concat",
+              "values": [
+                {
+                  "op": "literal",
+                  "value": "https://crates.io/crates/"
+                },
+                {
+                  "op": "to_string",
+                  "value": {
+                    "op": "input",
+                    "pointer": "/crate"
+                  }
+                },
+                {
+                  "op": "literal",
+                  "value": "/versions"
+                }
+              ]
+            },
+            "wait": {
+              "kind": "dom_content_loaded"
+            },
+            "interaction": null,
+            "program": {
+              "source": "async (args) => { const crate=String(args.crate); const page=Math.max(1,Number(args.page)); const pageSize=Math.min(100,Math.max(1,Number(args.page_size))); let seek=''; let data=null; for(let p=1;p<=page;p++){ const q=new URLSearchParams({sort:'date',per_page:String(pageSize),include:'release_tracks'}); if(seek) q.set('seek',seek); const r=await fetch('/api/v1/crates/'+encodeURIComponent(crate)+'/versions?'+q); if(!r.ok) throw new Error('crates.io versions request failed: '+r.status); data=await r.json(); const next=data.meta?.next_page||null; seek=next ? new URL(next,'https://crates.io').searchParams.get('seek')||'' : ''; if(p<page&&!seek) break; } return {crate,page,page_size:pageSize,total:data?.meta?.total??0,next_seek:seek||null,versions:(data?.versions||[]).map(v=>({id:v.id,crate_id:v.crate,number:v.num,release_date:v.created_at}))}; }",
+              "source_digest": null,
+              "arguments": {
+                "op": "object",
+                "fields": {
+                  "crate": {
+                    "op": "to_string",
+                    "value": {
+                      "op": "input",
+                      "pointer": "/crate"
+                    }
+                  },
+                  "page": {
+                    "op": "input",
+                    "pointer": "/page"
+                  },
+                  "page_size": {
+                    "op": "input",
+                    "pointer": "/page_size"
+                  }
+                }
+              },
+              "result_shape": {
+                "kind": "object",
+                "required_keys": [
+                  "crate",
+                  "page",
+                  "page_size",
+                  "versions"
+                ]
+              },
+              "expect": {
+                "wait": null,
+                "egress_rule_ids": [
+                  "page_script_api_v1_crates"
+                ],
+                "minimum_matching_requests": 0,
+                "maximum_matching_requests": 6
+              },
+              "request_body_limits": {
+                "max_encoded_request_body_bytes_per_script": 0,
+                "max_single_request_body_bytes": 0,
+                "max_encoded_request_body_bytes_by_rule": {
+                  "page_script_api_v1_crates": 0
+                }
+              }
+            },
+            "prerequisites": [],
+            "replay": "safe_read"
+          }
+        ]
+      }
+    }
+  }
+}

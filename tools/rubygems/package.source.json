@@ -1,0 +1,737 @@
+{
+  "package_source_schema_version": 1,
+  "package": {
+    "package_schema_version": 1,
+    "package_id": "rubygems",
+    "version": "0.1.1",
+    "authentication_contracts": {},
+    "capabilities": {
+      "search_gems": {
+        "description": "Keyword search returning gems with summary, version and downloads.",
+        "visibility": "public",
+        "effect": "read",
+        "authentication": {
+          "mode": "none"
+        },
+        "request_origins": [
+          "https://rubygems.org"
+        ],
+        "navigation_origins": [],
+        "origin_traffic_policies": [
+          {
+            "origin": "https://rubygems.org",
+            "max_concurrency": 1,
+            "requests_per_second": 1,
+            "burst": 1,
+            "min_delay_ms": 1000,
+            "max_redirect_hops": 2,
+            "circuit_breaker": {
+              "transient_failure_threshold": 2,
+              "transient_window_ms": 30000,
+              "cooldown_ms": 60000
+            }
+          }
+        ],
+        "browser_resources": null,
+        "max_target_requests_per_call": 2,
+        "max_encoded_outcome_bytes": 16384,
+        "call_timeouts": {
+          "per_request_timeout_ms": 15000,
+          "total_timeout_ms": 30000
+        },
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "query": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "query"
+          ],
+          "additionalProperties": false
+        },
+        "call_retry_policy": {
+          "max_retries": 1,
+          "on": [
+            "transport_failure"
+          ],
+          "base_delay_ms": 1000,
+          "max_delay_ms": 5000,
+          "jitter_ratio": 0.2,
+          "honor_structural_retry_after": true
+        },
+        "outcomes": [
+          {
+            "outcome_id": "search_gems_result",
+            "class": "success",
+            "output_schema": {
+              "type": "object",
+              "properties": {
+                "gems": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "slug": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "version": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "summary": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "downloads": {
+                        "type": "string",
+                        "nullable": true
+                      }
+                    },
+                    "required": [
+                      "slug",
+                      "name"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "gems"
+              ],
+              "additionalProperties": false
+            },
+            "cases": [
+              {
+                "case_id": "search_gems_ok",
+                "strategy_ids": [
+                  "search_gems_v1"
+                ],
+                "matcher": {
+                  "op": "all",
+                  "items": [
+                    {
+                      "op": "status_in",
+                      "values": [
+                        200
+                      ]
+                    },
+                    {
+                      "op": "body_kind",
+                      "value": "json_object"
+                    }
+                  ]
+                },
+                "projection": {
+                  "kind": "body"
+                },
+                "assertions": [],
+                "retry_after": null
+              }
+            ]
+          }
+        ],
+        "control": null,
+        "collection": null,
+        "strategies": [
+          {
+            "kind": "http_request",
+            "context": "node",
+            "request": {
+              "strategy_id": "search_gems_v1",
+              "method": "GET",
+              "base_url": "https://rubygems.org",
+              "endpoint": {
+                "op": "concat",
+                "values": [
+                  {
+                    "op": "literal",
+                    "value": "/search?query="
+                  },
+                  {
+                    "op": "to_string",
+                    "value": {
+                      "op": "input",
+                      "pointer": "/query"
+                    }
+                  }
+                ]
+              },
+              "headers": {
+                "accept": {
+                  "op": "literal",
+                  "value": "text/html"
+                }
+              },
+              "query": {},
+              "body": null,
+              "response_body_limit_bytes": 1000000
+            },
+            "projection": {
+              "kind": "html",
+              "extract": {
+                "gems": {
+                  "selector": "main article a[href^=\"/gems/\"]",
+                  "attr": null,
+                  "multiple": true,
+                  "fields": {
+                    "slug": {
+                      "selector": ":scope",
+                      "attr": "href",
+                      "multiple": false
+                    },
+                    "name": {
+                      "selector": "h2[data-testid=\"rubygem-name\"]",
+                      "attr": null,
+                      "multiple": false
+                    },
+                    "version": {
+                      "selector": "code",
+                      "attr": null,
+                      "multiple": false
+                    },
+                    "summary": {
+                      "selector": "p",
+                      "attr": null,
+                      "multiple": false
+                    },
+                    "downloads": {
+                      "selector": "span[title] > span",
+                      "attr": null,
+                      "multiple": false
+                    }
+                  }
+                }
+              }
+            },
+            "prerequisites": [],
+            "replay": "safe_read"
+          }
+        ]
+      },
+      "get_gem_details": {
+        "description": "One gem with summary, authors, licenses, dependencies and homepage.",
+        "visibility": "public",
+        "effect": "read",
+        "authentication": {
+          "mode": "none"
+        },
+        "request_origins": [
+          "https://rubygems.org"
+        ],
+        "navigation_origins": [],
+        "origin_traffic_policies": [
+          {
+            "origin": "https://rubygems.org",
+            "max_concurrency": 1,
+            "requests_per_second": 1,
+            "burst": 1,
+            "min_delay_ms": 1000,
+            "max_redirect_hops": 2,
+            "circuit_breaker": {
+              "transient_failure_threshold": 2,
+              "transient_window_ms": 30000,
+              "cooldown_ms": 60000
+            }
+          }
+        ],
+        "browser_resources": null,
+        "max_target_requests_per_call": 2,
+        "max_encoded_outcome_bytes": 8192,
+        "call_timeouts": {
+          "per_request_timeout_ms": 15000,
+          "total_timeout_ms": 30000
+        },
+        "call_retry_policy": {
+          "max_retries": 1,
+          "on": [
+            "transport_failure"
+          ],
+          "base_delay_ms": 1000,
+          "max_delay_ms": 5000,
+          "jitter_ratio": 0.2,
+          "honor_structural_retry_after": true
+        },
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "gem_name": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "gem_name"
+          ],
+          "additionalProperties": false
+        },
+        "outcomes": [
+          {
+            "outcome_id": "get_gem_details_result",
+            "class": "success",
+            "output_schema": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "downloads": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "version": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "version_created_at": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "version_downloads": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "platform": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "authors": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "info": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "licenses": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "nullable": true
+                },
+                "metadata": {
+                  "type": "object",
+                  "properties": {
+                    "changelog_uri": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "source_code_uri": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "rubygems_mfa_required": {
+                      "type": "string",
+                      "nullable": true
+                    }
+                  },
+                  "required": [],
+                  "additionalProperties": false
+                },
+                "yanked": {
+                  "type": "boolean",
+                  "nullable": true
+                },
+                "sha": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "spec_sha": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "project_uri": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "gem_uri": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "homepage_uri": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "source_code_uri": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "changelog_uri": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "dependencies": {
+                  "type": "object",
+                  "properties": {
+                    "development": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "name": {
+                            "type": "string",
+                            "nullable": true
+                          },
+                          "requirements": {
+                            "type": "string",
+                            "nullable": true
+                          }
+                        },
+                        "required": [],
+                        "additionalProperties": false
+                      }
+                    },
+                    "runtime": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "name": {
+                            "type": "string",
+                            "nullable": true
+                          },
+                          "requirements": {
+                            "type": "string",
+                            "nullable": true
+                          }
+                        },
+                        "required": [],
+                        "additionalProperties": false
+                      }
+                    }
+                  },
+                  "required": [
+                    "development",
+                    "runtime"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "name",
+                "metadata",
+                "dependencies"
+              ],
+              "additionalProperties": false
+            },
+            "cases": [
+              {
+                "case_id": "get_gem_details_ok",
+                "strategy_ids": [
+                  "get_gem_details_v1"
+                ],
+                "matcher": {
+                  "op": "all",
+                  "items": [
+                    {
+                      "op": "status_in",
+                      "values": [
+                        200
+                      ]
+                    },
+                    {
+                      "op": "body_kind",
+                      "value": "json_object"
+                    }
+                  ]
+                },
+                "projection": {
+                  "kind": "body"
+                },
+                "assertions": [],
+                "retry_after": null
+              }
+            ]
+          }
+        ],
+        "control": null,
+        "collection": null,
+        "strategies": [
+          {
+            "kind": "http_request",
+            "context": "node",
+            "request": {
+              "strategy_id": "get_gem_details_v1",
+              "method": "GET",
+              "base_url": "https://rubygems.org",
+              "endpoint": {
+                "op": "concat",
+                "values": [
+                  {
+                    "op": "literal",
+                    "value": "/api/v1/gems/"
+                  },
+                  {
+                    "op": "to_string",
+                    "value": {
+                      "op": "input",
+                      "pointer": "/gem_name"
+                    }
+                  },
+                  {
+                    "op": "literal",
+                    "value": ".json"
+                  }
+                ]
+              },
+              "headers": {
+                "accept": {
+                  "op": "literal",
+                  "value": "application/json"
+                }
+              },
+              "query": {},
+              "body": null,
+              "response_body_limit_bytes": 1000000
+            },
+            "projection": {
+              "kind": "json"
+            },
+            "prerequisites": [],
+            "replay": "safe_read"
+          }
+        ]
+      },
+      "list_gem_versions": {
+        "description": "Published versions for one gem with number and release date.",
+        "visibility": "public",
+        "effect": "read",
+        "authentication": {
+          "mode": "none"
+        },
+        "request_origins": [],
+        "navigation_origins": [
+          "https://rubygems.org"
+        ],
+        "origin_traffic_policies": [
+          {
+            "origin": "https://rubygems.org",
+            "max_concurrency": 1,
+            "requests_per_second": 1,
+            "burst": 1,
+            "min_delay_ms": 1000,
+            "max_redirect_hops": 2,
+            "circuit_breaker": {
+              "transient_failure_threshold": 2,
+              "transient_window_ms": 30000,
+              "cooldown_ms": 60000
+            }
+          }
+        ],
+        "browser_resources": {
+          "egress_rules": [
+            {
+              "rule_id": "navigation_root",
+              "phase": "navigation",
+              "origin": "https://rubygems.org",
+              "methods": [
+                "GET"
+              ],
+              "route": {
+                "path": {
+                  "kind": "exact",
+                  "value": "/"
+                },
+                "query": {
+                  "kind": "none"
+                }
+              },
+              "resource_types": [
+                "document"
+              ],
+              "max_requests": 4,
+              "max_encoded_request_body_bytes": 0,
+              "max_encoded_response_bytes": 8388608
+            },
+            {
+              "rule_id": "page_script_api_v1_versions",
+              "phase": "page_script",
+              "origin": "https://rubygems.org",
+              "methods": [
+                "GET"
+              ],
+              "route": {
+                "path": {
+                  "kind": "prefix",
+                  "value": "/api/v1/versions/"
+                },
+                "query": {
+                  "kind": "none"
+                }
+              },
+              "resource_types": [
+                "fetch",
+                "xhr"
+              ],
+              "max_requests": 6,
+              "max_encoded_request_body_bytes": 0,
+              "max_encoded_response_bytes": 8388608
+            }
+          ],
+          "max_requests_per_browser_task": 10,
+          "max_encoded_request_body_bytes_per_browser_task": 0,
+          "max_encoded_response_bytes_per_browser_task": 33554432,
+          "max_proxy_wire_bytes_per_browser_task": 67108864,
+          "max_single_request_body_bytes": 0,
+          "max_single_response_bytes": 8388608,
+          "service_workers": "block",
+          "downloads": "block",
+          "popups": "block",
+          "websockets": "block",
+          "webtransport": "block",
+          "webrtc_direct_egress": "block",
+          "browser_cache": "block"
+        },
+        "max_target_requests_per_call": 10,
+        "max_encoded_outcome_bytes": 8192,
+        "call_timeouts": {
+          "per_request_timeout_ms": 30000,
+          "total_timeout_ms": 90000
+        },
+        "call_retry_policy": {
+          "max_retries": 0,
+          "on": [],
+          "base_delay_ms": 100,
+          "max_delay_ms": 100,
+          "jitter_ratio": 0,
+          "honor_structural_retry_after": false
+        },
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "gem_name": {
+              "type": "string"
+            },
+            "page": {
+              "type": "number"
+            },
+            "page_size": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "gem_name"
+          ],
+          "additionalProperties": false
+        },
+        "outcomes": [
+          {
+            "outcome_id": "list_gem_versions_result",
+            "class": "success",
+            "output_schema": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "number": {
+                    "type": "string",
+                    "nullable": true
+                  },
+                  "created_at": {
+                    "type": "string",
+                    "nullable": true
+                  },
+                  "platform": {
+                    "type": "string",
+                    "nullable": true
+                  },
+                  "prerelease": {
+                    "type": "boolean",
+                    "nullable": true
+                  },
+                  "downloads_count": {
+                    "type": "number",
+                    "nullable": true
+                  },
+                  "sha": {
+                    "type": "string",
+                    "nullable": true
+                  }
+                },
+                "required": [],
+                "additionalProperties": false
+              }
+            },
+            "cases": [
+              {
+                "case_id": "list_gem_versions_ok",
+                "strategy_ids": [
+                  "list_gem_versions_v1"
+                ],
+                "matcher": {
+                  "op": "all",
+                  "items": [
+                    {
+                      "op": "status_in",
+                      "values": [
+                        200
+                      ]
+                    },
+                    {
+                      "op": "body_kind",
+                      "value": "json_array"
+                    }
+                  ]
+                },
+                "projection": {
+                  "kind": "body"
+                },
+                "assertions": [],
+                "retry_after": null
+              }
+            ]
+          }
+        ],
+        "control": null,
+        "collection": null,
+        "strategies": [
+          {
+            "kind": "browser_page_script",
+            "strategy_id": "list_gem_versions_v1",
+            "url": {
+              "op": "literal",
+              "value": "https://rubygems.org/"
+            },
+            "wait": {
+              "kind": "dom_content_loaded"
+            },
+            "interaction": null,
+            "program": {
+              "source": "async (args) => { for (const k of [\"page\",\"page_size\"]) { if (args[k] === '' || args[k] === null) delete args[k]; } return (async (args) => await ((async () => { const gemName = args.gem_name; const page = args.page; const pageSize = args.page_size; const res = await fetch('/api/v1/versions/' + encodeURIComponent(gemName) + '.json', {headers: {Accept: 'application/json'}}); if (!res.ok) { throw new Error('http_' + res.status); } const data = await res.json(); const p = (typeof page === 'number' && page > 0) ? page : 1; const ps = (typeof pageSize === 'number' && pageSize > 0) ? Math.min(pageSize, 50) : 20; const start = (p - 1) * ps; return data.slice(start, start + ps).map(v => ({ number: v.number, created_at: v.created_at, platform: v.platform, prerelease: v.prerelease, downloads_count: v.downloads_count, sha: v.sha })); })()))(args); }",
+              "source_digest": null,
+              "arguments": {
+                "op": "input",
+                "pointer": ""
+              },
+              "result_shape": {
+                "kind": "array",
+                "required_keys": []
+              },
+              "expect": {
+                "wait": null,
+                "egress_rule_ids": [
+                  "page_script_api_v1_versions"
+                ],
+                "minimum_matching_requests": 0,
+                "maximum_matching_requests": 6
+              },
+              "request_body_limits": {
+                "max_encoded_request_body_bytes_per_script": 0,
+                "max_single_request_body_bytes": 0,
+                "max_encoded_request_body_bytes_by_rule": {
+                  "page_script_api_v1_versions": 0
+                }
+              }
+            },
+            "prerequisites": [],
+            "replay": "safe_read"
+          }
+        ]
+      }
+    }
+  }
+}

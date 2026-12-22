@@ -1,0 +1,842 @@
+{
+  "package_source_schema_version": 1,
+  "package": {
+    "package_schema_version": 1,
+    "package_id": "arxiv",
+    "version": "0.1.3",
+    "authentication_contracts": {},
+    "capabilities": {
+      "get_paper_details": {
+        "description": "One preprint with title, authors, abstract, categories, comments and DOI.",
+        "visibility": "public",
+        "effect": "read",
+        "authentication": {
+          "mode": "none"
+        },
+        "request_origins": [
+          "https://arxiv.org"
+        ],
+        "navigation_origins": [],
+        "origin_traffic_policies": [
+          {
+            "origin": "https://arxiv.org",
+            "max_concurrency": 1,
+            "requests_per_second": 1,
+            "burst": 1,
+            "min_delay_ms": 1000,
+            "max_redirect_hops": 2,
+            "circuit_breaker": {
+              "transient_failure_threshold": 2,
+              "transient_window_ms": 30000,
+              "cooldown_ms": 60000
+            }
+          }
+        ],
+        "browser_resources": null,
+        "max_target_requests_per_call": 2,
+        "max_encoded_outcome_bytes": 8192,
+        "call_timeouts": {
+          "per_request_timeout_ms": 15000,
+          "total_timeout_ms": 30000
+        },
+        "call_retry_policy": {
+          "max_retries": 1,
+          "on": [
+            "transport_failure"
+          ],
+          "base_delay_ms": 1000,
+          "max_delay_ms": 5000,
+          "jitter_ratio": 0.2,
+          "honor_structural_retry_after": true
+        },
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "paper_id": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "paper_id"
+          ],
+          "additionalProperties": false
+        },
+        "outcomes": [
+          {
+            "outcome_id": "get_paper_details_result",
+            "class": "success",
+            "output_schema": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "authors": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "nullable": true
+                },
+                "abstract": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "categories_raw": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "primary_category": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "arxiv_doi_url": {
+                  "type": "string"
+                },
+                "arxiv_id": {
+                  "type": "string"
+                },
+                "versioned_url": {
+                  "type": "string"
+                },
+                "pdf_url": {
+                  "type": "string"
+                },
+                "submitted_date": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "revised_date": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "metatable_rows": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "label": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "value": {
+                        "type": "string",
+                        "nullable": true
+                      }
+                    },
+                    "required": [],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "arxiv_doi_url",
+                "arxiv_id",
+                "versioned_url",
+                "pdf_url",
+                "metatable_rows"
+              ],
+              "additionalProperties": false
+            },
+            "cases": [
+              {
+                "case_id": "get_paper_details_ok",
+                "strategy_ids": [
+                  "get_paper_details_v1"
+                ],
+                "matcher": {
+                  "op": "all",
+                  "items": [
+                    {
+                      "op": "status_in",
+                      "values": [
+                        200
+                      ]
+                    },
+                    {
+                      "op": "body_kind",
+                      "value": "json_object"
+                    }
+                  ]
+                },
+                "projection": {
+                  "kind": "body"
+                },
+                "assertions": [],
+                "retry_after": null
+              }
+            ]
+          }
+        ],
+        "control": null,
+        "collection": null,
+        "strategies": [
+          {
+            "kind": "http_request",
+            "context": "node",
+            "request": {
+              "strategy_id": "get_paper_details_v1",
+              "method": "GET",
+              "base_url": "https://arxiv.org",
+              "endpoint": {
+                "op": "concat",
+                "values": [
+                  {
+                    "op": "literal",
+                    "value": "/abs/"
+                  },
+                  {
+                    "op": "to_string",
+                    "value": {
+                      "op": "input",
+                      "pointer": "/paper_id"
+                    }
+                  }
+                ]
+              },
+              "headers": {},
+              "query": {},
+              "body": null,
+              "response_body_limit_bytes": 1000000
+            },
+            "projection": {
+              "kind": "html",
+              "extract": {
+                "title": {
+                  "selector": "meta[name=\"citation_title\"]",
+                  "attr": "content",
+                  "multiple": false,
+                  "fields": null
+                },
+                "authors": {
+                  "selector": "meta[name=\"citation_author\"]",
+                  "attr": "content",
+                  "multiple": true,
+                  "fields": null
+                },
+                "abstract": {
+                  "selector": "meta[name=\"citation_abstract\"]",
+                  "attr": "content",
+                  "multiple": false,
+                  "fields": null
+                },
+                "categories_raw": {
+                  "selector": ".tablecell.subjects",
+                  "attr": null,
+                  "multiple": false,
+                  "fields": null
+                },
+                "primary_category": {
+                  "selector": ".primary-subject",
+                  "attr": null,
+                  "multiple": false,
+                  "fields": null
+                },
+                "arxiv_doi_url": {
+                  "selector": "#arxiv-doi-link",
+                  "attr": "href",
+                  "multiple": false,
+                  "fields": null
+                },
+                "arxiv_id": {
+                  "selector": "meta[name=\"citation_arxiv_id\"]",
+                  "attr": "content",
+                  "multiple": false,
+                  "fields": null
+                },
+                "versioned_url": {
+                  "selector": ".tablecell.arxividv a",
+                  "attr": "href",
+                  "multiple": false,
+                  "fields": null
+                },
+                "pdf_url": {
+                  "selector": "meta[name=\"citation_pdf_url\"]",
+                  "attr": "content",
+                  "multiple": false,
+                  "fields": null
+                },
+                "submitted_date": {
+                  "selector": "meta[name=\"citation_date\"]",
+                  "attr": "content",
+                  "multiple": false,
+                  "fields": null
+                },
+                "revised_date": {
+                  "selector": "meta[name=\"citation_online_date\"]",
+                  "attr": "content",
+                  "multiple": false,
+                  "fields": null
+                },
+                "metatable_rows": {
+                  "selector": ".metatable tr",
+                  "attr": null,
+                  "multiple": true,
+                  "fields": {
+                    "label": {
+                      "selector": "td.label",
+                      "attr": null,
+                      "multiple": false
+                    },
+                    "value": {
+                      "selector": "td:not(.label)",
+                      "attr": null,
+                      "multiple": false
+                    }
+                  }
+                }
+              }
+            },
+            "prerequisites": [],
+            "replay": "safe_read"
+          }
+        ]
+      },
+      "search_papers": {
+        "description": "Keyword search returning preprints with title, authors, abstract and submission date.",
+        "visibility": "public",
+        "effect": "read",
+        "authentication": {
+          "mode": "none"
+        },
+        "request_origins": [],
+        "navigation_origins": [
+          "https://arxiv.org"
+        ],
+        "origin_traffic_policies": [
+          {
+            "origin": "https://arxiv.org",
+            "max_concurrency": 1,
+            "requests_per_second": 1,
+            "burst": 1,
+            "min_delay_ms": 1000,
+            "max_redirect_hops": 2,
+            "circuit_breaker": {
+              "transient_failure_threshold": 2,
+              "transient_window_ms": 30000,
+              "cooldown_ms": 60000
+            }
+          }
+        ],
+        "browser_resources": {
+          "egress_rules": [
+            {
+              "rule_id": "navigation_root",
+              "phase": "navigation",
+              "origin": "https://arxiv.org",
+              "methods": [
+                "GET"
+              ],
+              "route": {
+                "path": {
+                  "kind": "exact",
+                  "value": "/"
+                },
+                "query": {
+                  "kind": "none"
+                }
+              },
+              "resource_types": [
+                "document"
+              ],
+              "max_requests": 4,
+              "max_encoded_request_body_bytes": 0,
+              "max_encoded_response_bytes": 8388608
+            },
+            {
+              "rule_id": "page_script_search",
+              "phase": "page_script",
+              "origin": "https://arxiv.org",
+              "methods": [
+                "GET"
+              ],
+              "route": {
+                "path": {
+                  "kind": "exact",
+                  "value": "/search/"
+                },
+                "query": {
+                  "kind": "keys",
+                  "required": [],
+                  "allowed": [
+                    "abstracts",
+                    "order",
+                    "query",
+                    "searchtype",
+                    "size",
+                    "start"
+                  ]
+                }
+              },
+              "resource_types": [
+                "fetch",
+                "xhr"
+              ],
+              "max_requests": 6,
+              "max_encoded_request_body_bytes": 0,
+              "max_encoded_response_bytes": 8388608
+            }
+          ],
+          "max_requests_per_browser_task": 10,
+          "max_encoded_request_body_bytes_per_browser_task": 0,
+          "max_encoded_response_bytes_per_browser_task": 33554432,
+          "max_proxy_wire_bytes_per_browser_task": 67108864,
+          "max_single_request_body_bytes": 0,
+          "max_single_response_bytes": 8388608,
+          "service_workers": "block",
+          "downloads": "block",
+          "popups": "block",
+          "websockets": "block",
+          "webtransport": "block",
+          "webrtc_direct_egress": "block",
+          "browser_cache": "block"
+        },
+        "max_target_requests_per_call": 10,
+        "max_encoded_outcome_bytes": 16384,
+        "call_timeouts": {
+          "per_request_timeout_ms": 30000,
+          "total_timeout_ms": 90000
+        },
+        "call_retry_policy": {
+          "max_retries": 0,
+          "on": [],
+          "base_delay_ms": 100,
+          "max_delay_ms": 100,
+          "jitter_ratio": 0,
+          "honor_structural_retry_after": false
+        },
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "query": {
+              "type": "string"
+            },
+            "page": {
+              "type": "number"
+            },
+            "page_size": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "query",
+            "page",
+            "page_size"
+          ],
+          "additionalProperties": false
+        },
+        "outcomes": [
+          {
+            "outcome_id": "search_papers_result",
+            "class": "success",
+            "output_schema": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "title": {
+                    "type": "string",
+                    "nullable": true
+                  },
+                  "authors": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "nullable": true
+                  },
+                  "abstract": {
+                    "type": "string",
+                    "nullable": true
+                  },
+                  "submission_date": {
+                    "type": "string",
+                    "nullable": true
+                  }
+                },
+                "required": [
+                  "id"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "cases": [
+              {
+                "case_id": "search_papers_ok",
+                "strategy_ids": [
+                  "search_papers_v1"
+                ],
+                "matcher": {
+                  "op": "all",
+                  "items": [
+                    {
+                      "op": "status_in",
+                      "values": [
+                        200
+                      ]
+                    },
+                    {
+                      "op": "body_kind",
+                      "value": "json_array"
+                    }
+                  ]
+                },
+                "projection": {
+                  "kind": "body"
+                },
+                "assertions": [],
+                "retry_after": null
+              }
+            ]
+          }
+        ],
+        "control": null,
+        "collection": null,
+        "strategies": [
+          {
+            "kind": "browser_page_script",
+            "strategy_id": "search_papers_v1",
+            "url": {
+              "op": "literal",
+              "value": "https://arxiv.org/"
+            },
+            "wait": {
+              "kind": "dom_content_loaded"
+            },
+            "interaction": null,
+            "program": {
+              "source": "async (args) => { const page=Number(args.page), pageSize=Number(args.page_size); if(!Number.isInteger(page)||page<1) throw new Error(\"page must be a positive integer\"); if(!Number.isInteger(pageSize)||pageSize<1||pageSize>3) throw new Error(\"page_size must be an integer from 1 to 3\"); const u=new URL(\"/search/\",location.origin); u.search=new URLSearchParams({query:String(args.query),searchtype:\"all\",abstracts:\"show\",order:\"-announced_date_first\",size:\"25\",start:String((page-1)*pageSize)}); const r=await fetch(u); if(!r.ok) throw new Error(\"arXiv search failed: \"+r.status); const d=new DOMParser().parseFromString(await r.text(),\"text/html\"); return [...d.querySelectorAll(\"ol.breathe-horizontal > li.arxiv-result\")].slice(0,pageSize).map(li=>{const id=(li.querySelector(\"p.list-title a\")?.textContent||\"\").replace(/^\\s*arXiv:\\s*/,\"\").trim(); const title=(li.querySelector(\"p.title\")?.textContent||\"\").replace(/\\s+/g,\" \").trim(); const authors=[...li.querySelectorAll(\"p.authors a\")].map(a=>a.textContent.trim()); const absEl=li.querySelector(\"span.abstract-full\")||li.querySelector(\"p.abstract\"); const abstract=(absEl?.textContent||\"\").replace(/△ Less|▽ More/g,\"\").replace(/^\\s*Abstract:\\s*/,\"\").replace(/\\s+/g,\" \").trim(); const submission_date=(li.querySelector(\"p.is-size-7\")?.textContent||\"\").match(/Submitted\\s+([^;]+);/i)?.[1]?.trim()||\"\"; return {id,title,authors,abstract,submission_date};}); }",
+              "source_digest": null,
+              "arguments": {
+                "op": "object",
+                "fields": {
+                  "query": {
+                    "op": "to_string",
+                    "value": {
+                      "op": "input",
+                      "pointer": "/query"
+                    }
+                  },
+                  "page": {
+                    "op": "input",
+                    "pointer": "/page"
+                  },
+                  "page_size": {
+                    "op": "input",
+                    "pointer": "/page_size"
+                  }
+                }
+              },
+              "result_shape": {
+                "kind": "array",
+                "required_keys": []
+              },
+              "expect": {
+                "wait": null,
+                "egress_rule_ids": [
+                  "page_script_search"
+                ],
+                "minimum_matching_requests": 0,
+                "maximum_matching_requests": 6
+              },
+              "request_body_limits": {
+                "max_encoded_request_body_bytes_per_script": 0,
+                "max_single_request_body_bytes": 0,
+                "max_encoded_request_body_bytes_by_rule": {
+                  "page_script_search": 0
+                }
+              }
+            },
+            "prerequisites": [],
+            "replay": "safe_read"
+          }
+        ]
+      },
+      "list_category_recent": {
+        "description": "Recent submissions in one category with title, authors and date.",
+        "visibility": "public",
+        "effect": "read",
+        "authentication": {
+          "mode": "none"
+        },
+        "request_origins": [],
+        "navigation_origins": [
+          "https://arxiv.org"
+        ],
+        "origin_traffic_policies": [
+          {
+            "origin": "https://arxiv.org",
+            "max_concurrency": 1,
+            "requests_per_second": 1,
+            "burst": 1,
+            "min_delay_ms": 1000,
+            "max_redirect_hops": 2,
+            "circuit_breaker": {
+              "transient_failure_threshold": 2,
+              "transient_window_ms": 30000,
+              "cooldown_ms": 60000
+            }
+          }
+        ],
+        "browser_resources": {
+          "egress_rules": [
+            {
+              "rule_id": "navigation_root",
+              "phase": "navigation",
+              "origin": "https://arxiv.org",
+              "methods": [
+                "GET"
+              ],
+              "route": {
+                "path": {
+                  "kind": "exact",
+                  "value": "/"
+                },
+                "query": {
+                  "kind": "none"
+                }
+              },
+              "resource_types": [
+                "document"
+              ],
+              "max_requests": 4,
+              "max_encoded_request_body_bytes": 0,
+              "max_encoded_response_bytes": 8388608
+            },
+            {
+              "rule_id": "page_script_list",
+              "phase": "page_script",
+              "origin": "https://arxiv.org",
+              "methods": [
+                "GET"
+              ],
+              "route": {
+                "path": {
+                  "kind": "prefix",
+                  "value": "/list/"
+                },
+                "query": {
+                  "kind": "keys",
+                  "required": [],
+                  "allowed": [
+                    "show",
+                    "skip"
+                  ]
+                }
+              },
+              "resource_types": [
+                "fetch",
+                "xhr"
+              ],
+              "max_requests": 6,
+              "max_encoded_request_body_bytes": 0,
+              "max_encoded_response_bytes": 8388608
+            }
+          ],
+          "max_requests_per_browser_task": 10,
+          "max_encoded_request_body_bytes_per_browser_task": 0,
+          "max_encoded_response_bytes_per_browser_task": 33554432,
+          "max_proxy_wire_bytes_per_browser_task": 67108864,
+          "max_single_request_body_bytes": 0,
+          "max_single_response_bytes": 8388608,
+          "service_workers": "block",
+          "downloads": "block",
+          "popups": "block",
+          "websockets": "block",
+          "webtransport": "block",
+          "webrtc_direct_egress": "block",
+          "browser_cache": "block"
+        },
+        "max_target_requests_per_call": 10,
+        "max_encoded_outcome_bytes": 4096,
+        "call_timeouts": {
+          "per_request_timeout_ms": 30000,
+          "total_timeout_ms": 90000
+        },
+        "call_retry_policy": {
+          "max_retries": 0,
+          "on": [],
+          "base_delay_ms": 100,
+          "max_delay_ms": 100,
+          "jitter_ratio": 0,
+          "honor_structural_retry_after": false
+        },
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "category": {
+              "type": "string"
+            },
+            "page": {
+              "type": "number"
+            },
+            "page_size": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "category",
+            "page",
+            "page_size"
+          ],
+          "additionalProperties": false
+        },
+        "outcomes": [
+          {
+            "outcome_id": "list_category_recent_result",
+            "class": "success",
+            "output_schema": {
+              "type": "object",
+              "properties": {
+                "category": {
+                  "type": "string"
+                },
+                "page": {
+                  "type": "number"
+                },
+                "page_size": {
+                  "type": "number"
+                },
+                "submissions": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "title": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "authors": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        },
+                        "nullable": true
+                      },
+                      "date": {
+                        "type": "string",
+                        "nullable": true
+                      }
+                    },
+                    "required": [
+                      "id"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "category",
+                "page",
+                "page_size",
+                "submissions"
+              ],
+              "additionalProperties": false
+            },
+            "cases": [
+              {
+                "case_id": "list_category_recent_ok",
+                "strategy_ids": [
+                  "list_category_recent_v1"
+                ],
+                "matcher": {
+                  "op": "all",
+                  "items": [
+                    {
+                      "op": "status_in",
+                      "values": [
+                        200
+                      ]
+                    },
+                    {
+                      "op": "body_kind",
+                      "value": "json_object"
+                    }
+                  ]
+                },
+                "projection": {
+                  "kind": "body"
+                },
+                "assertions": [],
+                "retry_after": null
+              }
+            ]
+          }
+        ],
+        "control": null,
+        "collection": null,
+        "strategies": [
+          {
+            "kind": "browser_page_script",
+            "strategy_id": "list_category_recent_v1",
+            "url": {
+              "op": "literal",
+              "value": "https://arxiv.org/"
+            },
+            "wait": {
+              "kind": "dom_content_loaded"
+            },
+            "interaction": null,
+            "program": {
+              "source": "async (args) => { const page=Math.max(1,Number(args.page)); const pageSize=Math.min(25,Math.max(1,Number(args.page_size))); const skip=(page-1)*pageSize; const res=await fetch(\"/list/\"+encodeURIComponent(args.category)+\"/recent?skip=\"+skip+\"&show=25\",{credentials:\"same-origin\"}); if(!res.ok) throw new Error(\"arXiv list request failed: \"+res.status); const doc=new DOMParser().parseFromString(await res.text(),\"text/html\"); const rows=Array.from(doc.querySelectorAll(\"main dl dt\")).slice(0,pageSize).map(function(dt){const dd=dt.nextElementSibling; let h=dt.previousElementSibling; while(h && h.tagName!==\"H3\"){h=h.previousElementSibling;} const link=dt.querySelector(\"a[title=Abstract]\"); const href=link?link.getAttribute(\"href\"):\"\"; const titleNode=dd.querySelector(\".list-title\"); const title=(titleNode?titleNode.textContent:\"\").replace(\"Title:\",\"\").trim(); const authors=Array.from(dd.querySelectorAll(\".list-authors a\")).map(function(a){return a.textContent.trim();}); const date=(h?h.textContent:\"\").split(\"(\")[0].trim(); return {id:href.split(\"/\").pop(),title:title,authors:authors,date:date};}); return {category:args.category,page:page,page_size:pageSize,submissions:rows}; }",
+              "source_digest": null,
+              "arguments": {
+                "op": "object",
+                "fields": {
+                  "category": {
+                    "op": "to_string",
+                    "value": {
+                      "op": "input",
+                      "pointer": "/category"
+                    }
+                  },
+                  "page": {
+                    "op": "input",
+                    "pointer": "/page"
+                  },
+                  "page_size": {
+                    "op": "input",
+                    "pointer": "/page_size"
+                  }
+                }
+              },
+              "result_shape": {
+                "kind": "object",
+                "required_keys": [
+                  "category",
+                  "page",
+                  "page_size",
+                  "submissions"
+                ]
+              },
+              "expect": {
+                "wait": null,
+                "egress_rule_ids": [
+                  "page_script_list"
+                ],
+                "minimum_matching_requests": 0,
+                "maximum_matching_requests": 6
+              },
+              "request_body_limits": {
+                "max_encoded_request_body_bytes_per_script": 0,
+                "max_single_request_body_bytes": 0,
+                "max_encoded_request_body_bytes_by_rule": {
+                  "page_script_list": 0
+                }
+              }
+            },
+            "prerequisites": [],
+            "replay": "safe_read"
+          }
+        ]
+      }
+    }
+  }
+}

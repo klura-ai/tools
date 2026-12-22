@@ -1,0 +1,223 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "call",
+  "version": "0.1.6",
+  "capability": "list_country_indicators",
+  "input": {
+    "country": "US"
+  },
+  "responses": [
+    {
+      "strategy_id": "list_country_indicators_v1",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "media_type": "application/json",
+        "body_kind": "json_array",
+        "body": [
+          {
+            "code": "SP.DYN.LE00.IN",
+            "name": "Life expectancy at birth, total (years)"
+          },
+          {
+            "code": "SI.POV.DDAY",
+            "name": "Poverty headcount ratio at $3.00 a day (2021 PPP) (% of population)"
+          },
+          {
+            "code": "SP.POP.TOTL",
+            "name": "Population, total"
+          },
+          {
+            "code": "SP.POP.GROW",
+            "name": "Population growth (annual %)"
+          },
+          {
+            "code": "SM.POP.NETM",
+            "name": "Net migration"
+          },
+          {
+            "code": "NY.GDP.MKTP.CD",
+            "name": "GDP (current US$)"
+          },
+          {
+            "code": "NY.GDP.PCAP.CD",
+            "name": "GDP per capita (current US$)"
+          },
+          {
+            "code": "NY.GDP.MKTP.KD.ZG",
+            "name": "GDP growth (annual %)"
+          },
+          {
+            "code": "SL.UEM.TOTL.ZS",
+            "name": "Unemployment, total (% of total labor force) (modeled ILO estimate)"
+          },
+          {
+            "code": "FP.CPI.TOTL.ZG",
+            "name": "Inflation, consumer prices (annual %)"
+          },
+          {
+            "code": "BX.TRF.PWKR.DT.GD.ZS",
+            "name": "Personal remittances, received (% of GDP)"
+          },
+          {
+            "code": "EG.ELC.ACCS.ZS",
+            "name": "Access to electricity (% of population)"
+          },
+          {
+            "code": "AG.LND.FRST.ZS",
+            "name": "Forest area (% of land area)"
+          },
+          {
+            "code": "EN.GHG.CO2.PC.CE.AR5",
+            "name": "Carbon dioxide (CO2) emissions excluding LULUCF per capita (t CO2e/capita)"
+          },
+          {
+            "code": "ER.H2O.FWTL.ZS",
+            "name": "Annual freshwater withdrawals, total (% of internal resources)"
+          },
+          {
+            "code": "EG.ELC.RNWX.ZS",
+            "name": "Electricity production from renewable sources, excluding hydroelectric (% of total)"
+          },
+          {
+            "code": "SH.STA.SMSS.ZS",
+            "name": "People using safely managed sanitation services (% of population)"
+          },
+          {
+            "code": "IT.NET.USER.ZS",
+            "name": "Individuals using the Internet (% of population)"
+          },
+          {
+            "code": "VC.IHR.PSRC.P5",
+            "name": "Intentional homicides (per 100,000 people)"
+          },
+          {
+            "code": "SG.GEN.PARL.ZS",
+            "name": "Proportion of seats held by women in national parliaments (%)"
+          },
+          {
+            "code": "GC.DOD.TOTL.GD.ZS",
+            "name": "Central government debt, total (% of GDP)"
+          },
+          {
+            "code": "IQ.SPI.OVRL",
+            "name": "Statistical performance indicators (SPI): Overall score (scale 0-100)"
+          },
+          {
+            "code": "BX.KLT.DINV.WD.GD.ZS",
+            "name": "Foreign direct investment, net inflows (% of GDP)"
+          }
+        ],
+        "target_requests": 1
+      }
+    }
+  ],
+  "expected": {
+    "result": {
+      "kind": "outcome",
+      "outcome_id": "list_country_indicators_result",
+      "outcome_class": "success",
+      "case_id": "list_country_indicators_ok",
+      "data": [
+        {
+          "code": "SP.DYN.LE00.IN",
+          "name": "Life expectancy at birth, total (years)"
+        },
+        {
+          "code": "SI.POV.DDAY",
+          "name": "Poverty headcount ratio at $3.00 a day (2021 PPP) (% of population)"
+        },
+        {
+          "code": "SP.POP.TOTL",
+          "name": "Population, total"
+        },
+        {
+          "code": "SP.POP.GROW",
+          "name": "Population growth (annual %)"
+        },
+        {
+          "code": "SM.POP.NETM",
+          "name": "Net migration"
+        },
+        {
+          "code": "NY.GDP.MKTP.CD",
+          "name": "GDP (current US$)"
+        },
+        {
+          "code": "NY.GDP.PCAP.CD",
+          "name": "GDP per capita (current US$)"
+        },
+        {
+          "code": "NY.GDP.MKTP.KD.ZG",
+          "name": "GDP growth (annual %)"
+        },
+        {
+          "code": "SL.UEM.TOTL.ZS",
+          "name": "Unemployment, total (% of total labor force) (modeled ILO estimate)"
+        },
+        {
+          "code": "FP.CPI.TOTL.ZG",
+          "name": "Inflation, consumer prices (annual %)"
+        },
+        {
+          "code": "BX.TRF.PWKR.DT.GD.ZS",
+          "name": "Personal remittances, received (% of GDP)"
+        },
+        {
+          "code": "EG.ELC.ACCS.ZS",
+          "name": "Access to electricity (% of population)"
+        },
+        {
+          "code": "AG.LND.FRST.ZS",
+          "name": "Forest area (% of land area)"
+        },
+        {
+          "code": "EN.GHG.CO2.PC.CE.AR5",
+          "name": "Carbon dioxide (CO2) emissions excluding LULUCF per capita (t CO2e/capita)"
+        },
+        {
+          "code": "ER.H2O.FWTL.ZS",
+          "name": "Annual freshwater withdrawals, total (% of internal resources)"
+        },
+        {
+          "code": "EG.ELC.RNWX.ZS",
+          "name": "Electricity production from renewable sources, excluding hydroelectric (% of total)"
+        },
+        {
+          "code": "SH.STA.SMSS.ZS",
+          "name": "People using safely managed sanitation services (% of population)"
+        },
+        {
+          "code": "IT.NET.USER.ZS",
+          "name": "Individuals using the Internet (% of population)"
+        },
+        {
+          "code": "VC.IHR.PSRC.P5",
+          "name": "Intentional homicides (per 100,000 people)"
+        },
+        {
+          "code": "SG.GEN.PARL.ZS",
+          "name": "Proportion of seats held by women in national parliaments (%)"
+        },
+        {
+          "code": "GC.DOD.TOTL.GD.ZS",
+          "name": "Central government debt, total (% of GDP)"
+        },
+        {
+          "code": "IQ.SPI.OVRL",
+          "name": "Statistical performance indicators (SPI): Overall score (scale 0-100)"
+        },
+        {
+          "code": "BX.KLT.DINV.WD.GD.ZS",
+          "name": "Foreign direct investment, net inflows (% of GDP)"
+        }
+      ],
+      "retry_after_ms": null,
+      "attempts": 1
+    }
+  },
+  "caller_bounds": null,
+  "input_mode_id": null
+}

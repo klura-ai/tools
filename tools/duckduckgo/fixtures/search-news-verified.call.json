@@ -1,0 +1,145 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "call",
+  "version": "0.1.3",
+  "capability": "search_news",
+  "input": {
+    "query": "artificial intelligence regulation"
+  },
+  "responses": [
+    {
+      "strategy_id": "search_news_v1",
+      "response": {
+        "status": 200,
+        "headers": {},
+        "media_type": "application/json",
+        "body_kind": "json_array",
+        "body": [
+          {
+            "id": "https://www.msn.com/en-us/news/other/anthropic-stock-soars-monday-as-ceo-pushes-for-federal-regulations-on-artificial-intelligence-industry/ar-AA2izirx",
+            "title": "Anthropic stock soars Monday as CEO pushes for federal regulations on artificial intelligence industry",
+            "source": "Fox Business",
+            "date": 1796061690
+          },
+          {
+            "id": "https://www.msn.com/en-in/news/world/history-will-be-stunned-bill-gates-raises-red-flag-over-elon-musk-s-growing-ai-influence-calls-for-government-regulation/ar-AA2iQWDT",
+            "title": "History will be stunned: Bill Gates raises red flag over Elon Musk's growing AI influence, calls for government regulation",
+            "source": "Hindustan Times",
+            "date": 1796385261
+          },
+          {
+            "id": "https://www.jdsupra.com/legalnews/artificial-intelligence-regulation-at-a-2458032/",
+            "title": "Artificial Intelligence Regulation at a Crossroads: The Trump Administration's Preemption Push",
+            "source": "JD Supra",
+            "date": 1766102340
+          },
+          {
+            "id": "https://www.jdsupra.com/legalnews/the-ai-regulation-landscape-for-2026-7255123/",
+            "title": "The AI Regulation Landscape for 2026: What Legal and Compliance Leaders Need to Know",
+            "source": "JD Supra",
+            "date": 1770336000
+          },
+          {
+            "id": "https://money.usnews.com/investing/news/articles/2026-12-01/unicef-chief-warns-on-ai-risks-for-children-calls-for-regulation",
+            "title": "UNICEF Chief Warns on AI Risks for Children, Calls for Regulation",
+            "source": "U.S. News Money",
+            "date": 1796127000
+          },
+          {
+            "id": "https://www.msn.com/en-us/politics/government/lawmakers-clash-over-artificial-intelligence-regulation/ar-AA2cHRwX",
+            "title": "Lawmakers clash over artificial intelligence regulation",
+            "source": "MSN",
+            "date": 1790035980
+          },
+          {
+            "id": "https://inthesetimes.com/article/open-ai-serious-risks-trump-executive-order-state-regulation-of-artification-intelligence",
+            "title": "The Serious Risks of Trump's Executive Order Curbing State Regulation of AI",
+            "source": "In These Times",
+            "date": 1767812400
+          },
+          {
+            "id": "https://www.yahoo.com/news/articles/ct-adding-artificial-intelligence-regulations-091400619.html",
+            "title": "CT adding artificial intelligence regulations. Here's what they mean for parents, workers, companies",
+            "source": "Yahoo",
+            "date": 1777885980
+          },
+          {
+            "id": "https://publicknowledge.org/introducing-the-public-knowledge-ai-regulation-framework/",
+            "title": "Introducing the Public Knowledge AI Regulation Framework",
+            "source": "publicknowledge",
+            "date": 1791990480
+          }
+        ],
+        "target_requests": 2
+      }
+    }
+  ],
+  "expected": {
+    "result": {
+      "kind": "outcome",
+      "outcome_id": "search_news_result",
+      "outcome_class": "success",
+      "case_id": "search_news_ok",
+      "data": [
+        {
+          "id": "https://www.msn.com/en-us/news/other/anthropic-stock-soars-monday-as-ceo-pushes-for-federal-regulations-on-artificial-intelligence-industry/ar-AA2izirx",
+          "title": "Anthropic stock soars Monday as CEO pushes for federal regulations on artificial intelligence industry",
+          "source": "Fox Business",
+          "date": 1796061690
+        },
+        {
+          "id": "https://www.msn.com/en-in/news/world/history-will-be-stunned-bill-gates-raises-red-flag-over-elon-musk-s-growing-ai-influence-calls-for-government-regulation/ar-AA2iQWDT",
+          "title": "History will be stunned: Bill Gates raises red flag over Elon Musk's growing AI influence, calls for government regulation",
+          "source": "Hindustan Times",
+          "date": 1796385261
+        },
+        {
+          "id": "https://www.jdsupra.com/legalnews/artificial-intelligence-regulation-at-a-2458032/",
+          "title": "Artificial Intelligence Regulation at a Crossroads: The Trump Administration's Preemption Push",
+          "source": "JD Supra",
+          "date": 1766102340
+        },
+        {
+          "id": "https://www.jdsupra.com/legalnews/the-ai-regulation-landscape-for-2026-7255123/",
+          "title": "The AI Regulation Landscape for 2026: What Legal and Compliance Leaders Need to Know",
+          "source": "JD Supra",
+          "date": 1770336000
+        },
+        {
+          "id": "https://money.usnews.com/investing/news/articles/2026-12-01/unicef-chief-warns-on-ai-risks-for-children-calls-for-regulation",
+          "title": "UNICEF Chief Warns on AI Risks for Children, Calls for Regulation",
+          "source": "U.S. News Money",
+          "date": 1796127000
+        },
+        {
+          "id": "https://www.msn.com/en-us/politics/government/lawmakers-clash-over-artificial-intelligence-regulation/ar-AA2cHRwX",
+          "title": "Lawmakers clash over artificial intelligence regulation",
+          "source": "MSN",
+          "date": 1790035980
+        },
+        {
+          "id": "https://inthesetimes.com/article/open-ai-serious-risks-trump-executive-order-state-regulation-of-artification-intelligence",
+          "title": "The Serious Risks of Trump's Executive Order Curbing State Regulation of AI",
+          "source": "In These Times",
+          "date": 1767812400
+        },
+        {
+          "id": "https://www.yahoo.com/news/articles/ct-adding-artificial-intelligence-regulations-091400619.html",
+          "title": "CT adding artificial intelligence regulations. Here's what they mean for parents, workers, companies",
+          "source": "Yahoo",
+          "date": 1777885980
+        },
+        {
+          "id": "https://publicknowledge.org/introducing-the-public-knowledge-ai-regulation-framework/",
+          "title": "Introducing the Public Knowledge AI Regulation Framework",
+          "source": "publicknowledge",
+          "date": 1791990480
+        }
+      ],
+      "retry_after_ms": null,
+      "attempts": 2
+    }
+  },
+  "caller_bounds": null,
+  "input_mode_id": null
+}

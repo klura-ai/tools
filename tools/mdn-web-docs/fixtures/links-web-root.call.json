@@ -1,0 +1,1081 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "call",
+  "version": "1.0.4",
+  "capability": "list_page_links",
+  "input": {
+    "path": "/en-US/docs/Web"
+  },
+  "responses": [
+    {
+      "strategy_id": "mdn_list_page_links",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "text/html"
+        },
+        "media_type": "text/html",
+        "body_kind": "json_object",
+        "body": {
+          "links": [
+            {
+              "href": "/en-US/",
+              "text": "MDN"
+            },
+            {
+              "href": "/en-US/docs/Web/HTML",
+              "text": "HTML: Markup language"
+            },
+            {
+              "href": "/en-US/docs/Web/HTML/Reference/Elements",
+              "text": "Elements"
+            },
+            {
+              "href": "/en-US/docs/Web/HTML/Reference/Global_attributes",
+              "text": "Global attributes"
+            },
+            {
+              "href": "/en-US/docs/Web/HTML/Reference/Attributes",
+              "text": "Attributes"
+            },
+            {
+              "href": "/en-US/docs/Web/HTML/Reference",
+              "text": "See all…"
+            },
+            {
+              "href": "/en-US/docs/Web/HTML/Guides/Responsive_images",
+              "text": "Responsive images"
+            },
+            {
+              "href": "/en-US/docs/Web/HTML/Guides/Cheatsheet",
+              "text": "HTML cheatsheet"
+            },
+            {
+              "href": "/en-US/docs/Web/HTML/Guides/Date_and_time_formats",
+              "text": "Date & time formats"
+            },
+            {
+              "href": "/en-US/docs/Web/HTML/Guides",
+              "text": "See all…"
+            },
+            {
+              "href": "/en-US/docs/Web/SVG",
+              "text": "SVG"
+            },
+            {
+              "href": "/en-US/docs/Web/MathML",
+              "text": "MathML"
+            },
+            {
+              "href": "/en-US/docs/Web/XML",
+              "text": "XML"
+            },
+            {
+              "href": "/en-US/docs/Web/CSS",
+              "text": "CSS: Styling language"
+            },
+            {
+              "href": "/en-US/docs/Web/CSS/Reference/Properties",
+              "text": "Properties"
+            },
+            {
+              "href": "/en-US/docs/Web/CSS/Reference/Selectors",
+              "text": "Selectors"
+            },
+            {
+              "href": "/en-US/docs/Web/CSS/Reference/At-rules",
+              "text": "At-rules"
+            },
+            {
+              "href": "/en-US/docs/Web/CSS/Reference/Values",
+              "text": "Values"
+            },
+            {
+              "href": "/en-US/docs/Web/CSS/Reference",
+              "text": "See all…"
+            },
+            {
+              "href": "/en-US/docs/Web/CSS/Guides/Box_model/Introduction",
+              "text": "Box model"
+            },
+            {
+              "href": "/en-US/docs/Web/CSS/Guides/Animations/Using",
+              "text": "Animations"
+            },
+            {
+              "href": "/en-US/docs/Web/CSS/Guides/Flexible_box_layout/Basic_concepts",
+              "text": "Flexbox"
+            },
+            {
+              "href": "/en-US/docs/Web/CSS/Guides/Colors/Applying_color",
+              "text": "Colors"
+            },
+            {
+              "href": "/en-US/docs/Web/CSS/Guides",
+              "text": "See all…"
+            },
+            {
+              "href": "/en-US/docs/Web/CSS/How_to/Layout_cookbook/Column_layouts",
+              "text": "Column layouts"
+            },
+            {
+              "href": "/en-US/docs/Web/CSS/How_to/Layout_cookbook/Center_an_element",
+              "text": "Centering an element"
+            },
+            {
+              "href": "/en-US/docs/Web/CSS/How_to/Layout_cookbook/Card",
+              "text": "Card component"
+            },
+            {
+              "href": "/en-US/docs/Web/CSS/How_to/Layout_cookbook",
+              "text": "See all…"
+            },
+            {
+              "href": "/en-US/docs/Web/JavaScript",
+              "text": "JavaScript: Scripting language"
+            },
+            {
+              "href": "/en-US/docs/Web/JavaScript/Reference/Global_Objects",
+              "text": "Standard built-in objects"
+            },
+            {
+              "href": "/en-US/docs/Web/JavaScript/Reference/Operators",
+              "text": "Expressions & operators"
+            },
+            {
+              "href": "/en-US/docs/Web/JavaScript/Reference/Statements",
+              "text": "Statements & declarations"
+            },
+            {
+              "href": "/en-US/docs/Web/JavaScript/Reference/Functions",
+              "text": "Functions"
+            },
+            {
+              "href": "/en-US/docs/Web/JavaScript/Reference",
+              "text": "See all…"
+            },
+            {
+              "href": "/en-US/docs/Web/JavaScript/Guide/Control_flow_and_error_handling",
+              "text": "Control flow & error handling"
+            },
+            {
+              "href": "/en-US/docs/Web/JavaScript/Guide/Loops_and_iteration",
+              "text": "Loops and iteration"
+            },
+            {
+              "href": "/en-US/docs/Web/JavaScript/Guide/Working_with_objects",
+              "text": "Working with objects"
+            },
+            {
+              "href": "/en-US/docs/Web/JavaScript/Guide/Using_classes",
+              "text": "Using classes"
+            },
+            {
+              "href": "/en-US/docs/Web/JavaScript/Guide",
+              "text": "See all…"
+            },
+            {
+              "href": "/en-US/docs/Web/API",
+              "text": "Web APIs: Programming interfaces"
+            },
+            {
+              "href": "/en-US/docs/Web/API/File_System_API",
+              "text": "File system API"
+            },
+            {
+              "href": "/en-US/docs/Web/API/Fetch_API",
+              "text": "Fetch API"
+            },
+            {
+              "href": "/en-US/docs/Web/API/Geolocation_API",
+              "text": "Geolocation API"
+            },
+            {
+              "href": "/en-US/docs/Web/API/HTML_DOM_API",
+              "text": "HTML DOM API"
+            },
+            {
+              "href": "/en-US/docs/Web/API/Push_API",
+              "text": "Push API"
+            },
+            {
+              "href": "/en-US/docs/Web/API/Service_Worker_API",
+              "text": "Service worker API"
+            },
+            {
+              "href": "/en-US/docs/Web/API",
+              "text": "See all…"
+            },
+            {
+              "href": "/en-US/docs/Web/API/Web_Animations_API/Using_the_Web_Animations_API",
+              "text": "Using the Web animation API"
+            },
+            {
+              "href": "/en-US/docs/Web/API/Fetch_API/Using_Fetch",
+              "text": "Using the Fetch API"
+            },
+            {
+              "href": "/en-US/docs/Web/API/History_API/Working_with_the_History_API",
+              "text": "Working with the History API"
+            },
+            {
+              "href": "/en-US/docs/Web/API/Web_Speech_API/Using_the_Web_Speech_API",
+              "text": "Using the Web speech API"
+            },
+            {
+              "href": "/en-US/docs/Web/API/Web_Workers_API/Using_web_workers",
+              "text": "Using web workers"
+            },
+            {
+              "href": "/en-US/docs/Web",
+              "text": "All web technology"
+            },
+            {
+              "href": "/en-US/docs/Web/Accessibility",
+              "text": "Accessibility"
+            },
+            {
+              "href": "/en-US/docs/Web/HTTP",
+              "text": "HTTP"
+            },
+            {
+              "href": "/en-US/docs/Web/URI",
+              "text": "URI"
+            },
+            {
+              "href": "/en-US/docs/Mozilla/Add-ons/WebExtensions",
+              "text": "Web extensions"
+            },
+            {
+              "href": "/en-US/docs/WebAssembly",
+              "text": "WebAssembly"
+            },
+            {
+              "href": "/en-US/docs/Web/WebDriver",
+              "text": "WebDriver"
+            },
+            {
+              "href": "/en-US/docs/Web",
+              "text": "See all…"
+            },
+            {
+              "href": "/en-US/docs/Web/Media",
+              "text": "Media"
+            },
+            {
+              "href": "/en-US/docs/Web/Performance",
+              "text": "Performance"
+            },
+            {
+              "href": "/en-US/docs/Web/Privacy",
+              "text": "Privacy"
+            },
+            {
+              "href": "/en-US/docs/Web/Security",
+              "text": "Security"
+            },
+            {
+              "href": "/en-US/docs/Web/Progressive_web_apps",
+              "text": "Progressive web apps"
+            },
+            {
+              "href": "/en-US/docs/Learn_web_development",
+              "text": "Learn web development"
+            },
+            {
+              "href": "/en-US/docs/Learn_web_development/Getting_started",
+              "text": "Getting started modules"
+            },
+            {
+              "href": "/en-US/docs/Learn_web_development/Core",
+              "text": "Core modules"
+            },
+            {
+              "href": "/en-US/curriculum/",
+              "text": "MDN Curriculum"
+            },
+            {
+              "href": "/en-US/docs/Learn_web_development/Core/Structuring_content",
+              "text": "Structuring content with HTML module"
+            },
+            {
+              "href": "/en-US/docs/Learn_web_development/Core/Styling_basics",
+              "text": "CSS styling basics module"
+            },
+            {
+              "href": "/en-US/docs/Learn_web_development/Core/CSS_layout",
+              "text": "CSS layout module"
+            },
+            {
+              "href": "/en-US/docs/Learn_web_development/Core/Scripting",
+              "text": "Dynamic scripting with JavaScript module"
+            },
+            {
+              "href": "/en-US/play",
+              "text": "Playground"
+            },
+            {
+              "href": "/en-US/observatory",
+              "text": "HTTP Observatory"
+            },
+            {
+              "href": "/en-US/docs/Web/CSS/Guides/Backgrounds_and_borders/Border-image_generator",
+              "text": "Border-image generator"
+            },
+            {
+              "href": "/en-US/docs/Web/CSS/Guides/Backgrounds_and_borders/Border-radius_generator",
+              "text": "Border-radius generator"
+            },
+            {
+              "href": "/en-US/docs/Web/CSS/Guides/Backgrounds_and_borders/Box-shadow_generator",
+              "text": "Box-shadow generator"
+            },
+            {
+              "href": "/en-US/docs/Web/CSS/Guides/Colors/Color_format_converter",
+              "text": "Color format converter"
+            },
+            {
+              "href": "/en-US/docs/Web/CSS/Guides/Colors/Color_mixer",
+              "text": "Color mixer"
+            },
+            {
+              "href": "/en-US/docs/Web/CSS/Guides/Shapes/Shape_generator",
+              "text": "Shape generator"
+            },
+            {
+              "href": "/en-US/about",
+              "text": "About MDN"
+            },
+            {
+              "href": "/en-US/advertising",
+              "text": "Advertise with us"
+            },
+            {
+              "href": "/en-US/community",
+              "text": "Community"
+            },
+            {
+              "href": "/en-US/blog/",
+              "text": "Blog"
+            },
+            {
+              "href": "/en-US/docs/Web",
+              "text": "Web"
+            },
+            {
+              "href": "/de/docs/Web",
+              "text": "Deutsch"
+            },
+            {
+              "href": "/en-US/docs/Web",
+              "text": "English (US)"
+            },
+            {
+              "href": "/es/docs/Web",
+              "text": "Español"
+            },
+            {
+              "href": "/fr/docs/Web",
+              "text": "Français"
+            },
+            {
+              "href": "/ja/docs/Web",
+              "text": "日本語"
+            },
+            {
+              "href": "/ko/docs/Web",
+              "text": "한국어"
+            },
+            {
+              "href": "/pt-BR/docs/Web",
+              "text": "Português (do Brasil)"
+            },
+            {
+              "href": "/ru/docs/Web",
+              "text": "Русский"
+            },
+            {
+              "href": "/zh-CN/docs/Web",
+              "text": "中文 (简体)"
+            },
+            {
+              "href": "/zh-TW/docs/Web",
+              "text": "正體中文 (繁體)"
+            },
+            {
+              "href": "/en-US/docs/MDN/Guides",
+              "text": "Web developer guides"
+            },
+            {
+              "href": "/en-US/docs/MDN/Tutorials",
+              "text": "Tutorials for Web developers"
+            },
+            {
+              "href": "/en-US/docs/Web/Accessibility",
+              "text": "Accessibility"
+            },
+            {
+              "href": "/en-US/docs/Web/Performance",
+              "text": "Performance"
+            },
+            {
+              "href": "/en-US/docs/Web/Privacy",
+              "text": "Privacy"
+            },
+            {
+              "href": "/en-US/docs/Web/Security",
+              "text": "Security"
+            },
+            {
+              "href": "/en-US/docs/Glossary",
+              "text": "Glossary"
+            },
+            {
+              "href": "/en-US/docs/Web/API",
+              "text": "Web APIs"
+            },
+            {
+              "href": "/en-US/docs/Web/HTML",
+              "text": "HTML"
+            },
+            {
+              "href": "/en-US/docs/Web/CSS",
+              "text": "CSS"
+            },
+            {
+              "href": "/en-US/docs/Web/JavaScript",
+              "text": "JavaScript"
+            },
+            {
+              "href": "/en-US/docs/WebAssembly",
+              "text": "WebAssembly"
+            },
+            {
+              "href": "/en-US/docs/Web/HTTP",
+              "text": "HTTP"
+            },
+            {
+              "href": "/en-US/docs/Web/Media",
+              "text": "Media"
+            },
+            {
+              "href": "/en-US/docs/Web/SVG",
+              "text": "SVG"
+            },
+            {
+              "href": "/en-US/docs/Web/MathML",
+              "text": "MathML"
+            },
+            {
+              "href": "/en-US/docs/Web/URI",
+              "text": "URI"
+            },
+            {
+              "href": "/en-US/docs/Web/WebDriver",
+              "text": "WebDriver"
+            },
+            {
+              "href": "/en-US/docs/Mozilla/Add-ons/WebExtensions",
+              "text": "Web Extensions"
+            },
+            {
+              "href": "/en-US/docs/Web/Progressive_web_apps/Manifest",
+              "text": "Web App Manifests"
+            },
+            {
+              "href": "/en-US/docs/Web/Progressive_web_apps",
+              "text": "Progressive Web Apps (PWAs)"
+            },
+            {
+              "href": "/en-US/docs/Web/XML/Guides/OpenSearch",
+              "text": "OpenSearch"
+            },
+            {
+              "href": "/en-US/docs/Web/XML",
+              "text": "XML"
+            },
+            {
+              "href": "/en-US/docs/Web/API/Document_Object_Model",
+              "text": "Document Object Model"
+            },
+            {
+              "href": "/en-US/docs/Web/XML/XSLT",
+              "text": "XSLT"
+            },
+            {
+              "href": "/en-US/docs/Web/XML/Guides/XML_introduction",
+              "text": "XML"
+            },
+            {
+              "href": "/en-US/docs/Web/XML/XPath",
+              "text": "XPath"
+            },
+            {
+              "href": "/en-US/docs/Web/XML/Guides/XML_introduction",
+              "text": "XML"
+            },
+            {
+              "href": "/en-US/docs/Web/XML/EXSLT",
+              "text": "EXSLT"
+            },
+            {
+              "href": "/en-US/docs/Web/XML/XSLT",
+              "text": "XSLT"
+            },
+            {
+              "href": "/en-US/docs/MDN/Community/Getting_started",
+              "text": "Learn how to contribute"
+            },
+            {
+              "href": "/en-US/docs/Web/contributors.txt",
+              "text": "MDN contributors"
+            },
+            {
+              "href": "/en-US/docs/Web/Accessibility",
+              "text": "Accessibility"
+            },
+            {
+              "href": "/en-US/docs/Web/CSS",
+              "text": "CSS"
+            },
+            {
+              "href": "/en-US/docs/Web/HTML",
+              "text": "HTML"
+            },
+            {
+              "href": "/en-US/docs/Web/HTTP",
+              "text": "HTTP"
+            },
+            {
+              "href": "/en-US/docs/Web/JavaScript",
+              "text": "JavaScript"
+            },
+            {
+              "href": "/en-US/docs/Web/MathML",
+              "text": "MathML"
+            },
+            {
+              "href": "/en-US/docs/Web/Media",
+              "text": "Media"
+            },
+            {
+              "href": "/en-US/docs/Web/Performance",
+              "text": "Performance"
+            },
+            {
+              "href": "/en-US/docs/Web/Privacy",
+              "text": "Privacy on the web"
+            },
+            {
+              "href": "/en-US/docs/Web/Progressive_web_apps",
+              "text": "Progressive web apps"
+            },
+            {
+              "href": "/en-US/docs/Web/Security",
+              "text": "Security"
+            },
+            {
+              "href": "/en-US/docs/Web/SVG",
+              "text": "SVG"
+            },
+            {
+              "href": "/en-US/docs/Web/URI",
+              "text": "URIs"
+            },
+            {
+              "href": "/en-US/docs/Web/API",
+              "text": "Web APIs"
+            },
+            {
+              "href": "/en-US/docs/Web/WebDriver",
+              "text": "WebDriver"
+            },
+            {
+              "href": "/en-US/docs/Web/XML",
+              "text": "XML"
+            },
+            {
+              "href": "/",
+              "text": "MDN"
+            },
+            {
+              "href": "/en-US/blog/rss.xml",
+              "text": ""
+            },
+            {
+              "href": "/en-US/about",
+              "text": "About"
+            },
+            {
+              "href": "/en-US/blog/",
+              "text": "Blog"
+            },
+            {
+              "href": "/en-US/advertising",
+              "text": "Advertise with us"
+            },
+            {
+              "href": "/en-US/plus",
+              "text": "MDN Plus"
+            },
+            {
+              "href": "/en-US/community",
+              "text": "MDN Community"
+            },
+            {
+              "href": "/en-US/docs/MDN/Community",
+              "text": "Community resources"
+            },
+            {
+              "href": "/en-US/docs/MDN/Writing_guidelines",
+              "text": "Writing guidelines"
+            },
+            {
+              "href": "/discord",
+              "text": "MDN Discord"
+            },
+            {
+              "href": "/en-US/docs/Web",
+              "text": "Web technologies"
+            },
+            {
+              "href": "/en-US/docs/Learn_web_development",
+              "text": "Learn web development"
+            },
+            {
+              "href": "/en-US/docs/MDN/Guides",
+              "text": "Guides"
+            },
+            {
+              "href": "/en-US/docs/MDN/Tutorials",
+              "text": "Tutorials"
+            },
+            {
+              "href": "/en-US/docs/Glossary",
+              "text": "Glossary"
+            },
+            {
+              "href": "/docs/MDN/Writing_guidelines/Attrib_copyright_license",
+              "text": "a Creative Commons license"
+            }
+          ]
+        },
+        "target_requests": 1
+      }
+    }
+  ],
+  "expected": {
+    "result": {
+      "kind": "outcome",
+      "outcome_id": "links",
+      "outcome_class": "success",
+      "case_id": "links_read",
+      "data": [
+        {
+          "href": "/en-US/",
+          "text": "MDN"
+        },
+        {
+          "href": "/en-US/docs/Web/HTML",
+          "text": "HTML: Markup language"
+        },
+        {
+          "href": "/en-US/docs/Web/HTML/Reference/Elements",
+          "text": "Elements"
+        },
+        {
+          "href": "/en-US/docs/Web/HTML/Reference/Global_attributes",
+          "text": "Global attributes"
+        },
+        {
+          "href": "/en-US/docs/Web/HTML/Reference/Attributes",
+          "text": "Attributes"
+        },
+        {
+          "href": "/en-US/docs/Web/HTML/Reference",
+          "text": "See all…"
+        },
+        {
+          "href": "/en-US/docs/Web/HTML/Guides/Responsive_images",
+          "text": "Responsive images"
+        },
+        {
+          "href": "/en-US/docs/Web/HTML/Guides/Cheatsheet",
+          "text": "HTML cheatsheet"
+        },
+        {
+          "href": "/en-US/docs/Web/HTML/Guides/Date_and_time_formats",
+          "text": "Date & time formats"
+        },
+        {
+          "href": "/en-US/docs/Web/HTML/Guides",
+          "text": "See all…"
+        },
+        {
+          "href": "/en-US/docs/Web/SVG",
+          "text": "SVG"
+        },
+        {
+          "href": "/en-US/docs/Web/MathML",
+          "text": "MathML"
+        },
+        {
+          "href": "/en-US/docs/Web/XML",
+          "text": "XML"
+        },
+        {
+          "href": "/en-US/docs/Web/CSS",
+          "text": "CSS: Styling language"
+        },
+        {
+          "href": "/en-US/docs/Web/CSS/Reference/Properties",
+          "text": "Properties"
+        },
+        {
+          "href": "/en-US/docs/Web/CSS/Reference/Selectors",
+          "text": "Selectors"
+        },
+        {
+          "href": "/en-US/docs/Web/CSS/Reference/At-rules",
+          "text": "At-rules"
+        },
+        {
+          "href": "/en-US/docs/Web/CSS/Reference/Values",
+          "text": "Values"
+        },
+        {
+          "href": "/en-US/docs/Web/CSS/Reference",
+          "text": "See all…"
+        },
+        {
+          "href": "/en-US/docs/Web/CSS/Guides/Box_model/Introduction",
+          "text": "Box model"
+        },
+        {
+          "href": "/en-US/docs/Web/CSS/Guides/Animations/Using",
+          "text": "Animations"
+        },
+        {
+          "href": "/en-US/docs/Web/CSS/Guides/Flexible_box_layout/Basic_concepts",
+          "text": "Flexbox"
+        },
+        {
+          "href": "/en-US/docs/Web/CSS/Guides/Colors/Applying_color",
+          "text": "Colors"
+        },
+        {
+          "href": "/en-US/docs/Web/CSS/Guides",
+          "text": "See all…"
+        },
+        {
+          "href": "/en-US/docs/Web/CSS/How_to/Layout_cookbook/Column_layouts",
+          "text": "Column layouts"
+        },
+        {
+          "href": "/en-US/docs/Web/CSS/How_to/Layout_cookbook/Center_an_element",
+          "text": "Centering an element"
+        },
+        {
+          "href": "/en-US/docs/Web/CSS/How_to/Layout_cookbook/Card",
+          "text": "Card component"
+        },
+        {
+          "href": "/en-US/docs/Web/CSS/How_to/Layout_cookbook",
+          "text": "See all…"
+        },
+        {
+          "href": "/en-US/docs/Web/JavaScript",
+          "text": "JavaScript: Scripting language"
+        },
+        {
+          "href": "/en-US/docs/Web/JavaScript/Reference/Global_Objects",
+          "text": "Standard built-in objects"
+        },
+        {
+          "href": "/en-US/docs/Web/JavaScript/Reference/Operators",
+          "text": "Expressions & operators"
+        },
+        {
+          "href": "/en-US/docs/Web/JavaScript/Reference/Statements",
+          "text": "Statements & declarations"
+        },
+        {
+          "href": "/en-US/docs/Web/JavaScript/Reference/Functions",
+          "text": "Functions"
+        },
+        {
+          "href": "/en-US/docs/Web/JavaScript/Reference",
+          "text": "See all…"
+        },
+        {
+          "href": "/en-US/docs/Web/JavaScript/Guide/Control_flow_and_error_handling",
+          "text": "Control flow & error handling"
+        },
+        {
+          "href": "/en-US/docs/Web/JavaScript/Guide/Loops_and_iteration",
+          "text": "Loops and iteration"
+        },
+        {
+          "href": "/en-US/docs/Web/JavaScript/Guide/Working_with_objects",
+          "text": "Working with objects"
+        },
+        {
+          "href": "/en-US/docs/Web/JavaScript/Guide/Using_classes",
+          "text": "Using classes"
+        },
+        {
+          "href": "/en-US/docs/Web/JavaScript/Guide",
+          "text": "See all…"
+        },
+        {
+          "href": "/en-US/docs/Web/API",
+          "text": "Web APIs: Programming interfaces"
+        },
+        {
+          "href": "/en-US/docs/Web/API/File_System_API",
+          "text": "File system API"
+        },
+        {
+          "href": "/en-US/docs/Web/API/Fetch_API",
+          "text": "Fetch API"
+        },
+        {
+          "href": "/en-US/docs/Web/API/Geolocation_API",
+          "text": "Geolocation API"
+        },
+        {
+          "href": "/en-US/docs/Web/API/HTML_DOM_API",
+          "text": "HTML DOM API"
+        },
+        {
+          "href": "/en-US/docs/Web/API/Push_API",
+          "text": "Push API"
+        },
+        {
+          "href": "/en-US/docs/Web/API/Service_Worker_API",
+          "text": "Service worker API"
+        },
+        {
+          "href": "/en-US/docs/Web/API",
+          "text": "See all…"
+        },
+        {
+          "href": "/en-US/docs/Web/API/Web_Animations_API/Using_the_Web_Animations_API",
+          "text": "Using the Web animation API"
+        },
+        {
+          "href": "/en-US/docs/Web/API/Fetch_API/Using_Fetch",
+          "text": "Using the Fetch API"
+        },
+        {
+          "href": "/en-US/docs/Web/API/History_API/Working_with_the_History_API",
+          "text": "Working with the History API"
+        },
+        {
+          "href": "/en-US/docs/Web/API/Web_Speech_API/Using_the_Web_Speech_API",
+          "text": "Using the Web speech API"
+        },
+        {
+          "href": "/en-US/docs/Web/API/Web_Workers_API/Using_web_workers",
+          "text": "Using web workers"
+        },
+        {
+          "href": "/en-US/docs/Web",
+          "text": "All web technology"
+        },
+        {
+          "href": "/en-US/docs/Web/Accessibility",
+          "text": "Accessibility"
+        },
+        {
+          "href": "/en-US/docs/Web/HTTP",
+          "text": "HTTP"
+        },
+        {
+          "href": "/en-US/docs/Web/URI",
+          "text": "URI"
+        },
+        {
+          "href": "/en-US/docs/Mozilla/Add-ons/WebExtensions",
+          "text": "Web extensions"
+        },
+        {
+          "href": "/en-US/docs/WebAssembly",
+          "text": "WebAssembly"
+        },
+        {
+          "href": "/en-US/docs/Web/WebDriver",
+          "text": "WebDriver"
+        },
+        {
+          "href": "/en-US/docs/Web",
+          "text": "See all…"
+        },
+        {
+          "href": "/en-US/docs/Web/Media",
+          "text": "Media"
+        },
+        {
+          "href": "/en-US/docs/Web/Performance",
+          "text": "Performance"
+        },
+        {
+          "href": "/en-US/docs/Web/Privacy",
+          "text": "Privacy"
+        },
+        {
+          "href": "/en-US/docs/Web/Security",
+          "text": "Security"
+        },
+        {
+          "href": "/en-US/docs/Web/Progressive_web_apps",
+          "text": "Progressive web apps"
+        },
+        {
+          "href": "/en-US/docs/Learn_web_development",
+          "text": "Learn web development"
+        },
+        {
+          "href": "/en-US/docs/Learn_web_development/Getting_started",
+          "text": "Getting started modules"
+        },
+        {
+          "href": "/en-US/docs/Learn_web_development/Core",
+          "text": "Core modules"
+        },
+        {
+          "href": "/en-US/curriculum/",
+          "text": "MDN Curriculum"
+        },
+        {
+          "href": "/en-US/docs/Learn_web_development/Core/Structuring_content",
+          "text": "Structuring content with HTML module"
+        },
+        {
+          "href": "/en-US/docs/Learn_web_development/Core/Styling_basics",
+          "text": "CSS styling basics module"
+        },
+        {
+          "href": "/en-US/docs/Learn_web_development/Core/CSS_layout",
+          "text": "CSS layout module"
+        },
+        {
+          "href": "/en-US/docs/Learn_web_development/Core/Scripting",
+          "text": "Dynamic scripting with JavaScript module"
+        },
+        {
+          "href": "/en-US/play",
+          "text": "Playground"
+        },
+        {
+          "href": "/en-US/observatory",
+          "text": "HTTP Observatory"
+        },
+        {
+          "href": "/en-US/docs/Web/CSS/Guides/Backgrounds_and_borders/Border-image_generator",
+          "text": "Border-image generator"
+        },
+        {
+          "href": "/en-US/docs/Web/CSS/Guides/Backgrounds_and_borders/Border-radius_generator",
+          "text": "Border-radius generator"
+        },
+        {
+          "href": "/en-US/docs/Web/CSS/Guides/Backgrounds_and_borders/Box-shadow_generator",
+          "text": "Box-shadow generator"
+        },
+        {
+          "href": "/en-US/docs/Web/CSS/Guides/Colors/Color_format_converter",
+          "text": "Color format converter"
+        },
+        {
+          "href": "/en-US/docs/Web/CSS/Guides/Colors/Color_mixer",
+          "text": "Color mixer"
+        },
+        {
+          "href": "/en-US/docs/Web/CSS/Guides/Shapes/Shape_generator",
+          "text": "Shape generator"
+        },
+        {
+          "href": "/en-US/about",
+          "text": "About MDN"
+        },
+        {
+          "href": "/en-US/advertising",
+          "text": "Advertise with us"
+        },
+        {
+          "href": "/en-US/community",
+          "text": "Community"
+        },
+        {
+          "href": "/en-US/blog/",
+          "text": "Blog"
+        },
+        {
+          "href": "/en-US/docs/Web",
+          "text": "Web"
+        },
+        {
+          "href": "/de/docs/Web",
+          "text": "Deutsch"
+        },
+        {
+          "href": "/en-US/docs/Web",
+          "text": "English (US)"
+        },
+        {
+          "href": "/es/docs/Web",
+          "text": "Español"
+        },
+        {
+          "href": "/fr/docs/Web",
+          "text": "Français"
+        },
+        {
+          "href": "/ja/docs/Web",
+          "text": "日本語"
+        },
+        {
+          "href": "/ko/docs/Web",
+          "text": "한국어"
+        },
+        {
+          "href": "/pt-BR/docs/Web",
+          "text": "Português (do Brasil)"
+        },
+        {
+          "href": "/ru/docs/Web",
+          "text": "Русский"
+        },
+        {
+          "href": "/zh-CN/docs/Web",
+          "text": "中文 (简体)"
+        },
+        {
+          "href": "/zh-TW/docs/Web",
+          "text": "正體中文 (繁體)"
+        },
+        {
+          "href": "/en-US/docs/MDN/Guides",
+          "text": "Web developer guides"
+        },
+        {
+          "href": "/en-US/docs/MDN/Tutorials",
+          "text": "Tutorials for Web developers"
+        },
+        {
+          "href": "/en-US/docs/Web/Accessibility",
+          "text": "Accessibility"
+        },
+        {
+          "href": "/en-US/docs/Web/Performance",
+          "text": "Performance"
+        }
+      ],
+      "retry_after_ms": null,
+      "attempts": 1
+    }
+  },
+  "caller_bounds": null,
+  "input_mode_id": null
+}

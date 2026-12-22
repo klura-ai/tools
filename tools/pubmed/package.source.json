@@ -1,0 +1,767 @@
+{
+  "package_source_schema_version": 1,
+  "package": {
+    "package_schema_version": 1,
+    "package_id": "pubmed",
+    "version": "0.1.3",
+    "authentication_contracts": {},
+    "capabilities": {
+      "search_articles": {
+        "description": "Keyword search returning citations with title, authors, journal and year.",
+        "visibility": "public",
+        "effect": "read",
+        "authentication": {
+          "mode": "none"
+        },
+        "request_origins": [
+          "https://pubmed.ncbi.nlm.nih.gov"
+        ],
+        "navigation_origins": [],
+        "origin_traffic_policies": [
+          {
+            "origin": "https://pubmed.ncbi.nlm.nih.gov",
+            "max_concurrency": 1,
+            "requests_per_second": 1,
+            "burst": 1,
+            "min_delay_ms": 1000,
+            "max_redirect_hops": 2,
+            "circuit_breaker": {
+              "transient_failure_threshold": 2,
+              "transient_window_ms": 30000,
+              "cooldown_ms": 60000
+            }
+          }
+        ],
+        "browser_resources": null,
+        "max_target_requests_per_call": 2,
+        "max_encoded_outcome_bytes": 16384,
+        "call_timeouts": {
+          "per_request_timeout_ms": 15000,
+          "total_timeout_ms": 30000
+        },
+        "call_retry_policy": {
+          "max_retries": 1,
+          "on": [
+            "transport_failure"
+          ],
+          "base_delay_ms": 1000,
+          "max_delay_ms": 5000,
+          "jitter_ratio": 0.2,
+          "honor_structural_retry_after": true
+        },
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "term": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "term"
+          ],
+          "additionalProperties": false
+        },
+        "outcomes": [
+          {
+            "outcome_id": "search_articles_result",
+            "class": "success",
+            "output_schema": {
+              "type": "object",
+              "properties": {
+                "total_results": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "articles": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "pmid": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "title": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "url": {
+                        "type": "string"
+                      },
+                      "authors": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "authors_short": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "journal_citation": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "journal_citation_short": {
+                        "type": "string",
+                        "nullable": true
+                      }
+                    },
+                    "required": [
+                      "url"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "articles"
+              ],
+              "additionalProperties": false
+            },
+            "cases": [
+              {
+                "case_id": "search_articles_ok",
+                "strategy_ids": [
+                  "search_articles_v1"
+                ],
+                "matcher": {
+                  "op": "all",
+                  "items": [
+                    {
+                      "op": "status_in",
+                      "values": [
+                        200
+                      ]
+                    },
+                    {
+                      "op": "body_kind",
+                      "value": "json_object"
+                    }
+                  ]
+                },
+                "projection": {
+                  "kind": "body"
+                },
+                "assertions": [],
+                "retry_after": null
+              }
+            ]
+          }
+        ],
+        "control": null,
+        "collection": null,
+        "strategies": [
+          {
+            "kind": "http_request",
+            "context": "node",
+            "request": {
+              "strategy_id": "search_articles_v1",
+              "method": "GET",
+              "base_url": "https://pubmed.ncbi.nlm.nih.gov",
+              "endpoint": {
+                "op": "concat",
+                "values": [
+                  {
+                    "op": "literal",
+                    "value": "/?term="
+                  },
+                  {
+                    "op": "to_string",
+                    "value": {
+                      "op": "input",
+                      "pointer": "/term"
+                    }
+                  }
+                ]
+              },
+              "headers": {},
+              "query": {},
+              "body": null,
+              "response_body_limit_bytes": 1000000
+            },
+            "projection": {
+              "kind": "html",
+              "extract": {
+                "total_results": {
+                  "selector": "meta[name='log_resultcount']",
+                  "attr": "content",
+                  "multiple": false,
+                  "fields": null
+                },
+                "articles": {
+                  "selector": "article.full-docsum",
+                  "attr": null,
+                  "multiple": true,
+                  "fields": {
+                    "pmid": {
+                      "selector": "a.docsum-title",
+                      "attr": "data-article-id",
+                      "multiple": false
+                    },
+                    "title": {
+                      "selector": "a.docsum-title",
+                      "attr": null,
+                      "multiple": false
+                    },
+                    "url": {
+                      "selector": "a.docsum-title",
+                      "attr": "href",
+                      "multiple": false
+                    },
+                    "authors": {
+                      "selector": "span.docsum-authors.full-authors",
+                      "attr": null,
+                      "multiple": false
+                    },
+                    "authors_short": {
+                      "selector": "span.docsum-authors.short-authors",
+                      "attr": null,
+                      "multiple": false
+                    },
+                    "journal_citation": {
+                      "selector": "span.docsum-journal-citation.full-journal-citation",
+                      "attr": null,
+                      "multiple": false
+                    },
+                    "journal_citation_short": {
+                      "selector": "span.docsum-journal-citation.short-journal-citation",
+                      "attr": null,
+                      "multiple": false
+                    }
+                  }
+                }
+              }
+            },
+            "prerequisites": [],
+            "replay": "safe_read"
+          }
+        ]
+      },
+      "list_related_articles": {
+        "description": "Related citations for one article with title and journal.",
+        "visibility": "public",
+        "effect": "read",
+        "authentication": {
+          "mode": "none"
+        },
+        "request_origins": [],
+        "navigation_origins": [
+          "https://pubmed.ncbi.nlm.nih.gov"
+        ],
+        "origin_traffic_policies": [
+          {
+            "origin": "https://pubmed.ncbi.nlm.nih.gov",
+            "max_concurrency": 1,
+            "requests_per_second": 1,
+            "burst": 1,
+            "min_delay_ms": 1000,
+            "max_redirect_hops": 2,
+            "circuit_breaker": {
+              "transient_failure_threshold": 2,
+              "transient_window_ms": 30000,
+              "cooldown_ms": 60000
+            }
+          }
+        ],
+        "browser_resources": {
+          "egress_rules": [
+            {
+              "rule_id": "navigation_root",
+              "phase": "navigation",
+              "origin": "https://pubmed.ncbi.nlm.nih.gov",
+              "methods": [
+                "GET"
+              ],
+              "route": {
+                "path": {
+                  "kind": "exact",
+                  "value": "/"
+                },
+                "query": {
+                  "kind": "none"
+                }
+              },
+              "resource_types": [
+                "document"
+              ],
+              "max_requests": 4,
+              "max_encoded_request_body_bytes": 0,
+              "max_encoded_response_bytes": 8388608
+            },
+            {
+              "rule_id": "page_script_root",
+              "phase": "page_script",
+              "origin": "https://pubmed.ncbi.nlm.nih.gov",
+              "methods": [
+                "POST"
+              ],
+              "route": {
+                "path": {
+                  "kind": "prefix",
+                  "value": "/"
+                },
+                "query": {
+                  "kind": "none"
+                }
+              },
+              "resource_types": [
+                "fetch",
+                "xhr"
+              ],
+              "max_requests": 6,
+              "max_encoded_request_body_bytes": 16384,
+              "max_encoded_response_bytes": 8388608
+            }
+          ],
+          "max_requests_per_browser_task": 10,
+          "max_encoded_request_body_bytes_per_browser_task": 16384,
+          "max_encoded_response_bytes_per_browser_task": 33554432,
+          "max_proxy_wire_bytes_per_browser_task": 67108864,
+          "max_single_request_body_bytes": 16384,
+          "max_single_response_bytes": 8388608,
+          "service_workers": "block",
+          "downloads": "block",
+          "popups": "block",
+          "websockets": "block",
+          "webtransport": "block",
+          "webrtc_direct_egress": "block",
+          "browser_cache": "block"
+        },
+        "max_target_requests_per_call": 10,
+        "max_encoded_outcome_bytes": 8192,
+        "call_timeouts": {
+          "per_request_timeout_ms": 30000,
+          "total_timeout_ms": 90000
+        },
+        "call_retry_policy": {
+          "max_retries": 0,
+          "on": [],
+          "base_delay_ms": 100,
+          "max_delay_ms": 100,
+          "jitter_ratio": 0,
+          "honor_structural_retry_after": false
+        },
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "pmid": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "pmid"
+          ],
+          "additionalProperties": false
+        },
+        "outcomes": [
+          {
+            "outcome_id": "list_related_articles_result",
+            "class": "success",
+            "output_schema": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "pmid": {
+                    "type": "string",
+                    "nullable": true
+                  },
+                  "title": {
+                    "type": "string",
+                    "nullable": true
+                  },
+                  "url": {
+                    "type": "string"
+                  },
+                  "authors": {
+                    "type": "string",
+                    "nullable": true
+                  },
+                  "authors_short": {
+                    "type": "string",
+                    "nullable": true
+                  },
+                  "journal_citation": {
+                    "type": "string",
+                    "nullable": true
+                  },
+                  "journal_citation_short": {
+                    "type": "string",
+                    "nullable": true
+                  }
+                },
+                "required": [
+                  "url"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "cases": [
+              {
+                "case_id": "list_related_articles_ok",
+                "strategy_ids": [
+                  "list_related_articles_v1"
+                ],
+                "matcher": {
+                  "op": "all",
+                  "items": [
+                    {
+                      "op": "status_in",
+                      "values": [
+                        200
+                      ]
+                    },
+                    {
+                      "op": "body_kind",
+                      "value": "json_array"
+                    }
+                  ]
+                },
+                "projection": {
+                  "kind": "body"
+                },
+                "assertions": [],
+                "retry_after": null
+              }
+            ]
+          }
+        ],
+        "control": null,
+        "collection": null,
+        "strategies": [
+          {
+            "kind": "browser_page_script",
+            "strategy_id": "list_related_articles_v1",
+            "url": {
+              "op": "literal",
+              "value": "https://pubmed.ncbi.nlm.nih.gov/"
+            },
+            "wait": {
+              "kind": "dom_content_loaded"
+            },
+            "interaction": null,
+            "program": {
+              "source": "async (args) => await ((async () => { const pmid = args.pmid; const csrf = document.querySelector('input[name=\"csrfmiddlewaretoken\"]').value; const resp = await fetch(`/${pmid}/article-related-links/`, { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'XMLHttpRequest', 'X-CSRFToken': csrf }, body: JSON.stringify({ csrfmiddlewaretoken: csrf }) }); const data = await resp.json(); const html = data.similar_cited || ''; const doc = new DOMParser().parseFromString(html, 'text/html'); const list = doc.querySelector('#similar-articles-list'); const items = list ? Array.from(list.querySelectorAll('li.full-docsum')) : []; return items.map((li) => { const a = li.querySelector('a.docsum-title'); const pmidEl = li.querySelector('span.docsum-pmid'); const fullJournal = li.querySelector('span.docsum-journal-citation.full-journal-citation'); const shortJournal = li.querySelector('span.docsum-journal-citation.short-journal-citation'); const fullAuthors = li.querySelector('span.docsum-authors.full-authors'); const shortAuthors = li.querySelector('span.docsum-authors.short-authors'); return { pmid: pmidEl ? pmidEl.textContent.trim() : null, title: a ? a.textContent.trim() : null, url: a ? a.getAttribute('href') : null, authors: fullAuthors ? fullAuthors.textContent.trim() : null, authors_short: shortAuthors ? shortAuthors.textContent.trim() : null, journal_citation: fullJournal ? fullJournal.textContent.trim() : null, journal_citation_short: shortJournal ? shortJournal.textContent.trim() : null }; }); })())",
+              "source_digest": null,
+              "arguments": {
+                "op": "object",
+                "fields": {
+                  "pmid": {
+                    "op": "to_string",
+                    "value": {
+                      "op": "input",
+                      "pointer": "/pmid"
+                    }
+                  }
+                }
+              },
+              "result_shape": {
+                "kind": "array",
+                "required_keys": []
+              },
+              "expect": {
+                "wait": null,
+                "egress_rule_ids": [
+                  "page_script_root"
+                ],
+                "minimum_matching_requests": 0,
+                "maximum_matching_requests": 6
+              },
+              "request_body_limits": {
+                "max_encoded_request_body_bytes_per_script": 16384,
+                "max_single_request_body_bytes": 16384,
+                "max_encoded_request_body_bytes_by_rule": {
+                  "page_script_root": 16384
+                }
+              }
+            },
+            "prerequisites": [],
+            "replay": "safe_read"
+          }
+        ]
+      },
+      "get_article_details": {
+        "description": "One citation with title, authors, abstract, journal, DOI and MeSH terms.",
+        "visibility": "public",
+        "effect": "read",
+        "authentication": {
+          "mode": "none"
+        },
+        "request_origins": [],
+        "navigation_origins": [
+          "https://eutils.ncbi.nlm.nih.gov"
+        ],
+        "origin_traffic_policies": [
+          {
+            "origin": "https://eutils.ncbi.nlm.nih.gov",
+            "max_concurrency": 1,
+            "requests_per_second": 1,
+            "burst": 1,
+            "min_delay_ms": 1000,
+            "max_redirect_hops": 2,
+            "circuit_breaker": {
+              "transient_failure_threshold": 2,
+              "transient_window_ms": 30000,
+              "cooldown_ms": 60000
+            }
+          }
+        ],
+        "browser_resources": {
+          "egress_rules": [
+            {
+              "rule_id": "navigation_entrez_eutils_efetch_fcgi",
+              "phase": "navigation",
+              "origin": "https://eutils.ncbi.nlm.nih.gov",
+              "methods": [
+                "GET"
+              ],
+              "route": {
+                "path": {
+                  "kind": "exact",
+                  "value": "/entrez/eutils/efetch.fcgi"
+                },
+                "query": {
+                  "kind": "keys",
+                  "required": [
+                    "db",
+                    "id",
+                    "retmode"
+                  ],
+                  "allowed": [
+                    "db",
+                    "id",
+                    "retmode"
+                  ]
+                }
+              },
+              "resource_types": [
+                "document"
+              ],
+              "max_requests": 4,
+              "max_encoded_request_body_bytes": 0,
+              "max_encoded_response_bytes": 8388608
+            }
+          ],
+          "max_requests_per_browser_task": 4,
+          "max_encoded_request_body_bytes_per_browser_task": 0,
+          "max_encoded_response_bytes_per_browser_task": 16777216,
+          "max_proxy_wire_bytes_per_browser_task": 33554432,
+          "max_single_request_body_bytes": 0,
+          "max_single_response_bytes": 8388608,
+          "service_workers": "block",
+          "downloads": "block",
+          "popups": "block",
+          "websockets": "block",
+          "webtransport": "block",
+          "webrtc_direct_egress": "block",
+          "browser_cache": "block"
+        },
+        "max_target_requests_per_call": 4,
+        "max_encoded_outcome_bytes": 8192,
+        "call_timeouts": {
+          "per_request_timeout_ms": 30000,
+          "total_timeout_ms": 90000
+        },
+        "call_retry_policy": {
+          "max_retries": 0,
+          "on": [],
+          "base_delay_ms": 100,
+          "max_delay_ms": 100,
+          "jitter_ratio": 0,
+          "honor_structural_retry_after": false
+        },
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "pmid": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "pmid"
+          ],
+          "additionalProperties": false
+        },
+        "outcomes": [
+          {
+            "outcome_id": "get_article_details_result",
+            "class": "success",
+            "output_schema": {
+              "type": "object",
+              "properties": {
+                "pmid": {
+                  "type": "string"
+                },
+                "title": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "authors": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "last_name": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "fore_name": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "initials": {
+                        "type": "string",
+                        "nullable": true
+                      }
+                    },
+                    "required": [],
+                    "additionalProperties": false
+                  }
+                },
+                "abstract": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "journal": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "doi": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "mesh_terms": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "term": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "ui": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "major_topic": {
+                        "type": "string",
+                        "nullable": true
+                      }
+                    },
+                    "required": [],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "pmid",
+                "authors",
+                "mesh_terms"
+              ],
+              "additionalProperties": false
+            },
+            "cases": [
+              {
+                "case_id": "get_article_details_ok",
+                "strategy_ids": [
+                  "get_article_details_v1"
+                ],
+                "matcher": {
+                  "op": "all",
+                  "items": [
+                    {
+                      "op": "status_in",
+                      "values": [
+                        200
+                      ]
+                    },
+                    {
+                      "op": "body_kind",
+                      "value": "json_object"
+                    }
+                  ]
+                },
+                "projection": {
+                  "kind": "body"
+                },
+                "assertions": [],
+                "retry_after": null
+              }
+            ]
+          }
+        ],
+        "control": null,
+        "collection": null,
+        "strategies": [
+          {
+            "kind": "browser_page_script",
+            "strategy_id": "get_article_details_v1",
+            "url": {
+              "op": "concat",
+              "values": [
+                {
+                  "op": "literal",
+                  "value": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id="
+                },
+                {
+                  "op": "url_encode",
+                  "value": {
+                    "op": "to_string",
+                    "value": {
+                      "op": "input",
+                      "pointer": "/pmid"
+                    }
+                  }
+                },
+                {
+                  "op": "literal",
+                  "value": "&retmode=xml"
+                }
+              ]
+            },
+            "wait": {
+              "kind": "dom_content_loaded"
+            },
+            "interaction": null,
+            "program": {
+              "source": "async (args) => await ((()=>{const t=(s,e=document)=>e.querySelector(s)?.textContent?.trim()||\"\";return {pmid:t(\"MedlineCitation>PMID\"),title:t(\"ArticleTitle\"),authors:[...document.querySelectorAll(\"AuthorList>Author\")].map(e=>({last_name:t(\"LastName\",e),fore_name:t(\"ForeName\",e),initials:t(\"Initials\",e)})),abstract:t(\"Abstract\"),journal:t(\"Journal>Title\"),doi:t(\"ArticleId[IdType='doi']\"),mesh_terms:[...document.querySelectorAll(\"MeshHeading>DescriptorName\")].map(e=>({term:e.textContent.trim(),ui:e.getAttribute(\"UI\")||\"\",major_topic:e.getAttribute(\"MajorTopicYN\")||\"\"}))}})())",
+              "source_digest": null,
+              "arguments": {
+                "op": "object",
+                "fields": {
+                  "pmid": {
+                    "op": "to_string",
+                    "value": {
+                      "op": "input",
+                      "pointer": "/pmid"
+                    }
+                  }
+                }
+              },
+              "result_shape": {
+                "kind": "object",
+                "required_keys": [
+                  "authors",
+                  "mesh_terms",
+                  "pmid"
+                ]
+              },
+              "expect": {
+                "wait": null,
+                "egress_rule_ids": [],
+                "minimum_matching_requests": 0,
+                "maximum_matching_requests": 0
+              },
+              "request_body_limits": {
+                "max_encoded_request_body_bytes_per_script": 0,
+                "max_single_request_body_bytes": 0,
+                "max_encoded_request_body_bytes_by_rule": {}
+              }
+            },
+            "prerequisites": [],
+            "replay": "safe_read"
+          }
+        ]
+      }
+    }
+  }
+}

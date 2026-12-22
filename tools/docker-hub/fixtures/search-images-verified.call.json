@@ -1,0 +1,231 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "call",
+  "version": "0.1.3",
+  "capability": "search_images",
+  "input": {
+    "q": "nginx",
+    "page": "2",
+    "page_size": "10"
+  },
+  "responses": [
+    {
+      "strategy_id": "search_images_v1",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "media_type": "application/json",
+        "body_kind": "json_object",
+        "body": {
+          "count": 296826,
+          "next": "https://hub.docker.com/v2/search/repositories/?page=3&page_size=10&query=nginx",
+          "previous": "https://hub.docker.com/v2/search/repositories/?page=1&page_size=10&query=nginx",
+          "results": [
+            {
+              "repo_name": "rancher/nginx",
+              "short_description": "",
+              "star_count": 4,
+              "pull_count": 24187989,
+              "repo_owner": "",
+              "is_automated": false,
+              "is_official": false
+            },
+            {
+              "repo_name": "linuxserver/nginx",
+              "short_description": "An Nginx container, brought to you by LinuxServer.io. ",
+              "star_count": 236,
+              "pull_count": 71846511,
+              "repo_owner": "",
+              "is_automated": false,
+              "is_official": false
+            },
+            {
+              "repo_name": "dtagdevsec/nginx",
+              "short_description": "T-Pot Nginx",
+              "star_count": 0,
+              "pull_count": 1596859,
+              "repo_owner": "",
+              "is_automated": false,
+              "is_official": false
+            },
+            {
+              "repo_name": "cleanstart/nginx",
+              "short_description": "Secure by Design, Built for Speed, Hardened Container Images on a minimal base CleanStart OS.",
+              "star_count": 0,
+              "pull_count": 152863,
+              "repo_owner": "",
+              "is_automated": false,
+              "is_official": false
+            },
+            {
+              "repo_name": "activestate/nginx",
+              "short_description": "ActiveState's customizable, low-to-no vulnerability container image for Nginx.",
+              "star_count": 0,
+              "pull_count": 18317,
+              "repo_owner": "",
+              "is_automated": false,
+              "is_official": false
+            },
+            {
+              "repo_name": "vmware/nginx",
+              "short_description": "",
+              "star_count": 3,
+              "pull_count": 112216,
+              "repo_owner": "",
+              "is_automated": false,
+              "is_official": false
+            },
+            {
+              "repo_name": "gluufederation/nginx",
+              "short_description": " A customized NGINX image containing a consul-template and an NGINX server.",
+              "star_count": 1,
+              "pull_count": 161495,
+              "repo_owner": "",
+              "is_automated": false,
+              "is_official": false
+            },
+            {
+              "repo_name": "paketobuildpacks/nginx",
+              "short_description": "",
+              "star_count": 0,
+              "pull_count": 5858962,
+              "repo_owner": "",
+              "is_automated": false,
+              "is_official": false
+            },
+            {
+              "repo_name": "antrea/nginx",
+              "short_description": "Nginx server used for Antrea e2e testing",
+              "star_count": 0,
+              "pull_count": 128723,
+              "repo_owner": "",
+              "is_automated": false,
+              "is_official": false
+            },
+            {
+              "repo_name": "intel/nginx",
+              "short_description": "",
+              "star_count": 0,
+              "pull_count": 43386,
+              "repo_owner": "",
+              "is_automated": false,
+              "is_official": false
+            }
+          ]
+        },
+        "target_requests": 1
+      }
+    }
+  ],
+  "expected": {
+    "result": {
+      "kind": "outcome",
+      "outcome_id": "search_images_result",
+      "outcome_class": "success",
+      "case_id": "search_images_ok",
+      "data": {
+        "count": 296826,
+        "next": "https://hub.docker.com/v2/search/repositories/?page=3&page_size=10&query=nginx",
+        "previous": "https://hub.docker.com/v2/search/repositories/?page=1&page_size=10&query=nginx",
+        "results": [
+          {
+            "repo_name": "rancher/nginx",
+            "short_description": "",
+            "star_count": 4,
+            "pull_count": 24187989,
+            "repo_owner": "",
+            "is_automated": false,
+            "is_official": false
+          },
+          {
+            "repo_name": "linuxserver/nginx",
+            "short_description": "An Nginx container, brought to you by LinuxServer.io. ",
+            "star_count": 236,
+            "pull_count": 71846511,
+            "repo_owner": "",
+            "is_automated": false,
+            "is_official": false
+          },
+          {
+            "repo_name": "dtagdevsec/nginx",
+            "short_description": "T-Pot Nginx",
+            "star_count": 0,
+            "pull_count": 1596859,
+            "repo_owner": "",
+            "is_automated": false,
+            "is_official": false
+          },
+          {
+            "repo_name": "cleanstart/nginx",
+            "short_description": "Secure by Design, Built for Speed, Hardened Container Images on a minimal base CleanStart OS.",
+            "star_count": 0,
+            "pull_count": 152863,
+            "repo_owner": "",
+            "is_automated": false,
+            "is_official": false
+          },
+          {
+            "repo_name": "activestate/nginx",
+            "short_description": "ActiveState's customizable, low-to-no vulnerability container image for Nginx.",
+            "star_count": 0,
+            "pull_count": 18317,
+            "repo_owner": "",
+            "is_automated": false,
+            "is_official": false
+          },
+          {
+            "repo_name": "vmware/nginx",
+            "short_description": "",
+            "star_count": 3,
+            "pull_count": 112216,
+            "repo_owner": "",
+            "is_automated": false,
+            "is_official": false
+          },
+          {
+            "repo_name": "gluufederation/nginx",
+            "short_description": " A customized NGINX image containing a consul-template and an NGINX server.",
+            "star_count": 1,
+            "pull_count": 161495,
+            "repo_owner": "",
+            "is_automated": false,
+            "is_official": false
+          },
+          {
+            "repo_name": "paketobuildpacks/nginx",
+            "short_description": "",
+            "star_count": 0,
+            "pull_count": 5858962,
+            "repo_owner": "",
+            "is_automated": false,
+            "is_official": false
+          },
+          {
+            "repo_name": "antrea/nginx",
+            "short_description": "Nginx server used for Antrea e2e testing",
+            "star_count": 0,
+            "pull_count": 128723,
+            "repo_owner": "",
+            "is_automated": false,
+            "is_official": false
+          },
+          {
+            "repo_name": "intel/nginx",
+            "short_description": "",
+            "star_count": 0,
+            "pull_count": 43386,
+            "repo_owner": "",
+            "is_automated": false,
+            "is_official": false
+          }
+        ]
+      },
+      "retry_after_ms": null,
+      "attempts": 1
+    }
+  },
+  "caller_bounds": null,
+  "input_mode_id": null
+}

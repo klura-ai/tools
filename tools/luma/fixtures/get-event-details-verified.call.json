@@ -1,0 +1,49 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "call",
+  "version": "0.1.2",
+  "capability": "get_event_details",
+  "input": {
+    "event_url": "https://luma.com/glbtr3yz"
+  },
+  "responses": [
+    {
+      "strategy_id": "get_event_details_v1",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "media_type": "application/json",
+        "body_kind": "json_object",
+        "body": {
+          "title": "AI Sales Hackathon Stockholm",
+          "host": "Personal",
+          "published_time": "2026-12-05T08:00:00.000Z",
+          "location": "A house Ark, Östermalmsgatan 26A, 114 26 Stockholm, Sweden",
+          "event_id": "evt-X8q3JLizArTMSHL"
+        },
+        "target_requests": 1
+      }
+    }
+  ],
+  "expected": {
+    "result": {
+      "kind": "outcome",
+      "outcome_id": "get_event_details_result",
+      "outcome_class": "success",
+      "case_id": "get_event_details_ok",
+      "data": {
+        "title": "AI Sales Hackathon Stockholm",
+        "host": "Personal",
+        "published_time": "2026-12-05T08:00:00.000Z",
+        "location": "A house Ark, Östermalmsgatan 26A, 114 26 Stockholm, Sweden",
+        "event_id": "evt-X8q3JLizArTMSHL"
+      },
+      "retry_after_ms": null,
+      "attempts": 1
+    }
+  },
+  "caller_bounds": null,
+  "input_mode_id": null
+}

@@ -1,0 +1,1662 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "call",
+  "version": "0.1.5",
+  "capability": "get_element_details",
+  "input": {
+    "elementType": "relation",
+    "elementId": "62422"
+  },
+  "responses": [
+    {
+      "strategy_id": "get_element_details_v1",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "media_type": "application/json",
+        "body_kind": "json_object",
+        "body": {
+          "osm_type": "relation",
+          "osm_id": 62422,
+          "version": 451,
+          "timestamp": "2026-09-07T16:07:43Z",
+          "changeset": 188679053,
+          "user": "Aleksandar Matejevic",
+          "uid": 8724788,
+          "tags": [
+            {
+              "key": "admin_level",
+              "value": "4"
+            },
+            {
+              "key": "alt_name",
+              "value": "Berlin"
+            },
+            {
+              "key": "alt_name:vi",
+              "value": "Béc-lin"
+            },
+            {
+              "key": "boundary",
+              "value": "administrative"
+            },
+            {
+              "key": "coat_of_arms",
+              "value": "File:Coat of arms of Berlin.svg"
+            },
+            {
+              "key": "contact:facebook",
+              "value": "http://www.facebook.com/Berlin"
+            },
+            {
+              "key": "de:amtlicher_gemeindeschluessel",
+              "value": "11000000"
+            },
+            {
+              "key": "de:place",
+              "value": "city"
+            },
+            {
+              "key": "de:regionalschluessel",
+              "value": "110000000000"
+            },
+            {
+              "key": "flag",
+              "value": "File:Flag of Berlin.svg"
+            },
+            {
+              "key": "geographical_region",
+              "value": "Barnim;Berliner Urstromtal;Teltow;Nauener Platte"
+            },
+            {
+              "key": "ISO3166-2",
+              "value": "DE-BE"
+            },
+            {
+              "key": "license_plate_code",
+              "value": "B"
+            },
+            {
+              "key": "name",
+              "value": "Berlin"
+            },
+            {
+              "key": "name:af",
+              "value": "Berlyn"
+            },
+            {
+              "key": "name:als",
+              "value": "Berlin"
+            },
+            {
+              "key": "name:am",
+              "value": "በርሊን"
+            },
+            {
+              "key": "name:an",
+              "value": "Berlín"
+            },
+            {
+              "key": "name:ang",
+              "value": "Berlin"
+            },
+            {
+              "key": "name:ar",
+              "value": "برلين"
+            },
+            {
+              "key": "name:arc",
+              "value": "ܒܪܠܝܢ"
+            },
+            {
+              "key": "name:ast",
+              "value": "Berlín"
+            },
+            {
+              "key": "name:az",
+              "value": "Berlin"
+            },
+            {
+              "key": "name:ba",
+              "value": "Берлин"
+            },
+            {
+              "key": "name:bar",
+              "value": "Berlin"
+            },
+            {
+              "key": "name:bat-smg",
+              "value": "Berlīns"
+            },
+            {
+              "key": "name:be",
+              "value": "Берлін"
+            },
+            {
+              "key": "name:be-tarask",
+              "value": "Бэрлін"
+            },
+            {
+              "key": "name:bg",
+              "value": "Берлин"
+            },
+            {
+              "key": "name:bi",
+              "value": "Berlin"
+            },
+            {
+              "key": "name:bn",
+              "value": "বার্লিন"
+            },
+            {
+              "key": "name:bo",
+              "value": "པེ་ལིང་"
+            },
+            {
+              "key": "name:br",
+              "value": "Berlin"
+            },
+            {
+              "key": "name:bs",
+              "value": "Berlin"
+            },
+            {
+              "key": "name:ca",
+              "value": "Berlín"
+            },
+            {
+              "key": "name:cbk-zam",
+              "value": "Berlín"
+            },
+            {
+              "key": "name:crh",
+              "value": "Berlin"
+            },
+            {
+              "key": "name:cs",
+              "value": "Berlín"
+            },
+            {
+              "key": "name:csb",
+              "value": "Berlëno"
+            },
+            {
+              "key": "name:cu",
+              "value": "Берлинъ"
+            },
+            {
+              "key": "name:cv",
+              "value": "Берлин"
+            },
+            {
+              "key": "name:cy",
+              "value": "Berlin"
+            },
+            {
+              "key": "name:da",
+              "value": "Berlin"
+            },
+            {
+              "key": "name:de",
+              "value": "Berlin"
+            },
+            {
+              "key": "name:diq",
+              "value": "Berlin"
+            },
+            {
+              "key": "name:dsb",
+              "value": "Barliń"
+            },
+            {
+              "key": "name:el",
+              "value": "Βερολίνο"
+            },
+            {
+              "key": "name:en",
+              "value": "Berlin"
+            },
+            {
+              "key": "name:eo",
+              "value": "Berlino"
+            },
+            {
+              "key": "name:es",
+              "value": "Berlín"
+            },
+            {
+              "key": "name:et",
+              "value": "Berliin"
+            },
+            {
+              "key": "name:eu",
+              "value": "Berlin"
+            },
+            {
+              "key": "name:fa",
+              "value": "برلین"
+            },
+            {
+              "key": "name:fi",
+              "value": "Berliini"
+            },
+            {
+              "key": "name:fo",
+              "value": "Berlin"
+            },
+            {
+              "key": "name:fr",
+              "value": "Berlin"
+            },
+            {
+              "key": "name:frp",
+              "value": "Bèrlin"
+            },
+            {
+              "key": "name:fur",
+              "value": "Berlin"
+            },
+            {
+              "key": "name:fy",
+              "value": "Berlyn"
+            },
+            {
+              "key": "name:ga",
+              "value": "Beirlín"
+            },
+            {
+              "key": "name:gd",
+              "value": "Berlin"
+            },
+            {
+              "key": "name:gl",
+              "value": "Berlín"
+            },
+            {
+              "key": "name:gn",
+              "value": "Berlin"
+            },
+            {
+              "key": "name:gv",
+              "value": "Berleen"
+            },
+            {
+              "key": "name:haw",
+              "value": "Pelelina"
+            },
+            {
+              "key": "name:he",
+              "value": "ברלין"
+            },
+            {
+              "key": "name:hi",
+              "value": "बर्लिन"
+            },
+            {
+              "key": "name:hr",
+              "value": "Berlin"
+            },
+            {
+              "key": "name:hsb",
+              "value": "Berlin"
+            },
+            {
+              "key": "name:ht",
+              "value": "Bèlen"
+            },
+            {
+              "key": "name:hu",
+              "value": "Berlin"
+            },
+            {
+              "key": "name:hy",
+              "value": "Բեռլին"
+            },
+            {
+              "key": "name:ia",
+              "value": "Berlin"
+            },
+            {
+              "key": "name:id",
+              "value": "Berlin"
+            },
+            {
+              "key": "name:ie",
+              "value": "Berlin"
+            },
+            {
+              "key": "name:ilo",
+              "value": "Berlin"
+            },
+            {
+              "key": "name:io",
+              "value": "Berlin"
+            },
+            {
+              "key": "name:is",
+              "value": "Berlín"
+            },
+            {
+              "key": "name:it",
+              "value": "Berlino"
+            },
+            {
+              "key": "name:ja",
+              "value": "ベルリン州"
+            },
+            {
+              "key": "name:ja-Hira",
+              "value": "べるりんしゅう"
+            },
+            {
+              "key": "name:ja-Latn",
+              "value": "Berurin-shū"
+            },
+            {
+              "key": "name:jbo",
+              "value": "berlin"
+            },
+            {
+              "key": "name:jv",
+              "value": "Berlin"
+            },
+            {
+              "key": "name:ka",
+              "value": "ბერლინი"
+            },
+            {
+              "key": "name:kab",
+              "value": "Berlin"
+            },
+            {
+              "key": "name:kk",
+              "value": "Берлин"
+            },
+            {
+              "key": "name:ko",
+              "value": "베를린"
+            },
+            {
+              "key": "name:ksh",
+              "value": "Bälliin"
+            },
+            {
+              "key": "name:ku",
+              "value": "Berlîn"
+            },
+            {
+              "key": "name:kv",
+              "value": "Берлин"
+            },
+            {
+              "key": "name:kw",
+              "value": "Berlin"
+            },
+            {
+              "key": "name:la",
+              "value": "Berolinum"
+            },
+            {
+              "key": "name:lb",
+              "value": "Berlin"
+            },
+            {
+              "key": "name:lg",
+              "value": "Berlin"
+            },
+            {
+              "key": "name:li",
+              "value": "Berlien"
+            },
+            {
+              "key": "name:lij",
+              "value": "Berlin"
+            },
+            {
+              "key": "name:lmo",
+              "value": "Berlin"
+            },
+            {
+              "key": "name:ln",
+              "value": "Berlin"
+            },
+            {
+              "key": "name:lt",
+              "value": "Berlynas"
+            },
+            {
+              "key": "name:lv",
+              "value": "Berlīne"
+            },
+            {
+              "key": "name:lzh",
+              "value": "柏林"
+            },
+            {
+              "key": "name:mg",
+              "value": "Berlin"
+            },
+            {
+              "key": "name:mk",
+              "value": "Берлин"
+            },
+            {
+              "key": "name:ml",
+              "value": "ബെര്‍ലിന്"
+            },
+            {
+              "key": "name:mn",
+              "value": "Берлин"
+            },
+            {
+              "key": "name:mr",
+              "value": "बर्लिन"
+            },
+            {
+              "key": "name:ms",
+              "value": "Berlin"
+            },
+            {
+              "key": "name:mt",
+              "value": "Berlin"
+            },
+            {
+              "key": "name:myv",
+              "value": "Берлин ош"
+            },
+            {
+              "key": "name:na",
+              "value": "Berlin"
+            },
+            {
+              "key": "name:nah",
+              "value": "Berlin"
+            },
+            {
+              "key": "name:nan",
+              "value": "Berlin"
+            },
+            {
+              "key": "name:nap",
+              "value": "Berlino"
+            },
+            {
+              "key": "name:nds",
+              "value": "Berlin"
+            },
+            {
+              "key": "name:nl",
+              "value": "Berlijn"
+            },
+            {
+              "key": "name:nn",
+              "value": "Berlin"
+            },
+            {
+              "key": "name:no",
+              "value": "Berlin"
+            },
+            {
+              "key": "name:nov",
+              "value": "Berlin"
+            },
+            {
+              "key": "name:nrm",
+              "value": "Bèrlîn"
+            },
+            {
+              "key": "name:oc",
+              "value": "Berlin"
+            },
+            {
+              "key": "name:os",
+              "value": "Берлин"
+            },
+            {
+              "key": "name:pam",
+              "value": "Berlin"
+            },
+            {
+              "key": "name:pdc",
+              "value": "Berlin"
+            },
+            {
+              "key": "name:pl",
+              "value": "Berlin"
+            },
+            {
+              "key": "name:pms",
+              "value": "Berlin"
+            },
+            {
+              "key": "name:prefix:city",
+              "value": "Kreisfreie Stadt"
+            },
+            {
+              "key": "name:prefix:state",
+              "value": "Land"
+            },
+            {
+              "key": "name:pt",
+              "value": "Berlim"
+            },
+            {
+              "key": "name:qu",
+              "value": "Berlin"
+            },
+            {
+              "key": "name:rm",
+              "value": "Berlin"
+            },
+            {
+              "key": "name:rmy",
+              "value": "Berlin"
+            },
+            {
+              "key": "name:ro",
+              "value": "Berlin"
+            },
+            {
+              "key": "name:roa-rup",
+              "value": "Berlin"
+            },
+            {
+              "key": "name:roa-tara",
+              "value": "Berline"
+            },
+            {
+              "key": "name:ru",
+              "value": "Берлин"
+            },
+            {
+              "key": "name:sah",
+              "value": "Берлин"
+            },
+            {
+              "key": "name:sc",
+              "value": "Berlinu"
+            },
+            {
+              "key": "name:scn",
+              "value": "Birlinu"
+            },
+            {
+              "key": "name:sco",
+              "value": "Berlin"
+            },
+            {
+              "key": "name:se",
+              "value": "Berlin"
+            },
+            {
+              "key": "name:sh",
+              "value": "Berlin"
+            },
+            {
+              "key": "name:short",
+              "value": "BE"
+            },
+            {
+              "key": "name:sk",
+              "value": "Berlín"
+            },
+            {
+              "key": "name:sl",
+              "value": "Berlin"
+            },
+            {
+              "key": "name:so",
+              "value": "Berlin"
+            },
+            {
+              "key": "name:sq",
+              "value": "Berlini"
+            },
+            {
+              "key": "name:sr",
+              "value": "Берлин"
+            },
+            {
+              "key": "name:stq",
+              "value": "Berlin"
+            },
+            {
+              "key": "name:su",
+              "value": "Berliini"
+            },
+            {
+              "key": "name:sv",
+              "value": "Berlin"
+            },
+            {
+              "key": "name:sw",
+              "value": "Berlin"
+            },
+            {
+              "key": "name:szl",
+              "value": "Berlin"
+            },
+            {
+              "key": "name:ta",
+              "value": "பெர்லின்"
+            },
+            {
+              "key": "name:te",
+              "value": "బెర్లిన్"
+            },
+            {
+              "key": "name:tet",
+              "value": "Berlín"
+            },
+            {
+              "key": "name:tg",
+              "value": "Берлин"
+            },
+            {
+              "key": "name:th",
+              "value": "เบอร์ลิน"
+            },
+            {
+              "key": "name:tl",
+              "value": "Berlin"
+            },
+            {
+              "key": "name:tpi",
+              "value": "Berlin"
+            },
+            {
+              "key": "name:tr",
+              "value": "Berlin"
+            },
+            {
+              "key": "name:tt",
+              "value": "Берлин"
+            },
+            {
+              "key": "name:ty",
+              "value": "Berlin"
+            },
+            {
+              "key": "name:tzl",
+              "value": "Berlin"
+            },
+            {
+              "key": "name:uk",
+              "value": "Берлін"
+            },
+            {
+              "key": "name:ur",
+              "value": "برلن"
+            },
+            {
+              "key": "name:uz",
+              "value": "Berlin"
+            },
+            {
+              "key": "name:vec",
+              "value": "Berlin"
+            },
+            {
+              "key": "name:vi",
+              "value": "Berlin"
+            },
+            {
+              "key": "name:vls",
+              "value": "Berlyn"
+            },
+            {
+              "key": "name:wo",
+              "value": "Berlin"
+            },
+            {
+              "key": "name:yi",
+              "value": "בערלין"
+            },
+            {
+              "key": "name:yo",
+              "value": "Berlin"
+            },
+            {
+              "key": "name:yue",
+              "value": "柏林"
+            },
+            {
+              "key": "name:zh",
+              "value": "柏林"
+            },
+            {
+              "key": "name:zu",
+              "value": "Berlin"
+            },
+            {
+              "key": "official_name",
+              "value": "Berlin"
+            },
+            {
+              "key": "official_status",
+              "value": "Land"
+            },
+            {
+              "key": "official_status:de",
+              "value": "Land"
+            },
+            {
+              "key": "official_status:en",
+              "value": "State"
+            },
+            {
+              "key": "official_status:ru",
+              "value": "земля"
+            },
+            {
+              "key": "old_name:vi",
+              "value": "Bá Linh"
+            },
+            {
+              "key": "population",
+              "value": "3769962"
+            },
+            {
+              "key": "ref",
+              "value": "BE"
+            },
+            {
+              "key": "ref:LOCODE",
+              "value": "DE BER"
+            },
+            {
+              "key": "ref:nuts",
+              "value": "DE3;DE30;DE300"
+            },
+            {
+              "key": "ref:nuts:1",
+              "value": "DE3"
+            },
+            {
+              "key": "ref:nuts:2",
+              "value": "DE30"
+            },
+            {
+              "key": "ref:nuts:3",
+              "value": "DE300"
+            },
+            {
+              "key": "report_problems:website",
+              "value": "https://ordnungsamt.berlin.de/"
+            },
+            {
+              "key": "source:name:oc",
+              "value": "ieo-bdtopoc"
+            },
+            {
+              "key": "source:population",
+              "value": "https://download.statistik-berlin-brandenburg.de/fa93e3bd19a2e885/a5ecfb2fff6a/SB_A01-05-00_2020h02_BE.pdf"
+            },
+            {
+              "key": "timezone",
+              "value": "Europe/Berlin"
+            },
+            {
+              "key": "TMC:cid_58:tabcd_1:Class",
+              "value": "Area"
+            },
+            {
+              "key": "TMC:cid_58:tabcd_1:LCLversion",
+              "value": "12.0"
+            },
+            {
+              "key": "TMC:cid_58:tabcd_1:LocationCode",
+              "value": "266"
+            },
+            {
+              "key": "type",
+              "value": "boundary"
+            },
+            {
+              "key": "website",
+              "value": "https://www.berlin.de"
+            },
+            {
+              "key": "wikidata",
+              "value": "Q64"
+            },
+            {
+              "key": "wikipedia",
+              "value": "de:Berlin"
+            }
+          ],
+          "tags_truncated": false,
+          "member_count": 176
+        },
+        "target_requests": 1
+      }
+    }
+  ],
+  "expected": {
+    "result": {
+      "kind": "outcome",
+      "outcome_id": "get_element_details_result",
+      "outcome_class": "success",
+      "case_id": "get_element_details_ok",
+      "data": {
+        "osm_type": "relation",
+        "osm_id": 62422,
+        "version": 451,
+        "timestamp": "2026-09-07T16:07:43Z",
+        "changeset": 188679053,
+        "user": "Aleksandar Matejevic",
+        "uid": 8724788,
+        "tags": [
+          {
+            "key": "admin_level",
+            "value": "4"
+          },
+          {
+            "key": "alt_name",
+            "value": "Berlin"
+          },
+          {
+            "key": "alt_name:vi",
+            "value": "Béc-lin"
+          },
+          {
+            "key": "boundary",
+            "value": "administrative"
+          },
+          {
+            "key": "coat_of_arms",
+            "value": "File:Coat of arms of Berlin.svg"
+          },
+          {
+            "key": "contact:facebook",
+            "value": "http://www.facebook.com/Berlin"
+          },
+          {
+            "key": "de:amtlicher_gemeindeschluessel",
+            "value": "11000000"
+          },
+          {
+            "key": "de:place",
+            "value": "city"
+          },
+          {
+            "key": "de:regionalschluessel",
+            "value": "110000000000"
+          },
+          {
+            "key": "flag",
+            "value": "File:Flag of Berlin.svg"
+          },
+          {
+            "key": "geographical_region",
+            "value": "Barnim;Berliner Urstromtal;Teltow;Nauener Platte"
+          },
+          {
+            "key": "ISO3166-2",
+            "value": "DE-BE"
+          },
+          {
+            "key": "license_plate_code",
+            "value": "B"
+          },
+          {
+            "key": "name",
+            "value": "Berlin"
+          },
+          {
+            "key": "name:af",
+            "value": "Berlyn"
+          },
+          {
+            "key": "name:als",
+            "value": "Berlin"
+          },
+          {
+            "key": "name:am",
+            "value": "በርሊን"
+          },
+          {
+            "key": "name:an",
+            "value": "Berlín"
+          },
+          {
+            "key": "name:ang",
+            "value": "Berlin"
+          },
+          {
+            "key": "name:ar",
+            "value": "برلين"
+          },
+          {
+            "key": "name:arc",
+            "value": "ܒܪܠܝܢ"
+          },
+          {
+            "key": "name:ast",
+            "value": "Berlín"
+          },
+          {
+            "key": "name:az",
+            "value": "Berlin"
+          },
+          {
+            "key": "name:ba",
+            "value": "Берлин"
+          },
+          {
+            "key": "name:bar",
+            "value": "Berlin"
+          },
+          {
+            "key": "name:bat-smg",
+            "value": "Berlīns"
+          },
+          {
+            "key": "name:be",
+            "value": "Берлін"
+          },
+          {
+            "key": "name:be-tarask",
+            "value": "Бэрлін"
+          },
+          {
+            "key": "name:bg",
+            "value": "Берлин"
+          },
+          {
+            "key": "name:bi",
+            "value": "Berlin"
+          },
+          {
+            "key": "name:bn",
+            "value": "বার্লিন"
+          },
+          {
+            "key": "name:bo",
+            "value": "པེ་ལིང་"
+          },
+          {
+            "key": "name:br",
+            "value": "Berlin"
+          },
+          {
+            "key": "name:bs",
+            "value": "Berlin"
+          },
+          {
+            "key": "name:ca",
+            "value": "Berlín"
+          },
+          {
+            "key": "name:cbk-zam",
+            "value": "Berlín"
+          },
+          {
+            "key": "name:crh",
+            "value": "Berlin"
+          },
+          {
+            "key": "name:cs",
+            "value": "Berlín"
+          },
+          {
+            "key": "name:csb",
+            "value": "Berlëno"
+          },
+          {
+            "key": "name:cu",
+            "value": "Берлинъ"
+          },
+          {
+            "key": "name:cv",
+            "value": "Берлин"
+          },
+          {
+            "key": "name:cy",
+            "value": "Berlin"
+          },
+          {
+            "key": "name:da",
+            "value": "Berlin"
+          },
+          {
+            "key": "name:de",
+            "value": "Berlin"
+          },
+          {
+            "key": "name:diq",
+            "value": "Berlin"
+          },
+          {
+            "key": "name:dsb",
+            "value": "Barliń"
+          },
+          {
+            "key": "name:el",
+            "value": "Βερολίνο"
+          },
+          {
+            "key": "name:en",
+            "value": "Berlin"
+          },
+          {
+            "key": "name:eo",
+            "value": "Berlino"
+          },
+          {
+            "key": "name:es",
+            "value": "Berlín"
+          },
+          {
+            "key": "name:et",
+            "value": "Berliin"
+          },
+          {
+            "key": "name:eu",
+            "value": "Berlin"
+          },
+          {
+            "key": "name:fa",
+            "value": "برلین"
+          },
+          {
+            "key": "name:fi",
+            "value": "Berliini"
+          },
+          {
+            "key": "name:fo",
+            "value": "Berlin"
+          },
+          {
+            "key": "name:fr",
+            "value": "Berlin"
+          },
+          {
+            "key": "name:frp",
+            "value": "Bèrlin"
+          },
+          {
+            "key": "name:fur",
+            "value": "Berlin"
+          },
+          {
+            "key": "name:fy",
+            "value": "Berlyn"
+          },
+          {
+            "key": "name:ga",
+            "value": "Beirlín"
+          },
+          {
+            "key": "name:gd",
+            "value": "Berlin"
+          },
+          {
+            "key": "name:gl",
+            "value": "Berlín"
+          },
+          {
+            "key": "name:gn",
+            "value": "Berlin"
+          },
+          {
+            "key": "name:gv",
+            "value": "Berleen"
+          },
+          {
+            "key": "name:haw",
+            "value": "Pelelina"
+          },
+          {
+            "key": "name:he",
+            "value": "ברלין"
+          },
+          {
+            "key": "name:hi",
+            "value": "बर्लिन"
+          },
+          {
+            "key": "name:hr",
+            "value": "Berlin"
+          },
+          {
+            "key": "name:hsb",
+            "value": "Berlin"
+          },
+          {
+            "key": "name:ht",
+            "value": "Bèlen"
+          },
+          {
+            "key": "name:hu",
+            "value": "Berlin"
+          },
+          {
+            "key": "name:hy",
+            "value": "Բեռլին"
+          },
+          {
+            "key": "name:ia",
+            "value": "Berlin"
+          },
+          {
+            "key": "name:id",
+            "value": "Berlin"
+          },
+          {
+            "key": "name:ie",
+            "value": "Berlin"
+          },
+          {
+            "key": "name:ilo",
+            "value": "Berlin"
+          },
+          {
+            "key": "name:io",
+            "value": "Berlin"
+          },
+          {
+            "key": "name:is",
+            "value": "Berlín"
+          },
+          {
+            "key": "name:it",
+            "value": "Berlino"
+          },
+          {
+            "key": "name:ja",
+            "value": "ベルリン州"
+          },
+          {
+            "key": "name:ja-Hira",
+            "value": "べるりんしゅう"
+          },
+          {
+            "key": "name:ja-Latn",
+            "value": "Berurin-shū"
+          },
+          {
+            "key": "name:jbo",
+            "value": "berlin"
+          },
+          {
+            "key": "name:jv",
+            "value": "Berlin"
+          },
+          {
+            "key": "name:ka",
+            "value": "ბერლინი"
+          },
+          {
+            "key": "name:kab",
+            "value": "Berlin"
+          },
+          {
+            "key": "name:kk",
+            "value": "Берлин"
+          },
+          {
+            "key": "name:ko",
+            "value": "베를린"
+          },
+          {
+            "key": "name:ksh",
+            "value": "Bälliin"
+          },
+          {
+            "key": "name:ku",
+            "value": "Berlîn"
+          },
+          {
+            "key": "name:kv",
+            "value": "Берлин"
+          },
+          {
+            "key": "name:kw",
+            "value": "Berlin"
+          },
+          {
+            "key": "name:la",
+            "value": "Berolinum"
+          },
+          {
+            "key": "name:lb",
+            "value": "Berlin"
+          },
+          {
+            "key": "name:lg",
+            "value": "Berlin"
+          },
+          {
+            "key": "name:li",
+            "value": "Berlien"
+          },
+          {
+            "key": "name:lij",
+            "value": "Berlin"
+          },
+          {
+            "key": "name:lmo",
+            "value": "Berlin"
+          },
+          {
+            "key": "name:ln",
+            "value": "Berlin"
+          },
+          {
+            "key": "name:lt",
+            "value": "Berlynas"
+          },
+          {
+            "key": "name:lv",
+            "value": "Berlīne"
+          },
+          {
+            "key": "name:lzh",
+            "value": "柏林"
+          },
+          {
+            "key": "name:mg",
+            "value": "Berlin"
+          },
+          {
+            "key": "name:mk",
+            "value": "Берлин"
+          },
+          {
+            "key": "name:ml",
+            "value": "ബെര്‍ലിന്"
+          },
+          {
+            "key": "name:mn",
+            "value": "Берлин"
+          },
+          {
+            "key": "name:mr",
+            "value": "बर्लिन"
+          },
+          {
+            "key": "name:ms",
+            "value": "Berlin"
+          },
+          {
+            "key": "name:mt",
+            "value": "Berlin"
+          },
+          {
+            "key": "name:myv",
+            "value": "Берлин ош"
+          },
+          {
+            "key": "name:na",
+            "value": "Berlin"
+          },
+          {
+            "key": "name:nah",
+            "value": "Berlin"
+          },
+          {
+            "key": "name:nan",
+            "value": "Berlin"
+          },
+          {
+            "key": "name:nap",
+            "value": "Berlino"
+          },
+          {
+            "key": "name:nds",
+            "value": "Berlin"
+          },
+          {
+            "key": "name:nl",
+            "value": "Berlijn"
+          },
+          {
+            "key": "name:nn",
+            "value": "Berlin"
+          },
+          {
+            "key": "name:no",
+            "value": "Berlin"
+          },
+          {
+            "key": "name:nov",
+            "value": "Berlin"
+          },
+          {
+            "key": "name:nrm",
+            "value": "Bèrlîn"
+          },
+          {
+            "key": "name:oc",
+            "value": "Berlin"
+          },
+          {
+            "key": "name:os",
+            "value": "Берлин"
+          },
+          {
+            "key": "name:pam",
+            "value": "Berlin"
+          },
+          {
+            "key": "name:pdc",
+            "value": "Berlin"
+          },
+          {
+            "key": "name:pl",
+            "value": "Berlin"
+          },
+          {
+            "key": "name:pms",
+            "value": "Berlin"
+          },
+          {
+            "key": "name:prefix:city",
+            "value": "Kreisfreie Stadt"
+          },
+          {
+            "key": "name:prefix:state",
+            "value": "Land"
+          },
+          {
+            "key": "name:pt",
+            "value": "Berlim"
+          },
+          {
+            "key": "name:qu",
+            "value": "Berlin"
+          },
+          {
+            "key": "name:rm",
+            "value": "Berlin"
+          },
+          {
+            "key": "name:rmy",
+            "value": "Berlin"
+          },
+          {
+            "key": "name:ro",
+            "value": "Berlin"
+          },
+          {
+            "key": "name:roa-rup",
+            "value": "Berlin"
+          },
+          {
+            "key": "name:roa-tara",
+            "value": "Berline"
+          },
+          {
+            "key": "name:ru",
+            "value": "Берлин"
+          },
+          {
+            "key": "name:sah",
+            "value": "Берлин"
+          },
+          {
+            "key": "name:sc",
+            "value": "Berlinu"
+          },
+          {
+            "key": "name:scn",
+            "value": "Birlinu"
+          },
+          {
+            "key": "name:sco",
+            "value": "Berlin"
+          },
+          {
+            "key": "name:se",
+            "value": "Berlin"
+          },
+          {
+            "key": "name:sh",
+            "value": "Berlin"
+          },
+          {
+            "key": "name:short",
+            "value": "BE"
+          },
+          {
+            "key": "name:sk",
+            "value": "Berlín"
+          },
+          {
+            "key": "name:sl",
+            "value": "Berlin"
+          },
+          {
+            "key": "name:so",
+            "value": "Berlin"
+          },
+          {
+            "key": "name:sq",
+            "value": "Berlini"
+          },
+          {
+            "key": "name:sr",
+            "value": "Берлин"
+          },
+          {
+            "key": "name:stq",
+            "value": "Berlin"
+          },
+          {
+            "key": "name:su",
+            "value": "Berliini"
+          },
+          {
+            "key": "name:sv",
+            "value": "Berlin"
+          },
+          {
+            "key": "name:sw",
+            "value": "Berlin"
+          },
+          {
+            "key": "name:szl",
+            "value": "Berlin"
+          },
+          {
+            "key": "name:ta",
+            "value": "பெர்லின்"
+          },
+          {
+            "key": "name:te",
+            "value": "బెర్లిన్"
+          },
+          {
+            "key": "name:tet",
+            "value": "Berlín"
+          },
+          {
+            "key": "name:tg",
+            "value": "Берлин"
+          },
+          {
+            "key": "name:th",
+            "value": "เบอร์ลิน"
+          },
+          {
+            "key": "name:tl",
+            "value": "Berlin"
+          },
+          {
+            "key": "name:tpi",
+            "value": "Berlin"
+          },
+          {
+            "key": "name:tr",
+            "value": "Berlin"
+          },
+          {
+            "key": "name:tt",
+            "value": "Берлин"
+          },
+          {
+            "key": "name:ty",
+            "value": "Berlin"
+          },
+          {
+            "key": "name:tzl",
+            "value": "Berlin"
+          },
+          {
+            "key": "name:uk",
+            "value": "Берлін"
+          },
+          {
+            "key": "name:ur",
+            "value": "برلن"
+          },
+          {
+            "key": "name:uz",
+            "value": "Berlin"
+          },
+          {
+            "key": "name:vec",
+            "value": "Berlin"
+          },
+          {
+            "key": "name:vi",
+            "value": "Berlin"
+          },
+          {
+            "key": "name:vls",
+            "value": "Berlyn"
+          },
+          {
+            "key": "name:wo",
+            "value": "Berlin"
+          },
+          {
+            "key": "name:yi",
+            "value": "בערלין"
+          },
+          {
+            "key": "name:yo",
+            "value": "Berlin"
+          },
+          {
+            "key": "name:yue",
+            "value": "柏林"
+          },
+          {
+            "key": "name:zh",
+            "value": "柏林"
+          },
+          {
+            "key": "name:zu",
+            "value": "Berlin"
+          },
+          {
+            "key": "official_name",
+            "value": "Berlin"
+          },
+          {
+            "key": "official_status",
+            "value": "Land"
+          },
+          {
+            "key": "official_status:de",
+            "value": "Land"
+          },
+          {
+            "key": "official_status:en",
+            "value": "State"
+          },
+          {
+            "key": "official_status:ru",
+            "value": "земля"
+          },
+          {
+            "key": "old_name:vi",
+            "value": "Bá Linh"
+          },
+          {
+            "key": "population",
+            "value": "3769962"
+          },
+          {
+            "key": "ref",
+            "value": "BE"
+          },
+          {
+            "key": "ref:LOCODE",
+            "value": "DE BER"
+          },
+          {
+            "key": "ref:nuts",
+            "value": "DE3;DE30;DE300"
+          },
+          {
+            "key": "ref:nuts:1",
+            "value": "DE3"
+          },
+          {
+            "key": "ref:nuts:2",
+            "value": "DE30"
+          },
+          {
+            "key": "ref:nuts:3",
+            "value": "DE300"
+          },
+          {
+            "key": "report_problems:website",
+            "value": "https://ordnungsamt.berlin.de/"
+          },
+          {
+            "key": "source:name:oc",
+            "value": "ieo-bdtopoc"
+          },
+          {
+            "key": "source:population",
+            "value": "https://download.statistik-berlin-brandenburg.de/fa93e3bd19a2e885/a5ecfb2fff6a/SB_A01-05-00_2020h02_BE.pdf"
+          },
+          {
+            "key": "timezone",
+            "value": "Europe/Berlin"
+          },
+          {
+            "key": "TMC:cid_58:tabcd_1:Class",
+            "value": "Area"
+          },
+          {
+            "key": "TMC:cid_58:tabcd_1:LCLversion",
+            "value": "12.0"
+          },
+          {
+            "key": "TMC:cid_58:tabcd_1:LocationCode",
+            "value": "266"
+          },
+          {
+            "key": "type",
+            "value": "boundary"
+          },
+          {
+            "key": "website",
+            "value": "https://www.berlin.de"
+          },
+          {
+            "key": "wikidata",
+            "value": "Q64"
+          },
+          {
+            "key": "wikipedia",
+            "value": "de:Berlin"
+          }
+        ],
+        "tags_truncated": false,
+        "member_count": 176
+      },
+      "retry_after_ms": null,
+      "attempts": 1
+    }
+  },
+  "caller_bounds": null,
+  "input_mode_id": null
+}

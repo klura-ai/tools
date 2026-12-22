@@ -1,0 +1,133 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "call",
+  "version": "1.0.4",
+  "capability": "get_page_content",
+  "input": {
+    "path": "/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/map"
+  },
+  "responses": [
+    {
+      "strategy_id": "get_page_content_v1",
+      "response": {
+        "status": 200,
+        "headers": {},
+        "media_type": "application/json",
+        "body_kind": "json_object",
+        "body": {
+          "mdn_url": "/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/map",
+          "locale": "en-US",
+          "title": "Array.prototype.map()",
+          "summary": "The map() method of Array instances creates\na new array populated with the results of calling a provided function on\nevery element in the calling array.",
+          "modified": "2026-10-26T04:56:01.000Z",
+          "popularity": 0.14471173259139208,
+          "source": {
+            "folder": "en-us/web/javascript/reference/global_objects/array/map",
+            "github_url": "https://github.com/mdn/content/blob/main/files/en-us/web/javascript/reference/global_objects/array/map/index.md",
+            "last_commit_url": "https://github.com/mdn/content/commit/9de14917b151f7db567a65d44c2685cea754b12a",
+            "filename": "index.md"
+          },
+          "toc": [
+            {
+              "id": "try_it",
+              "text": "Try it"
+            },
+            {
+              "id": "syntax",
+              "text": "Syntax"
+            },
+            {
+              "id": "description",
+              "text": "Description"
+            },
+            {
+              "id": "examples",
+              "text": "Examples"
+            },
+            {
+              "id": "specifications",
+              "text": "Specifications"
+            },
+            {
+              "id": "browser_compatibility",
+              "text": "Browser compatibility"
+            },
+            {
+              "id": "see_also",
+              "text": "See also"
+            }
+          ],
+          "total_markdown_length": 11495,
+          "offset": 0,
+          "length": 8000,
+          "has_more": true,
+          "next_offset": 8000,
+          "markdown": "The **`map()`** method of [`Array`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array) instances creates\na new array populated with the results of calling a provided function on\nevery element in the calling array.\n\n## Try it\n\n```\nconst array = [1, 4, 9, 16];\n\n// Pass a function to map\nconst mapped = array.map((x) => x * 2);\n\nconsole.log(mapped);\n// Expected output: Array [2, 8, 18, 32]\n```\n\n## Syntax\n\njs\n\n```\nmap(callbackFn)\nmap(callbackFn, thisArg)\n```\n\n### Parameters\n\n- **[`callbackFn`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/map/#callbackfn)**: A function to execute for each element in the array. Its return value is added as a single element in the new array. The function is called with the following arguments: - **[`element`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/map/#element)**: The current element being processed in the array. - **[`index`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/map/#index)**: The index of the current element being processed in the array. - **[`array`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/map/#array)**: The array `map()` was called upon.\n- **[`thisArg` Optional](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/map/#thisarg)**: A value to use as `this` when executing `callbackFn`. See [iterative methods](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array#iterative_methods).\n\n### Return value\n\nA new array with each element being the result of the callback function.\n\n## Description\n\nThe `map()` method is an [iterative method](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array#iterative_methods). It calls a provided `callbackFn` function once for each element in an array and constructs a new array from the results. Read the [iterative methods](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array#iterative_methods) section for more information about how these methods work in general.\n\n`callbackFn` is invoked only for array indexes which have assigned values. It is not invoked for empty slots in [sparse arrays](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Indexed_collections#sparse_arrays).\n\nThe `map()` method is [generic](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array#generic_array_methods). It only expects the `this` value to have a `length` property and integer-keyed properties.\n\nSince `map` builds a new array, calling it without using the returned array is an anti-pattern; use [`forEach`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/forEach) or [`for...of`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/for...of) instead.\n\n## Examples\n\n\n\n### Mapping an array of numbers to an array of square roots\n\nThe following code takes an array of numbers and creates a new array containing the square roots of the numbers in the first array.\n\njs\n\n```\nconst numbers = [1, 4, 9];\nconst roots = numbers.map((num) => Math.sqrt(num));\n\n// roots is now     [1, 2, 3]\n// numbers is still [1, 4, 9]\n```\n\n### Using map to reformat objects in an array\n\nThe following code takes an array of objects and creates a new array containing the newly reformatted objects.\n\njs\n\n```\nconst kvArray = [\n  { key: 1, value: 10 },\n  { key: 2, value: 20 },\n  { key: 3, value: 30 },\n];\n\nconst reformattedArray = kvArray.map(({ key, value }) => ({ [key]: value }));\n\nconsole.log(reformattedArray); // [{ 1: 10 }, { 2: 20 }, { 3: 30 }]\nconsole.log(kvArray);\n// [\n//   { key: 1, value: 10 },\n//   { key: 2, value: 20 },\n//   { key: 3, value: 30 }\n// ]\n```\n\n### Using parseInt() with map()\n\nIt is common to use the callback with one argument (the element being traversed). Certain functions are also commonly used with one argument, even though they take additional optional arguments. These habits may lead to confusing behaviors. Consider:\n\njs\n\n```\n[\"1\", \"2\", \"3\"].map(parseInt);\n```\n\nWhile one might expect `[1, 2, 3]`, the actual result is `[1, NaN, NaN]`.\n\n[`parseInt`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/parseInt) is often used with one argument, but takes two. The first is an expression and the second is the radix to the callback function, `Array.prototype.map` passes 3 arguments: the element, the index, and the array. The third argument is ignored by [`parseInt`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/parseInt) — but *not* the second one! This is the source of possible confusion.\n\nHere is a concise example of the iteration steps:\n\njs\n\n```\n/* first iteration  (index is 0): */ parseInt(\"1\", 0); // 1\n/* second iteration (index is 1): */ parseInt(\"2\", 1); // NaN\n/* third iteration  (index is 2): */ parseInt(\"3\", 2); // NaN\n```\n\nTo solve this, define another function that only takes one argument:\n\njs\n\n```\n[\"1\", \"2\", \"3\"].map((str) => parseInt(str, 10)); // [1, 2, 3]\n```\n\nYou can also use the [`Number`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number) function, which only takes one argument:\n\njs\n\n```\n[\"1\", \"2\", \"3\"].map(Number); // [1, 2, 3]\n\n// But unlike parseInt(), Number() will also return a float or (resolved) exponential notation:\n[\"1.1\", \"2.2e2\", \"3e300\"].map(Number); // [1.1, 220, 3e+300]\n\n// For comparison, if we use parseInt() on the array above:\n[\"1.1\", \"2.2e2\", \"3e300\"].map((str) => parseInt(str, 10)); // [1, 2, 3]\n```\n\nSee [A JavaScript optional argument hazard](https://wirfs-brock.com/allen/posts/166) by Allen Wirfs-Brock for more discussions.\n\n### Mapped array contains undefined\n\nWhen [`undefined`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/undefined) or nothing is returned, the resulting array contains `undefined`. If you want to delete the element instead, chain a [`filter()`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/filter) method, or use the [`flatMap()`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/flatMap) method and return an empty array to signify deletion.\n\njs\n\n```\nconst numbers = [1, 2, 3, 4];\nconst filteredNumbers = numbers.map((num, index) => {\n  if (index < 3) {\n    return num;\n  }\n});\n\n// index goes from 0, so the filteredNumbers are 1,2,3 and undefined.\n// filteredNumbers is [1, 2, 3, undefined]\n// numbers is still [1, 2, 3, 4]\n```\n\n### Side-effectful mapping\n\nThe callback can have side effects.\n\njs\n\n```\nconst cart = [5, 15, 25];\nlet total = 0;\nconst withTax = cart.map((cost) => {\n  total += cost;\n  return cost * 1.2;\n});\nconsole.log(withTax); // [6, 18, 30]\nconsole.log(total); // 45\n```\n\nThis is not recommended, because copying methods are best used with pure functions. In this case, we can choose to iterate the array twice.\n\njs\n\n```\nconst cart = [5, 15, 25];\nconst total = cart.reduce((acc, cost) => acc + cost, 0);\nconst withTax = cart.map((cost) => cost * 1.2);\n```\n\nSometimes this pattern goes to its extreme and the *only* useful thing that `map()` does is causing side effects.\n\njs\n\n```\nconst products = [\n  { name: \"sports car\" },\n  { name: \"laptop\" },\n  { name: \"phone\" },\n];\n\nproducts.map((product) => {\n  product.price = 100;\n});\n```\n\nAs mentioned previously, this is an anti-pattern. If you don't use the return value of `map()`, use `forEach()` or a `for...of` loop instead.\n\njs\n\n```\nproducts.forEach((product) => {\n  product.price = 100;\n});\n```\n\nOr, if you want to create a new array instead:\n\njs\n\n```\nconst productsWithPrice = products.map((product) => ({\n  ...product,\n  price: 100,\n}));\n```\n\n### Using the third argument of callbackFn\n\nThe `array` argument is useful if you want to access another element in the array, es"
+        },
+        "target_requests": 2
+      }
+    }
+  ],
+  "expected": {
+    "result": {
+      "kind": "outcome",
+      "outcome_id": "get_page_content_result",
+      "outcome_class": "success",
+      "case_id": "get_page_content_ok",
+      "data": {
+        "mdn_url": "/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/map",
+        "locale": "en-US",
+        "title": "Array.prototype.map()",
+        "summary": "The map() method of Array instances creates\na new array populated with the results of calling a provided function on\nevery element in the calling array.",
+        "modified": "2026-10-26T04:56:01.000Z",
+        "popularity": 0.14471173259139208,
+        "source": {
+          "folder": "en-us/web/javascript/reference/global_objects/array/map",
+          "github_url": "https://github.com/mdn/content/blob/main/files/en-us/web/javascript/reference/global_objects/array/map/index.md",
+          "last_commit_url": "https://github.com/mdn/content/commit/9de14917b151f7db567a65d44c2685cea754b12a",
+          "filename": "index.md"
+        },
+        "toc": [
+          {
+            "id": "try_it",
+            "text": "Try it"
+          },
+          {
+            "id": "syntax",
+            "text": "Syntax"
+          },
+          {
+            "id": "description",
+            "text": "Description"
+          },
+          {
+            "id": "examples",
+            "text": "Examples"
+          },
+          {
+            "id": "specifications",
+            "text": "Specifications"
+          },
+          {
+            "id": "browser_compatibility",
+            "text": "Browser compatibility"
+          },
+          {
+            "id": "see_also",
+            "text": "See also"
+          }
+        ],
+        "total_markdown_length": 11495,
+        "offset": 0,
+        "length": 8000,
+        "has_more": true,
+        "next_offset": 8000,
+        "markdown": "The **`map()`** method of [`Array`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array) instances creates\na new array populated with the results of calling a provided function on\nevery element in the calling array.\n\n## Try it\n\n```\nconst array = [1, 4, 9, 16];\n\n// Pass a function to map\nconst mapped = array.map((x) => x * 2);\n\nconsole.log(mapped);\n// Expected output: Array [2, 8, 18, 32]\n```\n\n## Syntax\n\njs\n\n```\nmap(callbackFn)\nmap(callbackFn, thisArg)\n```\n\n### Parameters\n\n- **[`callbackFn`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/map/#callbackfn)**: A function to execute for each element in the array. Its return value is added as a single element in the new array. The function is called with the following arguments: - **[`element`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/map/#element)**: The current element being processed in the array. - **[`index`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/map/#index)**: The index of the current element being processed in the array. - **[`array`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/map/#array)**: The array `map()` was called upon.\n- **[`thisArg` Optional](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/map/#thisarg)**: A value to use as `this` when executing `callbackFn`. See [iterative methods](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array#iterative_methods).\n\n### Return value\n\nA new array with each element being the result of the callback function.\n\n## Description\n\nThe `map()` method is an [iterative method](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array#iterative_methods). It calls a provided `callbackFn` function once for each element in an array and constructs a new array from the results. Read the [iterative methods](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array#iterative_methods) section for more information about how these methods work in general.\n\n`callbackFn` is invoked only for array indexes which have assigned values. It is not invoked for empty slots in [sparse arrays](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Indexed_collections#sparse_arrays).\n\nThe `map()` method is [generic](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array#generic_array_methods). It only expects the `this` value to have a `length` property and integer-keyed properties.\n\nSince `map` builds a new array, calling it without using the returned array is an anti-pattern; use [`forEach`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/forEach) or [`for...of`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/for...of) instead.\n\n## Examples\n\n\n\n### Mapping an array of numbers to an array of square roots\n\nThe following code takes an array of numbers and creates a new array containing the square roots of the numbers in the first array.\n\njs\n\n```\nconst numbers = [1, 4, 9];\nconst roots = numbers.map((num) => Math.sqrt(num));\n\n// roots is now     [1, 2, 3]\n// numbers is still [1, 4, 9]\n```\n\n### Using map to reformat objects in an array\n\nThe following code takes an array of objects and creates a new array containing the newly reformatted objects.\n\njs\n\n```\nconst kvArray = [\n  { key: 1, value: 10 },\n  { key: 2, value: 20 },\n  { key: 3, value: 30 },\n];\n\nconst reformattedArray = kvArray.map(({ key, value }) => ({ [key]: value }));\n\nconsole.log(reformattedArray); // [{ 1: 10 }, { 2: 20 }, { 3: 30 }]\nconsole.log(kvArray);\n// [\n//   { key: 1, value: 10 },\n//   { key: 2, value: 20 },\n//   { key: 3, value: 30 }\n// ]\n```\n\n### Using parseInt() with map()\n\nIt is common to use the callback with one argument (the element being traversed). Certain functions are also commonly used with one argument, even though they take additional optional arguments. These habits may lead to confusing behaviors. Consider:\n\njs\n\n```\n[\"1\", \"2\", \"3\"].map(parseInt);\n```\n\nWhile one might expect `[1, 2, 3]`, the actual result is `[1, NaN, NaN]`.\n\n[`parseInt`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/parseInt) is often used with one argument, but takes two. The first is an expression and the second is the radix to the callback function, `Array.prototype.map` passes 3 arguments: the element, the index, and the array. The third argument is ignored by [`parseInt`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/parseInt) — but *not* the second one! This is the source of possible confusion.\n\nHere is a concise example of the iteration steps:\n\njs\n\n```\n/* first iteration  (index is 0): */ parseInt(\"1\", 0); // 1\n/* second iteration (index is 1): */ parseInt(\"2\", 1); // NaN\n/* third iteration  (index is 2): */ parseInt(\"3\", 2); // NaN\n```\n\nTo solve this, define another function that only takes one argument:\n\njs\n\n```\n[\"1\", \"2\", \"3\"].map((str) => parseInt(str, 10)); // [1, 2, 3]\n```\n\nYou can also use the [`Number`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number) function, which only takes one argument:\n\njs\n\n```\n[\"1\", \"2\", \"3\"].map(Number); // [1, 2, 3]\n\n// But unlike parseInt(), Number() will also return a float or (resolved) exponential notation:\n[\"1.1\", \"2.2e2\", \"3e300\"].map(Number); // [1.1, 220, 3e+300]\n\n// For comparison, if we use parseInt() on the array above:\n[\"1.1\", \"2.2e2\", \"3e300\"].map((str) => parseInt(str, 10)); // [1, 2, 3]\n```\n\nSee [A JavaScript optional argument hazard](https://wirfs-brock.com/allen/posts/166) by Allen Wirfs-Brock for more discussions.\n\n### Mapped array contains undefined\n\nWhen [`undefined`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/undefined) or nothing is returned, the resulting array contains `undefined`. If you want to delete the element instead, chain a [`filter()`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/filter) method, or use the [`flatMap()`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/flatMap) method and return an empty array to signify deletion.\n\njs\n\n```\nconst numbers = [1, 2, 3, 4];\nconst filteredNumbers = numbers.map((num, index) => {\n  if (index < 3) {\n    return num;\n  }\n});\n\n// index goes from 0, so the filteredNumbers are 1,2,3 and undefined.\n// filteredNumbers is [1, 2, 3, undefined]\n// numbers is still [1, 2, 3, 4]\n```\n\n### Side-effectful mapping\n\nThe callback can have side effects.\n\njs\n\n```\nconst cart = [5, 15, 25];\nlet total = 0;\nconst withTax = cart.map((cost) => {\n  total += cost;\n  return cost * 1.2;\n});\nconsole.log(withTax); // [6, 18, 30]\nconsole.log(total); // 45\n```\n\nThis is not recommended, because copying methods are best used with pure functions. In this case, we can choose to iterate the array twice.\n\njs\n\n```\nconst cart = [5, 15, 25];\nconst total = cart.reduce((acc, cost) => acc + cost, 0);\nconst withTax = cart.map((cost) => cost * 1.2);\n```\n\nSometimes this pattern goes to its extreme and the *only* useful thing that `map()` does is causing side effects.\n\njs\n\n```\nconst products = [\n  { name: \"sports car\" },\n  { name: \"laptop\" },\n  { name: \"phone\" },\n];\n\nproducts.map((product) => {\n  product.price = 100;\n});\n```\n\nAs mentioned previously, this is an anti-pattern. If you don't use the return value of `map()`, use `forEach()` or a `for...of` loop instead.\n\njs\n\n```\nproducts.forEach((product) => {\n  product.price = 100;\n});\n```\n\nOr, if you want to create a new array instead:\n\njs\n\n```\nconst productsWithPrice = products.map((product) => ({\n  ...product,\n  price: 100,\n}));\n```\n\n### Using the third argument of callbackFn\n\nThe `array` argument is useful if you want to access another element in the array, es"
+      },
+      "retry_after_ms": null,
+      "attempts": 2
+    }
+  },
+  "caller_bounds": null,
+  "input_mode_id": null
+}

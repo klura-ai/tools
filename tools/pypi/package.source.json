@@ -1,0 +1,571 @@
+{
+  "package_source_schema_version": 1,
+  "package": {
+    "package_schema_version": 1,
+    "package_id": "pypi",
+    "version": "0.1.0",
+    "authentication_contracts": {},
+    "capabilities": {
+      "get_package_details": {
+        "description": "One package with summary, author, license, requirements and project links.",
+        "visibility": "public",
+        "effect": "read",
+        "authentication": {
+          "mode": "none"
+        },
+        "request_origins": [],
+        "navigation_origins": [
+          "https://pypi.org"
+        ],
+        "origin_traffic_policies": [
+          {
+            "origin": "https://pypi.org",
+            "max_concurrency": 1,
+            "requests_per_second": 1,
+            "burst": 1,
+            "min_delay_ms": 1000,
+            "max_redirect_hops": 2,
+            "circuit_breaker": {
+              "transient_failure_threshold": 2,
+              "transient_window_ms": 30000,
+              "cooldown_ms": 60000
+            }
+          }
+        ],
+        "browser_resources": {
+          "egress_rules": [
+            {
+              "rule_id": "navigation_pypi_package_name_json",
+              "phase": "navigation",
+              "origin": "https://pypi.org",
+              "methods": [
+                "GET"
+              ],
+              "route": {
+                "path": {
+                  "kind": "prefix",
+                  "value": "/pypi/"
+                },
+                "query": {
+                  "kind": "none"
+                }
+              },
+              "resource_types": [
+                "document"
+              ],
+              "max_requests": 4,
+              "max_encoded_request_body_bytes": 0,
+              "max_encoded_response_bytes": 8388608
+            }
+          ],
+          "max_requests_per_browser_task": 4,
+          "max_encoded_request_body_bytes_per_browser_task": 0,
+          "max_encoded_response_bytes_per_browser_task": 16777216,
+          "max_proxy_wire_bytes_per_browser_task": 33554432,
+          "max_single_request_body_bytes": 0,
+          "max_single_response_bytes": 8388608,
+          "service_workers": "block",
+          "downloads": "block",
+          "popups": "block",
+          "websockets": "block",
+          "webtransport": "block",
+          "webrtc_direct_egress": "block",
+          "browser_cache": "block"
+        },
+        "max_target_requests_per_call": 4,
+        "max_encoded_outcome_bytes": 4096,
+        "call_timeouts": {
+          "per_request_timeout_ms": 30000,
+          "total_timeout_ms": 90000
+        },
+        "call_retry_policy": {
+          "max_retries": 0,
+          "on": [],
+          "base_delay_ms": 100,
+          "max_delay_ms": 100,
+          "jitter_ratio": 0,
+          "honor_structural_retry_after": false
+        },
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "package_name": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "package_name"
+          ],
+          "additionalProperties": false
+        },
+        "outcomes": [
+          {
+            "outcome_id": "get_package_details_result",
+            "class": "success",
+            "output_schema": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "version": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "package_url": {
+                  "type": "string"
+                },
+                "last_serial": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "summary": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "author_email": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "maintainer_email": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "license": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "requires_dist": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "nullable": true
+                },
+                "requires_python": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "project_urls": {
+                  "type": "object",
+                  "properties": {
+                    "Documentation": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "Source": {
+                      "type": "string",
+                      "nullable": true
+                    }
+                  },
+                  "required": [],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "name",
+                "package_url",
+                "project_urls"
+              ],
+              "additionalProperties": false
+            },
+            "cases": [
+              {
+                "case_id": "get_package_details_ok",
+                "strategy_ids": [
+                  "get_package_details_v1"
+                ],
+                "matcher": {
+                  "op": "all",
+                  "items": [
+                    {
+                      "op": "status_in",
+                      "values": [
+                        200
+                      ]
+                    },
+                    {
+                      "op": "body_kind",
+                      "value": "json_object"
+                    }
+                  ]
+                },
+                "projection": {
+                  "kind": "body"
+                },
+                "assertions": [],
+                "retry_after": null
+              }
+            ]
+          }
+        ],
+        "control": null,
+        "collection": null,
+        "strategies": [
+          {
+            "kind": "browser_page_script",
+            "strategy_id": "get_package_details_v1",
+            "url": {
+              "op": "concat",
+              "values": [
+                {
+                  "op": "literal",
+                  "value": "https://pypi.org/pypi/"
+                },
+                {
+                  "op": "to_string",
+                  "value": {
+                    "op": "input",
+                    "pointer": "/package_name"
+                  }
+                },
+                {
+                  "op": "literal",
+                  "value": "/json"
+                }
+              ]
+            },
+            "wait": {
+              "kind": "dom_content_loaded"
+            },
+            "interaction": null,
+            "program": {
+              "source": "async (args) => await ((() => { const d = JSON.parse(document.body.innerText || document.body.textContent); const info = (d && d.info) || {}; return { name: info.name, version: info.version, package_url: info.package_url, last_serial: d.last_serial, summary: info.summary, author: info.author, author_email: info.author_email, maintainer: info.maintainer, maintainer_email: info.maintainer_email, license: info.license, license_expression: info.license_expression, requires_dist: info.requires_dist, requires_python: info.requires_python, home_page: info.home_page, project_urls: info.project_urls }; })())",
+              "source_digest": null,
+              "arguments": {
+                "op": "object",
+                "fields": {}
+              },
+              "result_shape": {
+                "kind": "object",
+                "required_keys": [
+                  "name",
+                  "package_url",
+                  "project_urls"
+                ]
+              },
+              "expect": {
+                "wait": null,
+                "egress_rule_ids": [],
+                "minimum_matching_requests": 0,
+                "maximum_matching_requests": 0
+              },
+              "request_body_limits": {
+                "max_encoded_request_body_bytes_per_script": 0,
+                "max_single_request_body_bytes": 0,
+                "max_encoded_request_body_bytes_by_rule": {}
+              }
+            },
+            "prerequisites": [],
+            "replay": "safe_read"
+          }
+        ]
+      },
+      "list_package_releases": {
+        "description": "Published releases for one package with version and upload date.",
+        "visibility": "public",
+        "effect": "read",
+        "authentication": {
+          "mode": "none"
+        },
+        "request_origins": [],
+        "navigation_origins": [
+          "https://pypi.org"
+        ],
+        "origin_traffic_policies": [
+          {
+            "origin": "https://pypi.org",
+            "max_concurrency": 1,
+            "requests_per_second": 1,
+            "burst": 1,
+            "min_delay_ms": 1000,
+            "max_redirect_hops": 2,
+            "circuit_breaker": {
+              "transient_failure_threshold": 2,
+              "transient_window_ms": 30000,
+              "cooldown_ms": 60000
+            }
+          }
+        ],
+        "browser_resources": {
+          "egress_rules": [
+            {
+              "rule_id": "navigation_pypi_package_name_json",
+              "phase": "navigation",
+              "origin": "https://pypi.org",
+              "methods": [
+                "GET"
+              ],
+              "route": {
+                "path": {
+                  "kind": "prefix",
+                  "value": "/pypi/"
+                },
+                "query": {
+                  "kind": "none"
+                }
+              },
+              "resource_types": [
+                "document"
+              ],
+              "max_requests": 4,
+              "max_encoded_request_body_bytes": 0,
+              "max_encoded_response_bytes": 8388608
+            },
+            {
+              "rule_id": "page_script_pypi",
+              "phase": "page_script",
+              "origin": "https://pypi.org",
+              "methods": [
+                "GET"
+              ],
+              "route": {
+                "path": {
+                  "kind": "prefix",
+                  "value": "/pypi/"
+                },
+                "query": {
+                  "kind": "none"
+                }
+              },
+              "resource_types": [
+                "fetch",
+                "xhr"
+              ],
+              "max_requests": 6,
+              "max_encoded_request_body_bytes": 0,
+              "max_encoded_response_bytes": 8388608
+            }
+          ],
+          "max_requests_per_browser_task": 10,
+          "max_encoded_request_body_bytes_per_browser_task": 0,
+          "max_encoded_response_bytes_per_browser_task": 33554432,
+          "max_proxy_wire_bytes_per_browser_task": 67108864,
+          "max_single_request_body_bytes": 0,
+          "max_single_response_bytes": 8388608,
+          "service_workers": "block",
+          "downloads": "block",
+          "popups": "block",
+          "websockets": "block",
+          "webtransport": "block",
+          "webrtc_direct_egress": "block",
+          "browser_cache": "block"
+        },
+        "max_target_requests_per_call": 10,
+        "max_encoded_outcome_bytes": 16384,
+        "call_timeouts": {
+          "per_request_timeout_ms": 30000,
+          "total_timeout_ms": 90000
+        },
+        "call_retry_policy": {
+          "max_retries": 0,
+          "on": [],
+          "base_delay_ms": 100,
+          "max_delay_ms": 100,
+          "jitter_ratio": 0,
+          "honor_structural_retry_after": false
+        },
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "package_name": {
+              "type": "string"
+            },
+            "page": {
+              "type": "string"
+            },
+            "page_size": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "package_name",
+            "page",
+            "page_size"
+          ],
+          "additionalProperties": false
+        },
+        "outcomes": [
+          {
+            "outcome_id": "list_package_releases_result",
+            "class": "success",
+            "output_schema": {
+              "type": "object",
+              "properties": {
+                "package_name": {
+                  "type": "string"
+                },
+                "last_serial": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "total_releases": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "page": {
+                  "type": "number"
+                },
+                "page_size": {
+                  "type": "number"
+                },
+                "releases": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "version": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "upload_time_iso_8601": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "file_count": {
+                        "type": "number",
+                        "nullable": true
+                      },
+                      "yanked": {
+                        "type": "boolean",
+                        "nullable": true
+                      },
+                      "filename": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "sha256_digest": {
+                        "type": "string",
+                        "nullable": true
+                      }
+                    },
+                    "required": [],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "package_name",
+                "page",
+                "page_size",
+                "releases"
+              ],
+              "additionalProperties": false
+            },
+            "cases": [
+              {
+                "case_id": "list_package_releases_ok",
+                "strategy_ids": [
+                  "list_package_releases_v1"
+                ],
+                "matcher": {
+                  "op": "all",
+                  "items": [
+                    {
+                      "op": "status_in",
+                      "values": [
+                        200
+                      ]
+                    },
+                    {
+                      "op": "body_kind",
+                      "value": "json_object"
+                    }
+                  ]
+                },
+                "projection": {
+                  "kind": "body"
+                },
+                "assertions": [],
+                "retry_after": null
+              }
+            ]
+          }
+        ],
+        "control": null,
+        "collection": null,
+        "strategies": [
+          {
+            "kind": "browser_page_script",
+            "strategy_id": "list_package_releases_v1",
+            "url": {
+              "op": "concat",
+              "values": [
+                {
+                  "op": "literal",
+                  "value": "https://pypi.org/pypi/"
+                },
+                {
+                  "op": "to_string",
+                  "value": {
+                    "op": "input",
+                    "pointer": "/package_name"
+                  }
+                },
+                {
+                  "op": "literal",
+                  "value": "/json"
+                }
+              ]
+            },
+            "wait": {
+              "kind": "dom_content_loaded"
+            },
+            "interaction": null,
+            "program": {
+              "source": "async (args) => JSON.parse(await (async (args) => await ((async () => { const pkg = args.package_name; const resp = await fetch('/pypi/' + encodeURIComponent(pkg) + '/json'); if (!resp.ok) { return JSON.stringify({error: 'http_status_' + resp.status, package_name: pkg}); } const data = await resp.json(); const versions = Object.keys(data.releases || {}); let rows = versions.map(v => { const files = data.releases[v] || []; let earliest = null; let rep = null; for (const f of files) { if (!earliest || (f.upload_time_iso_8601 && f.upload_time_iso_8601 < earliest)) earliest = f.upload_time_iso_8601; if (!rep) rep = f; } return { version: v, upload_time_iso_8601: earliest, file_count: files.length, yanked: files.length > 0 && files.every(f => f.yanked), filename: rep ? rep.filename : null, sha256_digest: rep && rep.digests ? rep.digests.sha256 : null }; }); rows.sort((a, b) => { const ta = a.upload_time_iso_8601 || ''; const tb = b.upload_time_iso_8601 || ''; if (ta === tb) return 0; return ta < tb ? 1 : -1; }); const pageNum = Math.max(1, parseInt(args.page, 10) || 1); let pageSize = parseInt(args.page_size, 10) || 20; if (pageSize < 1) pageSize = 20; if (pageSize > 50) pageSize = 50; const start = (pageNum - 1) * pageSize; const pageRows = rows.slice(start, start + pageSize); const out = { package_name: data.info && data.info.name ? data.info.name : pkg, last_serial: data.last_serial, total_releases: rows.length, page: pageNum, page_size: pageSize, releases: pageRows }; return JSON.stringify(out); })()))(args))",
+              "source_digest": null,
+              "arguments": {
+                "op": "object",
+                "fields": {
+                  "package_name": {
+                    "op": "to_string",
+                    "value": {
+                      "op": "input",
+                      "pointer": "/package_name"
+                    }
+                  },
+                  "page": {
+                    "op": "to_string",
+                    "value": {
+                      "op": "input",
+                      "pointer": "/page"
+                    }
+                  },
+                  "page_size": {
+                    "op": "to_string",
+                    "value": {
+                      "op": "input",
+                      "pointer": "/page_size"
+                    }
+                  }
+                }
+              },
+              "result_shape": {
+                "kind": "object",
+                "required_keys": []
+              },
+              "expect": {
+                "wait": null,
+                "egress_rule_ids": [
+                  "page_script_pypi"
+                ],
+                "minimum_matching_requests": 0,
+                "maximum_matching_requests": 6
+              },
+              "request_body_limits": {
+                "max_encoded_request_body_bytes_per_script": 0,
+                "max_single_request_body_bytes": 0,
+                "max_encoded_request_body_bytes_by_rule": {
+                  "page_script_pypi": 0
+                }
+              }
+            },
+            "prerequisites": [],
+            "replay": "safe_read"
+          }
+        ]
+      }
+    }
+  }
+}

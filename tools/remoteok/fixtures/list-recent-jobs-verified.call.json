@@ -1,0 +1,195 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "call",
+  "version": "0.1.1",
+  "capability": "list_recent_jobs",
+  "input": {},
+  "responses": [
+    {
+      "strategy_id": "list_recent_jobs_v1",
+      "response": {
+        "status": 200,
+        "headers": {},
+        "media_type": "application/json",
+        "body_kind": "json_array",
+        "body": [
+          {
+            "id": "1138527",
+            "slug": "remote-senior-civil-structural-forensic-engineer-j-s-held-llc-1138527",
+            "title": "Senior Civil/Structural Forensic Engineer",
+            "company": "J.S. Held LLC",
+            "date": "2026-12-03T15:40:04+00:00",
+            "epoch": 1796312404
+          },
+          {
+            "id": "1138526",
+            "slug": "remote-technical-project-manager-commercial-integrations-qima-1138526",
+            "title": "Technical Project Manager, Commercial Integrations",
+            "company": "QIMA",
+            "date": "2026-12-03T15:20:06+00:00",
+            "epoch": 1796311206
+          },
+          {
+            "id": "1138524",
+            "slug": "remote-underground-transmission-engineer-u-s-remote-aecom-1138524",
+            "title": "Underground Transmission Engineer - U.S. Remote",
+            "company": "AECOM",
+            "date": "2026-12-03T14:40:13+00:00",
+            "epoch": 1796308813
+          },
+          {
+            "id": "1138518",
+            "slug": "remote-director-sales-retail-analytics-retail-media-nielseniq-1138518",
+            "title": "Director, Sales - Retail Analytics/Retail Media",
+            "company": "NielsenIQ",
+            "date": "2026-12-03T12:40:25+00:00",
+            "epoch": 1796301625
+          },
+          {
+            "id": "1138515",
+            "slug": "remote-applied-scientist-one-1138515",
+            "title": "Applied Scientist",
+            "company": "ONE",
+            "date": "2026-12-03T11:40:06+00:00",
+            "epoch": 1796298006
+          },
+          {
+            "id": "1138514",
+            "slug": "remote-product-partnerships-manager-one-1138514",
+            "title": "Product Partnerships Manager",
+            "company": "ONE",
+            "date": "2026-12-03T11:20:06+00:00",
+            "epoch": 1796296806
+          },
+          {
+            "id": "1138511",
+            "slug": "remote-commercial-account-executive-france-clickhouse-1138511",
+            "title": "Commercial Account Executive - France",
+            "company": "ClickHouse",
+            "date": "2026-12-03T10:20:07+00:00",
+            "epoch": 1796293207
+          },
+          {
+            "id": "1138510",
+            "slug": "remote-marketing-manager-startup-and-ecosystem-clickhouse-1138510",
+            "title": "Marketing Manager, Startup and Ecosystem",
+            "company": "ClickHouse",
+            "date": "2026-12-03T10:00:06+00:00",
+            "epoch": 1796292006
+          },
+          {
+            "id": "1138509",
+            "slug": "remote-capture-manager-us-law-enforcement-trm-labs-1138509",
+            "title": "Capture Manager, US Law Enforcement",
+            "company": "TRM Labs",
+            "date": "2026-12-03T09:40:06+00:00",
+            "epoch": 1796290806
+          },
+          {
+            "id": "1138508",
+            "slug": "remote-head-of-integrated-marketing-one-1138508",
+            "title": "Head of Integrated Marketing",
+            "company": "ONE",
+            "date": "2026-12-03T09:20:06+00:00",
+            "epoch": 1796289606
+          }
+        ],
+        "target_requests": 2
+      }
+    }
+  ],
+  "expected": {
+    "result": {
+      "kind": "outcome",
+      "outcome_id": "list_recent_jobs_result",
+      "outcome_class": "success",
+      "case_id": "list_recent_jobs_ok",
+      "data": [
+        {
+          "id": "1138527",
+          "slug": "remote-senior-civil-structural-forensic-engineer-j-s-held-llc-1138527",
+          "title": "Senior Civil/Structural Forensic Engineer",
+          "company": "J.S. Held LLC",
+          "date": "2026-12-03T15:40:04+00:00",
+          "epoch": 1796312404
+        },
+        {
+          "id": "1138526",
+          "slug": "remote-technical-project-manager-commercial-integrations-qima-1138526",
+          "title": "Technical Project Manager, Commercial Integrations",
+          "company": "QIMA",
+          "date": "2026-12-03T15:20:06+00:00",
+          "epoch": 1796311206
+        },
+        {
+          "id": "1138524",
+          "slug": "remote-underground-transmission-engineer-u-s-remote-aecom-1138524",
+          "title": "Underground Transmission Engineer - U.S. Remote",
+          "company": "AECOM",
+          "date": "2026-12-03T14:40:13+00:00",
+          "epoch": 1796308813
+        },
+        {
+          "id": "1138518",
+          "slug": "remote-director-sales-retail-analytics-retail-media-nielseniq-1138518",
+          "title": "Director, Sales - Retail Analytics/Retail Media",
+          "company": "NielsenIQ",
+          "date": "2026-12-03T12:40:25+00:00",
+          "epoch": 1796301625
+        },
+        {
+          "id": "1138515",
+          "slug": "remote-applied-scientist-one-1138515",
+          "title": "Applied Scientist",
+          "company": "ONE",
+          "date": "2026-12-03T11:40:06+00:00",
+          "epoch": 1796298006
+        },
+        {
+          "id": "1138514",
+          "slug": "remote-product-partnerships-manager-one-1138514",
+          "title": "Product Partnerships Manager",
+          "company": "ONE",
+          "date": "2026-12-03T11:20:06+00:00",
+          "epoch": 1796296806
+        },
+        {
+          "id": "1138511",
+          "slug": "remote-commercial-account-executive-france-clickhouse-1138511",
+          "title": "Commercial Account Executive - France",
+          "company": "ClickHouse",
+          "date": "2026-12-03T10:20:07+00:00",
+          "epoch": 1796293207
+        },
+        {
+          "id": "1138510",
+          "slug": "remote-marketing-manager-startup-and-ecosystem-clickhouse-1138510",
+          "title": "Marketing Manager, Startup and Ecosystem",
+          "company": "ClickHouse",
+          "date": "2026-12-03T10:00:06+00:00",
+          "epoch": 1796292006
+        },
+        {
+          "id": "1138509",
+          "slug": "remote-capture-manager-us-law-enforcement-trm-labs-1138509",
+          "title": "Capture Manager, US Law Enforcement",
+          "company": "TRM Labs",
+          "date": "2026-12-03T09:40:06+00:00",
+          "epoch": 1796290806
+        },
+        {
+          "id": "1138508",
+          "slug": "remote-head-of-integrated-marketing-one-1138508",
+          "title": "Head of Integrated Marketing",
+          "company": "ONE",
+          "date": "2026-12-03T09:20:06+00:00",
+          "epoch": 1796289606
+        }
+      ],
+      "retry_after_ms": null,
+      "attempts": 2
+    }
+  },
+  "caller_bounds": null,
+  "input_mode_id": null
+}

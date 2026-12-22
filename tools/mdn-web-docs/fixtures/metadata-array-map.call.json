@@ -1,0 +1,414 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "call",
+  "version": "1.0.4",
+  "capability": "get_page_metadata",
+  "input": {
+    "path": "/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/map"
+  },
+  "responses": [
+    {
+      "strategy_id": "get_page_metadata_v1",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "media_type": "application/json",
+        "body_kind": "json_object",
+        "body": {
+          "doc": {
+            "body": [
+              {
+                "type": "prose",
+                "value": {
+                  "id": null,
+                  "title": null,
+                  "isH3": false,
+                  "content": "<p>The <strong><code>map()</code></strong> method of <a href=\"/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array\"><code>Array</code></a> instances creates\na new array populated with the results of calling a provided function on\nevery element in the calling array.</p>"
+                }
+              },
+              {
+                "type": "prose",
+                "value": {
+                  "id": "try_it",
+                  "title": "Try it",
+                  "isH3": false,
+                  "content": "<interactive-example name=\"JavaScript Demo: Array.prototype.map()\"></interactive-example>\n<div class=\"code-example\"><pre class=\"brush: js interactive-example notranslate\"><code>const array = [1, 4, 9, 16];\n\n// Pass a function to map\nconst mapped = array.map((x) =&gt; x * 2);\n\nconsole.log(mapped);\n// Expected output: Array [2, 8, 18, 32]\n</code></pre></div>"
+                }
+              },
+              {
+                "type": "prose",
+                "value": {
+                  "id": "syntax",
+                  "title": "Syntax",
+                  "isH3": false,
+                  "content": "<div class=\"code-example\"><div class=\"example-header\"><span class=\"language-name\">js</span></div><pre class=\"brush: js notranslate\"><code>map(callbackFn)\nmap(callbackFn, thisArg)\n</code></pre></div>"
+                }
+              },
+              {
+                "type": "prose",
+                "value": {
+                  "id": "parameters",
+                  "title": "Parameters",
+                  "isH3": true,
+                  "content": "<dl>\n<dt id=\"callbackfn\"><a href=\"#callbackfn\"><code>callbackFn</code></a></dt>\n<dd>\n<p>A function to execute for each element in the array. Its return value is added as a single element in the new array. The function is called with the following arguments:</p>\n<dl>\n<dt id=\"element\"><a href=\"#element\"><code>element</code></a></dt>\n<dd>\n<p>The current element being processed in the array.</p>\n</dd>\n<dt id=\"index\"><a href=\"#index\"><code>index</code></a></dt>\n<dd>\n<p>The index of the current element being processed in the array.</p>\n</dd>\n<dt id=\"array\"><a href=\"#array\"><code>array</code></a></dt>\n<dd>\n<p>The array <code>map()</code> was called upon.</p>\n</dd>\n</dl>\n</dd>\n<dt id=\"thisarg\"><a href=\"#thisarg\"><code>thisArg</code> <span class=\"badge inline optional\">Optional</span></a></dt>\n<dd>\n<p>A value to use as <code>this</code> when executing <code>callbackFn</code>. See <a href=\"/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array#iterative_methods\">iterative methods</a>.</p>\n</dd>\n</dl>"
+                }
+              },
+              {
+                "type": "prose",
+                "value": {
+                  "id": "return_value",
+                  "title": "Return value",
+                  "isH3": true,
+                  "content": "<p>A new array with each element being the result of the callback function.</p>"
+                }
+              },
+              {
+                "type": "prose",
+                "value": {
+                  "id": "description",
+                  "title": "Description",
+                  "isH3": false,
+                  "content": "<p>The <code>map()</code> method is an <a href=\"/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array#iterative_methods\">iterative method</a>. It calls a provided <code>callbackFn</code> function once for each element in an array and constructs a new array from the results. Read the <a href=\"/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array#iterative_methods\">iterative methods</a> section for more information about how these methods work in general.</p>\n<p><code>callbackFn</code> is invoked only for array indexes which have assigned values. It is not invoked for empty slots in <a href=\"/en-US/docs/Web/JavaScript/Guide/Indexed_collections#sparse_arrays\">sparse arrays</a>.</p>\n<p>The <code>map()</code> method is <a href=\"/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array#generic_array_methods\">generic</a>. It only expects the <code>this</code> value to have a <code>length</code> property and integer-keyed properties.</p>\n<p>Since <code>map</code> builds a new array, calling it without using the returned array is an anti-pattern; use <a href=\"/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/forEach\"><code>forEach</code></a> or <a href=\"/en-US/docs/Web/JavaScript/Reference/Statements/for...of\"><code>for...of</code></a> instead.</p>"
+                }
+              },
+              {
+                "type": "prose",
+                "value": {
+                  "id": "examples",
+                  "title": "Examples",
+                  "isH3": false,
+                  "content": ""
+                }
+              },
+              {
+                "type": "prose",
+                "value": {
+                  "id": "mapping_an_array_of_numbers_to_an_array_of_square_roots",
+                  "title": "Mapping an array of numbers to an array of square roots",
+                  "isH3": true,
+                  "content": "<p>The following code takes an array of numbers and creates a new array containing the square roots of the numbers in the first array.</p>\n<div class=\"code-example\"><div class=\"example-header\"><span class=\"language-name\">js</span></div><pre class=\"brush: js notranslate\"><code>const numbers = [1, 4, 9];\nconst roots = numbers.map((num) =&gt; Math.sqrt(num));\n\n// roots is now     [1, 2, 3]\n// numbers is still [1, 4, 9]\n</code></pre></div>"
+                }
+              },
+              {
+                "type": "prose",
+                "value": {
+                  "id": "using_map_to_reformat_objects_in_an_array",
+                  "title": "Using map to reformat objects in an array",
+                  "isH3": true,
+                  "content": "<p>The following code takes an array of objects and creates a new array containing the newly reformatted objects.</p>\n<div class=\"code-example\"><div class=\"example-header\"><span class=\"language-name\">js</span></div><pre class=\"brush: js notranslate\"><code>const kvArray = [\n  { key: 1, value: 10 },\n  { key: 2, value: 20 },\n  { key: 3, value: 30 },\n];\n\nconst reformattedArray = kvArray.map(({ key, value }) =&gt; ({ [key]: value }));\n\nconsole.log(reformattedArray); // [{ 1: 10 }, { 2: 20 }, { 3: 30 }]\nconsole.log(kvArray);\n// [\n//   { key: 1, value: 10 },\n//   { key: 2, value: 20 },\n//   { key: 3, value: 30 }\n// ]\n</code></pre></div>"
+                }
+              },
+              {
+                "type": "prose",
+                "value": {
+                  "id": "using_parseint_with_map",
+                  "title": "Using parseInt() with map()",
+                  "isH3": true,
+                  "content": "<p>It is common to use the callback with one argument (the element being traversed). Certain functions are also commonly used with one argument, even though they take additional optional arguments. These habits may lead to confusing behaviors. Consider:</p>\n<div class=\"code-example\"><div class=\"example-header\"><span class=\"language-name\">js</span></div><pre class=\"brush: js notranslate\"><code>[\"1\", \"2\", \"3\"].map(parseInt);\n</code></pre></div>\n<p>While one might expect <code>[1, 2, 3]</code>, the actual result is <code>[1, NaN, NaN]</code>.</p>\n<p><a href=\"/en-US/docs/Web/JavaScript/Reference/Global_Objects/parseInt\"><code>parseInt</code></a> is often used with one argument, but takes two. The first is an expression and the second is the radix to the callback function, <code>Array.prototype.map</code> passes 3 arguments: the element, the index, and the array. The third argument is ignored by <a href=\"/en-US/docs/Web/JavaScript/Reference/Global_Objects/parseInt\"><code>parseInt</code></a> — but <em>not</em> the second one! This is the source of possible confusion.</p>\n<p>Here is a concise example of the iteration steps:</p>\n<div class=\"code-example\"><div class=\"example-header\"><span class=\"language-name\">js</span></div><pre class=\"brush: js notranslate\"><code>/* first iteration  (index is 0): */ parseInt(\"1\", 0); // 1\n/* second iteration (index is 1): */ parseInt(\"2\", 1); // NaN\n/* third iteration  (index is 2): */ parseInt(\"3\", 2); // NaN\n</code></pre></div>\n<p>To solve this, define another function that only takes one argument:</p>\n<div class=\"code-example\"><div class=\"example-header\"><span class=\"language-name\">js</span></div><pre class=\"brush: js notranslate\"><code>[\"1\", \"2\", \"3\"].map((str) =&gt; parseInt(str, 10)); // [1, 2, 3]\n</code></pre></div>\n<p>You can also use the <a href=\"/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number\"><code>Number</code></a> function, which only takes one argument:</p>\n<div class=\"code-example\"><div class=\"example-header\"><span class=\"language-name\">js</span></div><pre class=\"brush: js notranslate\"><code>[\"1\", \"2\", \"3\"].map(Number); // [1, 2, 3]\n\n// But unlike parseInt(), Number() will also return a float or (resolved) exponential notation:\n[\"1.1\", \"2.2e2\", \"3e300\"].map(Number); // [1.1, 220, 3e+300]\n\n// For comparison, if we use parseInt() on the array above:\n[\"1.1\", \"2.2e2\", \"3e300\"].map((str) =&gt; parseInt(str, 10)); // [1, 2, 3]\n</code></pre></div>\n<p>See <a href=\"https://wirfs-brock.com/allen/posts/166\" class=\"external\" target=\"_blank\" title=\"External link (opens in new tab)\">A JavaScript optional argument hazard</a> by Allen Wirfs-Brock for more discussions.</p>"
+                }
+              },
+              {
+                "type": "prose",
+                "value": {
+                  "id": "mapped_array_contains_undefined",
+                  "title": "Mapped array contains undefined",
+                  "isH3": true,
+                  "content": "<p>When <a href=\"/en-US/docs/Web/JavaScript/Reference/Global_Objects/undefined\"><code>undefined</code></a> or nothing is returned, the resulting array contains <code>undefined</code>. If you want to delete the element instead, chain a <a href=\"/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/filter\"><code>filter()</code></a> method, or use the <a href=\"/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/flatMap\"><code>flatMap()</code></a> method and return an empty array to signify deletion.</p>\n<div class=\"code-example\"><div class=\"example-header\"><span class=\"language-name\">js</span></div><pre class=\"brush: js notranslate\"><code>const numbers = [1, 2, 3, 4];\nconst filteredNumbers = numbers.map((num, index) =&gt; {\n  if (index &lt; 3) {\n    return num;\n  }\n});\n\n// index goes from 0, so the filteredNumbers are 1,2,3 and undefined.\n// filteredNumbers is [1, 2, 3, undefined]\n// numbers is still [1, 2, 3, 4]\n</code></pre></div>"
+                }
+              },
+              {
+                "type": "prose",
+                "value": {
+                  "id": "side-effectful_mapping",
+                  "title": "Side-effectful mapping",
+                  "isH3": true,
+                  "content": "<p>The callback can have side effects.</p>\n<div class=\"code-example\"><div class=\"example-header\"><span class=\"language-name\">js</span></div><pre class=\"brush: js notranslate\"><code>const cart = [5, 15, 25];\nlet total = 0;\nconst withTax = cart.map((cost) =&gt; {\n  total += cost;\n  return cost * 1.2;\n});\nconsole.log(withTax); // [6, 18, 30]\nconsole.log(total); // 45\n</code></pre></div>\n<p>This is not recommended, because copying methods are best used with pure functions. In this case, we can choose to iterate the array twice.</p>\n<div class=\"code-example\"><div class=\"example-header\"><span class=\"language-name\">js</span></div><pre class=\"brush: js notranslate\"><code>const cart = [5, 15, 25];\nconst total = cart.reduce((acc, cost) =&gt; acc + cost, 0);\nconst withTax = cart.map((cost) =&gt; cost * 1.2);\n</code></pre></div>\n<p>Sometimes this pattern goes to its extreme and the <em>only</em> useful thing that <code>map()</code> does is causing side effects.</p>\n<div class=\"code-example\"><div class=\"example-header\"><span class=\"language-name\">js</span></div><pre class=\"brush: js notranslate\"><code>const products = [\n  { name: \"sports car\" },\n  { name: \"laptop\" },\n  { name: \"phone\" },\n];\n\nproducts.map((product) =&gt; {\n  product.price = 100;\n});\n</code></pre></div>\n<p>As mentioned previously, this is an anti-pattern. If you don't use the return value of <code>map()</code>, use <code>forEach()</code> or a <code>for...of</code> loop instead.</p>\n<div class=\"code-example\"><div class=\"example-header\"><span class=\"language-name\">js</span></div><pre class=\"brush: js notranslate\"><code>products.forEach((product) =&gt; {\n  product.price = 100;\n});\n</code></pre></div>\n<p>Or, if you want to create a new array instead:</p>\n<div class=\"code-example\"><div class=\"example-header\"><span class=\"language-name\">js</span></div><pre class=\"brush: js notranslate\"><code>const productsWithPrice = products.map((product) =&gt; ({\n  ...product,\n  price: 100,\n}));\n</code></pre></div>"
+                }
+              },
+              {
+                "type": "prose",
+                "value": {
+                  "id": "using_the_third_argument_of_callbackfn",
+                  "title": "Using the third argument of callbackFn",
+                  "isH3": true,
+                  "content": "<p>The <code>array</code> argument is useful if you want to access another element in the array, especially when you don't have an existing variable that refers to the array. The following example first uses <code>filter()</code> to extract the positive values and then uses <code>map()</code> to create a new array where each element is the average of its neighbors and itself.</p>\n<div class=\"code-example\"><div class=\"example-header\"><span class=\"language-name\">js</span></div><pre class=\"brush: js notranslate\"><code>const numbers = [3, -1, 1, 4, 1, 5, 9, 2, 6];\nconst averaged = numbers\n  .filter((num) =&gt; num &gt; 0)\n  .map((num, idx, arr) =&gt; {\n    // Without the arr argument, there's no way to easily access the\n    // intermediate array without saving it to a variable.\n    const prev = arr[idx - 1];\n    const next = arr[idx + 1];\n    let count = 1;\n    let total = num;\n    if (prev !== undefined) {\n      count++;\n      total += prev;\n    }\n    if (next !== undefined) {\n      count++;\n      total += next;\n    }\n    const average = total / count;\n    // Keep two decimal places\n    return Math.round(average * 100) / 100;\n  });\nconsole.log(averaged); // [2, 2.67, 2, 3.33, 5, 5.33, 5.67, 4]\n</code></pre></div>\n<p>The <code>array</code> argument is <em>not</em> the array that is being built — there is no way to access the array being built from the callback function.</p>"
+                }
+              },
+              {
+                "type": "prose",
+                "value": {
+                  "id": "using_map_on_sparse_arrays",
+                  "title": "Using map() on sparse arrays",
+                  "isH3": true,
+                  "content": "<p>A sparse array remains sparse after <code>map()</code>. The indices of empty slots are still empty in the returned array, and the callback function won't be called on them.</p>\n<div class=\"code-example\"><div class=\"example-header\"><span class=\"language-name\">js</span></div><pre class=\"brush: js notranslate\"><code>console.log(\n  [1, , 3].map((x, index) =&gt; {\n    console.log(`Visit ${index}`);\n    return x * 2;\n  }),\n);\n// Visit 0\n// Visit 2\n// [2, empty, 6]\n</code></pre></div>"
+                }
+              },
+              {
+                "type": "prose",
+                "value": {
+                  "id": "calling_map_on_non-array_objects",
+                  "title": "Calling map() on non-array objects",
+                  "isH3": true,
+                  "content": "<p>The <code>map()</code> method reads the <code>length</code> property of <code>this</code> and then accesses each property whose key is a nonnegative integer less than <code>length</code>.</p>\n<div class=\"code-example\"><div class=\"example-header\"><span class=\"language-name\">js</span></div><pre class=\"brush: js notranslate\"><code>const arrayLike = {\n  length: 3,\n  0: 2,\n  1: 3,\n  2: 4,\n  3: 5, // ignored by map() since length is 3\n};\nconsole.log(Array.prototype.map.call(arrayLike, (x) =&gt; x ** 2));\n// [ 4, 9, 16 ]\n</code></pre></div>\n<p>This example shows how to iterate through a collection of objects collected by <code>querySelectorAll()</code>, returning an array containing the values of all the selected <code>option</code> elements. Because <code>querySelectorAll()</code> returns a <code>NodeList</code>, which is an array-like object without the <code>map()</code> method, we use <code>Array.prototype.map.call()</code>, passing <code>elems</code> as the <code>this</code> value and the callback as the second argument.</p>\n<div class=\"code-example\"><div class=\"example-header\"><span class=\"language-name\">js</span></div><pre class=\"brush: js notranslate\"><code>const elems = document.querySelectorAll(\"select option:checked\");\nconst values = Array.prototype.map.call(elems, ({ value }) =&gt; value);\n</code></pre></div>\n<p>You can also use <a href=\"/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/from\"><code>Array.from()</code></a> to transform <code>elems</code> to an array, and then access the <code>map()</code> method.</p>"
+                }
+              },
+              {
+                "type": "specifications",
+                "value": {
+                  "id": "specifications",
+                  "title": "Specifications",
+                  "isH3": false,
+                  "specifications": [
+                    {
+                      "bcdSpecificationURL": "https://tc39.es/ecma262/multipage/indexed-collections.html#sec-array.prototype.map",
+                      "title": "ECMAScript® 2027 Language Specification"
+                    }
+                  ],
+                  "query": "javascript.builtins.Array.map"
+                }
+              },
+              {
+                "type": "browser_compatibility",
+                "value": {
+                  "id": "browser_compatibility",
+                  "title": "Browser compatibility",
+                  "isH3": false,
+                  "query": "javascript.builtins.Array.map"
+                }
+              },
+              {
+                "type": "prose",
+                "value": {
+                  "id": "see_also",
+                  "title": "See also",
+                  "isH3": false,
+                  "content": "<ul>\n<li><a href=\"https://github.com/zloirock/core-js#ecmascript-array\" class=\"external\" target=\"_blank\" title=\"External link (opens in new tab)\">Polyfill of <code>Array.prototype.map</code> in <code>core-js</code></a></li>\n<li><a href=\"https://www.npmjs.com/package/array.prototype.map\" class=\"external\" target=\"_blank\" title=\"External link (opens in new tab)\">es-shims polyfill of <code>Array.prototype.map</code></a></li>\n<li><a href=\"/en-US/docs/Web/JavaScript/Guide/Indexed_collections\">Indexed collections</a> guide</li>\n<li><a href=\"/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array\"><code>Array</code></a></li>\n<li><a href=\"/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/forEach\"><code>Array.prototype.forEach()</code></a></li>\n<li><a href=\"/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/from\"><code>Array.from()</code></a></li>\n<li><a href=\"/en-US/docs/Web/JavaScript/Reference/Global_Objects/TypedArray/map\"><code>TypedArray.prototype.map()</code></a></li>\n<li><a href=\"/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map\"><code>Map</code></a></li>\n</ul>"
+                }
+              }
+            ],
+            "isActive": true,
+            "isMarkdown": true,
+            "isTranslated": false,
+            "locale": "en-US",
+            "mdn_url": "/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/map",
+            "modified": "2026-07-12T19:37:52.000Z",
+            "native": "English (US)",
+            "noIndexing": false,
+            "other_translations": [
+              {
+                "locale": "en-US",
+                "title": "Array.prototype.map()",
+                "native": "English (US)"
+              },
+              {
+                "locale": "de",
+                "title": "Array.prototype.map()",
+                "native": "Deutsch"
+              },
+              {
+                "locale": "es",
+                "title": "Array.prototype.map()",
+                "native": "Español"
+              },
+              {
+                "locale": "fr",
+                "title": "Array : méthode map()",
+                "native": "Français"
+              },
+              {
+                "locale": "ja",
+                "title": "Array.prototype.map()",
+                "native": "日本語"
+              },
+              {
+                "locale": "ko",
+                "title": "Array.prototype.map()",
+                "native": "한국어"
+              },
+              {
+                "locale": "pt-BR",
+                "title": "Array.prototype.map()",
+                "native": "Português (do Brasil)"
+              },
+              {
+                "locale": "ru",
+                "title": "Array.prototype.map()",
+                "native": "Русский"
+              },
+              {
+                "locale": "zh-CN",
+                "title": "Array.prototype.map()",
+                "native": "中文 (简体)"
+              },
+              {
+                "locale": "zh-TW",
+                "title": "Array.prototype.map()",
+                "native": "正體中文 (繁體)"
+              }
+            ],
+            "pageTitle": "Array.prototype.map() - JavaScript | MDN",
+            "parents": [
+              {
+                "uri": "/en-US/docs/Web",
+                "title": "Web"
+              },
+              {
+                "uri": "/en-US/docs/Web/JavaScript",
+                "title": "JavaScript"
+              },
+              {
+                "uri": "/en-US/docs/Web/JavaScript/Reference",
+                "title": "Reference"
+              },
+              {
+                "uri": "/en-US/docs/Web/JavaScript/Reference/Global_Objects",
+                "title": "Standard built-in objects"
+              },
+              {
+                "uri": "/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array",
+                "title": "Array"
+              },
+              {
+                "uri": "/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/map",
+                "title": "map()"
+              }
+            ],
+            "popularity": 0.1514054699370523,
+            "short_title": "map()",
+            "sidebarHTML": "<ol><li class=\"section\"><a href=\"/en-US/docs/Web/JavaScript/Reference/Global_Objects\">Standard built-in objects</a></li><li class=\"section\"><a href=\"/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array\"><code>Array</code></a></li><li><details open=\"\"><summary><span>Constructor</span></summary><ol><li><a href=\"/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/Array\"><code>Array()</code></a></li></ol></details></li><li><details open=\"\"><summary><span>Static methods</span></summary><ol><li><a href=\"/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/from\"><code>from()</code></a></li><li><a href=\"/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/fromAsync\"><code>fromAsync()</code></a></li><li><a href=\"/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/isArray\"><code>isArray()</code></a></li><li><a href=\"/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/of\"><code>of()</code></a></li></ol></details></li><li><details open=\"\"><summary><span>Static properties</span></summary><ol><li><a href=\"/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/Symbol.species\"><code>[Symbol<wbr>.species]</code></a></li></ol></details></li><li><details open=\"\"><summary><span>Instance methods</span></summary><ol><li><a href=\"/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/at\"><code>at()</code></a></li><li><a href=\"/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/concat\"><code>concat()</code></a></li><li><a href=\"/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/copyWithin\"><code>copyWithin()</code></a></li><li><a href=\"/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/entries\"><code>entries()</code></a></li><li><a href=\"/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/every\"><code>every()</code></a></li><li><a href=\"/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/fill\"><code>fill()</code></a></li><li><a href=\"/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/filter\"><code>filter()</code></a></li><li><a href=\"/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/find\"><code>find()</code></a></li><li><a href=\"/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/findIndex\"><code>findIndex()</code></a></li><li><a href=\"/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/findLast\"><code>findLast()</code></a></li><li><a href=\"/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/findLastIndex\"><code>findLastIndex()</code></a></li><li><a href=\"/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/flat\"><code>flat()</code></a></li><li><a href=\"/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/flatMap\"><code>flatMap()</code></a></li><li><a href=\"/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/forEach\"><code>forEach()</code></a></li><li><a href=\"/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/includes\"><code>includes()</code></a></li><li><a href=\"/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/indexOf\"><code>indexOf()</code></a></li><li><a href=\"/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/join\"><code>join()</code></a></li><li><a href=\"/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/keys\"><code>keys()</code></a></li><li><a href=\"/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/lastIndexOf\"><code>lastIndexOf()</code></a></li><li><em><a href=\"/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/map\" aria-current=\"page\"><code>map()</code></a></em></li><li><a href=\"/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/pop\"><code>pop()</code></a></li><li><a href=\"/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/push\"><code>push()</code></a></li><li><a href=\"/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/reduce\"><code>reduce()</code></a></li><li><a href=\"/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/reduceRight\"><code>reduceRight()</code></a></li><li><a href=\"/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/reverse\"><code>reverse()</code></a></li><li><a href=\"/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/shift\"><code>shift()</code></a></li><li><a href=\"/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/slice\"><code>slice()</code></a></li><li><a href=\"/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/some\"><code>some()</code></a></li><li><a href=\"/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/sort\"><code>sort()</code></a></li><li><a href=\"/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/splice\"><code>splice()</code></a></li><li><a href=\"/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/toLocaleString\"><code>toLocaleString()</code></a></li><li><a href=\"/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/toReversed\"><code>toReversed()</code></a></li><li><a href=\"/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/toSorted\"><code>toSorted()</code></a></li><li><a href=\"/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/toSpliced\"><code>toSpliced()</code></a></li><li><a href=\"/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/toString\"><code>toString()</code></a></li><li><a href=\"/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/unshift\"><code>unshift()</code></a></li><li><a href=\"/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/values\"><code>values()</code></a></li><li><a href=\"/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/with\"><code>with()</code></a></li><li><a href=\"/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/Symbol.iterator\"><code>[Symbol<wbr>.iterator]()</code></a></li></ol></details></li><li><details open=\"\"><summary><span>Instance properties</span></summary><ol><li><a href=\"/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/length\"><code>length</code></a></li><li><a href=\"/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/Symbol.unscopables\"><code>[Symbol<wbr>.unscopables]</code><span role=\"img\" class=\"icon icon-baseline discouraged\" title=\"Deprecated. Not for use in new websites.\" aria-label=\"Deprecated\"></span></a></li></ol></details></li><li class=\"section\"><span>Inheritance</span></li><li class=\"section\"><a href=\"/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object\"><code>Object/Function</code></a></li><li><details><summary><span>Static methods</span></summary><ol><li><a href=\"/en-US/docs/Web/JavaScript/Reference/Global_Objects/Function/apply\"><code>apply()</code></a></li><li><a href=\"/en-US/docs/Web/JavaScript/Reference/Global_Objects/Function/bind\"><code>bind()</code></a></li><li><a href=\"/en-US/docs/Web/JavaScript/Reference/Global_Objects/Function/call\"><code>call()</code></a></li><li><a href=\"/en-US/docs/Web/JavaScript/Reference/Global_Objects/Function/toString\"><code>toString()</code></a></li><li><a href=\"/en-US/docs/Web/JavaScript/Reference/Global_Objects/Function/Symbol.hasInstance\"><code>[Symbol<wbr>.hasInstance]()</code></a></li></ol></details></li><li><details><summary><span>Static properties</span></summary><ol><li><a href=\"/en-US/docs/Web/JavaScript/Reference/Global_Objects/Function/displayName\"><code>displayName</code><span role=\"img\" class=\"icon icon-nonstandard\" title=\"Non-standard. Check cross-browser support before using.\" aria-label=\"Non-standard\"></span></a></li><li><a href=\"/en-US/docs/Web/JavaScript/Reference/Global_Objects/Function/length\"><code>length</code></a></li><li><a href=\"/en-US/docs/Web/JavaScript/Reference/Global_Objects/Function/name\"><code>name</code></a></li><li><a href=\"/en-US/docs/Web/JavaScript/Reference/Global_Objects/Function/prototype\"><code>prototype</code></a></li><li><a href=\"/en-US/docs/Web/JavaScript/Reference/Global_Objects/Function/arguments\"><code>arguments</code><span role=\"img\" class=\"icon icon-baseline discouraged\" title=\"Deprecated. Not for use in new websites.\" aria-label=\"Deprecated\"></span><span role=\"img\" class=\"icon icon-nonstandard\" title=\"Non-standard. Check cross-browser support before using.\" aria-label=\"Non-standard\"></span></a></li><li><a href=\"/en-US/docs/Web/JavaScript/Reference/Global_Objects/Function/caller\"><code>caller</code><span role=\"img\" class=\"icon icon-baseline discouraged\" title=\"Deprecated. Not for use in new websites.\" aria-label=\"Deprecated\"></span><span role=\"img\" class=\"icon icon-nonstandard\" title=\"Non-standard. Check cross-browser support before using.\" aria-label=\"Non-standard\"></span></a></li></ol></details></li><li><details><summary><span>Instance methods</span></summary><ol><li><a href=\"/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/__defineGetter__\"><code>__defineGetter__()</code><span role=\"img\" class=\"icon icon-baseline discouraged\" title=\"Deprecated. Not for use in new websites.\" aria-label=\"Deprecated\"></span></a></li><li><a href=\"/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/__defineSetter__\"><code>__defineSetter__()</code><span role=\"img\" class=\"icon icon-baseline discouraged\" title=\"Deprecated. Not for use in new websites.\" aria-label=\"Deprecated\"></span></a></li><li><a href=\"/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/__lookupGetter__\"><code>__lookupGetter__()</code><span role=\"img\" class=\"icon icon-baseline discouraged\" title=\"Deprecated. Not for use in new websites.\" aria-label=\"Deprecated\"></span></a></li><li><a href=\"/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/__lookupSetter__\"><code>__lookupSetter__()</code><span role=\"img\" class=\"icon icon-baseline discouraged\" title=\"Deprecated. Not for use in new websites.\" aria-label=\"Deprecated\"></span></a></li><li><a href=\"/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/hasOwnProperty\"><code>hasOwnProperty()</code></a></li><li><a href=\"/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/isPrototypeOf\"><code>isPrototypeOf()</code></a></li><li><a href=\"/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/propertyIsEnumerable\"><code>propertyIsEnumerable()</code></a></li><li><a href=\"/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/toLocaleString\"><code>toLocaleString()</code></a></li><li><a href=\"/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/toString\"><code>toString()</code></a></li><li><a href=\"/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/valueOf\"><code>valueOf()</code></a></li></ol></details></li><li><details><summary><span>Instance properties</span></summary><ol><li><a href=\"/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/proto\"><code>__proto__</code><span role=\"img\" class=\"icon icon-baseline discouraged\" title=\"Deprecated. Not for use in new websites.\" aria-label=\"Deprecated\"></span></a></li><li><a href=\"/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/constructor\"><code>constructor</code></a></li></ol></details></li></ol>",
+            "sidebarMacro": "jsref",
+            "source": {
+              "folder": "en-us/web/javascript/reference/global_objects/array/map",
+              "github_url": "https://github.com/mdn/content/blob/main/files/en-us/web/javascript/reference/global_objects/array/map/index.md",
+              "last_commit_url": "https://github.com/mdn/content/commit/4df87a237b1ffa981254e5e3c97628f890ab1191",
+              "filename": "index.md"
+            },
+            "summary": "The map() method of Array instances creates\na new array populated with the results of calling a provided function on\nevery element in the calling array.",
+            "title": "Array.prototype.map()",
+            "titleHTML": "Array.prototype.map()",
+            "toc": [
+              {
+                "text": "Try it",
+                "id": "try_it"
+              },
+              {
+                "text": "Syntax",
+                "id": "syntax"
+              },
+              {
+                "text": "Description",
+                "id": "description"
+              },
+              {
+                "text": "Examples",
+                "id": "examples"
+              },
+              {
+                "text": "Specifications",
+                "id": "specifications"
+              },
+              {
+                "text": "Browser compatibility",
+                "id": "browser_compatibility"
+              },
+              {
+                "text": "See also",
+                "id": "see_also"
+              }
+            ],
+            "fragments": [
+              "try_it",
+              "syntax",
+              "parameters",
+              "callbackfn",
+              "element",
+              "index",
+              "array",
+              "thisarg",
+              "return_value",
+              "description",
+              "examples",
+              "mapping_an_array_of_numbers_to_an_array_of_square_roots",
+              "using_map_to_reformat_objects_in_an_array",
+              "using_parseint_with_map",
+              "mapped_array_contains_undefined",
+              "side-effectful_mapping",
+              "using_the_third_argument_of_callbackfn",
+              "using_map_on_sparse_arrays",
+              "calling_map_on_non-array_objects",
+              "specifications",
+              "browser_compatibility",
+              "see_also"
+            ],
+            "baseline": {
+              "baseline": "high",
+              "baseline_low_date": "2015-07-29",
+              "baseline_high_date": "2018-01-29",
+              "support": {
+                "chrome": "1",
+                "chrome_android": "18",
+                "edge": "12",
+                "firefox": "1.5",
+                "firefox_android": "4",
+                "safari": "3",
+                "safari_ios": "1"
+              },
+              "feature": {
+                "id": "array-iteration-methods",
+                "status": {
+                  "baseline": "high",
+                  "baseline_low_date": "2015-07-29",
+                  "baseline_high_date": "2018-01-29",
+                  "support": {
+                    "chrome": "3",
+                    "chrome_android": "18",
+                    "edge": "12",
+                    "firefox": "3",
+                    "firefox_android": "4",
+                    "safari": "4",
+                    "safari_ios": "3.2"
+                  }
+                },
+                "description_html": "Array iteration methods",
+                "name": "Array iteration methods"
+              }
+            },
+            "browserCompat": [
+              "javascript.builtins.Array.map"
+            ],
+            "pageType": "javascript-instance-method",
+            "status": {
+              "baseline": "high"
+            }
+          },
+          "url": "/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/map",
+          "renderer": "Doc"
+        },
+        "target_requests": 1
+      }
+    }
+  ],
+  "expected": {
+    "result": {
+      "kind": "outcome",
+      "outcome_id": "page",
+      "outcome_class": "success",
+      "case_id": "page_read",
+      "data": {
+        "title": "Array.prototype.map()",
+        "short_title": "map()",
+        "mdn_url": "/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/map",
+        "summary": "The map() method of Array instances creates\na new array populated with the results of calling a provided function on\nevery element in the calling array.",
+        "locale": "en-US",
+        "page_type": "javascript-instance-method",
+        "modified": "2026-07-12T19:37:52.000Z"
+      },
+      "retry_after_ms": null,
+      "attempts": 1
+    }
+  },
+  "caller_bounds": null,
+  "input_mode_id": null
+}

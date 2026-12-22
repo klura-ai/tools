@@ -1,0 +1,975 @@
+{
+  "package_source_schema_version": 1,
+  "package": {
+    "package_schema_version": 1,
+    "package_id": "riksdagen",
+    "version": "0.1.1",
+    "authentication_contracts": {},
+    "capabilities": {
+      "list_member_documents": {
+        "description": "Documents filed by one member with title and date.",
+        "visibility": "public",
+        "effect": "read",
+        "authentication": {
+          "mode": "none"
+        },
+        "request_origins": [],
+        "navigation_origins": [
+          "https://data.riksdagen.se"
+        ],
+        "origin_traffic_policies": [
+          {
+            "origin": "https://data.riksdagen.se",
+            "max_concurrency": 1,
+            "requests_per_second": 1,
+            "burst": 1,
+            "min_delay_ms": 1000,
+            "max_redirect_hops": 2,
+            "circuit_breaker": {
+              "transient_failure_threshold": 2,
+              "transient_window_ms": 30000,
+              "cooldown_ms": 60000
+            }
+          }
+        ],
+        "browser_resources": {
+          "egress_rules": [
+            {
+              "rule_id": "navigation_dokumentlista",
+              "phase": "navigation",
+              "origin": "https://data.riksdagen.se",
+              "methods": [
+                "GET"
+              ],
+              "route": {
+                "path": {
+                  "kind": "exact",
+                  "value": "/dokumentlista/"
+                },
+                "query": {
+                  "kind": "keys",
+                  "required": [
+                    "doktyp",
+                    "iid",
+                    "sort",
+                    "sortorder",
+                    "utformat"
+                  ],
+                  "allowed": [
+                    "doktyp",
+                    "iid",
+                    "p",
+                    "sort",
+                    "sortorder",
+                    "sz",
+                    "utformat"
+                  ]
+                }
+              },
+              "resource_types": [
+                "document"
+              ],
+              "max_requests": 4,
+              "max_encoded_request_body_bytes": 0,
+              "max_encoded_response_bytes": 8388608
+            },
+            {
+              "rule_id": "page_script_dokumentlista",
+              "phase": "page_script",
+              "origin": "https://data.riksdagen.se",
+              "methods": [
+                "GET"
+              ],
+              "route": {
+                "path": {
+                  "kind": "exact",
+                  "value": "/dokumentlista/"
+                },
+                "query": {
+                  "kind": "keys",
+                  "required": [],
+                  "allowed": [
+                    "doktyp",
+                    "iid",
+                    "p",
+                    "sort",
+                    "sortorder",
+                    "sz",
+                    "utformat"
+                  ]
+                }
+              },
+              "resource_types": [
+                "fetch",
+                "xhr"
+              ],
+              "max_requests": 6,
+              "max_encoded_request_body_bytes": 0,
+              "max_encoded_response_bytes": 8388608
+            }
+          ],
+          "max_requests_per_browser_task": 10,
+          "max_encoded_request_body_bytes_per_browser_task": 0,
+          "max_encoded_response_bytes_per_browser_task": 33554432,
+          "max_proxy_wire_bytes_per_browser_task": 67108864,
+          "max_single_request_body_bytes": 0,
+          "max_single_response_bytes": 8388608,
+          "service_workers": "block",
+          "downloads": "block",
+          "popups": "block",
+          "websockets": "block",
+          "webtransport": "block",
+          "webrtc_direct_egress": "block",
+          "browser_cache": "block"
+        },
+        "max_target_requests_per_call": 10,
+        "max_encoded_outcome_bytes": 8192,
+        "call_timeouts": {
+          "per_request_timeout_ms": 30000,
+          "total_timeout_ms": 90000
+        },
+        "call_retry_policy": {
+          "max_retries": 0,
+          "on": [],
+          "base_delay_ms": 100,
+          "max_delay_ms": 100,
+          "jitter_ratio": 0,
+          "honor_structural_retry_after": false
+        },
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "member_id": {
+              "type": "string"
+            },
+            "page": {
+              "type": "string"
+            },
+            "limit": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "member_id"
+          ],
+          "additionalProperties": false
+        },
+        "outcomes": [
+          {
+            "outcome_id": "list_member_documents_result",
+            "class": "success",
+            "output_schema": {
+              "type": "object",
+              "properties": {
+                "total_hits": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "page": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "total_pages": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "documents": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "dok_id": {
+                        "type": "string"
+                      },
+                      "titel": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "datum": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "doktyp": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "organ": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "beteckning": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "rm": {
+                        "type": "string",
+                        "nullable": true
+                      }
+                    },
+                    "required": [
+                      "dok_id"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "documents"
+              ],
+              "additionalProperties": false
+            },
+            "cases": [
+              {
+                "case_id": "list_member_documents_ok",
+                "strategy_ids": [
+                  "list_member_documents_v1"
+                ],
+                "matcher": {
+                  "op": "all",
+                  "items": [
+                    {
+                      "op": "status_in",
+                      "values": [
+                        200
+                      ]
+                    },
+                    {
+                      "op": "body_kind",
+                      "value": "json_object"
+                    }
+                  ]
+                },
+                "projection": {
+                  "kind": "body"
+                },
+                "assertions": [],
+                "retry_after": null
+              }
+            ]
+          }
+        ],
+        "control": null,
+        "collection": null,
+        "strategies": [
+          {
+            "kind": "browser_page_script",
+            "strategy_id": "list_member_documents_v1",
+            "url": {
+              "op": "literal",
+              "value": "https://data.riksdagen.se/dokumentlista/"
+            },
+            "query_segments": [
+              {
+                "value": {
+                  "op": "concat",
+                  "values": [
+                    {
+                      "op": "literal",
+                      "value": "iid="
+                    },
+                    {
+                      "op": "url_encode",
+                      "value": {
+                        "op": "to_string",
+                        "value": {
+                          "op": "input",
+                          "pointer": "/member_id"
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "value": {
+                  "op": "literal",
+                  "value": "doktyp=mot,ip,fr"
+                }
+              },
+              {
+                "value": {
+                  "op": "literal",
+                  "value": "sort=datum"
+                }
+              },
+              {
+                "value": {
+                  "op": "literal",
+                  "value": "sortorder=desc"
+                }
+              },
+              {
+                "value": {
+                  "op": "literal",
+                  "value": "utformat=json"
+                }
+              },
+              {
+                "key": "p",
+                "optional_input": "page"
+              },
+              {
+                "key": "sz",
+                "optional_input": "limit"
+              }
+            ],
+            "wait": {
+              "kind": "dom_content_loaded"
+            },
+            "interaction": null,
+            "program": {
+              "source": "async (args) => { for (const k of [\"page\",\"limit\"]) { if (args[k] === '' || args[k] === null) delete args[k]; } return (async (args) => JSON.parse(await (async (args) => { const p = new URLSearchParams({iid: args.member_id, doktyp: 'mot,ip,fr', sort: 'datum', sortorder: 'desc', utformat: 'json', p: (args.page || '1'), sz: (args.limit || '20')}); const r = await fetch('/dokumentlista/?' + p.toString()); const j = await r.json(); const dl = j.dokumentlista || {}; let raw = dl.dokument || []; if (!Array.isArray(raw)) raw = [raw]; const documents = raw.map(d => ({ dok_id: d.dok_id, titel: d.titel, datum: d.datum, doktyp: d.doktyp, organ: d.organ, beteckning: d.beteckning, rm: d.rm })); return JSON.stringify({ total_hits: Number(dl['@traffar']||0), page: Number(dl['@sida']||1), total_pages: Number(dl['@sidor']||1), documents }); })(args)))(args); }",
+              "source_digest": null,
+              "arguments": {
+                "op": "input",
+                "pointer": ""
+              },
+              "result_shape": {
+                "kind": "object",
+                "required_keys": []
+              },
+              "expect": {
+                "wait": null,
+                "egress_rule_ids": [
+                  "page_script_dokumentlista"
+                ],
+                "minimum_matching_requests": 0,
+                "maximum_matching_requests": 6
+              },
+              "request_body_limits": {
+                "max_encoded_request_body_bytes_per_script": 0,
+                "max_single_request_body_bytes": 0,
+                "max_encoded_request_body_bytes_by_rule": {
+                  "page_script_dokumentlista": 0
+                }
+              }
+            },
+            "prerequisites": [],
+            "replay": "safe_read"
+          }
+        ]
+      },
+      "search_documents": {
+        "description": "Keyword search returning parliamentary documents with title, type and date.",
+        "visibility": "public",
+        "effect": "read",
+        "authentication": {
+          "mode": "none"
+        },
+        "request_origins": [],
+        "navigation_origins": [
+          "https://data.riksdagen.se"
+        ],
+        "origin_traffic_policies": [
+          {
+            "origin": "https://data.riksdagen.se",
+            "max_concurrency": 1,
+            "requests_per_second": 1,
+            "burst": 1,
+            "min_delay_ms": 1000,
+            "max_redirect_hops": 2,
+            "circuit_breaker": {
+              "transient_failure_threshold": 2,
+              "transient_window_ms": 30000,
+              "cooldown_ms": 60000
+            }
+          }
+        ],
+        "browser_resources": {
+          "egress_rules": [
+            {
+              "rule_id": "navigation_dokumentlista",
+              "phase": "navigation",
+              "origin": "https://data.riksdagen.se",
+              "methods": [
+                "GET"
+              ],
+              "route": {
+                "path": {
+                  "kind": "exact",
+                  "value": "/dokumentlista/"
+                },
+                "query": {
+                  "kind": "keys",
+                  "required": [
+                    "sz",
+                    "utformat"
+                  ],
+                  "allowed": [
+                    "sz",
+                    "utformat"
+                  ]
+                }
+              },
+              "resource_types": [
+                "document"
+              ],
+              "max_requests": 4,
+              "max_encoded_request_body_bytes": 0,
+              "max_encoded_response_bytes": 8388608
+            },
+            {
+              "rule_id": "page_script_dokumentlista",
+              "phase": "page_script",
+              "origin": "https://data.riksdagen.se",
+              "methods": [
+                "GET"
+              ],
+              "route": {
+                "path": {
+                  "kind": "exact",
+                  "value": "/dokumentlista/"
+                },
+                "query": {
+                  "kind": "keys",
+                  "required": [],
+                  "allowed": [
+                    "p",
+                    "sok",
+                    "sort",
+                    "sz",
+                    "utformat"
+                  ]
+                }
+              },
+              "resource_types": [
+                "fetch",
+                "xhr"
+              ],
+              "max_requests": 6,
+              "max_encoded_request_body_bytes": 0,
+              "max_encoded_response_bytes": 8388608
+            }
+          ],
+          "max_requests_per_browser_task": 10,
+          "max_encoded_request_body_bytes_per_browser_task": 0,
+          "max_encoded_response_bytes_per_browser_task": 33554432,
+          "max_proxy_wire_bytes_per_browser_task": 67108864,
+          "max_single_request_body_bytes": 0,
+          "max_single_response_bytes": 8388608,
+          "service_workers": "block",
+          "downloads": "block",
+          "popups": "block",
+          "websockets": "block",
+          "webtransport": "block",
+          "webrtc_direct_egress": "block",
+          "browser_cache": "block"
+        },
+        "max_target_requests_per_call": 10,
+        "max_encoded_outcome_bytes": 16384,
+        "call_timeouts": {
+          "per_request_timeout_ms": 30000,
+          "total_timeout_ms": 90000
+        },
+        "call_retry_policy": {
+          "max_retries": 0,
+          "on": [],
+          "base_delay_ms": 100,
+          "max_delay_ms": 100,
+          "jitter_ratio": 0,
+          "honor_structural_retry_after": false
+        },
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "query": {
+              "type": "string"
+            },
+            "page": {
+              "type": "string"
+            },
+            "limit": {
+              "type": "string"
+            },
+            "sort": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "query",
+            "page",
+            "limit",
+            "sort"
+          ],
+          "additionalProperties": false
+        },
+        "outcomes": [
+          {
+            "outcome_id": "search_documents_result",
+            "class": "success",
+            "output_schema": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                },
+                "sort": {
+                  "type": "string"
+                },
+                "page": {
+                  "type": "number"
+                },
+                "page_size": {
+                  "type": "number"
+                },
+                "total_pages": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "total_hits": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "documents": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "dok_id": {
+                        "type": "string"
+                      },
+                      "title": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "type": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "doktyp": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "date": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "rm": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "organ": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "beteckning": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "url_html": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "url_text": {
+                        "type": "string",
+                        "nullable": true
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "dok_id"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "query",
+                "sort",
+                "page",
+                "page_size",
+                "documents"
+              ],
+              "additionalProperties": false
+            },
+            "cases": [
+              {
+                "case_id": "search_documents_ok",
+                "strategy_ids": [
+                  "search_documents_v1"
+                ],
+                "matcher": {
+                  "op": "all",
+                  "items": [
+                    {
+                      "op": "status_in",
+                      "values": [
+                        200
+                      ]
+                    },
+                    {
+                      "op": "body_kind",
+                      "value": "json_object"
+                    }
+                  ]
+                },
+                "projection": {
+                  "kind": "body"
+                },
+                "assertions": [],
+                "retry_after": null
+              }
+            ]
+          }
+        ],
+        "control": null,
+        "collection": null,
+        "strategies": [
+          {
+            "kind": "browser_page_script",
+            "strategy_id": "search_documents_v1",
+            "url": {
+              "op": "literal",
+              "value": "https://data.riksdagen.se/dokumentlista/?utformat=json&sz=5"
+            },
+            "wait": {
+              "kind": "dom_content_loaded"
+            },
+            "interaction": null,
+            "program": {
+              "source": "async (args) => JSON.parse(await (async (args) => { const p = new URLSearchParams({sok: args.query, utformat: 'json', sort: (args.sort || 'datum'), p: (args.page || '1'), sz: (args.limit || '20')}); const r = await fetch('/dokumentlista/?' + p.toString()); const data = await r.json(); const dl = data.dokumentlista || {}; const raw = dl.dokument; const arr = Array.isArray(raw) ? raw : (raw ? [raw] : []); const docs = arr.map(d => ({ id: d.id, dok_id: d.dok_id, title: d.titel, type: d.typ, doktyp: d.doktyp, date: d.datum, rm: d.rm, organ: d.organ, beteckning: d.beteckning, url_html: d.dokument_url_html, url_text: d.dokument_url_text })); const out = { query: args.query, sort: (args.sort || 'datum'), page: Number(dl['@sida']), page_size: docs.length, total_pages: Number(dl['@sidor']), total_hits: Number(dl['@traffar']), documents: docs }; return JSON.stringify(out); })(args))",
+              "source_digest": null,
+              "arguments": {
+                "op": "object",
+                "fields": {
+                  "query": {
+                    "op": "to_string",
+                    "value": {
+                      "op": "input",
+                      "pointer": "/query"
+                    }
+                  },
+                  "sort": {
+                    "op": "to_string",
+                    "value": {
+                      "op": "input",
+                      "pointer": "/sort"
+                    }
+                  },
+                  "page": {
+                    "op": "to_string",
+                    "value": {
+                      "op": "input",
+                      "pointer": "/page"
+                    }
+                  },
+                  "limit": {
+                    "op": "to_string",
+                    "value": {
+                      "op": "input",
+                      "pointer": "/limit"
+                    }
+                  }
+                }
+              },
+              "result_shape": {
+                "kind": "object",
+                "required_keys": []
+              },
+              "expect": {
+                "wait": null,
+                "egress_rule_ids": [
+                  "page_script_dokumentlista"
+                ],
+                "minimum_matching_requests": 0,
+                "maximum_matching_requests": 6
+              },
+              "request_body_limits": {
+                "max_encoded_request_body_bytes_per_script": 0,
+                "max_single_request_body_bytes": 0,
+                "max_encoded_request_body_bytes_by_rule": {
+                  "page_script_dokumentlista": 0
+                }
+              }
+            },
+            "prerequisites": [],
+            "replay": "safe_read"
+          }
+        ]
+      },
+      "get_document_details": {
+        "description": "One document with title, type, body text, committee and date.",
+        "visibility": "public",
+        "effect": "read",
+        "authentication": {
+          "mode": "none"
+        },
+        "request_origins": [],
+        "navigation_origins": [
+          "https://data.riksdagen.se"
+        ],
+        "origin_traffic_policies": [
+          {
+            "origin": "https://data.riksdagen.se",
+            "max_concurrency": 1,
+            "requests_per_second": 1,
+            "burst": 1,
+            "min_delay_ms": 1000,
+            "max_redirect_hops": 2,
+            "circuit_breaker": {
+              "transient_failure_threshold": 2,
+              "transient_window_ms": 30000,
+              "cooldown_ms": 60000
+            }
+          }
+        ],
+        "browser_resources": {
+          "egress_rules": [
+            {
+              "rule_id": "navigation_dokument_hd01sku30_json",
+              "phase": "navigation",
+              "origin": "https://data.riksdagen.se",
+              "methods": [
+                "GET"
+              ],
+              "route": {
+                "path": {
+                  "kind": "exact",
+                  "value": "/dokument/HD01SkU30.json"
+                },
+                "query": {
+                  "kind": "none"
+                }
+              },
+              "resource_types": [
+                "document"
+              ],
+              "max_requests": 4,
+              "max_encoded_request_body_bytes": 0,
+              "max_encoded_response_bytes": 8388608
+            },
+            {
+              "rule_id": "page_script_dokument",
+              "phase": "page_script",
+              "origin": "https://data.riksdagen.se",
+              "methods": [
+                "GET"
+              ],
+              "route": {
+                "path": {
+                  "kind": "prefix",
+                  "value": "/dokument/"
+                },
+                "query": {
+                  "kind": "none"
+                }
+              },
+              "resource_types": [
+                "fetch",
+                "xhr"
+              ],
+              "max_requests": 6,
+              "max_encoded_request_body_bytes": 0,
+              "max_encoded_response_bytes": 8388608
+            }
+          ],
+          "max_requests_per_browser_task": 10,
+          "max_encoded_request_body_bytes_per_browser_task": 0,
+          "max_encoded_response_bytes_per_browser_task": 33554432,
+          "max_proxy_wire_bytes_per_browser_task": 67108864,
+          "max_single_request_body_bytes": 0,
+          "max_single_response_bytes": 8388608,
+          "service_workers": "block",
+          "downloads": "block",
+          "popups": "block",
+          "websockets": "block",
+          "webtransport": "block",
+          "webrtc_direct_egress": "block",
+          "browser_cache": "block"
+        },
+        "max_target_requests_per_call": 10,
+        "max_encoded_outcome_bytes": 16384,
+        "call_timeouts": {
+          "per_request_timeout_ms": 30000,
+          "total_timeout_ms": 90000
+        },
+        "call_retry_policy": {
+          "max_retries": 0,
+          "on": [],
+          "base_delay_ms": 100,
+          "max_delay_ms": 100,
+          "jitter_ratio": 0,
+          "honor_structural_retry_after": false
+        },
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "document_id": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "document_id"
+          ],
+          "additionalProperties": false
+        },
+        "outcomes": [
+          {
+            "outcome_id": "get_document_details_result",
+            "class": "success",
+            "output_schema": {
+              "type": "object",
+              "properties": {
+                "dok_id": {
+                  "type": "string"
+                },
+                "hangar_id": {
+                  "type": "string"
+                },
+                "titel": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "typ": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "doktyp": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "typrubrik": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "organ": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "datum": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "publicerad": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "beteckning": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "rm": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "status": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "body_text": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "body_text_length": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "body_text_truncated": {
+                  "type": "boolean",
+                  "nullable": true
+                },
+                "dokument_url_html": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "dokument_url_text": {
+                  "type": "string",
+                  "nullable": true
+                }
+              },
+              "required": [
+                "dok_id",
+                "hangar_id"
+              ],
+              "additionalProperties": false
+            },
+            "cases": [
+              {
+                "case_id": "get_document_details_ok",
+                "strategy_ids": [
+                  "get_document_details_v1"
+                ],
+                "matcher": {
+                  "op": "all",
+                  "items": [
+                    {
+                      "op": "status_in",
+                      "values": [
+                        200
+                      ]
+                    },
+                    {
+                      "op": "body_kind",
+                      "value": "json_object"
+                    }
+                  ]
+                },
+                "projection": {
+                  "kind": "body"
+                },
+                "assertions": [],
+                "retry_after": null
+              }
+            ]
+          }
+        ],
+        "control": null,
+        "collection": null,
+        "strategies": [
+          {
+            "kind": "browser_page_script",
+            "strategy_id": "get_document_details_v1",
+            "url": {
+              "op": "literal",
+              "value": "https://data.riksdagen.se/dokument/HD01SkU30.json"
+            },
+            "wait": {
+              "kind": "dom_content_loaded"
+            },
+            "interaction": null,
+            "program": {
+              "source": "async (args) => JSON.parse(await (async (args) => { const id = args.document_id; const r = await fetch('https://data.riksdagen.se/dokument/' + encodeURIComponent(id) + '.json'); if (!r.ok) { throw new Error('document not found: ' + r.status); } const j = await r.json(); const d = j.dokumentstatus.dokument; const stripHtml = (h) => (h||'').replace(/<[^>]*>/g, ' ').replace(/&#xa0;/g,' ').replace(/&nbsp;/g,' ').replace(/\\s+/g,' ').trim(); const fullBody = (d.text && d.text.length > 0) ? d.text : stripHtml(d.html); const BODY_CAP = 8000; const body_text = fullBody.slice(0, BODY_CAP); return JSON.stringify({dok_id: d.dok_id, hangar_id: d.hangar_id, titel: d.titel, typ: d.typ, doktyp: d.doktyp, typrubrik: d.typrubrik, organ: d.organ, datum: d.datum, publicerad: d.publicerad, beteckning: d.beteckning, rm: d.rm, status: d.status, body_text: body_text, body_text_length: fullBody.length, body_text_truncated: fullBody.length > BODY_CAP, dokument_url_html: d.dokument_url_html, dokument_url_text: d.dokument_url_text}); })(args))",
+              "source_digest": null,
+              "arguments": {
+                "op": "object",
+                "fields": {
+                  "document_id": {
+                    "op": "to_string",
+                    "value": {
+                      "op": "input",
+                      "pointer": "/document_id"
+                    }
+                  }
+                }
+              },
+              "result_shape": {
+                "kind": "object",
+                "required_keys": []
+              },
+              "expect": {
+                "wait": null,
+                "egress_rule_ids": [
+                  "page_script_dokument"
+                ],
+                "minimum_matching_requests": 0,
+                "maximum_matching_requests": 6
+              },
+              "request_body_limits": {
+                "max_encoded_request_body_bytes_per_script": 0,
+                "max_single_request_body_bytes": 0,
+                "max_encoded_request_body_bytes_by_rule": {
+                  "page_script_dokument": 0
+                }
+              }
+            },
+            "prerequisites": [],
+            "replay": "safe_read"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,159 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "call",
+  "version": "0.1.3",
+  "capability": "search_web",
+  "input": {
+    "q": "best hiking trails in patagonia"
+  },
+  "responses": [
+    {
+      "strategy_id": "search_web_v1",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "media_type": "application/json",
+        "body_kind": "json_array",
+        "body": [
+          {
+            "id": "ad659469242f0e730a94311964d1c3b689844fdd612b9f90cd364355227c4487",
+            "title": "The Best 12 Hikes in Patagonia - Lonely Planet",
+            "url": "https://www.lonelyplanet.com/articles/the-best-hiking-in-patagonia-and-tierra-del-fuego",
+            "snippet": "Extraordinary hiking in Patagonia reveals nature at its rawest on these spectacular trails."
+          },
+          {
+            "id": "c0a7b79ecb337adf147c8dc594a2729f7572bcb81bed7a61fe5f7bbaed682bff",
+            "title": "Best Hikes in Patagonia: 12 Trails in Chile & Argentina",
+            "url": "https://globalsummitguide.com/best-hikes-in-patagonia/",
+            "snippet": "Patagonia hiking · Chile + Argentina · 2026-27 planning Best Hikes in Patagonia: 12 Trails Worth the Trip From the W Trek in Torres del Paine to Fitz Roy day hikes and the wild trails of Aysén, these are twelve genuinely different Patagonia hiking experiences—compared by time, terrain, logistics and the views you actually came for."
+          },
+          {
+            "id": "05fb32d7d229164b68aa9c9735472685698174feca42e7986df53397b5d4b99f",
+            "title": "HIKING in PATAGONIA - The Ultimate Guide to the Best Treks (2026)",
+            "url": "https://www.nomadasaurus.com/guide-to-trekking-hiking-in-patagonia/",
+            "snippet": "Everything you need to know about hiking in Patagonia. From trekking in Torres del Paine to El Chalten and everywhere in between, this list of the best hikes in Patagonia will help you plan your big adventure! Often and widely considered as having the most breathtaking, scenic landscapes in the world, trekking in Patagonia is every hiker's dream, whether it is for the avid day hiker to the ..."
+          },
+          {
+            "id": "a68fd0abb4c5f706581cd2ca4def88d479fea772c2893ced6d10c877c4a961d1",
+            "title": "10 Best hikes and trails in Patagonia National Park | AllTrails",
+            "url": "https://www.alltrails.com/parks/chile/aysen/parque-nacional-patagonia",
+            "snippet": "The Lagunas Altas Trail is one of the most iconic hikes in Patagonia National Park, in the Aysén Region. Starting near the Westwinds campground in the historic Chacabuco Valley, the trail climbs the slopes of Mount Tamanguito toward a string of tranquil Andean lakes. The route offers breathtaking panoramic views of the coirón grasslands and patches of lenga and ñirre forest. Along the route ..."
+          },
+          {
+            "id": "8ba6a893d4f1c032d02f9ec0b9b5556a35a4b2664a72dcccad1a9a8f21d0d6b9",
+            "title": "An Insider's Guide to the 15 Best Day Hikes in Patagonia | Next Level ...",
+            "url": "https://www.nextleveloftravel.com/argentina/guide-to-the-15-best-day-hikes-in-patagonia/",
+            "snippet": "Discover Patagonia's top day hikes in Argentina and Chile. Get hike details and my personal experience tips from 15 of my favorite trails, with maps and photos."
+          },
+          {
+            "id": "c7d3ad48cc711084ef6fcb12789b7821ada1df5d597e0bb10460fdd810f40a15",
+            "title": "The 15 Best Hikes in Patagonia You Can Do Without a Guide",
+            "url": "https://worldlyadventurer.com/patagonia-hiking/",
+            "snippet": "Explore magnificent end-of-the-world scenery with these unmissable Patagonia hiking routes. The best day and multi-day hikes in Patagonia include..."
+          },
+          {
+            "id": "7aad22f6957e35e6a4d1cca38da660a1489d5685b309f4a110f1c1124389acf1",
+            "title": "17 Amazing day hikes in Patagonia - STINGY NOMADS",
+            "url": "https://stingynomads.com/best-hikes-patagonia/",
+            "snippet": "Best hikes in Patagonia, Chile, and Argentina. The most beautiful hikes with distances, times, difficulty levels, etc."
+          },
+          {
+            "id": "e7c75e23aa11b386225d70320aa5cd3cea5c5cbd8a9340cda454f8baf6b048ef",
+            "title": "Patagonia Hiking Itinerary: 1, 2 & 3-Week Trail Routes",
+            "url": "https://www.patagoniatourism.org/patagonia-hiking-itinerary/",
+            "snippet": "The best Patagonia hiking itinerary for most people is the 2-week version: a few hard day hikes out of El Chalten for Fitz Roy and Cerro Torre, then the 4 to 5-day Torres del Paine W Trek across the border in Chile. That combination gives you both marquee trail experiences without a multi-region marathon. This guide is for hikers."
+          },
+          {
+            "id": "8d14583a3bae91768f4169dcfdccc0ef02c733f29f1b197c51f3cfdeb878d35c",
+            "title": "Hiking in Patagonia: A Guide for First-Time and Experienced Hikers",
+            "url": "https://www.swoop-patagonia.com/blog/hiking-in-patagonia/",
+            "snippet": "Looking to explore Patagonia's hiking trails? Our guide has everything you need to know, from day hikes to wilderness treks, in Torres del Paine and beyond."
+          },
+          {
+            "id": "54187c1d2ca51ce758a6bb57f5aae51f762745e4c8f815068da8e5bd513dd14e",
+            "title": "THE 15 BEST Patagonia Hiking Trails - Tripadvisor",
+            "url": "https://www.tripadvisor.com/Attractions-g294276-Activities-c61-t87-Patagonia.html",
+            "snippet": "South America Argentina Patagonia Things to Do in Patagonia Outdoor activities in Patagonia Hiking Trails in Patagonia"
+          }
+        ],
+        "target_requests": 1
+      }
+    }
+  ],
+  "expected": {
+    "result": {
+      "kind": "outcome",
+      "outcome_id": "search_web_result",
+      "outcome_class": "success",
+      "case_id": "search_web_ok",
+      "data": [
+        {
+          "id": "ad659469242f0e730a94311964d1c3b689844fdd612b9f90cd364355227c4487",
+          "title": "The Best 12 Hikes in Patagonia - Lonely Planet",
+          "url": "https://www.lonelyplanet.com/articles/the-best-hiking-in-patagonia-and-tierra-del-fuego",
+          "snippet": "Extraordinary hiking in Patagonia reveals nature at its rawest on these spectacular trails."
+        },
+        {
+          "id": "c0a7b79ecb337adf147c8dc594a2729f7572bcb81bed7a61fe5f7bbaed682bff",
+          "title": "Best Hikes in Patagonia: 12 Trails in Chile & Argentina",
+          "url": "https://globalsummitguide.com/best-hikes-in-patagonia/",
+          "snippet": "Patagonia hiking · Chile + Argentina · 2026-27 planning Best Hikes in Patagonia: 12 Trails Worth the Trip From the W Trek in Torres del Paine to Fitz Roy day hikes and the wild trails of Aysén, these are twelve genuinely different Patagonia hiking experiences—compared by time, terrain, logistics and the views you actually came for."
+        },
+        {
+          "id": "05fb32d7d229164b68aa9c9735472685698174feca42e7986df53397b5d4b99f",
+          "title": "HIKING in PATAGONIA - The Ultimate Guide to the Best Treks (2026)",
+          "url": "https://www.nomadasaurus.com/guide-to-trekking-hiking-in-patagonia/",
+          "snippet": "Everything you need to know about hiking in Patagonia. From trekking in Torres del Paine to El Chalten and everywhere in between, this list of the best hikes in Patagonia will help you plan your big adventure! Often and widely considered as having the most breathtaking, scenic landscapes in the world, trekking in Patagonia is every hiker's dream, whether it is for the avid day hiker to the ..."
+        },
+        {
+          "id": "a68fd0abb4c5f706581cd2ca4def88d479fea772c2893ced6d10c877c4a961d1",
+          "title": "10 Best hikes and trails in Patagonia National Park | AllTrails",
+          "url": "https://www.alltrails.com/parks/chile/aysen/parque-nacional-patagonia",
+          "snippet": "The Lagunas Altas Trail is one of the most iconic hikes in Patagonia National Park, in the Aysén Region. Starting near the Westwinds campground in the historic Chacabuco Valley, the trail climbs the slopes of Mount Tamanguito toward a string of tranquil Andean lakes. The route offers breathtaking panoramic views of the coirón grasslands and patches of lenga and ñirre forest. Along the route ..."
+        },
+        {
+          "id": "8ba6a893d4f1c032d02f9ec0b9b5556a35a4b2664a72dcccad1a9a8f21d0d6b9",
+          "title": "An Insider's Guide to the 15 Best Day Hikes in Patagonia | Next Level ...",
+          "url": "https://www.nextleveloftravel.com/argentina/guide-to-the-15-best-day-hikes-in-patagonia/",
+          "snippet": "Discover Patagonia's top day hikes in Argentina and Chile. Get hike details and my personal experience tips from 15 of my favorite trails, with maps and photos."
+        },
+        {
+          "id": "c7d3ad48cc711084ef6fcb12789b7821ada1df5d597e0bb10460fdd810f40a15",
+          "title": "The 15 Best Hikes in Patagonia You Can Do Without a Guide",
+          "url": "https://worldlyadventurer.com/patagonia-hiking/",
+          "snippet": "Explore magnificent end-of-the-world scenery with these unmissable Patagonia hiking routes. The best day and multi-day hikes in Patagonia include..."
+        },
+        {
+          "id": "7aad22f6957e35e6a4d1cca38da660a1489d5685b309f4a110f1c1124389acf1",
+          "title": "17 Amazing day hikes in Patagonia - STINGY NOMADS",
+          "url": "https://stingynomads.com/best-hikes-patagonia/",
+          "snippet": "Best hikes in Patagonia, Chile, and Argentina. The most beautiful hikes with distances, times, difficulty levels, etc."
+        },
+        {
+          "id": "e7c75e23aa11b386225d70320aa5cd3cea5c5cbd8a9340cda454f8baf6b048ef",
+          "title": "Patagonia Hiking Itinerary: 1, 2 & 3-Week Trail Routes",
+          "url": "https://www.patagoniatourism.org/patagonia-hiking-itinerary/",
+          "snippet": "The best Patagonia hiking itinerary for most people is the 2-week version: a few hard day hikes out of El Chalten for Fitz Roy and Cerro Torre, then the 4 to 5-day Torres del Paine W Trek across the border in Chile. That combination gives you both marquee trail experiences without a multi-region marathon. This guide is for hikers."
+        },
+        {
+          "id": "8d14583a3bae91768f4169dcfdccc0ef02c733f29f1b197c51f3cfdeb878d35c",
+          "title": "Hiking in Patagonia: A Guide for First-Time and Experienced Hikers",
+          "url": "https://www.swoop-patagonia.com/blog/hiking-in-patagonia/",
+          "snippet": "Looking to explore Patagonia's hiking trails? Our guide has everything you need to know, from day hikes to wilderness treks, in Torres del Paine and beyond."
+        },
+        {
+          "id": "54187c1d2ca51ce758a6bb57f5aae51f762745e4c8f815068da8e5bd513dd14e",
+          "title": "THE 15 BEST Patagonia Hiking Trails - Tripadvisor",
+          "url": "https://www.tripadvisor.com/Attractions-g294276-Activities-c61-t87-Patagonia.html",
+          "snippet": "South America Argentina Patagonia Things to Do in Patagonia Outdoor activities in Patagonia Hiking Trails in Patagonia"
+        }
+      ],
+      "retry_after_ms": null,
+      "attempts": 1
+    }
+  },
+  "caller_bounds": null,
+  "input_mode_id": null
+}

@@ -1,0 +1,225 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "call",
+  "version": "0.1.3",
+  "capability": "search_articles",
+  "input": {
+    "term": "diabetes treatment"
+  },
+  "responses": [
+    {
+      "strategy_id": "search_articles_v1",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "media_type": "application/json",
+        "body_kind": "json_object",
+        "body": {
+          "total_results": "620616",
+          "articles": [
+            {
+              "pmid": "35771962",
+              "title": "Diagnosis and Management of Central Diabetes Insipidus in Adults.",
+              "url": "/35771962/",
+              "authors": "Tomkins M, Lawless S, Martin-Grace J, Sherlock M, Thompson CJ.",
+              "authors_short": "Tomkins M, et al.",
+              "journal_citation": "J Clin Endocrinol Metab. 2022 Sep 28;107(10):2701-2715. doi: 10.1210/clinem/dgac381.",
+              "journal_citation_short": "J Clin Endocrinol Metab. 2022."
+            },
+            {
+              "pmid": "32383239",
+              "title": "Diabetes or endocrinopathy admitted in the COVID-19 ward.",
+              "url": "/32383239/",
+              "authors": "Clotman K, Twickler MB.",
+              "authors_short": "Clotman K, et al.",
+              "journal_citation": "Eur J Clin Invest. 2020 Jul;50(7):e13262. doi: 10.1111/eci.13262. Epub 2020 May 24.",
+              "journal_citation_short": "Eur J Clin Invest. 2020."
+            },
+            {
+              "pmid": "32741486",
+              "title": "Diabetes Insipidus: An Update.",
+              "url": "/32741486/",
+              "authors": "Refardt J, Winzeler B, Christ-Crain M.",
+              "authors_short": "Refardt J, et al.",
+              "journal_citation": "Endocrinol Metab Clin North Am. 2020 Sep;49(3):517-531. doi: 10.1016/j.ecl.2020.05.012. Epub 2020 Jul 15.",
+              "journal_citation_short": "Endocrinol Metab Clin North Am. 2020."
+            },
+            {
+              "pmid": "34522399",
+              "title": "Management of Diabetes Insipidus following Surgery for Pituitary and Suprasellar Tumours.",
+              "url": "/34522399/",
+              "authors": "Almalki MH, Ahmad MM, Brema I, Almehthel M, AlDahmani KM, Mahzari M, Beshyah SA.",
+              "authors_short": "Almalki MH, et al.",
+              "journal_citation": "Sultan Qaboos Univ Med J. 2021 Aug;21(3):354-364. doi: 10.18295/squmj.4.2021.010. Epub 2021 Aug 29.",
+              "journal_citation_short": "Sultan Qaboos Univ Med J. 2021."
+            },
+            {
+              "pmid": "36007536",
+              "title": "Central diabetes insipidus from a patient's perspective: management, psychological co-morbidities, and renaming of the condition: results from an international web-based survey.",
+              "url": "/36007536/",
+              "authors": "Atila C, Loughrey PB, Garrahy A, Winzeler B, Refardt J, Gildroy P, Hamza M, Pal A, Verbalis JG, Thompson CJ, Hemkens LG, Hunter SJ, Sherlock M, Levy MJ, Karavitaki N, Newell-Price J, Wass JAH, Christ-Crain M.",
+              "authors_short": "Atila C, et al.",
+              "journal_citation": "Lancet Diabetes Endocrinol. 2022 Oct;10(10):700-709. doi: 10.1016/S2213-8587(22)00219-4. Epub 2022 Aug 22.",
+              "journal_citation_short": "Lancet Diabetes Endocrinol. 2022."
+            },
+            {
+              "pmid": "35146976",
+              "title": "Nephrogenic diabetes insipidus: a comprehensive overview.",
+              "url": "/35146976/",
+              "authors": "Vaz de Castro PAS, Bitencourt L, de Oliveira Campos JL, Fischer BL, Soares de Brito SBC, Soares BS, Drummond JB, Simões E Silva AC.",
+              "authors_short": "Vaz de Castro PAS, et al.",
+              "journal_citation": "J Pediatr Endocrinol Metab. 2022 Feb 11;35(4):421-434. doi: 10.1515/jpem-2021-0566. Print 2022 Apr 26.",
+              "journal_citation_short": "J Pediatr Endocrinol Metab. 2022."
+            },
+            {
+              "pmid": "38316255",
+              "title": "Diabetes insipidus: Vasopressin deficiency .",
+              "url": "/38316255/",
+              "authors": "Chasseloup F, Tabarin A, Chanson P.",
+              "authors_short": "Chasseloup F, et al.",
+              "journal_citation": "Ann Endocrinol (Paris). 2024 Jul;85(4):294-299. doi: 10.1016/j.ando.2023.11.006. Epub 2024 Feb 3.",
+              "journal_citation_short": "Ann Endocrinol (Paris). 2024."
+            },
+            {
+              "pmid": "34238462",
+              "title": "Adipsic diabetes insipidus.",
+              "url": "/34238462/",
+              "authors": "Kothari V, Cardona Z, Eisenberg Y.",
+              "authors_short": "Kothari V, et al.",
+              "journal_citation": "Handb Clin Neurol. 2021;181:261-273. doi: 10.1016/B978-0-12-820683-6.00019-1.",
+              "journal_citation_short": "Handb Clin Neurol. 2021."
+            },
+            {
+              "pmid": "34238458",
+              "title": "Autoimmune diabetes insipidus.",
+              "url": "/34238458/",
+              "authors": "Scherbaum WA.",
+              "authors_short": "Scherbaum WA.",
+              "journal_citation": "Handb Clin Neurol. 2021;181:193-204. doi: 10.1016/B978-0-12-820683-6.00015-4.",
+              "journal_citation_short": "Handb Clin Neurol. 2021."
+            },
+            {
+              "pmid": "36738631",
+              "title": "Diabetes insipidus related to sedation in the intensive care unit: A review of the literature.",
+              "url": "/36738631/",
+              "authors": "Kraus MB, Leuzinger K, Reynolds E, Gallo de Moraes A, Smith J, Sharpe EE, Quillen J, Kosiorek H, Harbell MW.",
+              "authors_short": "Kraus MB, et al.",
+              "journal_citation": "J Crit Care. 2023 Jun;75:154233. doi: 10.1016/j.jcrc.2022.154233. Epub 2023 Feb 2.",
+              "journal_citation_short": "J Crit Care. 2023."
+            }
+          ]
+        },
+        "target_requests": 1
+      }
+    }
+  ],
+  "expected": {
+    "result": {
+      "kind": "outcome",
+      "outcome_id": "search_articles_result",
+      "outcome_class": "success",
+      "case_id": "search_articles_ok",
+      "data": {
+        "total_results": "620616",
+        "articles": [
+          {
+            "pmid": "35771962",
+            "title": "Diagnosis and Management of Central Diabetes Insipidus in Adults.",
+            "url": "/35771962/",
+            "authors": "Tomkins M, Lawless S, Martin-Grace J, Sherlock M, Thompson CJ.",
+            "authors_short": "Tomkins M, et al.",
+            "journal_citation": "J Clin Endocrinol Metab. 2022 Sep 28;107(10):2701-2715. doi: 10.1210/clinem/dgac381.",
+            "journal_citation_short": "J Clin Endocrinol Metab. 2022."
+          },
+          {
+            "pmid": "32383239",
+            "title": "Diabetes or endocrinopathy admitted in the COVID-19 ward.",
+            "url": "/32383239/",
+            "authors": "Clotman K, Twickler MB.",
+            "authors_short": "Clotman K, et al.",
+            "journal_citation": "Eur J Clin Invest. 2020 Jul;50(7):e13262. doi: 10.1111/eci.13262. Epub 2020 May 24.",
+            "journal_citation_short": "Eur J Clin Invest. 2020."
+          },
+          {
+            "pmid": "32741486",
+            "title": "Diabetes Insipidus: An Update.",
+            "url": "/32741486/",
+            "authors": "Refardt J, Winzeler B, Christ-Crain M.",
+            "authors_short": "Refardt J, et al.",
+            "journal_citation": "Endocrinol Metab Clin North Am. 2020 Sep;49(3):517-531. doi: 10.1016/j.ecl.2020.05.012. Epub 2020 Jul 15.",
+            "journal_citation_short": "Endocrinol Metab Clin North Am. 2020."
+          },
+          {
+            "pmid": "34522399",
+            "title": "Management of Diabetes Insipidus following Surgery for Pituitary and Suprasellar Tumours.",
+            "url": "/34522399/",
+            "authors": "Almalki MH, Ahmad MM, Brema I, Almehthel M, AlDahmani KM, Mahzari M, Beshyah SA.",
+            "authors_short": "Almalki MH, et al.",
+            "journal_citation": "Sultan Qaboos Univ Med J. 2021 Aug;21(3):354-364. doi: 10.18295/squmj.4.2021.010. Epub 2021 Aug 29.",
+            "journal_citation_short": "Sultan Qaboos Univ Med J. 2021."
+          },
+          {
+            "pmid": "36007536",
+            "title": "Central diabetes insipidus from a patient's perspective: management, psychological co-morbidities, and renaming of the condition: results from an international web-based survey.",
+            "url": "/36007536/",
+            "authors": "Atila C, Loughrey PB, Garrahy A, Winzeler B, Refardt J, Gildroy P, Hamza M, Pal A, Verbalis JG, Thompson CJ, Hemkens LG, Hunter SJ, Sherlock M, Levy MJ, Karavitaki N, Newell-Price J, Wass JAH, Christ-Crain M.",
+            "authors_short": "Atila C, et al.",
+            "journal_citation": "Lancet Diabetes Endocrinol. 2022 Oct;10(10):700-709. doi: 10.1016/S2213-8587(22)00219-4. Epub 2022 Aug 22.",
+            "journal_citation_short": "Lancet Diabetes Endocrinol. 2022."
+          },
+          {
+            "pmid": "35146976",
+            "title": "Nephrogenic diabetes insipidus: a comprehensive overview.",
+            "url": "/35146976/",
+            "authors": "Vaz de Castro PAS, Bitencourt L, de Oliveira Campos JL, Fischer BL, Soares de Brito SBC, Soares BS, Drummond JB, Simões E Silva AC.",
+            "authors_short": "Vaz de Castro PAS, et al.",
+            "journal_citation": "J Pediatr Endocrinol Metab. 2022 Feb 11;35(4):421-434. doi: 10.1515/jpem-2021-0566. Print 2022 Apr 26.",
+            "journal_citation_short": "J Pediatr Endocrinol Metab. 2022."
+          },
+          {
+            "pmid": "38316255",
+            "title": "Diabetes insipidus: Vasopressin deficiency .",
+            "url": "/38316255/",
+            "authors": "Chasseloup F, Tabarin A, Chanson P.",
+            "authors_short": "Chasseloup F, et al.",
+            "journal_citation": "Ann Endocrinol (Paris). 2024 Jul;85(4):294-299. doi: 10.1016/j.ando.2023.11.006. Epub 2024 Feb 3.",
+            "journal_citation_short": "Ann Endocrinol (Paris). 2024."
+          },
+          {
+            "pmid": "34238462",
+            "title": "Adipsic diabetes insipidus.",
+            "url": "/34238462/",
+            "authors": "Kothari V, Cardona Z, Eisenberg Y.",
+            "authors_short": "Kothari V, et al.",
+            "journal_citation": "Handb Clin Neurol. 2021;181:261-273. doi: 10.1016/B978-0-12-820683-6.00019-1.",
+            "journal_citation_short": "Handb Clin Neurol. 2021."
+          },
+          {
+            "pmid": "34238458",
+            "title": "Autoimmune diabetes insipidus.",
+            "url": "/34238458/",
+            "authors": "Scherbaum WA.",
+            "authors_short": "Scherbaum WA.",
+            "journal_citation": "Handb Clin Neurol. 2021;181:193-204. doi: 10.1016/B978-0-12-820683-6.00015-4.",
+            "journal_citation_short": "Handb Clin Neurol. 2021."
+          },
+          {
+            "pmid": "36738631",
+            "title": "Diabetes insipidus related to sedation in the intensive care unit: A review of the literature.",
+            "url": "/36738631/",
+            "authors": "Kraus MB, Leuzinger K, Reynolds E, Gallo de Moraes A, Smith J, Sharpe EE, Quillen J, Kosiorek H, Harbell MW.",
+            "authors_short": "Kraus MB, et al.",
+            "journal_citation": "J Crit Care. 2023 Jun;75:154233. doi: 10.1016/j.jcrc.2022.154233. Epub 2023 Feb 2.",
+            "journal_citation_short": "J Crit Care. 2023."
+          }
+        ]
+      },
+      "retry_after_ms": null,
+      "attempts": 1
+    }
+  },
+  "caller_bounds": null,
+  "input_mode_id": null
+}

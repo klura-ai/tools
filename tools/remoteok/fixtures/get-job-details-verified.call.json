@@ -1,0 +1,65 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "call",
+  "version": "0.1.1",
+  "capability": "get_job_details",
+  "input": {
+    "job_id": "1137451"
+  },
+  "responses": [
+    {
+      "strategy_id": "get_job_details_v1",
+      "response": {
+        "status": 200,
+        "headers": {},
+        "media_type": "application/json",
+        "body_kind": "json_object",
+        "body": {
+          "job_id": "1137451",
+          "job_slug": "remote-enterprise-sales-development-representative-toptal-1137451",
+          "title": "Enterprise Sales Development Representative",
+          "description": "<h3>About Toptal</h3><p>Toptal is a global network of top talent in business, design, and technology that enables companies to scale their teams, on-demand. With $200+ million in annual revenue <strong>and team members based around the globe</strong>, Toptal is the <a href=\"https://www.toptal.com/remote-work-playbook\">world’s largest fully remote workforce</a>.</p><p>We take the best elements of virtual teams and combine them with a support structure that encourages innovation, social interaction, and fun. We see no borders, move at a fast pace, and are never afraid to break the mold.</p><h3>Job Summary:</h3><p>As an Enterprise Sales Development Representative (SDR), you will drive business growth by identifying opportunities with target clients. You’ll play a pivotal role in identifying potential customers, generating new business opportunities, and providing support to both customers and our team. You will set the stage for successful sales interactions through cold outreach effo\n Apply now and work remotely at Toptal",
+          "company": {
+            "name": "Toptal",
+            "company_slug": "toptal",
+            "site_url": "https://remoteok.com/company/toptal"
+          },
+          "location_constraints": [
+            "Canada"
+          ],
+          "job_location_type": "TELECOMMUTE",
+          "posting_date": "2026-09-30T18:24:42+00:00"
+        },
+        "target_requests": 2
+      }
+    }
+  ],
+  "expected": {
+    "result": {
+      "kind": "outcome",
+      "outcome_id": "get_job_details_result",
+      "outcome_class": "success",
+      "case_id": "get_job_details_ok",
+      "data": {
+        "job_id": "1137451",
+        "job_slug": "remote-enterprise-sales-development-representative-toptal-1137451",
+        "title": "Enterprise Sales Development Representative",
+        "description": "<h3>About Toptal</h3><p>Toptal is a global network of top talent in business, design, and technology that enables companies to scale their teams, on-demand. With $200+ million in annual revenue <strong>and team members based around the globe</strong>, Toptal is the <a href=\"https://www.toptal.com/remote-work-playbook\">world’s largest fully remote workforce</a>.</p><p>We take the best elements of virtual teams and combine them with a support structure that encourages innovation, social interaction, and fun. We see no borders, move at a fast pace, and are never afraid to break the mold.</p><h3>Job Summary:</h3><p>As an Enterprise Sales Development Representative (SDR), you will drive business growth by identifying opportunities with target clients. You’ll play a pivotal role in identifying potential customers, generating new business opportunities, and providing support to both customers and our team. You will set the stage for successful sales interactions through cold outreach effo\n Apply now and work remotely at Toptal",
+        "company": {
+          "name": "Toptal",
+          "company_slug": "toptal",
+          "site_url": "https://remoteok.com/company/toptal"
+        },
+        "location_constraints": [
+          "Canada"
+        ],
+        "job_location_type": "TELECOMMUTE",
+        "posting_date": "2026-09-30T18:24:42+00:00"
+      },
+      "retry_after_ms": null,
+      "attempts": 2
+    }
+  },
+  "caller_bounds": null,
+  "input_mode_id": null
+}
