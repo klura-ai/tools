@@ -1,0 +1,125 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "call",
+  "version": "0.2.0",
+  "capability": "get_story_content",
+  "input": {
+    "story_id": "what-happens-to-your-digital-accounts-after-a-chargeback"
+  },
+  "responses": [
+    {
+      "strategy_id": "get_story_content_v1",
+      "response": {
+        "status": 200,
+        "headers": {},
+        "media_type": "application/json",
+        "body_kind": "json_object",
+        "body": {
+          "story_id": "6aea7b14701c801137a2fd1c",
+          "slug": "what-happens-to-your-digital-accounts-after-a-chargeback",
+          "title": "What Happens to Your Digital Accounts After a Chargeback?",
+          "author": {
+            "author_id": "member1",
+            "handle": "member1",
+            "display_name": "Member 1"
+          },
+          "body_text": "Your issuing bank will happily hand your 50 USD back. What the representative on the phone will rarely mention is that once those funds are clawed back, the merchant on the other side of the trade holds sweeping contractual rights over your account. When that merchant happens to run your cloud storage, your smart home, your decade-old gaming library, or your daily ride to work, a minor billing vic",
+          "body_truncated": true,
+          "tags": [
+            {
+              "id": "digital-ownership",
+              "slug": "digital-ownership"
+            },
+            {
+              "id": "personal-finance",
+              "slug": "personal-finance"
+            },
+            {
+              "id": "fintech",
+              "slug": "fintech"
+            },
+            {
+              "id": "consumer-protection",
+              "slug": "consumer-protection"
+            },
+            {
+              "id": "self-custody",
+              "slug": "self-custody"
+            },
+            {
+              "id": "credit-card-chargebacks",
+              "slug": "credit-card-chargebacks"
+            },
+            {
+              "id": "consumer-chargeback-rights",
+              "slug": "consumer-chargeback-rights"
+            },
+            {
+              "id": "hackernoon-top-story",
+              "slug": "hackernoon-top-story"
+            }
+          ]
+        },
+        "target_requests": 1
+      }
+    }
+  ],
+  "expected": {
+    "result": {
+      "kind": "outcome",
+      "outcome_id": "get_story_content_result",
+      "outcome_class": "success",
+      "case_id": "get_story_content_ok",
+      "data": {
+        "story_id": "6aea7b14701c801137a2fd1c",
+        "slug": "what-happens-to-your-digital-accounts-after-a-chargeback",
+        "title": "What Happens to Your Digital Accounts After a Chargeback?",
+        "author": {
+          "author_id": "member1",
+          "handle": "member1",
+          "display_name": "Member 1"
+        },
+        "body_text": "Your issuing bank will happily hand your 50 USD back. What the representative on the phone will rarely mention is that once those funds are clawed back, the merchant on the other side of the trade holds sweeping contractual rights over your account. When that merchant happens to run your cloud storage, your smart home, your decade-old gaming library, or your daily ride to work, a minor billing vic",
+        "body_truncated": true,
+        "tags": [
+          {
+            "id": "digital-ownership",
+            "slug": "digital-ownership"
+          },
+          {
+            "id": "personal-finance",
+            "slug": "personal-finance"
+          },
+          {
+            "id": "fintech",
+            "slug": "fintech"
+          },
+          {
+            "id": "consumer-protection",
+            "slug": "consumer-protection"
+          },
+          {
+            "id": "self-custody",
+            "slug": "self-custody"
+          },
+          {
+            "id": "credit-card-chargebacks",
+            "slug": "credit-card-chargebacks"
+          },
+          {
+            "id": "consumer-chargeback-rights",
+            "slug": "consumer-chargeback-rights"
+          },
+          {
+            "id": "hackernoon-top-story",
+            "slug": "hackernoon-top-story"
+          }
+        ]
+      },
+      "retry_after_ms": null,
+      "attempts": 1
+    }
+  },
+  "caller_bounds": null,
+  "input_mode_id": null
+}
