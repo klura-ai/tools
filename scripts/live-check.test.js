@@ -6,6 +6,7 @@ const assert = require('node:assert/strict');
 const {
   plannedCalls,
   failureOf,
+  markBlocked,
   summary,
   pageSigns,
   probeFailures,
@@ -128,4 +129,53 @@ test('an issue for a failing package says what the runner got from its site', ()
   );
   const body = calls.find((args) => args[1] === 'create').at(-1);
   assert.match(body, /in the browser status 200, ended at a\.example, 9000 characters of text, no protection signs/);
+});
+
+const refusal = (origin, status = 403, signs = []) => ({
+  origin,
+  plain: '403',
+  browser: { status, host: new URL(origin).host, textChars: 48, signs },
+});
+
+test('a failure is blocked only when the site refuses the runner and nothing else got through', () => {
+  const failed = (packageId, capability, ...origins) => ({ packageId, capability, failure: 'transport_failure', attempts: 2, origins });
+  const marked = markBlocked(
+    [
+      failed('refused', 'get', 'https://refused.example'),
+      failed('challenged', 'get', 'https://challenged.example'),
+      failed('open', 'get', 'https://open.example'),
+      failed('partly', 'get', 'https://partly.example'),
+      { ...failed('partly', 'list', 'https://partly.example'), failure: null },
+      failed('two', 'get', 'https://refused.example', 'https://open.example'),
+      { packageId: 'uninstalled', capability: 'get', failure: 'install: failed', attempts: 1 },
+      failed('unprobed', 'get', 'https://unprobed.example'),
+    ],
+    [
+      refusal('https://refused.example'),
+      refusal('https://challenged.example', 200, ['cloudflare challenge']),
+      refusal('https://open.example', 200, ['captcha']),
+      refusal('https://partly.example'),
+      { origin: 'https://unprobed.example', plain: '403', browser: { error: 'TimeoutError' } },
+    ],
+  );
+  assert.deepEqual(marked.filter((row) => row.blocked).map((row) => row.packageId), ['refused', 'challenged']);
+});
+
+test('a blocked package is named as not checked and its issue is left alone', () => {
+  const marked = [
+    { packageId: 'alpha', capability: 'get', failure: 'transport_failure', attempts: 2, blocked: true },
+    { packageId: 'beta', capability: 'get', failure: 'transport_failure', attempts: 2, blocked: true },
+    { packageId: 'gamma', capability: 'get', failure: null, attempts: 1 },
+  ];
+  const text = summary(marked);
+  assert.match(text, /1 of 3 capabilities answered; 1 of 3 packages are fully working\./);
+  assert.match(text, /Not checked, because the site refuses this runner: `alpha\.get`, `beta\.get`\./);
+  assert.doesNotMatch(text, /\| Failure \|/);
+  const calls = [];
+  const run = (args) => {
+    calls.push(args);
+    return args[1] === 'list' ? JSON.stringify([{ number: 4, title: 'Live check failing: alpha' }]) : '';
+  };
+  assert.deepEqual(reportIssues(marked, run), []);
+  assert.equal(calls.length, 1);
 });
