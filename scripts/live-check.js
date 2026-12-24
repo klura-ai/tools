@@ -158,11 +158,37 @@ async function liveCheck(packages, home, pauses) {
   );
 }
 
-/** Failing capabilities by package; a package with none is absent. */
+/** Statuses a site answers with when it turns the visitor away. */
+const REFUSAL_STATUSES = new Set([401, 403, 429, 451]);
+
+/** Whether the site turned this runner's browser away at its front page. */
+function refusedRunner({ browser }) {
+  return REFUSAL_STATUSES.has(browser.status) || (browser.signs ?? []).includes('cloudflare challenge');
+}
+
+/**
+ * Marks the failures that say nothing about the tool because the site refuses
+ * this runner. Every origin of the capability must refuse it, and no other
+ * capability may have answered from the same origin: one that did shows the
+ * runner gets through, and then the failure is the tool's.
+ */
+function markBlocked(rows, probes) {
+  const answered = new Set(rows.filter((row) => row.failure === null).flatMap((row) => row.origins ?? []));
+  const refused = new Set(
+    probes.filter((probe) => refusedRunner(probe) && !answered.has(probe.origin)).map((probe) => probe.origin),
+  );
+  return rows.map((row) => {
+    const origins = row.origins ?? [];
+    const blocked = row.failure !== null && origins.length > 0 && origins.every((origin) => refused.has(origin));
+    return blocked ? { ...row, blocked } : row;
+  });
+}
+
+/** Failing capabilities by package, without the blocked ones; a package with none is absent. */
 function failuresByPackage(rows) {
   const failing = new Map();
   for (const row of rows) {
-    if (row.failure === null) continue;
+    if (row.failure === null || row.blocked) continue;
     failing.set(row.packageId, [...(failing.get(row.packageId) ?? []), row]);
   }
   return failing;
@@ -172,15 +198,23 @@ function summary(rows) {
   const failing = failuresByPackage(rows);
   const packages = new Set(rows.map((row) => row.packageId));
   const passed = rows.filter((row) => row.failure === null);
+  const blocked = rows.filter((row) => row.blocked);
+  const notWorking = new Set(rows.filter((row) => row.failure !== null).map((row) => row.packageId));
   const lines = [
     '## Live check',
     '',
     `${passed.length} of ${rows.length} capabilities answered; ` +
-      `${packages.size - failing.size} of ${packages.size} packages are fully working.`,
+      `${packages.size - notWorking.size} of ${packages.size} packages are fully working.`,
   ];
   const retried = passed.filter((row) => row.attempts > 1);
   if (retried.length > 0) {
     lines.push('', `Passed on the second attempt: ${retried.map((row) => `\`${row.packageId}.${row.capability}\``).join(', ')}.`);
+  }
+  if (blocked.length > 0) {
+    lines.push(
+      '',
+      `Not checked, because the site refuses this runner: ${blocked.map((row) => `\`${row.packageId}.${row.capability}\``).join(', ')}.`,
+    );
   }
   if (failing.size > 0) {
     lines.push('', '| Capability | Failure |', '| --- | --- |');
@@ -314,6 +348,8 @@ function gh(args) {
 /**
  * One issue per failing package: opened on the first failing run, commented on
  * while it keeps failing, closed by the first run in which the package works.
+ * A package the runner is refused by is left as it is: the run learned nothing
+ * about it, so it neither opens, continues nor closes an issue.
  */
 function reportIssues(rows, run = gh, probes = []) {
   const open = JSON.parse(
@@ -321,6 +357,7 @@ function reportIssues(rows, run = gh, probes = []) {
   ).filter((issue) => issue.title.startsWith(ISSUE_TITLE_PREFIX));
   const failing = failuresByPackage(rows);
   const checked = new Set(rows.map((row) => row.packageId));
+  const blocked = new Set(rows.filter((row) => row.blocked).map((row) => row.packageId));
   const actions = [];
   for (const [packageId, failures] of failing) {
     const origins = new Set(failures.flatMap((row) => row.origins ?? []));
@@ -340,7 +377,7 @@ function reportIssues(rows, run = gh, probes = []) {
   }
   for (const issue of open) {
     const packageId = issue.title.slice(ISSUE_TITLE_PREFIX.length);
-    if (!checked.has(packageId) || failing.has(packageId)) continue;
+    if (!checked.has(packageId) || failing.has(packageId) || blocked.has(packageId)) continue;
     run(['issue', 'close', String(issue.number), '--comment', 'Every capability answered in the latest live check.']);
     actions.push(`closed #${issue.number} ${packageId}`);
   }
@@ -367,6 +404,7 @@ async function main(argv) {
       retry: PAUSE_BEFORE_RETRY_MS,
     });
     probes = await probeFailures(rows);
+    rows = markBlocked(rows, probes);
   } finally {
     stopDaemons();
     fs.rmSync(home, { recursive: true, force: true });
@@ -393,6 +431,7 @@ module.exports = {
   unreadableOutput,
   plannedCalls,
   failureOf,
+  markBlocked,
   failuresByPackage,
   summary,
   pageSigns,
