@@ -21,6 +21,7 @@ const PARALLEL_PACKAGES = 4;
 const PAUSE_BETWEEN_CALLS_MS = 1200;
 const PAUSE_BEFORE_RETRY_MS = 20_000;
 const CALL_TIMEOUT_MS = 90_000;
+const PROBE_TIMEOUT_MS = 30_000;
 
 function readJson(file) {
   return JSON.parse(fs.readFileSync(file, 'utf8'));
@@ -57,8 +58,9 @@ function plannedCalls(sourceRoot = SOURCE_ROOT) {
         );
       const calls = Object.entries(capabilities)
         .filter(([, capability]) => capability.visibility === 'public')
-        .map(([capability]) => ({
+        .map(([capability, source]) => ({
           capability,
+          origins: source.navigation_origins ?? [],
           input: fixtures.find((fixture) => fixture.capability === capability)?.input,
         }));
       return { packageId, calls };
@@ -114,7 +116,7 @@ async function checkPackage({ packageId, calls, installFailure }, home, pauses) 
     }));
   }
   const rows = [];
-  for (const { capability, input } of calls) {
+  for (const { capability, input, origins } of calls) {
     if (input === undefined) {
       rows.push({ packageId, capability, failure: 'no success call fixture', attempts: 0 });
       continue;
@@ -127,7 +129,7 @@ async function checkPackage({ packageId, calls, installFailure }, home, pauses) 
       failure = failureOf(await runCli(args, home, CALL_TIMEOUT_MS));
       attempts = 2;
     }
-    rows.push({ packageId, capability, failure, attempts });
+    rows.push({ packageId, capability, failure, attempts, origins });
     await pause(pauses.between);
   }
   return rows;
@@ -191,6 +193,118 @@ function summary(rows) {
   return `${lines.join('\n')}\n`;
 }
 
+/**
+ * Names what kind of page came back, from signs that do not repeat any of it:
+ * the protection services that answer in a site's place mark their pages in
+ * known ways. An empty list means none of those signs was seen.
+ */
+function pageSigns({ headers = {}, title = '', html = '' }) {
+  const signs = [];
+  const has = (pattern) => pattern.test(html);
+  if (headers['cf-mitigated'] === 'challenge' || /^just a moment/i.test(title)) {
+    signs.push('cloudflare challenge');
+  }
+  if ('x-datadome' in headers || has(/captcha-delivery\.com/)) signs.push('datadome');
+  if (has(/px-captcha|perimeterx/i)) signs.push('perimeterx');
+  if (/^access denied/i.test(title) && /akamai/i.test(headers.server ?? '')) signs.push('akamai denial');
+  if (has(/g-recaptcha|hcaptcha\.com|\bcaptcha\b/i)) signs.push('captcha');
+  return signs;
+}
+
+/** The site's front page fetched without a browser: only its status. */
+async function plainStatus(origin) {
+  try {
+    const response = await fetch(origin, {
+      redirect: 'follow',
+      signal: AbortSignal.timeout(PROBE_TIMEOUT_MS),
+    });
+    await response.body?.cancel();
+    return String(response.status);
+  } catch (error) {
+    return `no answer (${error.cause?.code ?? error.name})`;
+  }
+}
+
+/**
+ * Opens the same browser the tools use, the way the runtime starts it, and
+ * loads each origin's front page once. Reports the status, where it ended up,
+ * how much text the page holds and which protection signs it carries. Nothing
+ * the page says is kept.
+ */
+async function browserProbes(origins) {
+  let chromium;
+  try {
+    ({ chromium } = require('playwright'));
+  } catch {
+    return new Map(origins.map((origin) => [origin, { error: 'no browser library' }]));
+  }
+  const launch = { headless: false, chromiumSandbox: true, args: ['--headless=new'] };
+  let browser;
+  try {
+    browser = await chromium.launch({ ...launch, channel: 'chrome' }).catch(() => chromium.launch(launch));
+  } catch {
+    return new Map(origins.map((origin) => [origin, { error: 'browser did not start' }]));
+  }
+  const probes = new Map();
+  try {
+    // As the runtime does: the browser's own user agent without the headless marker.
+    const blank = await browser.newPage();
+    const agent = String(await blank.evaluate('navigator.userAgent')).replace('HeadlessChrome', 'Chrome');
+    await blank.close();
+    for (const origin of origins) {
+      const context = await browser.newContext({ userAgent: agent });
+      try {
+        const page = await context.newPage();
+        const response = await page.goto(origin, { waitUntil: 'domcontentloaded', timeout: PROBE_TIMEOUT_MS });
+        await page.waitForTimeout(3000);
+        const html = await page.content();
+        const text = await page.evaluate('document.body ? document.body.innerText.length : 0');
+        probes.set(origin, {
+          status: response ? response.status() : null,
+          host: new URL(page.url()).host,
+          textChars: text,
+          signs: pageSigns({ headers: response ? response.headers() : {}, title: await page.title(), html }),
+        });
+      } catch (error) {
+        probes.set(origin, { error: String(error.name ?? 'error') });
+      } finally {
+        await context.close();
+      }
+    }
+  } finally {
+    await browser.close();
+  }
+  return probes;
+}
+
+/** One probe per origin behind a failing capability. */
+async function probeFailures(rows, probeBrowser = browserProbes, probePlain = plainStatus) {
+  const origins = [...new Set(rows.filter((row) => row.failure !== null).flatMap((row) => row.origins ?? []))].sort();
+  if (origins.length === 0) return [];
+  const inBrowser = await probeBrowser(origins);
+  const probes = [];
+  for (const origin of origins) {
+    probes.push({ origin, plain: await probePlain(origin), browser: inBrowser.get(origin) ?? { error: 'not probed' } });
+  }
+  return probes;
+}
+
+function probeLine({ origin, plain, browser }) {
+  const seen = browser.error
+    ? browser.error
+    : `status ${browser.status}, ended at ${browser.host}, ${browser.textChars} characters of text, ` +
+      (browser.signs.length > 0 ? `signs: ${browser.signs.join(', ')}` : 'no protection signs');
+  return `${origin}: in the browser ${seen}; without a browser status ${plain}`;
+}
+
+/** What the runner itself gets from the sites behind the failures. */
+function probeSummary(probes) {
+  if (probes.length === 0) return '';
+  const lines = ['', '### What this runner gets from the failing sites', ''];
+  for (const probe of probes) lines.push(`- ${probeLine(probe)}`);
+  return `${lines.join('\n')}\n`;
+}
+
 function gh(args) {
   const result = spawnSync('gh', args, { encoding: 'utf8' });
   if (result.status !== 0) throw new Error(`gh ${args[0]} ${args[1]} failed: ${result.stderr.trim()}`);
@@ -201,7 +315,7 @@ function gh(args) {
  * One issue per failing package: opened on the first failing run, commented on
  * while it keeps failing, closed by the first run in which the package works.
  */
-function reportIssues(rows, run = gh) {
+function reportIssues(rows, run = gh, probes = []) {
   const open = JSON.parse(
     run(['issue', 'list', '--state', 'open', '--limit', '200', '--json', 'number,title']),
   ).filter((issue) => issue.title.startsWith(ISSUE_TITLE_PREFIX));
@@ -209,7 +323,11 @@ function reportIssues(rows, run = gh) {
   const checked = new Set(rows.map((row) => row.packageId));
   const actions = [];
   for (const [packageId, failures] of failing) {
-    const body = failures.map((row) => `- \`${packageId}.${row.capability}\`: ${row.failure}`).join('\n');
+    const origins = new Set(failures.flatMap((row) => row.origins ?? []));
+    const seen = probes.filter((probe) => origins.has(probe.origin)).map((probe) => `- ${probeLine(probe)}`);
+    const body =
+      failures.map((row) => `- \`${packageId}.${row.capability}\`: ${row.failure}`).join('\n') +
+      (seen.length > 0 ? `\n\nWhat the runner got from the site's front page:\n\n${seen.join('\n')}` : '');
     const existing = open.find((issue) => issue.title === ISSUE_TITLE_PREFIX + packageId);
     if (existing) {
       run(['issue', 'comment', String(existing.number), '--body', `Still failing:\n\n${body}`]);
@@ -242,20 +360,22 @@ async function main(argv) {
   const packages = plannedCalls().filter(({ packageId }) => !only || only.includes(packageId));
   const home = fs.mkdtempSync(path.join(os.tmpdir(), 'klura-live-check-'));
   let rows;
+  let probes;
   try {
     rows = await liveCheck(packages, home, {
       between: PAUSE_BETWEEN_CALLS_MS,
       retry: PAUSE_BEFORE_RETRY_MS,
     });
+    probes = await probeFailures(rows);
   } finally {
     stopDaemons();
     fs.rmSync(home, { recursive: true, force: true });
   }
-  const text = summary(rows);
+  const text = summary(rows) + probeSummary(probes);
   process.stdout.write(text);
   if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, text);
   if (argv.includes('--report-issues')) {
-    for (const action of reportIssues(rows)) process.stdout.write(`${action}\n`);
+    for (const action of reportIssues(rows, gh, probes)) process.stdout.write(`${action}\n`);
   }
   // A broken tool is reported as an issue, not as a failed run: the run fails
   // only when the check itself could not do its job.
@@ -275,5 +395,9 @@ module.exports = {
   failureOf,
   failuresByPackage,
   summary,
+  pageSigns,
+  browserProbes,
+  probeFailures,
+  probeSummary,
   reportIssues,
 };

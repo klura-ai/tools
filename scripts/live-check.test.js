@@ -7,6 +7,9 @@ const {
   plannedCalls,
   failureOf,
   summary,
+  pageSigns,
+  probeFailures,
+  probeSummary,
   reportIssues,
   unreadableOutput,
 } = require('./live-check.js');
@@ -77,4 +80,52 @@ test('output that is not a JSON answer is described by size and never quoted', (
   const described = unreadableOutput('{"reviews":[{"author":"Someone Real"');
   assert.equal(described, 'no JSON answer in 36 bytes of output');
   assert.ok(!described.includes('Someone'));
+});
+
+test('a protection page is named by its signs and an ordinary page has none', () => {
+  assert.deepEqual(pageSigns({ headers: { 'cf-mitigated': 'challenge' }, title: 'Just a moment...' }), [
+    'cloudflare challenge',
+  ]);
+  assert.deepEqual(pageSigns({ html: '<script src="https://geo.captcha-delivery.com/x.js"></script>' }), [
+    'datadome',
+    'captcha',
+  ]);
+  assert.deepEqual(pageSigns({ headers: { server: 'AkamaiGHost' }, title: 'Access Denied' }), ['akamai denial']);
+  assert.deepEqual(pageSigns({ headers: { server: 'nginx' }, title: 'Jobs', html: '<main>listings</main>' }), []);
+});
+
+test('only the origins behind failing capabilities are probed, each once', async () => {
+  const checked = [
+    { packageId: 'alpha', capability: 'get', failure: 'transport_failure', origins: ['https://a.example'] },
+    { packageId: 'alpha', capability: 'list', failure: 'transport_failure', origins: ['https://a.example'] },
+    { packageId: 'beta', capability: 'get', failure: null, origins: ['https://b.example'] },
+  ];
+  const asked = [];
+  const probes = await probeFailures(
+    checked,
+    async (origins) => {
+      asked.push(...origins);
+      return new Map([['https://a.example', { status: 403, host: 'a.example', textChars: 120, signs: ['datadome'] }]]);
+    },
+    async () => '403',
+  );
+  assert.deepEqual(asked, ['https://a.example']);
+  const text = probeSummary(probes);
+  assert.match(text, /https:\/\/a\.example: in the browser status 403, ended at a\.example, 120 characters of text, signs: datadome; without a browser status 403/);
+  assert.equal(probeSummary(await probeFailures([checked[2]])), '');
+});
+
+test('an issue for a failing package says what the runner got from its site', () => {
+  const calls = [];
+  const run = (args) => {
+    calls.push(args);
+    return args[1] === 'list' ? '[]' : '';
+  };
+  reportIssues(
+    [{ packageId: 'alpha', capability: 'get', failure: 'transport_failure', origins: ['https://a.example'] }],
+    run,
+    [{ origin: 'https://a.example', plain: '200', browser: { status: 200, host: 'a.example', textChars: 9000, signs: [] } }],
+  );
+  const body = calls.find((args) => args[1] === 'create').at(-1);
+  assert.match(body, /in the browser status 200, ended at a\.example, 9000 characters of text, no protection signs/);
 });
