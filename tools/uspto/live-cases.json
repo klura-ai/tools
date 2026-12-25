@@ -11,6 +11,12 @@
           "input": {
             "q": "solar panel"
           }
+        },
+        {
+          "input": {
+            "q": "battery",
+            "page": "1"
+          }
         }
       ]
     },
@@ -46,5 +52,11 @@
         }
       ]
     }
+  },
+  "checked": {
+    "version": "0.1.1",
+    "date": "2026-12-25",
+    "source_sha256": "5c722e3b4ce7639ac17346fa78fc3b5382aa5d3efcdd0588bda6d990b38ee2f0",
+    "cases_sha256": "2d7a67128e225b7bf203eb833456e3ddce91d5bc625c2c80510ac071ea708af3"
   }
 }

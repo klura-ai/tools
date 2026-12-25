@@ -1,0 +1,608 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "call",
+  "version": "0.1.0",
+  "capability": "search_patents",
+  "input": {
+    "q": "solar panel",
+    "page": "0",
+    "page_size": "20",
+    "database": "USPAT"
+  },
+  "responses": [
+    {
+      "strategy_id": "search_patents_v1",
+      "response": {
+        "status": 200,
+        "headers": {},
+        "media_type": "application/json",
+        "body_kind": "json_object",
+        "body": {
+          "totalResults": 20,
+          "numFound": 20,
+          "page": 0,
+          "pageSize": 20,
+          "patents": [
+            {
+              "guid": "US-12751625-B1",
+              "patentNumber": "12751625",
+              "documentId": "US 12751625 B1",
+              "title": "Embedded marker system and method for surface biopsy procedures and benign, malignant and suspicious lesions",
+              "datePublished": "2026-10-06T00:00:00Z",
+              "assignee": [
+                "INTRADERM, LLC"
+              ],
+              "applicant": [
+                "INTRADERM, LLC"
+              ],
+              "source": "USPAT"
+            },
+            {
+              "guid": "US-12755819-B1",
+              "patentNumber": "12755819",
+              "documentId": "US 12755819 B1",
+              "title": "Macrophage activation syndromes severity prediction",
+              "datePublished": "2026-10-06T00:00:00Z",
+              "assignee": [
+                "Cerner Innovation, Inc."
+              ],
+              "applicant": [
+                "CERNER INNOVATION, INC."
+              ],
+              "source": "USPAT"
+            },
+            {
+              "guid": "US-12754304-B1",
+              "patentNumber": "12754304",
+              "documentId": "US 12754304 B1",
+              "title": "Postprocessing based high resolution RF systems",
+              "datePublished": "2026-10-06T00:00:00Z",
+              "assignee": [
+                "Scidea Research, Inc."
+              ],
+              "applicant": [
+                "Scidea Research, Inc."
+              ],
+              "source": "USPAT"
+            },
+            {
+              "guid": "US-12754972-B1",
+              "patentNumber": "12754972",
+              "documentId": "US 12754972 B1",
+              "title": "Machine learning modeling of software installation usage",
+              "datePublished": "2026-10-06T00:00:00Z",
+              "assignee": [
+                "Cisco Technology, Inc."
+              ],
+              "applicant": [
+                "Splunk Inc."
+              ],
+              "source": "USPAT"
+            },
+            {
+              "guid": "US-12754769-B1",
+              "patentNumber": "12754769",
+              "documentId": "US 12754769 B1",
+              "title": "Automated partitioning for one or more neural networks",
+              "datePublished": "2026-10-06T00:00:00Z",
+              "assignee": [
+                "NVIDIA Corporation"
+              ],
+              "applicant": [
+                "Nvidia Corporation"
+              ],
+              "source": "USPAT"
+            },
+            {
+              "guid": "US-12757358-B1",
+              "patentNumber": "12757358",
+              "documentId": "US 12757358 B1",
+              "title": "Data center cooling system using one or more cooling loops",
+              "datePublished": "2026-10-06T00:00:00Z",
+              "assignee": [
+                "NVIDIA Corporation"
+              ],
+              "applicant": [
+                "NVIDIA Corporation"
+              ],
+              "source": "USPAT"
+            },
+            {
+              "guid": "US-12755078-B1",
+              "patentNumber": "12755078",
+              "documentId": "US 12755078 B1",
+              "title": "Helper assertion guidance for circuit design verification",
+              "datePublished": "2026-10-06T00:00:00Z",
+              "assignee": [
+                "Cadence Design Systems, Inc."
+              ],
+              "applicant": [
+                "Cadence Design Systems, Inc."
+              ],
+              "source": "USPAT"
+            },
+            {
+              "guid": "US-12752964-B1",
+              "patentNumber": "12752964",
+              "documentId": "US 12752964 B1",
+              "title": "Standing tote with stacking or sliding lid",
+              "datePublished": "2026-10-06T00:00:00Z",
+              "assignee": [
+                "Packit, LLC"
+              ],
+              "applicant": [
+                "Packit, LLC"
+              ],
+              "source": "USPAT"
+            },
+            {
+              "guid": "US-12755201-B1",
+              "patentNumber": "12755201",
+              "documentId": "US 12755201 B1",
+              "title": "Training machine learning models using privacy preserving fairness regularization",
+              "datePublished": "2026-10-06T00:00:00Z",
+              "assignee": [
+                "Amazon Technologies, Inc."
+              ],
+              "applicant": [
+                "Amazon Technologies, Inc."
+              ],
+              "source": "USPAT"
+            },
+            {
+              "guid": "US-12754443-B1",
+              "patentNumber": "12754443",
+              "documentId": "US 12754443 B1",
+              "title": "Rapidly reversible and wavelength-tunable photochromic compositions, systems, and methods",
+              "datePublished": "2026-10-06T00:00:00Z",
+              "assignee": [
+                "HRL Laboratories, LLC"
+              ],
+              "applicant": [
+                "HRL Laboratories, LLC"
+              ],
+              "source": "USPAT"
+            },
+            {
+              "guid": "US-12754761-B1",
+              "patentNumber": "12754761",
+              "documentId": "US 12754761 B1",
+              "title": "Workflow orchestration based on idempotent activities and read-only activities",
+              "datePublished": "2026-10-06T00:00:00Z",
+              "assignee": [
+                "STRIPE, LLC"
+              ],
+              "applicant": [
+                "STRIPE, LLC"
+              ],
+              "source": "USPAT"
+            },
+            {
+              "guid": "US-12754424-B1",
+              "patentNumber": "12754424",
+              "documentId": "US 12754424 B1",
+              "title": "Display devices with one-dimensional pupil replication",
+              "datePublished": "2026-10-06T00:00:00Z",
+              "assignee": [
+                "Apple Inc."
+              ],
+              "applicant": [
+                "Apple Inc."
+              ],
+              "source": "USPAT"
+            },
+            {
+              "guid": "US-RE51060-E",
+              "patentNumber": "RE51060",
+              "documentId": "US RE51060 E",
+              "title": "System providing faster and more efficient data communication",
+              "datePublished": "2026-10-06T00:00:00Z",
+              "assignee": [
+                "BRIGHT DATA LTD."
+              ],
+              "applicant": [
+                "Bright Data Ltd."
+              ],
+              "source": "USPAT"
+            },
+            {
+              "guid": "US-12752169-B1",
+              "patentNumber": "12752169",
+              "documentId": "US 12752169 B1",
+              "title": "Swim stage trainer",
+              "datePublished": "2026-10-06T00:00:00Z",
+              "assignee": [],
+              "applicant": [
+                "Trombetta; Todd"
+              ],
+              "source": "USPAT"
+            },
+            {
+              "guid": "US-12756104-B1",
+              "patentNumber": "12756104",
+              "documentId": "US 12756104 B1",
+              "title": "Low-profile magneto-electric dipole antenna",
+              "datePublished": "2026-10-06T00:00:00Z",
+              "assignee": [
+                "LOCKHEED MARTIN CORPORATION"
+              ],
+              "applicant": [
+                "Lockheed Martin Corporation"
+              ],
+              "source": "USPAT"
+            },
+            {
+              "guid": "US-12755513-B1",
+              "patentNumber": "12755513",
+              "documentId": "US 12755513 B1",
+              "title": "Non-product detection in smart shopping carts",
+              "datePublished": "2026-10-06T00:00:00Z",
+              "assignee": [
+                "Amazon Technologies, Inc."
+              ],
+              "applicant": [
+                "Amazon Technologies, Inc."
+              ],
+              "source": "USPAT"
+            },
+            {
+              "guid": "US-12757255-B1",
+              "patentNumber": "12757255",
+              "documentId": "US 12757255 B1",
+              "title": "Network contention prediction",
+              "datePublished": "2026-10-06T00:00:00Z",
+              "assignee": [
+                "NVIDIA Corporation"
+              ],
+              "applicant": [
+                "NVIDIA Corporation"
+              ],
+              "source": "USPAT"
+            },
+            {
+              "guid": "US-12756150-B1",
+              "patentNumber": "12756150",
+              "documentId": "US 12756150 B1",
+              "title": "Ensemble light source",
+              "datePublished": "2026-10-06T00:00:00Z",
+              "assignee": [
+                "KYOCERA SLD Laser, Inc."
+              ],
+              "applicant": [
+                "KYOCERA SLD Laser, Inc."
+              ],
+              "source": "USPAT"
+            },
+            {
+              "guid": "US-12754602-B1",
+              "patentNumber": "12754602",
+              "documentId": "US 12754602 B1",
+              "title": "Unlocking XR glasses",
+              "datePublished": "2026-10-06T00:00:00Z",
+              "assignee": [
+                "Snap Inc."
+              ],
+              "applicant": [
+                "Snap Inc."
+              ],
+              "source": "USPAT"
+            },
+            {
+              "guid": "US-12752898-B1",
+              "patentNumber": "12752898",
+              "documentId": "US 12752898 B1",
+              "title": "Power systems and methods for controlling power for marine vessels",
+              "datePublished": "2026-10-06T00:00:00Z",
+              "assignee": [
+                "Brunswick Corporation"
+              ],
+              "applicant": [
+                "Brunswick Corporation"
+              ],
+              "source": "USPAT"
+            }
+          ]
+        },
+        "target_requests": 3
+      }
+    }
+  ],
+  "expected": {
+    "result": {
+      "kind": "outcome",
+      "outcome_id": "search_patents_result",
+      "outcome_class": "success",
+      "case_id": "search_patents_ok",
+      "data": {
+        "totalResults": 20,
+        "numFound": 20,
+        "page": 0,
+        "pageSize": 20,
+        "patents": [
+          {
+            "guid": "US-12751625-B1",
+            "patentNumber": "12751625",
+            "documentId": "US 12751625 B1",
+            "title": "Embedded marker system and method for surface biopsy procedures and benign, malignant and suspicious lesions",
+            "datePublished": "2026-10-06T00:00:00Z",
+            "assignee": [
+              "INTRADERM, LLC"
+            ],
+            "applicant": [
+              "INTRADERM, LLC"
+            ],
+            "source": "USPAT"
+          },
+          {
+            "guid": "US-12755819-B1",
+            "patentNumber": "12755819",
+            "documentId": "US 12755819 B1",
+            "title": "Macrophage activation syndromes severity prediction",
+            "datePublished": "2026-10-06T00:00:00Z",
+            "assignee": [
+              "Cerner Innovation, Inc."
+            ],
+            "applicant": [
+              "CERNER INNOVATION, INC."
+            ],
+            "source": "USPAT"
+          },
+          {
+            "guid": "US-12754304-B1",
+            "patentNumber": "12754304",
+            "documentId": "US 12754304 B1",
+            "title": "Postprocessing based high resolution RF systems",
+            "datePublished": "2026-10-06T00:00:00Z",
+            "assignee": [
+              "Scidea Research, Inc."
+            ],
+            "applicant": [
+              "Scidea Research, Inc."
+            ],
+            "source": "USPAT"
+          },
+          {
+            "guid": "US-12754972-B1",
+            "patentNumber": "12754972",
+            "documentId": "US 12754972 B1",
+            "title": "Machine learning modeling of software installation usage",
+            "datePublished": "2026-10-06T00:00:00Z",
+            "assignee": [
+              "Cisco Technology, Inc."
+            ],
+            "applicant": [
+              "Splunk Inc."
+            ],
+            "source": "USPAT"
+          },
+          {
+            "guid": "US-12754769-B1",
+            "patentNumber": "12754769",
+            "documentId": "US 12754769 B1",
+            "title": "Automated partitioning for one or more neural networks",
+            "datePublished": "2026-10-06T00:00:00Z",
+            "assignee": [
+              "NVIDIA Corporation"
+            ],
+            "applicant": [
+              "Nvidia Corporation"
+            ],
+            "source": "USPAT"
+          },
+          {
+            "guid": "US-12757358-B1",
+            "patentNumber": "12757358",
+            "documentId": "US 12757358 B1",
+            "title": "Data center cooling system using one or more cooling loops",
+            "datePublished": "2026-10-06T00:00:00Z",
+            "assignee": [
+              "NVIDIA Corporation"
+            ],
+            "applicant": [
+              "NVIDIA Corporation"
+            ],
+            "source": "USPAT"
+          },
+          {
+            "guid": "US-12755078-B1",
+            "patentNumber": "12755078",
+            "documentId": "US 12755078 B1",
+            "title": "Helper assertion guidance for circuit design verification",
+            "datePublished": "2026-10-06T00:00:00Z",
+            "assignee": [
+              "Cadence Design Systems, Inc."
+            ],
+            "applicant": [
+              "Cadence Design Systems, Inc."
+            ],
+            "source": "USPAT"
+          },
+          {
+            "guid": "US-12752964-B1",
+            "patentNumber": "12752964",
+            "documentId": "US 12752964 B1",
+            "title": "Standing tote with stacking or sliding lid",
+            "datePublished": "2026-10-06T00:00:00Z",
+            "assignee": [
+              "Packit, LLC"
+            ],
+            "applicant": [
+              "Packit, LLC"
+            ],
+            "source": "USPAT"
+          },
+          {
+            "guid": "US-12755201-B1",
+            "patentNumber": "12755201",
+            "documentId": "US 12755201 B1",
+            "title": "Training machine learning models using privacy preserving fairness regularization",
+            "datePublished": "2026-10-06T00:00:00Z",
+            "assignee": [
+              "Amazon Technologies, Inc."
+            ],
+            "applicant": [
+              "Amazon Technologies, Inc."
+            ],
+            "source": "USPAT"
+          },
+          {
+            "guid": "US-12754443-B1",
+            "patentNumber": "12754443",
+            "documentId": "US 12754443 B1",
+            "title": "Rapidly reversible and wavelength-tunable photochromic compositions, systems, and methods",
+            "datePublished": "2026-10-06T00:00:00Z",
+            "assignee": [
+              "HRL Laboratories, LLC"
+            ],
+            "applicant": [
+              "HRL Laboratories, LLC"
+            ],
+            "source": "USPAT"
+          },
+          {
+            "guid": "US-12754761-B1",
+            "patentNumber": "12754761",
+            "documentId": "US 12754761 B1",
+            "title": "Workflow orchestration based on idempotent activities and read-only activities",
+            "datePublished": "2026-10-06T00:00:00Z",
+            "assignee": [
+              "STRIPE, LLC"
+            ],
+            "applicant": [
+              "STRIPE, LLC"
+            ],
+            "source": "USPAT"
+          },
+          {
+            "guid": "US-12754424-B1",
+            "patentNumber": "12754424",
+            "documentId": "US 12754424 B1",
+            "title": "Display devices with one-dimensional pupil replication",
+            "datePublished": "2026-10-06T00:00:00Z",
+            "assignee": [
+              "Apple Inc."
+            ],
+            "applicant": [
+              "Apple Inc."
+            ],
+            "source": "USPAT"
+          },
+          {
+            "guid": "US-RE51060-E",
+            "patentNumber": "RE51060",
+            "documentId": "US RE51060 E",
+            "title": "System providing faster and more efficient data communication",
+            "datePublished": "2026-10-06T00:00:00Z",
+            "assignee": [
+              "BRIGHT DATA LTD."
+            ],
+            "applicant": [
+              "Bright Data Ltd."
+            ],
+            "source": "USPAT"
+          },
+          {
+            "guid": "US-12752169-B1",
+            "patentNumber": "12752169",
+            "documentId": "US 12752169 B1",
+            "title": "Swim stage trainer",
+            "datePublished": "2026-10-06T00:00:00Z",
+            "assignee": [],
+            "applicant": [
+              "Trombetta; Todd"
+            ],
+            "source": "USPAT"
+          },
+          {
+            "guid": "US-12756104-B1",
+            "patentNumber": "12756104",
+            "documentId": "US 12756104 B1",
+            "title": "Low-profile magneto-electric dipole antenna",
+            "datePublished": "2026-10-06T00:00:00Z",
+            "assignee": [
+              "LOCKHEED MARTIN CORPORATION"
+            ],
+            "applicant": [
+              "Lockheed Martin Corporation"
+            ],
+            "source": "USPAT"
+          },
+          {
+            "guid": "US-12755513-B1",
+            "patentNumber": "12755513",
+            "documentId": "US 12755513 B1",
+            "title": "Non-product detection in smart shopping carts",
+            "datePublished": "2026-10-06T00:00:00Z",
+            "assignee": [
+              "Amazon Technologies, Inc."
+            ],
+            "applicant": [
+              "Amazon Technologies, Inc."
+            ],
+            "source": "USPAT"
+          },
+          {
+            "guid": "US-12757255-B1",
+            "patentNumber": "12757255",
+            "documentId": "US 12757255 B1",
+            "title": "Network contention prediction",
+            "datePublished": "2026-10-06T00:00:00Z",
+            "assignee": [
+              "NVIDIA Corporation"
+            ],
+            "applicant": [
+              "NVIDIA Corporation"
+            ],
+            "source": "USPAT"
+          },
+          {
+            "guid": "US-12756150-B1",
+            "patentNumber": "12756150",
+            "documentId": "US 12756150 B1",
+            "title": "Ensemble light source",
+            "datePublished": "2026-10-06T00:00:00Z",
+            "assignee": [
+              "KYOCERA SLD Laser, Inc."
+            ],
+            "applicant": [
+              "KYOCERA SLD Laser, Inc."
+            ],
+            "source": "USPAT"
+          },
+          {
+            "guid": "US-12754602-B1",
+            "patentNumber": "12754602",
+            "documentId": "US 12754602 B1",
+            "title": "Unlocking XR glasses",
+            "datePublished": "2026-10-06T00:00:00Z",
+            "assignee": [
+              "Snap Inc."
+            ],
+            "applicant": [
+              "Snap Inc."
+            ],
+            "source": "USPAT"
+          },
+          {
+            "guid": "US-12752898-B1",
+            "patentNumber": "12752898",
+            "documentId": "US 12752898 B1",
+            "title": "Power systems and methods for controlling power for marine vessels",
+            "datePublished": "2026-10-06T00:00:00Z",
+            "assignee": [
+              "Brunswick Corporation"
+            ],
+            "applicant": [
+              "Brunswick Corporation"
+            ],
+            "source": "USPAT"
+          }
+        ]
+      },
+      "retry_after_ms": null,
+      "attempts": 3
+    }
+  },
+  "caller_bounds": null,
+  "input_mode_id": null
+}

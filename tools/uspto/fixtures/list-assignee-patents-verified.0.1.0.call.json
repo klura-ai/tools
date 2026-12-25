@@ -1,0 +1,453 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "call",
+  "version": "0.1.0",
+  "capability": "list_assignee_patents",
+  "input": {
+    "assignee": "Apple Inc.",
+    "page": "0",
+    "page_size": "20"
+  },
+  "responses": [
+    {
+      "strategy_id": "list_assignee_patents_v1",
+      "response": {
+        "status": 200,
+        "headers": {},
+        "media_type": "application/json",
+        "body_kind": "json_object",
+        "body": {
+          "assignee": "Apple Inc.",
+          "totalMatchingFamilies": 28797,
+          "page": 0,
+          "pageSize": 20,
+          "returned": 20,
+          "patents": [
+            {
+              "guid": "US-12756912-B1",
+              "patentNumber": "12756912",
+              "documentId": "US 12756912 B1",
+              "title": "Organic substrate for placing components of a camera",
+              "datePublished": "2026-10-06T00:00:00Z",
+              "assignee": [
+                "Apple Inc."
+              ]
+            },
+            {
+              "guid": "US-12756242-B1",
+              "patentNumber": "12756242",
+              "documentId": "US 12756242 B1",
+              "title": "Wireless power devices with conductive shielding structures",
+              "datePublished": "2026-10-06T00:00:00Z",
+              "assignee": [
+                "Apple Inc."
+              ]
+            },
+            {
+              "guid": "US-12754606-B1",
+              "patentNumber": "12754606",
+              "documentId": "US 12754606 B1",
+              "title": "Adaptive gaze activation regions for visual elements",
+              "datePublished": "2026-10-06T00:00:00Z",
+              "assignee": [
+                "Apple Inc."
+              ]
+            },
+            {
+              "guid": "US-D1151694-S",
+              "patentNumber": "D1151694",
+              "documentId": "US D1151694 S",
+              "title": "Display screen or portion thereof with graphical user interface",
+              "datePublished": "2026-10-06T00:00:00Z",
+              "assignee": [
+                "Apple Inc."
+              ]
+            },
+            {
+              "guid": "US-12755084-B1",
+              "patentNumber": "12755084",
+              "documentId": "US 12755084 B1",
+              "title": "Presenting a visual representation of audible signal data based on environment appearance",
+              "datePublished": "2026-10-06T00:00:00Z",
+              "assignee": [
+                "Apple Inc."
+              ]
+            },
+            {
+              "guid": "US-12754424-B1",
+              "patentNumber": "12754424",
+              "documentId": "US 12754424 B1",
+              "title": "Display devices with one-dimensional pupil replication",
+              "datePublished": "2026-10-06T00:00:00Z",
+              "assignee": [
+                "Apple Inc."
+              ]
+            },
+            {
+              "guid": "US-12754375-B1",
+              "patentNumber": "12754375",
+              "documentId": "US 12754375 B1",
+              "title": "Waveguide display having phase compensation layers",
+              "datePublished": "2026-10-06T00:00:00Z",
+              "assignee": [
+                "Apple Inc."
+              ]
+            },
+            {
+              "guid": "US-12754620-B1",
+              "patentNumber": "12754620",
+              "documentId": "US 12754620 B1",
+              "title": "Display of user interfaces based on motion",
+              "datePublished": "2026-10-06T00:00:00Z",
+              "assignee": [
+                "Apple Inc."
+              ]
+            },
+            {
+              "guid": "US-12756509-B2",
+              "patentNumber": "12756509",
+              "documentId": "US 12756509 B2",
+              "title": "Reference signal measurement mechanisms during secondary cell activation in new radio",
+              "datePublished": "2026-10-06T00:00:00Z",
+              "assignee": [
+                "Apple Inc."
+              ]
+            },
+            {
+              "guid": "US-12755483-B2",
+              "patentNumber": "12755483",
+              "documentId": "US 12755483 B2",
+              "title": "Devices, methods and graphical user interfaces for preview of computer-generated virtual objects for extended reality applications",
+              "datePublished": "2026-10-06T00:00:00Z",
+              "assignee": [
+                "Apple Inc."
+              ]
+            },
+            {
+              "guid": "US-12757067-B2",
+              "patentNumber": "12757067",
+              "documentId": "US 12757067 B2",
+              "title": "Optimizing bitrate adaption to sudden bandwidth changes based on inferred network characteristics",
+              "datePublished": "2026-10-06T00:00:00Z",
+              "assignee": [
+                "Apple Inc."
+              ]
+            },
+            {
+              "guid": "US-12757085-B2",
+              "patentNumber": "12757085",
+              "documentId": "US 12757085 B2",
+              "title": "Cell detection and measurement for reduced capability UE with eDRX in idle and inactive mode",
+              "datePublished": "2026-10-06T00:00:00Z",
+              "assignee": [
+                "APPLE INC."
+              ]
+            },
+            {
+              "guid": "US-12757144-B2",
+              "patentNumber": "12757144",
+              "documentId": "US 12757144 B2",
+              "title": "Gradual timing adjustment for wireless devices in a non-terrestrial network",
+              "datePublished": "2026-10-06T00:00:00Z",
+              "assignee": [
+                "Apple Inc."
+              ]
+            },
+            {
+              "guid": "US-12755083-B2",
+              "patentNumber": "12755083",
+              "documentId": "US 12755083 B2",
+              "title": "Manipulation of handwritten content on an electronic device",
+              "datePublished": "2026-10-06T00:00:00Z",
+              "assignee": [
+                "Apple Inc."
+              ]
+            },
+            {
+              "guid": "US-12754435-B2",
+              "patentNumber": "12754435",
+              "documentId": "US 12754435 B2",
+              "title": "Adjustable band of wearable electronic device",
+              "datePublished": "2026-10-06T00:00:00Z",
+              "assignee": [
+                "APPLE INC."
+              ]
+            },
+            {
+              "guid": "US-12757162-B2",
+              "patentNumber": "12757162",
+              "documentId": "US 12757162 B2",
+              "title": "Paging timing collision control",
+              "datePublished": "2026-10-06T00:00:00Z",
+              "assignee": [
+                "APPLE INC."
+              ]
+            },
+            {
+              "guid": "US-12754615-B2",
+              "patentNumber": "12754615",
+              "documentId": "US 12754615 B2",
+              "title": "Indirect motion mapping pipeline and pinch centroid",
+              "datePublished": "2026-10-06T00:00:00Z",
+              "assignee": [
+                "Apple Inc."
+              ]
+            },
+            {
+              "guid": "US-12755667-B2",
+              "patentNumber": "12755667",
+              "documentId": "US 12755667 B2",
+              "title": "Systems and methods for compensating for scan signal induced odd-even row mismatch",
+              "datePublished": "2026-10-06T00:00:00Z",
+              "assignee": [
+                "Apple Inc."
+              ]
+            },
+            {
+              "guid": "US-12756224-B2",
+              "patentNumber": "12756224",
+              "documentId": "US 12756224 B2",
+              "title": "Techniques for managing energy forecasts",
+              "datePublished": "2026-10-06T00:00:00Z",
+              "assignee": [
+                "APPLE INC."
+              ]
+            },
+            {
+              "guid": "US-12756987-B2",
+              "patentNumber": "12756987",
+              "documentId": "US 12756987 B2",
+              "title": "Method and system for estimating parameters",
+              "datePublished": "2026-10-06T00:00:00Z",
+              "assignee": [
+                "Apple Inc."
+              ]
+            }
+          ]
+        },
+        "target_requests": 3
+      }
+    }
+  ],
+  "expected": {
+    "result": {
+      "kind": "outcome",
+      "outcome_id": "list_assignee_patents_result",
+      "outcome_class": "success",
+      "case_id": "list_assignee_patents_ok",
+      "data": {
+        "assignee": "Apple Inc.",
+        "totalMatchingFamilies": 28797,
+        "page": 0,
+        "pageSize": 20,
+        "returned": 20,
+        "patents": [
+          {
+            "guid": "US-12756912-B1",
+            "patentNumber": "12756912",
+            "documentId": "US 12756912 B1",
+            "title": "Organic substrate for placing components of a camera",
+            "datePublished": "2026-10-06T00:00:00Z",
+            "assignee": [
+              "Apple Inc."
+            ]
+          },
+          {
+            "guid": "US-12756242-B1",
+            "patentNumber": "12756242",
+            "documentId": "US 12756242 B1",
+            "title": "Wireless power devices with conductive shielding structures",
+            "datePublished": "2026-10-06T00:00:00Z",
+            "assignee": [
+              "Apple Inc."
+            ]
+          },
+          {
+            "guid": "US-12754606-B1",
+            "patentNumber": "12754606",
+            "documentId": "US 12754606 B1",
+            "title": "Adaptive gaze activation regions for visual elements",
+            "datePublished": "2026-10-06T00:00:00Z",
+            "assignee": [
+              "Apple Inc."
+            ]
+          },
+          {
+            "guid": "US-D1151694-S",
+            "patentNumber": "D1151694",
+            "documentId": "US D1151694 S",
+            "title": "Display screen or portion thereof with graphical user interface",
+            "datePublished": "2026-10-06T00:00:00Z",
+            "assignee": [
+              "Apple Inc."
+            ]
+          },
+          {
+            "guid": "US-12755084-B1",
+            "patentNumber": "12755084",
+            "documentId": "US 12755084 B1",
+            "title": "Presenting a visual representation of audible signal data based on environment appearance",
+            "datePublished": "2026-10-06T00:00:00Z",
+            "assignee": [
+              "Apple Inc."
+            ]
+          },
+          {
+            "guid": "US-12754424-B1",
+            "patentNumber": "12754424",
+            "documentId": "US 12754424 B1",
+            "title": "Display devices with one-dimensional pupil replication",
+            "datePublished": "2026-10-06T00:00:00Z",
+            "assignee": [
+              "Apple Inc."
+            ]
+          },
+          {
+            "guid": "US-12754375-B1",
+            "patentNumber": "12754375",
+            "documentId": "US 12754375 B1",
+            "title": "Waveguide display having phase compensation layers",
+            "datePublished": "2026-10-06T00:00:00Z",
+            "assignee": [
+              "Apple Inc."
+            ]
+          },
+          {
+            "guid": "US-12754620-B1",
+            "patentNumber": "12754620",
+            "documentId": "US 12754620 B1",
+            "title": "Display of user interfaces based on motion",
+            "datePublished": "2026-10-06T00:00:00Z",
+            "assignee": [
+              "Apple Inc."
+            ]
+          },
+          {
+            "guid": "US-12756509-B2",
+            "patentNumber": "12756509",
+            "documentId": "US 12756509 B2",
+            "title": "Reference signal measurement mechanisms during secondary cell activation in new radio",
+            "datePublished": "2026-10-06T00:00:00Z",
+            "assignee": [
+              "Apple Inc."
+            ]
+          },
+          {
+            "guid": "US-12755483-B2",
+            "patentNumber": "12755483",
+            "documentId": "US 12755483 B2",
+            "title": "Devices, methods and graphical user interfaces for preview of computer-generated virtual objects for extended reality applications",
+            "datePublished": "2026-10-06T00:00:00Z",
+            "assignee": [
+              "Apple Inc."
+            ]
+          },
+          {
+            "guid": "US-12757067-B2",
+            "patentNumber": "12757067",
+            "documentId": "US 12757067 B2",
+            "title": "Optimizing bitrate adaption to sudden bandwidth changes based on inferred network characteristics",
+            "datePublished": "2026-10-06T00:00:00Z",
+            "assignee": [
+              "Apple Inc."
+            ]
+          },
+          {
+            "guid": "US-12757085-B2",
+            "patentNumber": "12757085",
+            "documentId": "US 12757085 B2",
+            "title": "Cell detection and measurement for reduced capability UE with eDRX in idle and inactive mode",
+            "datePublished": "2026-10-06T00:00:00Z",
+            "assignee": [
+              "APPLE INC."
+            ]
+          },
+          {
+            "guid": "US-12757144-B2",
+            "patentNumber": "12757144",
+            "documentId": "US 12757144 B2",
+            "title": "Gradual timing adjustment for wireless devices in a non-terrestrial network",
+            "datePublished": "2026-10-06T00:00:00Z",
+            "assignee": [
+              "Apple Inc."
+            ]
+          },
+          {
+            "guid": "US-12755083-B2",
+            "patentNumber": "12755083",
+            "documentId": "US 12755083 B2",
+            "title": "Manipulation of handwritten content on an electronic device",
+            "datePublished": "2026-10-06T00:00:00Z",
+            "assignee": [
+              "Apple Inc."
+            ]
+          },
+          {
+            "guid": "US-12754435-B2",
+            "patentNumber": "12754435",
+            "documentId": "US 12754435 B2",
+            "title": "Adjustable band of wearable electronic device",
+            "datePublished": "2026-10-06T00:00:00Z",
+            "assignee": [
+              "APPLE INC."
+            ]
+          },
+          {
+            "guid": "US-12757162-B2",
+            "patentNumber": "12757162",
+            "documentId": "US 12757162 B2",
+            "title": "Paging timing collision control",
+            "datePublished": "2026-10-06T00:00:00Z",
+            "assignee": [
+              "APPLE INC."
+            ]
+          },
+          {
+            "guid": "US-12754615-B2",
+            "patentNumber": "12754615",
+            "documentId": "US 12754615 B2",
+            "title": "Indirect motion mapping pipeline and pinch centroid",
+            "datePublished": "2026-10-06T00:00:00Z",
+            "assignee": [
+              "Apple Inc."
+            ]
+          },
+          {
+            "guid": "US-12755667-B2",
+            "patentNumber": "12755667",
+            "documentId": "US 12755667 B2",
+            "title": "Systems and methods for compensating for scan signal induced odd-even row mismatch",
+            "datePublished": "2026-10-06T00:00:00Z",
+            "assignee": [
+              "Apple Inc."
+            ]
+          },
+          {
+            "guid": "US-12756224-B2",
+            "patentNumber": "12756224",
+            "documentId": "US 12756224 B2",
+            "title": "Techniques for managing energy forecasts",
+            "datePublished": "2026-10-06T00:00:00Z",
+            "assignee": [
+              "APPLE INC."
+            ]
+          },
+          {
+            "guid": "US-12756987-B2",
+            "patentNumber": "12756987",
+            "documentId": "US 12756987 B2",
+            "title": "Method and system for estimating parameters",
+            "datePublished": "2026-10-06T00:00:00Z",
+            "assignee": [
+              "Apple Inc."
+            ]
+          }
+        ]
+      },
+      "retry_after_ms": null,
+      "attempts": 3
+    }
+  },
+  "caller_bounds": null,
+  "input_mode_id": null
+}
