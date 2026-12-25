@@ -27,14 +27,28 @@
           "input": {
             "project": "sphinx"
           }
+        },
+        {
+          "input": {
+            "project": "pip",
+            "page": 2,
+            "page_size": 5
+          }
+        },
+        {
+          "input": {
+            "project": "pip",
+            "page": 1,
+            "page_size": 5
+          }
         }
       ]
     }
   },
   "checked": {
-    "version": "0.1.3",
+    "version": "0.1.4",
     "date": "2026-12-25",
-    "source_sha256": "f9aa9cf012bdf379810c9f7461fbd254e9eb45ef7c574ca9050be1225a3a9a1c",
-    "cases_sha256": "dd9ab1b76b71b3ca32303a139d46f7dcd25152727d6481b0c7f6a9733a159036"
+    "source_sha256": "82ba0f6d1ecbb345db15744a7790369a943500f7c40062c1df610dd03adf98a7",
+    "cases_sha256": "8df23ba7bba0e932fe274e39553e1a79a3cab4c7bfa91d85f884ae2b68b9ffae"
   }
 }
