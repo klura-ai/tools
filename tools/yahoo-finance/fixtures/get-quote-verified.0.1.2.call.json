@@ -1,0 +1,61 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "call",
+  "version": "0.1.2",
+  "capability": "get_quote",
+  "input": {
+    "ticker": "AAPL"
+  },
+  "responses": [
+    {
+      "strategy_id": "get_quote_v1",
+      "response": {
+        "status": 200,
+        "headers": {},
+        "media_type": "application/json",
+        "body_kind": "json_object",
+        "body": {
+          "symbol": "AAPL",
+          "exchange": "NMS",
+          "currency": "USD",
+          "market_time": 1795467601,
+          "price": 349.08,
+          "change": 6.52,
+          "change_percent": 1.903,
+          "volume": 56997299,
+          "day_range": {
+            "low": 345.442,
+            "high": 352.6
+          }
+        },
+        "target_requests": 1
+      }
+    }
+  ],
+  "expected": {
+    "result": {
+      "kind": "outcome",
+      "outcome_id": "get_quote_result",
+      "outcome_class": "success",
+      "case_id": "get_quote_ok",
+      "data": {
+        "symbol": "AAPL",
+        "exchange": "NMS",
+        "currency": "USD",
+        "market_time": 1795467601,
+        "price": 349.08,
+        "change": 6.52,
+        "change_percent": 1.903,
+        "volume": 56997299,
+        "day_range": {
+          "low": 345.442,
+          "high": 352.6
+        }
+      },
+      "retry_after_ms": null,
+      "attempts": 1
+    }
+  },
+  "caller_bounds": null,
+  "input_mode_id": null
+}

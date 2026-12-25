@@ -1,0 +1,838 @@
+{
+  "package_source_schema_version": 1,
+  "package": {
+    "package_schema_version": 1,
+    "package_id": "yahoo-finance",
+    "version": "0.1.2",
+    "authentication_contracts": {},
+    "capabilities": {
+      "get_company_profile": {
+        "description": "Sector, industry, headcount, description and officers for one ticker.",
+        "visibility": "public",
+        "effect": "read",
+        "authentication": {
+          "mode": "none"
+        },
+        "request_origins": [],
+        "navigation_origins": [
+          "https://query2.finance.yahoo.com"
+        ],
+        "origin_traffic_policies": [
+          {
+            "origin": "https://query2.finance.yahoo.com",
+            "max_concurrency": 1,
+            "requests_per_second": 1,
+            "burst": 1,
+            "min_delay_ms": 1000,
+            "max_redirect_hops": 2,
+            "circuit_breaker": {
+              "transient_failure_threshold": 2,
+              "transient_window_ms": 30000,
+              "cooldown_ms": 60000
+            }
+          }
+        ],
+        "browser_resources": {
+          "egress_rules": [
+            {
+              "rule_id": "navigation_v1_test_getcrumb",
+              "phase": "navigation",
+              "origin": "https://query2.finance.yahoo.com",
+              "methods": [
+                "GET"
+              ],
+              "route": {
+                "path": {
+                  "kind": "exact",
+                  "value": "/v1/test/getcrumb"
+                },
+                "query": {
+                  "kind": "none"
+                }
+              },
+              "resource_types": [
+                "document"
+              ],
+              "max_requests": 4,
+              "max_encoded_request_body_bytes": 0,
+              "max_encoded_response_bytes": 8388608
+            },
+            {
+              "rule_id": "page_script_v10_finance_quotesummary",
+              "phase": "page_script",
+              "origin": "https://query2.finance.yahoo.com",
+              "methods": [
+                "GET"
+              ],
+              "route": {
+                "path": {
+                  "kind": "prefix",
+                  "value": "/v10/finance/quoteSummary/"
+                },
+                "query": {
+                  "kind": "keys",
+                  "required": [],
+                  "allowed": [
+                    "crumb",
+                    "modules"
+                  ]
+                }
+              },
+              "resource_types": [
+                "fetch",
+                "xhr"
+              ],
+              "max_requests": 6,
+              "max_encoded_request_body_bytes": 0,
+              "max_encoded_response_bytes": 8388608
+            }
+          ],
+          "max_requests_per_browser_task": 10,
+          "max_encoded_request_body_bytes_per_browser_task": 0,
+          "max_encoded_response_bytes_per_browser_task": 33554432,
+          "max_proxy_wire_bytes_per_browser_task": 67108864,
+          "max_single_request_body_bytes": 0,
+          "max_single_response_bytes": 8388608,
+          "service_workers": "block",
+          "downloads": "block",
+          "popups": "block",
+          "websockets": "block",
+          "webtransport": "block",
+          "webrtc_direct_egress": "block",
+          "browser_cache": "block"
+        },
+        "max_target_requests_per_call": 10,
+        "max_encoded_outcome_bytes": 8192,
+        "call_timeouts": {
+          "per_request_timeout_ms": 30000,
+          "total_timeout_ms": 90000
+        },
+        "call_retry_policy": {
+          "max_retries": 0,
+          "on": [],
+          "base_delay_ms": 100,
+          "max_delay_ms": 100,
+          "jitter_ratio": 0,
+          "honor_structural_retry_after": false
+        },
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "ticker": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "ticker"
+          ],
+          "additionalProperties": false
+        },
+        "outcomes": [
+          {
+            "outcome_id": "get_company_profile_result",
+            "class": "success",
+            "output_schema": {
+              "type": "object",
+              "properties": {
+                "ticker": {
+                  "type": "string"
+                },
+                "company_name": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "exchange": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "quote_type": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "sector": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "sector_key": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "industry": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "industry_key": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "headcount": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "description": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "officers": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "title": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "age": {
+                        "type": "number",
+                        "nullable": true
+                      },
+                      "year_born": {
+                        "type": "number",
+                        "nullable": true
+                      },
+                      "fiscal_year": {
+                        "type": "number",
+                        "nullable": true
+                      },
+                      "total_pay": {
+                        "type": "number",
+                        "nullable": true
+                      },
+                      "exercised_value": {
+                        "type": "number",
+                        "nullable": true
+                      },
+                      "unexercised_value": {
+                        "type": "number",
+                        "nullable": true
+                      }
+                    },
+                    "required": [],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "ticker",
+                "officers"
+              ],
+              "additionalProperties": false
+            },
+            "cases": [
+              {
+                "case_id": "get_company_profile_ok",
+                "strategy_ids": [
+                  "get_company_profile_v1"
+                ],
+                "matcher": {
+                  "op": "all",
+                  "items": [
+                    {
+                      "op": "status_in",
+                      "values": [
+                        200
+                      ]
+                    },
+                    {
+                      "op": "body_kind",
+                      "value": "json_object"
+                    }
+                  ]
+                },
+                "projection": {
+                  "kind": "body"
+                },
+                "assertions": [],
+                "retry_after": null
+              }
+            ]
+          }
+        ],
+        "control": null,
+        "collection": null,
+        "strategies": [
+          {
+            "kind": "browser_page_script",
+            "strategy_id": "get_company_profile_v1",
+            "url": {
+              "op": "literal",
+              "value": "https://query2.finance.yahoo.com/v1/test/getcrumb"
+            },
+            "wait": {
+              "kind": "dom_content_loaded"
+            },
+            "interaction": null,
+            "program": {
+              "source": "async (args) => { const crumb=(document.body?.innerText||document.documentElement?.innerText||\"\").trim();if(!crumb)throw new Error(\"missing crumb\");const r=await fetch(\"/v10/finance/quoteSummary/\"+encodeURIComponent(args.ticker)+\"?modules=assetProfile%2CquoteType&crumb=\"+encodeURIComponent(crumb),{credentials:\"include\"});if(!r.ok)throw new Error(\"profile \"+r.status);const j=await r.json(),x=j?.quoteSummary?.result?.[0];if(!x?.assetProfile)throw new Error(\"no profile\");const p=x.assetProfile,q=x.quoteType||{};return {ticker:q.symbol||null,company_name:q.longName||q.shortName||null,exchange:q.exchange||null,quote_type:q.quoteType||null,sector:p.sector||null,sector_key:p.sectorKey||null,industry:p.industry||null,industry_key:p.industryKey||null,headcount:Number.isFinite(p.fullTimeEmployees)?p.fullTimeEmployees:null,description:p.longBusinessSummary||null,officers:(p.companyOfficers||[]).slice(0,12).map(o=>({name:o.name||null,title:o.title||null,age:Number.isFinite(o.age)?o.age:null,year_born:Number.isFinite(o.yearBorn)?o.yearBorn:null,fiscal_year:Number.isFinite(o.fiscalYear)?o.fiscalYear:null,total_pay:o.totalPay&&Number.isFinite(o.totalPay.raw)?o.totalPay.raw:null,exercised_value:o.exercisedValue&&Number.isFinite(o.exercisedValue.raw)?o.exercisedValue.raw:null,unexercised_value:o.unexercisedValue&&Number.isFinite(o.unexercisedValue.raw)?o.unexercisedValue.raw:null}))}; }",
+              "source_digest": null,
+              "arguments": {
+                "op": "object",
+                "fields": {
+                  "ticker": {
+                    "op": "to_string",
+                    "value": {
+                      "op": "input",
+                      "pointer": "/ticker"
+                    }
+                  }
+                }
+              },
+              "result_shape": {
+                "kind": "object",
+                "required_keys": [
+                  "officers",
+                  "ticker"
+                ]
+              },
+              "expect": {
+                "wait": null,
+                "egress_rule_ids": [
+                  "page_script_v10_finance_quotesummary"
+                ],
+                "minimum_matching_requests": 0,
+                "maximum_matching_requests": 6
+              },
+              "request_body_limits": {
+                "max_encoded_request_body_bytes_per_script": 0,
+                "max_single_request_body_bytes": 0,
+                "max_encoded_request_body_bytes_by_rule": {
+                  "page_script_v10_finance_quotesummary": 0
+                }
+              }
+            },
+            "prerequisites": [],
+            "replay": "safe_read"
+          }
+        ]
+      },
+      "get_quote": {
+        "description": "Current price, change, volume and day range for one ticker.",
+        "visibility": "public",
+        "effect": "read",
+        "authentication": {
+          "mode": "none"
+        },
+        "request_origins": [],
+        "navigation_origins": [
+          "https://query1.finance.yahoo.com"
+        ],
+        "origin_traffic_policies": [
+          {
+            "origin": "https://query1.finance.yahoo.com",
+            "max_concurrency": 1,
+            "requests_per_second": 1,
+            "burst": 1,
+            "min_delay_ms": 1000,
+            "max_redirect_hops": 2,
+            "circuit_breaker": {
+              "transient_failure_threshold": 2,
+              "transient_window_ms": 30000,
+              "cooldown_ms": 60000
+            }
+          }
+        ],
+        "browser_resources": {
+          "egress_rules": [
+            {
+              "rule_id": "navigation_v8_finance_chart_ticker",
+              "phase": "navigation",
+              "origin": "https://query1.finance.yahoo.com",
+              "methods": [
+                "GET"
+              ],
+              "route": {
+                "path": {
+                  "kind": "prefix",
+                  "value": "/v8/finance/chart/"
+                },
+                "query": {
+                  "kind": "keys",
+                  "required": [
+                    "interval",
+                    "range"
+                  ],
+                  "allowed": [
+                    "interval",
+                    "range"
+                  ]
+                }
+              },
+              "resource_types": [
+                "document"
+              ],
+              "max_requests": 4,
+              "max_encoded_request_body_bytes": 0,
+              "max_encoded_response_bytes": 8388608
+            }
+          ],
+          "max_requests_per_browser_task": 4,
+          "max_encoded_request_body_bytes_per_browser_task": 0,
+          "max_encoded_response_bytes_per_browser_task": 16777216,
+          "max_proxy_wire_bytes_per_browser_task": 33554432,
+          "max_single_request_body_bytes": 0,
+          "max_single_response_bytes": 8388608,
+          "service_workers": "block",
+          "downloads": "block",
+          "popups": "block",
+          "websockets": "block",
+          "webtransport": "block",
+          "webrtc_direct_egress": "block",
+          "browser_cache": "block"
+        },
+        "max_target_requests_per_call": 4,
+        "max_encoded_outcome_bytes": 4096,
+        "call_timeouts": {
+          "per_request_timeout_ms": 30000,
+          "total_timeout_ms": 90000
+        },
+        "call_retry_policy": {
+          "max_retries": 0,
+          "on": [],
+          "base_delay_ms": 100,
+          "max_delay_ms": 100,
+          "jitter_ratio": 0,
+          "honor_structural_retry_after": false
+        },
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "ticker": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "ticker"
+          ],
+          "additionalProperties": false
+        },
+        "outcomes": [
+          {
+            "outcome_id": "get_quote_result",
+            "class": "success",
+            "output_schema": {
+              "type": "object",
+              "properties": {
+                "symbol": {
+                  "type": "string"
+                },
+                "exchange": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "currency": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "market_time": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "price": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "change": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "change_percent": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "volume": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "day_range": {
+                  "type": "object",
+                  "properties": {
+                    "low": {
+                      "type": "number",
+                      "nullable": true
+                    },
+                    "high": {
+                      "type": "number",
+                      "nullable": true
+                    }
+                  },
+                  "required": [],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "symbol",
+                "day_range"
+              ],
+              "additionalProperties": false
+            },
+            "cases": [
+              {
+                "case_id": "get_quote_ok",
+                "strategy_ids": [
+                  "get_quote_v1"
+                ],
+                "matcher": {
+                  "op": "all",
+                  "items": [
+                    {
+                      "op": "status_in",
+                      "values": [
+                        200
+                      ]
+                    },
+                    {
+                      "op": "body_kind",
+                      "value": "json_object"
+                    }
+                  ]
+                },
+                "projection": {
+                  "kind": "body"
+                },
+                "assertions": [],
+                "retry_after": null
+              }
+            ]
+          }
+        ],
+        "control": null,
+        "collection": null,
+        "strategies": [
+          {
+            "kind": "browser_page_script",
+            "strategy_id": "get_quote_v1",
+            "url": {
+              "op": "concat",
+              "values": [
+                {
+                  "op": "literal",
+                  "value": "https://query1.finance.yahoo.com/v8/finance/chart/"
+                },
+                {
+                  "op": "to_string",
+                  "value": {
+                    "op": "input",
+                    "pointer": "/ticker"
+                  }
+                },
+                {
+                  "op": "literal",
+                  "value": "?range=1d&interval=1d"
+                }
+              ]
+            },
+            "wait": {
+              "kind": "dom_content_loaded"
+            },
+            "interaction": null,
+            "program": {
+              "source": "async (args) => await ((()=>{const j=JSON.parse(document.body.innerText);const m=j.chart.result[0].meta;const change=Number((m.regularMarketPrice-m.chartPreviousClose).toFixed(10));return {symbol:m.symbol,exchange:m.exchangeName,currency:m.currency,market_time:m.regularMarketTime,price:m.regularMarketPrice,change,change_percent:m.regularMarketChangePercent,volume:m.regularMarketVolume,day_range:{low:m.regularMarketDayLow,high:m.regularMarketDayHigh}}})())",
+              "source_digest": null,
+              "arguments": {
+                "op": "object",
+                "fields": {
+                  "ticker": {
+                    "op": "to_string",
+                    "value": {
+                      "op": "input",
+                      "pointer": "/ticker"
+                    }
+                  }
+                }
+              },
+              "result_shape": {
+                "kind": "object",
+                "required_keys": [
+                  "day_range",
+                  "symbol"
+                ]
+              },
+              "expect": {
+                "wait": null,
+                "egress_rule_ids": [],
+                "minimum_matching_requests": 0,
+                "maximum_matching_requests": 0
+              },
+              "request_body_limits": {
+                "max_encoded_request_body_bytes_per_script": 0,
+                "max_single_request_body_bytes": 0,
+                "max_encoded_request_body_bytes_by_rule": {}
+              }
+            },
+            "prerequisites": [],
+            "replay": "safe_read"
+          }
+        ]
+      },
+      "list_ticker_news": {
+        "description": "Recent news items for one ticker with source, headline and timestamp.",
+        "visibility": "public",
+        "effect": "read",
+        "authentication": {
+          "mode": "none"
+        },
+        "request_origins": [],
+        "navigation_origins": [
+          "https://finance.yahoo.com"
+        ],
+        "origin_traffic_policies": [
+          {
+            "origin": "https://finance.yahoo.com",
+            "max_concurrency": 1,
+            "requests_per_second": 1,
+            "burst": 1,
+            "min_delay_ms": 1000,
+            "max_redirect_hops": 2,
+            "circuit_breaker": {
+              "transient_failure_threshold": 2,
+              "transient_window_ms": 30000,
+              "cooldown_ms": 60000
+            }
+          }
+        ],
+        "browser_resources": {
+          "egress_rules": [
+            {
+              "rule_id": "navigation_quote_ticker_news",
+              "phase": "navigation",
+              "origin": "https://finance.yahoo.com",
+              "methods": [
+                "GET"
+              ],
+              "route": {
+                "path": {
+                  "kind": "prefix",
+                  "value": "/quote/"
+                },
+                "query": {
+                  "kind": "none"
+                }
+              },
+              "resource_types": [
+                "document"
+              ],
+              "max_requests": 4,
+              "max_encoded_request_body_bytes": 0,
+              "max_encoded_response_bytes": 8388608
+            }
+          ],
+          "max_requests_per_browser_task": 4,
+          "max_encoded_request_body_bytes_per_browser_task": 0,
+          "max_encoded_response_bytes_per_browser_task": 16777216,
+          "max_proxy_wire_bytes_per_browser_task": 33554432,
+          "max_single_request_body_bytes": 0,
+          "max_single_response_bytes": 8388608,
+          "service_workers": "block",
+          "downloads": "block",
+          "popups": "block",
+          "websockets": "block",
+          "webtransport": "block",
+          "webrtc_direct_egress": "block",
+          "browser_cache": "block"
+        },
+        "max_target_requests_per_call": 4,
+        "max_encoded_outcome_bytes": 8192,
+        "call_timeouts": {
+          "per_request_timeout_ms": 30000,
+          "total_timeout_ms": 90000
+        },
+        "call_retry_policy": {
+          "max_retries": 0,
+          "on": [],
+          "base_delay_ms": 100,
+          "max_delay_ms": 100,
+          "jitter_ratio": 0,
+          "honor_structural_retry_after": false
+        },
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "ticker": {
+              "type": "string"
+            },
+            "page": {
+              "type": "number"
+            },
+            "page_size": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "ticker",
+            "page",
+            "page_size"
+          ],
+          "additionalProperties": false
+        },
+        "outcomes": [
+          {
+            "outcome_id": "list_ticker_news_result",
+            "class": "success",
+            "output_schema": {
+              "type": "object",
+              "properties": {
+                "ticker": {
+                  "type": "string"
+                },
+                "page": {
+                  "type": "number"
+                },
+                "page_size": {
+                  "type": "number"
+                },
+                "items": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "source_id": {
+                        "type": "string"
+                      },
+                      "source": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "headline": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "timestamp": {
+                        "type": "string",
+                        "nullable": true
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "source_id"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "ticker",
+                "page",
+                "page_size",
+                "items"
+              ],
+              "additionalProperties": false
+            },
+            "cases": [
+              {
+                "case_id": "list_ticker_news_ok",
+                "strategy_ids": [
+                  "list_ticker_news_v1"
+                ],
+                "matcher": {
+                  "op": "all",
+                  "items": [
+                    {
+                      "op": "status_in",
+                      "values": [
+                        200
+                      ]
+                    },
+                    {
+                      "op": "body_kind",
+                      "value": "json_object"
+                    }
+                  ]
+                },
+                "projection": {
+                  "kind": "body"
+                },
+                "assertions": [],
+                "retry_after": null
+              }
+            ]
+          }
+        ],
+        "control": null,
+        "collection": null,
+        "strategies": [
+          {
+            "kind": "browser_page_script",
+            "strategy_id": "list_ticker_news_v1",
+            "url": {
+              "op": "concat",
+              "values": [
+                {
+                  "op": "literal",
+                  "value": "https://finance.yahoo.com/quote/"
+                },
+                {
+                  "op": "to_string",
+                  "value": {
+                    "op": "input",
+                    "pointer": "/ticker"
+                  }
+                },
+                {
+                  "op": "literal",
+                  "value": "/news/"
+                }
+              ]
+            },
+            "wait": {
+              "kind": "dom_content_loaded"
+            },
+            "interaction": null,
+            "program": {
+              "source": "async (args) => await ((()=>{const page=+args.page,size=+args.page_size,all=Array.from(document.querySelectorAll('a[data-yga]')).map(a=>{try{const y=JSON.parse(a.dataset.yga);if(y.yModuleName!==\"qsp-news\"||y.yLinkElement!==\"hdln\"||!y.yDestinationContentUUID)return null;const row=a.closest(\"section\"),lines=row.innerText.split(\"\\n\").map(x=>x.trim()).filter(Boolean),time=lines.find(x=>/^(?:\\d+\\s*(?:m|h|d)|just now)\\s+ago$/i.test(x))||\"\";return{id:y.yDestinationContentUUID,source_id:y.yDestinationContentPartner||y.yContentPartner,source:y.yContentPartner||y.yDestinationContentPartner,headline:y.yLinkText||a.textContent.trim(),timestamp:time}}catch{return null}}).filter(Boolean),start=(page-1)*size;return{ticker:args.ticker,page,page_size:size,items:all.slice(start,start+size)}})())",
+              "source_digest": null,
+              "arguments": {
+                "op": "object",
+                "fields": {
+                  "ticker": {
+                    "op": "to_string",
+                    "value": {
+                      "op": "input",
+                      "pointer": "/ticker"
+                    }
+                  },
+                  "page": {
+                    "op": "input",
+                    "pointer": "/page"
+                  },
+                  "page_size": {
+                    "op": "input",
+                    "pointer": "/page_size"
+                  }
+                }
+              },
+              "result_shape": {
+                "kind": "object",
+                "required_keys": [
+                  "items",
+                  "page",
+                  "page_size",
+                  "ticker"
+                ]
+              },
+              "expect": {
+                "wait": null,
+                "egress_rule_ids": [],
+                "minimum_matching_requests": 0,
+                "maximum_matching_requests": 0
+              },
+              "request_body_limits": {
+                "max_encoded_request_body_bytes_per_script": 0,
+                "max_single_request_body_bytes": 0,
+                "max_encoded_request_body_bytes_by_rule": {}
+              }
+            },
+            "prerequisites": [],
+            "replay": "safe_read"
+          }
+        ]
+      }
+    }
+  }
+}
