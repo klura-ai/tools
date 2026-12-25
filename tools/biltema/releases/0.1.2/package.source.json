@@ -1,0 +1,916 @@
+{
+  "package_source_schema_version": 1,
+  "package": {
+    "package_schema_version": 1,
+    "package_id": "biltema",
+    "version": "0.1.2",
+    "authentication_contracts": {},
+    "capabilities": {
+      "list_category_products": {
+        "description": "Products in one category with name and price.",
+        "visibility": "public",
+        "effect": "read",
+        "authentication": {
+          "mode": "none"
+        },
+        "request_origins": [],
+        "navigation_origins": [
+          "https://www.biltema.se"
+        ],
+        "origin_traffic_policies": [
+          {
+            "origin": "https://www.biltema.se",
+            "max_concurrency": 1,
+            "requests_per_second": 1,
+            "burst": 1,
+            "min_delay_ms": 1000,
+            "max_redirect_hops": 2,
+            "circuit_breaker": {
+              "transient_failure_threshold": 2,
+              "transient_window_ms": 30000,
+              "cooldown_ms": 60000
+            }
+          }
+        ],
+        "browser_resources": {
+          "egress_rules": [
+            {
+              "rule_id": "navigation_root",
+              "phase": "navigation",
+              "origin": "https://www.biltema.se",
+              "methods": [
+                "GET"
+              ],
+              "route": {
+                "path": {
+                  "kind": "exact",
+                  "value": "/"
+                },
+                "query": {
+                  "kind": "none"
+                }
+              },
+              "resource_types": [
+                "document"
+              ],
+              "max_requests": 4,
+              "max_encoded_request_body_bytes": 0,
+              "max_encoded_response_bytes": 8388608
+            },
+            {
+              "rule_id": "page_script_api_productlisting_getproductlistings",
+              "phase": "page_script",
+              "origin": "https://www.biltema.se",
+              "methods": [
+                "GET"
+              ],
+              "route": {
+                "path": {
+                  "kind": "prefix",
+                  "value": "/api/productlisting/getproductlistings/"
+                },
+                "query": {
+                  "kind": "none"
+                }
+              },
+              "resource_types": [
+                "fetch",
+                "xhr"
+              ],
+              "max_requests": 6,
+              "max_encoded_request_body_bytes": 0,
+              "max_encoded_response_bytes": 8388608
+            }
+          ],
+          "max_requests_per_browser_task": 10,
+          "max_encoded_request_body_bytes_per_browser_task": 0,
+          "max_encoded_response_bytes_per_browser_task": 33554432,
+          "max_proxy_wire_bytes_per_browser_task": 67108864,
+          "max_single_request_body_bytes": 0,
+          "max_single_response_bytes": 8388608,
+          "service_workers": "block",
+          "downloads": "block",
+          "popups": "block",
+          "websockets": "block",
+          "webtransport": "block",
+          "webrtc_direct_egress": "block",
+          "browser_cache": "block"
+        },
+        "max_target_requests_per_call": 10,
+        "max_encoded_outcome_bytes": 4096,
+        "call_timeouts": {
+          "per_request_timeout_ms": 30000,
+          "total_timeout_ms": 90000
+        },
+        "call_retry_policy": {
+          "max_retries": 0,
+          "on": [],
+          "base_delay_ms": 100,
+          "max_delay_ms": 100,
+          "jitter_ratio": 0,
+          "honor_structural_retry_after": false
+        },
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "categoryId": {
+              "type": "number"
+            },
+            "page": {
+              "type": "number"
+            },
+            "pageSize": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "categoryId"
+          ],
+          "additionalProperties": false
+        },
+        "outcomes": [
+          {
+            "outcome_id": "list_category_products_result",
+            "class": "success",
+            "output_schema": {
+              "type": "object",
+              "properties": {
+                "categoryId": {
+                  "type": "string"
+                },
+                "categoryName": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "totalProducts": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "page": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "pageSize": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "products": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "name": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "price": {
+                        "type": "number",
+                        "nullable": true
+                      },
+                      "currency": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "articleNumber": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "relativeUrl": {
+                        "type": "string",
+                        "nullable": true
+                      }
+                    },
+                    "required": [],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "categoryId",
+                "products"
+              ],
+              "additionalProperties": false
+            },
+            "cases": [
+              {
+                "case_id": "list_category_products_ok",
+                "strategy_ids": [
+                  "list_category_products_v1"
+                ],
+                "matcher": {
+                  "op": "all",
+                  "items": [
+                    {
+                      "op": "status_in",
+                      "values": [
+                        200
+                      ]
+                    },
+                    {
+                      "op": "body_kind",
+                      "value": "json_object"
+                    }
+                  ]
+                },
+                "projection": {
+                  "kind": "body"
+                },
+                "assertions": [],
+                "retry_after": null
+              }
+            ]
+          }
+        ],
+        "control": null,
+        "collection": null,
+        "strategies": [
+          {
+            "kind": "browser_page_script",
+            "strategy_id": "list_category_products_v1",
+            "url": {
+              "op": "literal",
+              "value": "https://www.biltema.se/"
+            },
+            "wait": {
+              "kind": "dom_content_loaded"
+            },
+            "interaction": null,
+            "program": {
+              "source": "async (args) => { for (const k of [\"page\",\"pageSize\"]) { if (args[k] === '' || args[k] === null) delete args[k]; } return (async (args) => { const norm=(v)=>{if (v===undefined||v===null) return v; let s=String(v); s=s.replace(/^\"+|\"+$/g,''); const n=Number(s); return Number.isFinite(n) && s.trim()!=='' ? n : s;};\nconst categoryId = norm(args.categoryId);\nconst page = norm(args.page) || 1;\nconst pageSize = Math.min(Math.max(norm(args.pageSize) || 20, 1), 50);\nconst res = await fetch('/api/productlisting/getproductlistings/' + encodeURIComponent(String(categoryId)) + '/1/sv/100', {credentials: 'omit'});\nif (!res.ok) { throw new Error('http_' + res.status); }\nconst data = await res.json();\nconst all = Array.isArray(data.products) ? data.products : [];\nconst start = (page - 1) * pageSize;\nconst slice = all.slice(start, start + pageSize);\nreturn {\n  categoryId: String(categoryId),\n  categoryName: data.pageName || null,\n  totalProducts: all.length,\n  page: page,\n  pageSize: pageSize,\n  products: slice.map(function(p){\n    return {\n      id: p.id,\n      name: p.name,\n      price: p.priceRaw,\n      currency: p.currencySymbol || null,\n      articleNumber: (p.firstArticle && p.firstArticle.idFriendlyName) || null,\n      relativeUrl: p.relativeUrl || null\n    };\n  })\n}; })(args); }",
+              "source_digest": null,
+              "arguments": {
+                "op": "input",
+                "pointer": ""
+              },
+              "result_shape": {
+                "kind": "object",
+                "required_keys": [
+                  "categoryId",
+                  "products"
+                ]
+              },
+              "expect": {
+                "wait": null,
+                "egress_rule_ids": [
+                  "page_script_api_productlisting_getproductlistings"
+                ],
+                "minimum_matching_requests": 0,
+                "maximum_matching_requests": 6
+              },
+              "request_body_limits": {
+                "max_encoded_request_body_bytes_per_script": 0,
+                "max_single_request_body_bytes": 0,
+                "max_encoded_request_body_bytes_by_rule": {
+                  "page_script_api_productlisting_getproductlistings": 0
+                }
+              }
+            },
+            "prerequisites": [],
+            "replay": "safe_read"
+          }
+        ]
+      },
+      "get_product_details": {
+        "description": "One product with description, specifications, price and availability.",
+        "visibility": "public",
+        "effect": "read",
+        "authentication": {
+          "mode": "none"
+        },
+        "request_origins": [],
+        "navigation_origins": [
+          "https://www.biltema.se"
+        ],
+        "origin_traffic_policies": [
+          {
+            "origin": "https://www.biltema.se",
+            "max_concurrency": 1,
+            "requests_per_second": 1,
+            "burst": 1,
+            "min_delay_ms": 1000,
+            "max_redirect_hops": 2,
+            "circuit_breaker": {
+              "transient_failure_threshold": 2,
+              "transient_window_ms": 30000,
+              "cooldown_ms": 60000
+            }
+          }
+        ],
+        "browser_resources": {
+          "egress_rules": [
+            {
+              "rule_id": "navigation_productid",
+              "phase": "navigation",
+              "origin": "https://www.biltema.se",
+              "methods": [
+                "GET"
+              ],
+              "route": {
+                "path": {
+                  "kind": "prefix",
+                  "value": "/"
+                },
+                "query": {
+                  "kind": "none"
+                }
+              },
+              "resource_types": [
+                "document"
+              ],
+              "max_requests": 4,
+              "max_encoded_request_body_bytes": 0,
+              "max_encoded_response_bytes": 8388608
+            }
+          ],
+          "max_requests_per_browser_task": 4,
+          "max_encoded_request_body_bytes_per_browser_task": 0,
+          "max_encoded_response_bytes_per_browser_task": 16777216,
+          "max_proxy_wire_bytes_per_browser_task": 33554432,
+          "max_single_request_body_bytes": 0,
+          "max_single_response_bytes": 8388608,
+          "service_workers": "block",
+          "downloads": "block",
+          "popups": "block",
+          "websockets": "block",
+          "webtransport": "block",
+          "webrtc_direct_egress": "block",
+          "browser_cache": "block"
+        },
+        "max_target_requests_per_call": 4,
+        "max_encoded_outcome_bytes": 4096,
+        "call_timeouts": {
+          "per_request_timeout_ms": 30000,
+          "total_timeout_ms": 90000
+        },
+        "call_retry_policy": {
+          "max_retries": 0,
+          "on": [],
+          "base_delay_ms": 100,
+          "max_delay_ms": 100,
+          "jitter_ratio": 0,
+          "honor_structural_retry_after": false
+        },
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "productId": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "productId"
+          ],
+          "additionalProperties": false
+        },
+        "outcomes": [
+          {
+            "outcome_id": "get_product_details_result",
+            "class": "success",
+            "output_schema": {
+              "type": "object",
+              "properties": {
+                "productId": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "description": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "url": {
+                  "type": "string"
+                },
+                "category": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "name": {
+                      "type": "string",
+                      "nullable": true
+                    }
+                  },
+                  "required": [],
+                  "additionalProperties": false
+                },
+                "manufacturer": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "address": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "description": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "contact": {
+                      "type": "string",
+                      "nullable": true
+                    }
+                  },
+                  "required": [],
+                  "additionalProperties": false
+                },
+                "article": {
+                  "type": "object",
+                  "properties": {
+                    "number": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "friendlyName": {
+                      "type": "string",
+                      "nullable": true
+                    }
+                  },
+                  "required": [],
+                  "additionalProperties": false
+                },
+                "price": {
+                  "type": "object",
+                  "properties": {
+                    "currency": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "incVat": {
+                      "type": "number",
+                      "nullable": true
+                    },
+                    "exVat": {
+                      "type": "number",
+                      "nullable": true
+                    },
+                    "previousPrice": {
+                      "type": "number",
+                      "nullable": true
+                    },
+                    "isPriceReduced": {
+                      "type": "boolean",
+                      "nullable": true
+                    }
+                  },
+                  "required": [],
+                  "additionalProperties": false
+                },
+                "availability": {
+                  "type": "object",
+                  "properties": {
+                    "isPhasedOut": {
+                      "type": "boolean",
+                      "nullable": true
+                    },
+                    "hidePhasedOut": {
+                      "type": "boolean",
+                      "nullable": true
+                    },
+                    "forSale": {
+                      "type": "boolean",
+                      "nullable": true
+                    }
+                  },
+                  "required": [],
+                  "additionalProperties": false
+                },
+                "specifications": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "propertyId": {
+                        "type": "number",
+                        "nullable": true
+                      },
+                      "name": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "value": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "unit": {
+                        "type": "string",
+                        "nullable": true
+                      }
+                    },
+                    "required": [],
+                    "additionalProperties": false
+                  }
+                },
+                "images": {
+                  "type": "object",
+                  "properties": {
+                    "main": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "mainLarge": {
+                      "type": "string",
+                      "nullable": true
+                    }
+                  },
+                  "required": [],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "productId",
+                "url",
+                "category",
+                "manufacturer",
+                "article",
+                "price",
+                "availability",
+                "specifications",
+                "images"
+              ],
+              "additionalProperties": false
+            },
+            "cases": [
+              {
+                "case_id": "get_product_details_ok",
+                "strategy_ids": [
+                  "get_product_details_v1"
+                ],
+                "matcher": {
+                  "op": "all",
+                  "items": [
+                    {
+                      "op": "status_in",
+                      "values": [
+                        200
+                      ]
+                    },
+                    {
+                      "op": "body_kind",
+                      "value": "json_object"
+                    }
+                  ]
+                },
+                "projection": {
+                  "kind": "body"
+                },
+                "assertions": [],
+                "retry_after": null
+              }
+            ]
+          }
+        ],
+        "control": null,
+        "collection": null,
+        "strategies": [
+          {
+            "kind": "browser_page_script",
+            "strategy_id": "get_product_details_v1",
+            "url": {
+              "op": "concat",
+              "values": [
+                {
+                  "op": "literal",
+                  "value": "https://www.biltema.se/"
+                },
+                {
+                  "op": "to_string",
+                  "value": {
+                    "op": "input",
+                    "pointer": "/productId"
+                  }
+                }
+              ]
+            },
+            "wait": {
+              "kind": "dom_content_loaded"
+            },
+            "interaction": null,
+            "program": {
+              "source": "async (args) => JSON.parse(await (async (args) => await ((async () => {\n  function poll(fn, tries=20){ return new Promise((resolve) => { const check=()=>{ const v=fn(); if(v) return resolve(v); if(--tries<=0) return resolve(null); setTimeout(check,100); }; check(); }); }\n  const pd = await poll(() => window.productData);\n  if (!pd) throw new Error('productData not found');\n  const a = pd.singleArticle || {};\n  const idMatch = (pd.mainImageUrl || '').match(/\\/product\\/xlarge\\/(\\d+)\\//);\n  const cfg = document.querySelector('#react__config__field');\n  const result = {\n    productId: idMatch ? idMatch[1] : null,\n    name: pd.displayName || null,\n    description: pd.description || null,\n    url: pd.externalUrl || null,\n    category: { id: pd.categoryId || null, name: pd.categoryName || null },\n    manufacturer: pd.manufacturer || null,\n    article: { number: a.articleNumber || null, friendlyName: a.articleNumberFriendlyName || null },\n    price: { currency: cfg ? cfg.dataset.currency : null, incVat: a.priceIncVAT ?? null, exVat: a.priceExVAT ?? null, previousPrice: a.previousPrice ?? null, isPriceReduced: !!a.isPriceReduced },\n    availability: { isPhasedOut: !!a.isPhasedOut, hidePhasedOut: !!pd.hidePhasedOut, forSale: !(a.isPhasedOut), replacedBy: a.replacedBy || null },\n    specifications: (pd.technicalProperties || []).map(p => ({ propertyId: p.propertyId, name: p.name, value: p.value, unit: p.unit || null, additionalFreetextValue: p.additionalFreetextValue || null })),\n    images: { main: pd.mainImageUrl || null, mainLarge: pd.mainLargeImageUrl || null }\n  };\n  return JSON.stringify(result);\n})()))(args))",
+              "source_digest": null,
+              "arguments": {
+                "op": "object",
+                "fields": {}
+              },
+              "result_shape": {
+                "kind": "object",
+                "required_keys": []
+              },
+              "expect": {
+                "wait": null,
+                "egress_rule_ids": [],
+                "minimum_matching_requests": 0,
+                "maximum_matching_requests": 0
+              },
+              "request_body_limits": {
+                "max_encoded_request_body_bytes_per_script": 0,
+                "max_single_request_body_bytes": 0,
+                "max_encoded_request_body_bytes_by_rule": {}
+              }
+            },
+            "prerequisites": [],
+            "replay": "safe_read"
+          }
+        ]
+      },
+      "search_products": {
+        "description": "Keyword search returning products with name, article number and price.",
+        "visibility": "public",
+        "effect": "read",
+        "authentication": {
+          "mode": "none"
+        },
+        "request_origins": [],
+        "navigation_origins": [
+          "https://find.biltema.com"
+        ],
+        "origin_traffic_policies": [
+          {
+            "origin": "https://find.biltema.com",
+            "max_concurrency": 1,
+            "requests_per_second": 1,
+            "burst": 1,
+            "min_delay_ms": 1000,
+            "max_redirect_hops": 2,
+            "circuit_breaker": {
+              "transient_failure_threshold": 2,
+              "transient_window_ms": 30000,
+              "cooldown_ms": 60000
+            }
+          }
+        ],
+        "browser_resources": {
+          "egress_rules": [
+            {
+              "rule_id": "navigation_v4_web_typeahead_100_sv",
+              "phase": "navigation",
+              "origin": "https://find.biltema.com",
+              "methods": [
+                "GET"
+              ],
+              "route": {
+                "path": {
+                  "kind": "exact",
+                  "value": "/v4/web/typeahead/100/sv/"
+                },
+                "query": {
+                  "kind": "keys",
+                  "required": [
+                    "IsPreferInStockAndNotPhasedOut",
+                    "from",
+                    "query",
+                    "sortBy",
+                    "sortDir",
+                    "take"
+                  ],
+                  "allowed": [
+                    "IsPreferInStockAndNotPhasedOut",
+                    "from",
+                    "query",
+                    "sortBy",
+                    "sortDir",
+                    "take"
+                  ]
+                }
+              },
+              "resource_types": [
+                "document"
+              ],
+              "max_requests": 4,
+              "max_encoded_request_body_bytes": 0,
+              "max_encoded_response_bytes": 8388608
+            }
+          ],
+          "max_requests_per_browser_task": 4,
+          "max_encoded_request_body_bytes_per_browser_task": 0,
+          "max_encoded_response_bytes_per_browser_task": 16777216,
+          "max_proxy_wire_bytes_per_browser_task": 33554432,
+          "max_single_request_body_bytes": 0,
+          "max_single_response_bytes": 8388608,
+          "service_workers": "block",
+          "downloads": "block",
+          "popups": "block",
+          "websockets": "block",
+          "webtransport": "block",
+          "webrtc_direct_egress": "block",
+          "browser_cache": "block"
+        },
+        "max_target_requests_per_call": 4,
+        "max_encoded_outcome_bytes": 4096,
+        "call_timeouts": {
+          "per_request_timeout_ms": 30000,
+          "total_timeout_ms": 90000
+        },
+        "call_retry_policy": {
+          "max_retries": 0,
+          "on": [],
+          "base_delay_ms": 100,
+          "max_delay_ms": 100,
+          "jitter_ratio": 0,
+          "honor_structural_retry_after": false
+        },
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "keyword": {
+              "type": "string"
+            },
+            "page": {
+              "type": "number"
+            },
+            "page_size": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "keyword",
+            "page",
+            "page_size"
+          ],
+          "additionalProperties": false
+        },
+        "outcomes": [
+          {
+            "outcome_id": "search_products_result",
+            "class": "success",
+            "output_schema": {
+              "type": "object",
+              "properties": {
+                "total": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "page": {
+                  "type": "number"
+                },
+                "page_size": {
+                  "type": "number"
+                },
+                "products": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "product_id": {
+                        "type": "number"
+                      },
+                      "name": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "article_number": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "price": {
+                        "type": "number",
+                        "nullable": true
+                      },
+                      "currency": {
+                        "type": "string",
+                        "nullable": true
+                      }
+                    },
+                    "required": [
+                      "product_id"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "page",
+                "page_size",
+                "products"
+              ],
+              "additionalProperties": false
+            },
+            "cases": [
+              {
+                "case_id": "search_products_ok",
+                "strategy_ids": [
+                  "search_products_v1"
+                ],
+                "matcher": {
+                  "op": "all",
+                  "items": [
+                    {
+                      "op": "status_in",
+                      "values": [
+                        200
+                      ]
+                    },
+                    {
+                      "op": "body_kind",
+                      "value": "json_object"
+                    }
+                  ]
+                },
+                "projection": {
+                  "kind": "body"
+                },
+                "assertions": [],
+                "retry_after": null
+              }
+            ]
+          }
+        ],
+        "control": null,
+        "collection": null,
+        "strategies": [
+          {
+            "kind": "browser_page_script",
+            "strategy_id": "search_products_v1",
+            "url": {
+              "op": "concat",
+              "values": [
+                {
+                  "op": "literal",
+                  "value": "https://find.biltema.com/v4/web/typeahead/100/sv/?query="
+                },
+                {
+                  "op": "url_encode",
+                  "value": {
+                    "op": "to_string",
+                    "value": {
+                      "op": "input",
+                      "pointer": "/keyword"
+                    }
+                  }
+                },
+                {
+                  "op": "literal",
+                  "value": "&from=0&take="
+                },
+                {
+                  "op": "url_encode",
+                  "value": {
+                    "op": "to_string",
+                    "value": {
+                      "op": "input",
+                      "pointer": "/page_size"
+                    }
+                  }
+                },
+                {
+                  "op": "literal",
+                  "value": "&IsPreferInStockAndNotPhasedOut=True&sortBy=recommended&sortDir=asc"
+                }
+              ]
+            },
+            "wait": {
+              "kind": "dom_content_loaded"
+            },
+            "interaction": null,
+            "program": {
+              "source": "async (args) => JSON.parse(await (async (args) => { const data=JSON.parse(document.body.innerText); const limit=Math.min(Number(args.page_size)||12,20); return JSON.stringify({total:data.totalNumberOfHits,page:1,page_size:limit,products:(data.documents||[]).slice(0,limit).map(p=>({product_id:p.id,name:p.name,article_number:p.firstArticleChild,price:p.priceRaw,currency:p.currency}))}); })(args))",
+              "source_digest": null,
+              "arguments": {
+                "op": "object",
+                "fields": {
+                  "page": {
+                    "op": "input",
+                    "pointer": "/page"
+                  },
+                  "page_size": {
+                    "op": "input",
+                    "pointer": "/page_size"
+                  }
+                }
+              },
+              "result_shape": {
+                "kind": "object",
+                "required_keys": []
+              },
+              "expect": {
+                "wait": null,
+                "egress_rule_ids": [],
+                "minimum_matching_requests": 0,
+                "maximum_matching_requests": 0
+              },
+              "request_body_limits": {
+                "max_encoded_request_body_bytes_per_script": 0,
+                "max_single_request_body_bytes": 0,
+                "max_encoded_request_body_bytes_by_rule": {}
+              }
+            },
+            "prerequisites": [],
+            "replay": "safe_read"
+          }
+        ]
+      }
+    }
+  }
+}

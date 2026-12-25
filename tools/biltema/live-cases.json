@@ -43,14 +43,21 @@
             "keyword": "cykellås"
           },
           "expect": "lås"
+        },
+        {
+          "input": {
+            "keyword": "hammare",
+            "page": 2,
+            "page_size": 5
+          }
         }
       ]
     }
   },
   "checked": {
-    "version": "0.1.2",
+    "version": "0.1.3",
     "date": "2026-12-25",
-    "source_sha256": "50821acc2f79e8fe2c838abfdc6060adc447e95433997f16fc90e8eab7ea3f22",
-    "cases_sha256": "607c3f91d50147a595e801b4c57205ac613c276974ba2ab4ad638d61af2f44b9"
+    "source_sha256": "77291abba38040077754cc66e7e5736323bde252641c176156f97f23ac752c9e",
+    "cases_sha256": "12c4c963f15451ee8696d897c7518a07ee3e7f5fb10155e1e871146192ae19c2"
   }
 }
