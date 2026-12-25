@@ -1,7 +1,7 @@
 {
   "fixture_schema_version": 1,
   "kind": "call",
-  "version": "0.1.7",
+  "version": "0.1.8",
   "capability": "search_indicators",
   "input": {
     "query": "population"
@@ -18,80 +18,80 @@
         "body_kind": "json_array",
         "body": [
           {
-            "name": "Rural population",
+            "code": "EG.ELC.ACCS.RU.ZS",
+            "name": "Access to electricity, rural (% of rural population)",
+            "source": {
+              "id": "2",
+              "name": "World Development Indicators"
+            }
+          },
+          {
             "code": "SP.RUR.TOTL",
+            "name": "Rural population",
             "source": {
               "id": "2",
               "name": "World Development Indicators"
             }
           },
           {
-            "name": "Rural population (% of total population)",
             "code": "SP.RUR.TOTL.ZS",
+            "name": "Rural population (% of total population)",
             "source": {
               "id": "2",
               "name": "World Development Indicators"
             }
           },
           {
-            "name": "Poverty headcount ratio at $3.00 a day (2021 PPP) (% of population)",
+            "code": "SP.RUR.TOTL.ZG",
+            "name": "Rural population growth (annual %)",
+            "source": {
+              "id": "2",
+              "name": "World Development Indicators"
+            }
+          },
+          {
+            "code": "EN.POP.EL5M.RU.ZS",
+            "name": "Rural population living in areas where elevation is below 5 meters (% of total population)",
+            "source": {
+              "id": "2",
+              "name": "World Development Indicators"
+            }
+          },
+          {
             "code": "SI.POV.DDAY",
+            "name": "Poverty headcount ratio at $3.00 a day (2021 PPP) (% of population)",
             "source": {
               "id": "2",
               "name": "World Development Indicators"
             }
           },
           {
-            "name": "Prevalence of HIV, total (% of population ages 15-49)",
             "code": "SH.DYN.AIDS.ZS",
+            "name": "Prevalence of HIV, total (% of population ages 15-49)",
             "source": {
               "id": "2",
               "name": "World Development Indicators"
             }
           },
           {
-            "name": "Access to electricity (% of population)",
             "code": "EG.ELC.ACCS.ZS",
+            "name": "Access to electricity (% of population)",
             "source": {
               "id": "2",
               "name": "World Development Indicators"
             }
           },
           {
-            "name": "Population growth (annual %)",
+            "code": "EN.CLC.MDAT.ZS",
+            "name": "Droughts, floods, extreme temperatures (% of population, average 1990-2009)",
+            "source": {
+              "id": "2",
+              "name": "World Development Indicators"
+            }
+          },
+          {
             "code": "SP.POP.GROW",
-            "source": {
-              "id": "2",
-              "name": "World Development Indicators"
-            }
-          },
-          {
-            "name": "Population in urban agglomerations of more than 1 million (% of total population)",
-            "code": "EN.URB.MCTY.TL.ZS",
-            "source": {
-              "id": "2",
-              "name": "World Development Indicators"
-            }
-          },
-          {
-            "name": "Population living in areas where elevation is below 5 meters (% of total population)",
-            "code": "EN.POP.EL5M.ZS",
-            "source": {
-              "id": "2",
-              "name": "World Development Indicators"
-            }
-          },
-          {
-            "name": "Population, total",
-            "code": "SP.POP.TOTL",
-            "source": {
-              "id": "2",
-              "name": "World Development Indicators"
-            }
-          },
-          {
-            "name": "Urban population",
-            "code": "SP.URB.TOTL",
+            "name": "Population growth (annual %)",
             "source": {
               "id": "2",
               "name": "World Development Indicators"
@@ -110,80 +110,80 @@
       "case_id": "search_indicators_ok",
       "data": [
         {
-          "name": "Rural population",
+          "code": "EG.ELC.ACCS.RU.ZS",
+          "name": "Access to electricity, rural (% of rural population)",
+          "source": {
+            "id": "2",
+            "name": "World Development Indicators"
+          }
+        },
+        {
           "code": "SP.RUR.TOTL",
+          "name": "Rural population",
           "source": {
             "id": "2",
             "name": "World Development Indicators"
           }
         },
         {
-          "name": "Rural population (% of total population)",
           "code": "SP.RUR.TOTL.ZS",
+          "name": "Rural population (% of total population)",
           "source": {
             "id": "2",
             "name": "World Development Indicators"
           }
         },
         {
-          "name": "Poverty headcount ratio at $3.00 a day (2021 PPP) (% of population)",
+          "code": "SP.RUR.TOTL.ZG",
+          "name": "Rural population growth (annual %)",
+          "source": {
+            "id": "2",
+            "name": "World Development Indicators"
+          }
+        },
+        {
+          "code": "EN.POP.EL5M.RU.ZS",
+          "name": "Rural population living in areas where elevation is below 5 meters (% of total population)",
+          "source": {
+            "id": "2",
+            "name": "World Development Indicators"
+          }
+        },
+        {
           "code": "SI.POV.DDAY",
+          "name": "Poverty headcount ratio at $3.00 a day (2021 PPP) (% of population)",
           "source": {
             "id": "2",
             "name": "World Development Indicators"
           }
         },
         {
-          "name": "Prevalence of HIV, total (% of population ages 15-49)",
           "code": "SH.DYN.AIDS.ZS",
+          "name": "Prevalence of HIV, total (% of population ages 15-49)",
           "source": {
             "id": "2",
             "name": "World Development Indicators"
           }
         },
         {
-          "name": "Access to electricity (% of population)",
           "code": "EG.ELC.ACCS.ZS",
+          "name": "Access to electricity (% of population)",
           "source": {
             "id": "2",
             "name": "World Development Indicators"
           }
         },
         {
-          "name": "Population growth (annual %)",
+          "code": "EN.CLC.MDAT.ZS",
+          "name": "Droughts, floods, extreme temperatures (% of population, average 1990-2009)",
+          "source": {
+            "id": "2",
+            "name": "World Development Indicators"
+          }
+        },
+        {
           "code": "SP.POP.GROW",
-          "source": {
-            "id": "2",
-            "name": "World Development Indicators"
-          }
-        },
-        {
-          "name": "Population in urban agglomerations of more than 1 million (% of total population)",
-          "code": "EN.URB.MCTY.TL.ZS",
-          "source": {
-            "id": "2",
-            "name": "World Development Indicators"
-          }
-        },
-        {
-          "name": "Population living in areas where elevation is below 5 meters (% of total population)",
-          "code": "EN.POP.EL5M.ZS",
-          "source": {
-            "id": "2",
-            "name": "World Development Indicators"
-          }
-        },
-        {
-          "name": "Population, total",
-          "code": "SP.POP.TOTL",
-          "source": {
-            "id": "2",
-            "name": "World Development Indicators"
-          }
-        },
-        {
-          "name": "Urban population",
-          "code": "SP.URB.TOTL",
+          "name": "Population growth (annual %)",
           "source": {
             "id": "2",
             "name": "World Development Indicators"
