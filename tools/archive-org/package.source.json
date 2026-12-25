@@ -3,7 +3,7 @@
   "package": {
     "package_schema_version": 1,
     "package_id": "archive-org",
-    "version": "0.1.1",
+    "version": "0.1.2",
     "authentication_contracts": {},
     "capabilities": {
       "list_collection_items": {
@@ -757,11 +757,54 @@
                     {
                       "op": "body_kind",
                       "value": "json_object"
+                    },
+                    {
+                      "op": "json_pointer",
+                      "pointer": "/files",
+                      "test": "type",
+                      "value": null,
+                      "expected_type": "array"
                     }
                   ]
                 },
                 "projection": {
                   "kind": "body"
+                },
+                "assertions": [],
+                "retry_after": null
+              }
+            ]
+          },
+          {
+            "outcome_id": "item_not_found",
+            "class": "domain_error",
+            "output_schema": null,
+            "cases": [
+              {
+                "case_id": "item_not_found",
+                "strategy_ids": [
+                  "get_item_details_v1"
+                ],
+                "matcher": {
+                  "op": "all",
+                  "items": [
+                    {
+                      "op": "status_in",
+                      "values": [
+                        200
+                      ]
+                    },
+                    {
+                      "op": "json_pointer",
+                      "pointer": "/state",
+                      "test": "equals",
+                      "value": "not_found",
+                      "expected_type": null
+                    }
+                  ]
+                },
+                "projection": {
+                  "kind": "none"
                 },
                 "assertions": [],
                 "retry_after": null
@@ -784,7 +827,7 @@
             },
             "interaction": null,
             "program": {
-              "source": "async (args) => JSON.parse(await (async (args) => { const identifier = String(args.identifier);\nconst page = Math.max(1, Number(args.page) || 1);\nconst pageSize = Math.max(1, Math.min(20, Number(args.page_size) || 5));\nconst response = await fetch(\"/metadata/\" + encodeURIComponent(identifier), {method:\"GET\", credentials:\"same-origin\"});\nif (!response.ok) throw new Error(\"metadata read failed: \" + response.status);\nconst data = await response.json();\nconst metadata = data.metadata || {};\nconst asArray = value => value == null ? [] : (Array.isArray(value) ? value : [value]).map(String);\nconst asText = value => value == null ? \"\" : (Array.isArray(value) ? value.map(String).join(\"\\n\") : String(value));\nconst files = Array.isArray(data.files) ? data.files : [];\nconst start = (page - 1) * pageSize;\nreturn JSON.stringify({identifier:String(metadata.identifier || data.identifier || identifier),title:asText(metadata.title),creator:asArray(metadata.creator),description:asText(metadata.description),subjects:asArray(metadata.subject),file_page:page,file_page_size:pageSize,file_total:files.length,files:files.slice(start,start+pageSize).map(file=>({name:String(file.name||\"\"),source:String(file.source||\"\"),format:String(file.format||\"\"),size_bytes:String(file.size||\"\"),md5:String(file.md5||\"\")}))}); })(args))",
+              "source": "async (args) => JSON.parse(await (async (args) => { const identifier = String(args.identifier);\nconst page = Math.max(1, Number(args.page) || 1);\nconst pageSize = Math.max(1, Math.min(20, Number(args.page_size) || 5));\nconst response = await fetch(\"/metadata/\" + encodeURIComponent(identifier), {method:\"GET\", credentials:\"same-origin\"});\nif (!response.ok) throw new Error(\"metadata read failed: \" + response.status);\nconst data = await response.json();\nif (!data.metadata) return JSON.stringify({state:\"not_found\"});\nconst metadata = data.metadata || {};\nconst asArray = value => value == null ? [] : (Array.isArray(value) ? value : [value]).map(String);\nconst asText = value => value == null ? \"\" : (Array.isArray(value) ? value.map(String).join(\"\\n\") : String(value));\nconst files = Array.isArray(data.files) ? data.files : [];\nconst start = (page - 1) * pageSize;\nreturn JSON.stringify({identifier:String(metadata.identifier || data.identifier || identifier),title:asText(metadata.title),creator:asArray(metadata.creator),description:asText(metadata.description),subjects:asArray(metadata.subject),file_page:page,file_page_size:pageSize,file_total:files.length,files:files.slice(start,start+pageSize).map(file=>({name:String(file.name||\"\"),source:String(file.source||\"\"),format:String(file.format||\"\"),size_bytes:String(file.size||\"\"),md5:String(file.md5||\"\")}))}); })(args))",
               "source_digest": null,
               "arguments": {
                 "op": "object",
