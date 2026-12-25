@@ -8,6 +8,12 @@
         {
           "input": {
             "query": "hörlurar"
+          },
+          "expect": "hörlurar|headset"
+        },
+        {
+          "input": {
+            "page": 2
           }
         }
       ]
@@ -19,8 +25,10 @@
         },
         {
           "input": {
+            "category_path": "ljud-bild/horlurar-headset",
             "page": "2"
-          }
+          },
+          "expect": "hörlurar|headset"
         }
       ]
     },
@@ -40,5 +48,11 @@
         }
       ]
     }
+  },
+  "checked": {
+    "version": "0.1.3",
+    "date": "2026-12-25",
+    "source_sha256": "eb51cbcbb2abd6e8e2803cdc9bd398ce96bb30605e9c147e39fd4afcec547825",
+    "cases_sha256": "93c24a49f719076ebfbbc499b32155a12009efa042833a986bf2947a8af29b3d"
   }
 }
