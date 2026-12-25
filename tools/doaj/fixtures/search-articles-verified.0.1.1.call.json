@@ -1,0 +1,917 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "call",
+  "version": "0.1.1",
+  "capability": "search_articles",
+  "input": {
+    "query": "climate"
+  },
+  "responses": [
+    {
+      "strategy_id": "search_articles_v1",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "media_type": "application/json",
+        "body_kind": "json_object",
+        "body": {
+          "total": 275280,
+          "page": 1,
+          "pageSize": 10,
+          "timestamp": "2026-11-23T14:30:33.262080Z",
+          "query": "climate",
+          "results": [
+            {
+              "last_updated": "2025-08-19T17:13:32Z",
+              "bibjson": {
+                "identifier": [
+                  {
+                    "id": "2045-7758",
+                    "type": "eissn"
+                  },
+                  {
+                    "id": "10.1002/ece3.8411",
+                    "type": "doi"
+                  }
+                ],
+                "journal": {
+                  "volume": "11",
+                  "number": "24",
+                  "country": "GB",
+                  "issns": [
+                    "2045-7758"
+                  ],
+                  "publisher": "Wiley",
+                  "language": [
+                    "EN"
+                  ],
+                  "title": "Ecology and Evolution"
+                },
+                "month": "12",
+                "end_page": "18150",
+                "keywords": [
+                  "Atlantic herring",
+                  "climate change",
+                  "ecosystem",
+                  "ecosystem‐based",
+                  "egg predation",
+                  "exploitation"
+                ],
+                "year": "2021",
+                "start_page": "18136",
+                "subject": [
+                  {
+                    "code": "QH540-549.5",
+                    "scheme": "LCC",
+                    "term": "Ecology"
+                  }
+                ],
+                "author": [
+                  {
+                    "affiliation": "Ocean Sciences Division Bedford Institute of Oceanography Dartmouth NS Canada",
+                    "name": "Daniel G. Boyce"
+                  },
+                  {
+                    "affiliation": "Ocean Sciences Division Bedford Institute of Oceanography Dartmouth NS Canada",
+                    "name": "Brian Petrie"
+                  },
+                  {
+                    "affiliation": "Ocean Sciences Division Bedford Institute of Oceanography Dartmouth NS Canada",
+                    "name": "Kenneth T. Frank"
+                  }
+                ],
+                "link": [
+                  {
+                    "content_type": "HTML",
+                    "type": "fulltext",
+                    "url": "https://doi.org/10.1002/ece3.8411"
+                  }
+                ],
+                "abstract": "Abstract Since 1960, landings of Atlantic herring have been the greatest of any marine species in Canada, surpassing Atlantic cod and accounting for 24% of the total seafood harvested in Atlantic Canada. The Scotian Shelf‐Bay of Fundy herring fisheries (NAFO Division 4VWX) is among Canada's oldest and drives this productivity, accounting for up to 75% of the total herring catch in some years. The stocks’ productivity and overall health have declined since 1965. Despite management measures to promote recovery implemented since 2003, biomass remains low and is declining. The factors that drive the productivity of 4VWX herring are primarily unresolved, likely impeding the effectiveness of management actions on this stock. We evaluated potential drivers of herring variability by analyzing 52 time‐series that describe the temporal and spatial evolution of the 4VWX herring population and the physical, ecological, and anthropogenic factors that could affect them using structural equation models. Variation in herring biomass was best accounted for by the exploitation rate's negative effect and the geographic distribution of fishing and recruitment. Thermal phenology and temperature adversely and egg predation positively impacted the early life stage mortality rate and, ultimately, adult biomass. These findings are broadly relevant to fisheries management, but particularly for 4VWX herring, where the current management approach does not consider their early life stage dynamics or assess them within the ecosystem or climate change contexts.",
+                "title": "Fishing, predation, and temperature drive herring decline in a large marine ecosystem"
+              },
+              "id": "000004687a3a411cb466625281f2ceb0",
+              "created_date": "2021-12-30T10:19:22Z"
+            },
+            {
+              "last_updated": "2025-08-19T16:14:52Z",
+              "bibjson": {
+                "identifier": [
+                  {
+                    "id": "2028-991X",
+                    "type": "pissn"
+                  },
+                  {
+                    "id": "2028-991X",
+                    "type": "eissn"
+                  }
+                ],
+                "journal": {
+                  "volume": "3",
+                  "number": "3",
+                  "country": "MA",
+                  "issns": [
+                    "2028-991X",
+                    "2550-4401"
+                  ],
+                  "publisher": "Institut Agronomique et Vétérinaire Hassan II",
+                  "language": [
+                    "EN",
+                    "FR"
+                  ],
+                  "title": "Revue Marocaine des Sciences Agronomiques et Vétérinaires"
+                },
+                "month": "12",
+                "end_page": "70",
+                "year": "2015",
+                "start_page": "67",
+                "subject": [
+                  {
+                    "code": "A",
+                    "scheme": "LCC",
+                    "term": "General Works"
+                  }
+                ],
+                "author": [
+                  {
+                    "affiliation": "Université Sidi Mohamed Ben Abdellah, Fez, Morocco",
+                    "name": "Khalid BOURAADA"
+                  }
+                ],
+                "link": [
+                  {
+                    "type": "fulltext",
+                    "url": "http://agrimaroc.org/index.php/Actes_IAVH2/article/view/383/347"
+                  }
+                ],
+                "abstract": "In the context of a dedicated entomological survey mission of mobile sandy formations (dunes, nebkhas ...) and fixed by various perennial grasses in eastern Morocco, a newly identified specimen of the genus Scarabaeus of male sex has particularly caught our attention. Indeed, the great family of Scarabaeoidea whose species are mostly attracted to dung feces dominates the dune ecosystems in terms of number of species and individuals. The great taxonomic richness is denoted in Bouârfa region. It is the same for the abundance of which the high values are noted in this desertic station (Bouârfa). The low numbers of beetles in Saïdia region is related to the isolation of this type of dune in the region it is due primarily to the influence of the Mediterranean climate.",
+                "title": "Une espèce nouvelle du genre Scarabaeus d’Afrique du Nord (Coleoptera : Scarabaeidae, Scarabaeini)"
+              },
+              "created_date": "2017-01-14T22:50:16Z",
+              "id": "00003e9989f84eaebc36f9ce9273a611"
+            },
+            {
+              "last_updated": "2025-08-19T16:50:34Z",
+              "bibjson": {
+                "identifier": [
+                  {
+                    "id": "2300-357X",
+                    "type": "eissn"
+                  },
+                  {
+                    "id": "10.5586/aa.1752",
+                    "type": "doi"
+                  }
+                ],
+                "journal": {
+                  "volume": "71",
+                  "number": "4",
+                  "country": "PL",
+                  "issns": [
+                    "0065-0951",
+                    "2300-357X"
+                  ],
+                  "publisher": "Polish Botanical Society",
+                  "language": [
+                    "EN"
+                  ],
+                  "title": "Acta Agrobotanica"
+                },
+                "month": "12",
+                "keywords": [
+                  "Ascophyllum nodosum",
+                  "abiotic stress",
+                  "Solanum melongena",
+                  "yield"
+                ],
+                "year": "2018",
+                "subject": [
+                  {
+                    "code": "S1-972",
+                    "scheme": "LCC",
+                    "term": "Agriculture (General)"
+                  }
+                ],
+                "author": [
+                  {
+                    "affiliation": "Department of Vegetable and Medicinal Plants, Faculty of Biotechnology and Horticulture, University of Agriculture in Krakow, Al. 29 Listopada 54, 31-425 Krakow",
+                    "name": "Alicja Pohl"
+                  },
+                  {
+                    "affiliation": "Department of Vegetable and Medicinal Plants, Faculty of Biotechnology and Horticulture, University of Agriculture in Krakow, Al. 29 Listopada 54, 31-425 Krakow",
+                    "name": "Aneta Grabowska"
+                  },
+                  {
+                    "affiliation": "Department of Vegetable and Medicinal Plants, Faculty of Biotechnology and Horticulture, University of Agriculture in Krakow, Al. 29 Listopada 54, 31-425 Krakow",
+                    "name": "Andrzej Kalisz"
+                  },
+                  {
+                    "affiliation": "Department of Vegetable and Medicinal Plants, Faculty of Biotechnology and Horticulture, University of Agriculture in Krakow, Al. 29 Listopada 54, 31-425 Krakow",
+                    "name": "Agnieszka Sękara"
+                  }
+                ],
+                "link": [
+                  {
+                    "content_type": "html",
+                    "type": "fulltext",
+                    "url": "https://pbsociety.org.pl/journals/index.php/aa/article/view/8351"
+                  }
+                ],
+                "abstract": "Seaweed extracts are widely used in agriculture as ecological focus substances applied to improve crop growth and quality. One of the primary benefits they bring is increased effectiveness of fruit setting as well as improved stress tolerance, essential for warm-climate crops cultivated in the nonoptimal environmental conditions of Northern and Central Europe. The aim of this study was a preliminary investigation of any genotype-dependent reaction of eggplant cultivars (Solanum melongena) to application of a standardized extract of the seaweed Ascophyllum nodosum (Göemar BM-86) under field conditions in Poland. The only statistically relevant result of this biostimulant was shown for cultivar ‘Flavine’ F1, where it positively affected the early crop yield and the number of fruits per plant. Fruit quality attributes, including antioxidant activity, as well as selected mineral contents, increased as an effect of biostimulant spraying. This reaction was specific for the cultivars investigated, and it was confirmed by significant differences in the main effects between biostimulant and control treatments for almost all the properties measured. The use of this A. nodosum extract suggested that there could be an improvement in fruit yield and quality in selected eggplant cultivars under field conditions in the temperate climatic zone.",
+                "title": "Preliminary screening of biostimulative effects of Göemar BM-86 on eggplant cultivars grown under field conditions in Poland"
+              },
+              "created_date": "2019-01-09T10:53:59Z",
+              "id": "0000dd5181804ae5b53076ffc69a831b"
+            },
+            {
+              "last_updated": "2025-08-19T22:20:17Z",
+              "bibjson": {
+                "identifier": [
+                  {
+                    "id": "10.1186/s12544-023-00577-2",
+                    "type": "doi"
+                  },
+                  {
+                    "id": "1866-8887",
+                    "type": "eissn"
+                  }
+                ],
+                "journal": {
+                  "volume": "15",
+                  "number": "1",
+                  "country": "GB",
+                  "issns": [
+                    "1866-8887",
+                    "1867-0717"
+                  ],
+                  "publisher": "SpringerOpen",
+                  "language": [
+                    "EN"
+                  ],
+                  "title": "European Transport Research Review"
+                },
+                "month": "3",
+                "end_page": "14",
+                "keywords": [
+                  "15-min city",
+                  "Compact city",
+                  "Accessibility, Mobility",
+                  "Social disadvantage",
+                  "Environmental pollution",
+                  "Traffic noise"
+                ],
+                "year": "2023",
+                "start_page": "1",
+                "subject": [
+                  {
+                    "code": "TA1001-1280",
+                    "scheme": "LCC",
+                    "term": "Transportation engineering"
+                  },
+                  {
+                    "code": "HE1-9990",
+                    "scheme": "LCC",
+                    "term": "Transportation and communications"
+                  }
+                ],
+                "author": [
+                  {
+                    "affiliation": "Technische Universität Dresden, Chair of Transport Ecology",
+                    "name": "Jan-Peter Glock"
+                  },
+                  {
+                    "affiliation": "Technische Universität Dresden, Chair of Transport Ecology",
+                    "name": "Julia Gerlach"
+                  }
+                ],
+                "link": [
+                  {
+                    "content_type": "HTML",
+                    "type": "fulltext",
+                    "url": "https://doi.org/10.1186/s12544-023-00577-2"
+                  }
+                ],
+                "abstract": "Abstract Cars are dominating urban traffic in cities around the world, even though daily trips in many cities are often realized with active modes of transportation or public transport. Urban transport planning processes need to adapt to this reality and the necessity of climate change mitigation. Against this background, the research project “Mobility Reporting”, a joint undertaking of the district Pankow in Berlin and researchers from TU Berlin and TU Dresden, established a new, goal-driven, and participative planning process. The process identified local mobility as one of the central planning goals. The 15-min city (FMC) was thus adduced as a benchmark to analyze the district’s current mobility system and development potential. We conducted extensive accessibility analyses to examine the status quo concerning the FMC. We calculated travel times to essential destinations in daily life by foot, public transport, and car. This analysis was accompanied by a mixed online and paper–pencil survey conducted to evaluate the perceived accessibility of people in Pankow. The survey results shed light on the question of which walking time thresholds constitute a “very good” or “good” accessibility. Further analyses included environmental and social variables, allowing us to check whether areas with different accessibility levels also differ regarding the socio-economic characteristics of their inhabitants. For example, do socially advantaged neighborhoods have better local accessibility? Is there a trade-off between exposure to environmental pollution and good accessibility? With this contribution, we shed light on what an FMC is and ought to be. Results from the survey support the normative and political vision of the FMC. Pankow generally offers the merits of a walkable city, showing the expected travel time differences between the dense inner city and the outskirts. Socially disadvantaged neighborhoods are not consistently less accessible. However, there seems to be a trade-off between good accessibility (especially PT accessibility) and correlated externalities of transport, namely air pollution and noise.",
+                "title": "Berlin Pankow: a 15-min city for everyone? A case study combining accessibility, traffic noise, air pollution, and socio-structural data"
+              },
+              "id": "00014186c13b43e5bbaaf71187a02e9c",
+              "created_date": "2023-03-22T10:18:42Z"
+            },
+            {
+              "last_updated": "2025-08-19T17:58:35Z",
+              "bibjson": {
+                "identifier": [
+                  {
+                    "id": "2405-6766",
+                    "type": "pissn"
+                  },
+                  {
+                    "id": "10.1016/j.fawpar.2022.e00154",
+                    "type": "doi"
+                  }
+                ],
+                "journal": {
+                  "volume": "27",
+                  "number": "",
+                  "country": "US",
+                  "issns": [
+                    "2405-6766"
+                  ],
+                  "publisher": "Elsevier",
+                  "language": [
+                    "EN"
+                  ],
+                  "title": "Food and Waterborne Parasitology"
+                },
+                "month": "06",
+                "end_page": "",
+                "keywords": [
+                  "Globalization",
+                  "Climate change",
+                  "Trichinella",
+                  "Epidemiology",
+                  "Human",
+                  "Zoonosis"
+                ],
+                "year": "2022",
+                "start_page": "e00154",
+                "subject": [
+                  {
+                    "code": "RC109-216",
+                    "scheme": "LCC",
+                    "term": "Infectious and parasitic diseases"
+                  }
+                ],
+                "author": [
+                  {
+                    "affiliation": "Department of Infectious Diseases, Istituto Superiore di Sanità, Rome, Italy",
+                    "name": "Edoardo Pozio"
+                  }
+                ],
+                "link": [
+                  {
+                    "type": "fulltext",
+                    "url": "http://www.sciencedirect.com/science/article/pii/S2405676622000117"
+                  }
+                ],
+                "abstract": "The main reservoir hosts of nematodes of the genus Trichinella are wild carnivores, although most human infections are caused by the consumption of pork. This group of zoonotic parasites completes the entire natural life cycle within the host organism. However, there is an important phase of the cycle that has only been highlighted in recent years and which concerns the permanence of the infecting larvae in the striated muscles of the host carcasses waiting to be ingested by a new host. To survive in this unique biological niche, Trichinella spp. larvae have developed an anaerobic metabolism for their survival in rotting carcasses and, for some species, a resistance to freezing for months or years in cold regions. Climate changes with increasingly temperatures and reduction of environmental humidity lower the survival time of larvae in host carcasses. In addition, environmental changes affect the biology and ecology of the main host species, reducing their number and age composition due to natural habitat fragmentation caused by increasing human settlements, extensive monocultures, increasing number of food animals, and reduction of trophic chains and biodiversity. All of these factors lead to a reduction in biological and environmental complexity that is the key to the natural host-parasite balance. In conclusion, Trichinella nematodes can be considered as an indicator of a health natural ecosystem.",
+                "title": "The impact of globalization and climate change on Trichinella spp. epidemiology"
+              },
+              "id": "0001461d7b4c44d09f88e19085a321e8",
+              "created_date": "2022-04-25T04:32:46Z"
+            },
+            {
+              "last_updated": "2025-08-19T19:18:09Z",
+              "bibjson": {
+                "identifier": [
+                  {
+                    "id": "0023-5830",
+                    "type": "pissn"
+                  },
+                  {
+                    "id": "2570-8619",
+                    "type": "eissn"
+                  },
+                  {
+                    "id": "10.18832/kp2006025",
+                    "type": "doi"
+                  }
+                ],
+                "journal": {
+                  "volume": "52",
+                  "number": "9",
+                  "country": "CZ",
+                  "issns": [
+                    "2570-8619"
+                  ],
+                  "publisher": "Research Institute of Brewing and Malting, Plc.",
+                  "language": [
+                    "CS",
+                    "EN"
+                  ],
+                  "title": "Kvasný průmysl"
+                },
+                "month": "9",
+                "end_page": "294",
+                "keywords": [
+                  "sustainable development"
+                ],
+                "year": "2006",
+                "start_page": "293",
+                "subject": [
+                  {
+                    "code": "TP500-660",
+                    "scheme": "LCC",
+                    "term": "Fermentation industries. Beverages. Alcohol"
+                  }
+                ],
+                "author": [
+                  {
+                    "name": "Lubomír NÁTR"
+                  }
+                ],
+                "link": [
+                  {
+                    "content_type": "html",
+                    "type": "fulltext",
+                    "url": "https://kvasnyprumysl.cz/en/artkey/kpr-200609-0002_Rozvoj_trvale_neudrzitelny_Oxid_uhlicity_rostliny_a_klima.php"
+                  }
+                ],
+                "abstract": "The crucial role of plant photosynthesis has been emphasized in relation to the atmospheric CO2 concentration and climate change. Because of the irreplaceable role of plants in ecosystem services, potential changes of both crop and wild plants could impact sustainability of human societies. The dependence of the rate of photosynthesis of the C3 and C4 plants on irradiance, CO2 concentration and temperature has been illustrated. Potential consequences of the atmospheric CO2 concentration rise and climate change on ecosystem composition and functions are briefly described.(In Czech, English summary only)",
+                "title": "Non sustainable development. CO2, Plants and Climate."
+              },
+              "created_date": "2019-03-05T13:45:45Z",
+              "id": "00015757652e452fbb4dc9abb42925d4"
+            },
+            {
+              "last_updated": "2025-12-24T14:39:39Z",
+              "bibjson": {
+                "identifier": [
+                  {
+                    "id": "10.3390/buildings15244463",
+                    "type": "doi"
+                  },
+                  {
+                    "id": "2075-5309",
+                    "type": "eissn"
+                  }
+                ],
+                "journal": {
+                  "volume": "15",
+                  "number": "24",
+                  "country": "CH",
+                  "issns": [
+                    "2075-5309"
+                  ],
+                  "publisher": "MDPI AG",
+                  "language": [
+                    "EN"
+                  ],
+                  "title": "Buildings"
+                },
+                "month": "12",
+                "keywords": [
+                  "building-integrated photovoltaics",
+                  "climate change",
+                  "performance simulation",
+                  "sensitivity analysis",
+                  "uncertainty analysis"
+                ],
+                "year": "2025",
+                "start_page": "4463",
+                "subject": [
+                  {
+                    "code": "TH1-9745",
+                    "scheme": "LCC",
+                    "term": "Building construction"
+                  }
+                ],
+                "author": [
+                  {
+                    "affiliation": "State Key Laboratory of Building Safety and Built Environment, Beijing 100013, China",
+                    "name": "Ran Wang"
+                  },
+                  {
+                    "affiliation": "School of Environmental Science and Engineering, Tianjin University, Tianjin 300072, China",
+                    "name": "Caibo Tang"
+                  },
+                  {
+                    "affiliation": "School of Environmental Science and Engineering, Tianjin University, Tianjin 300072, China",
+                    "name": "Yuge Ma"
+                  },
+                  {
+                    "affiliation": "School of Environmental Science and Engineering, Tianjin University, Tianjin 300072, China",
+                    "name": "Shilei Lu"
+                  },
+                  {
+                    "affiliation": "School of Environmental Science and Engineering, Tianjin University, Tianjin 300072, China",
+                    "name": "Quanyi Lin"
+                  }
+                ],
+                "link": [
+                  {
+                    "content_type": "text/html",
+                    "type": "fulltext",
+                    "url": "https://www.mdpi.com/2075-5309/15/24/4463"
+                  }
+                ],
+                "abstract": "Building-integrated photovoltaics (BIPVs) represent a pivotal technology for enhancing the utilization of renewable energy in buildings. However, challenges persist, including the lack of integrated design models, limited analytical dimensions, and insufficient consideration of climate change impacts. This study proposes a comprehensive performance assessment framework for BIPV that incorporates global climate change factors. An integrated simulation model is developed using EnergyPlus8.9.0, Optics6, and WINDOW7.7 to evaluate BIPV configurations such as photovoltaic facades, shading systems, and roofs. A multi-criteria evaluation system is established, encompassing global warming potential (GWP), power generation, energy flexibility, and economic cost. Future hourly weather data for the 2050s and 2080s are generated using CCWorldWeatherGen under representative climate scenarios. Monte Carlo simulations are conducted to assess performance across variable combinations, supplemented by sensitivity and uncertainty analyses to identify key influencing factors. Results indicate (1) critical design parameters—including building orientation, wall thermal absorptance, window-to-wall ratios, PV shading angle, glazing optical properties, equipment and lighting power density, and occupancy—significantly affect overall performance. Equipment and lighting densities most influence carbon emissions and flexibility, whereas envelope thermal properties dominate cost impacts. PV shading outperforms other forms in power generation. (2) Under intensified climate change, GWP and life cycle costs increase, while energy flexibility declines, imposing growing pressure on system performance. However, under certain mid-century climate conditions, BIPV power generation potential improves due to altered solar radiation. The study recommends integrating climate-adaptive design strategies with energy systems such as PEDF (photovoltaic, energy storage, direct current, and flexibility), refining policy mechanisms, and advancing BIPV deployment with climate-resilient approaches to support building decarbonization and enhance adaptive capacity.",
+                "title": "Research on a Comprehensive Performance Analysis Method for Building-Integrated Photovoltaics Considering Global Climate Change"
+              },
+              "id": "00016e52983b46efb0872c664a6aaf8b",
+              "created_date": "2025-12-24T14:39:39Z"
+            },
+            {
+              "last_updated": "2025-08-19T23:35:52Z",
+              "bibjson": {
+                "identifier": [
+                  {
+                    "id": "10.3390/rs16091631",
+                    "type": "doi"
+                  },
+                  {
+                    "id": "2072-4292",
+                    "type": "eissn"
+                  }
+                ],
+                "journal": {
+                  "volume": "16",
+                  "number": "9",
+                  "country": "CH",
+                  "issns": [
+                    "2072-4292"
+                  ],
+                  "publisher": "MDPI AG",
+                  "language": [
+                    "EN"
+                  ],
+                  "title": "Remote Sensing"
+                },
+                "month": "05",
+                "keywords": [
+                  "urban climate",
+                  "cloud base height",
+                  "cloud persistence",
+                  "urban heat island"
+                ],
+                "year": "2024",
+                "start_page": "1631",
+                "subject": [
+                  {
+                    "code": "Q",
+                    "scheme": "LCC",
+                    "term": "Science"
+                  }
+                ],
+                "author": [
+                  {
+                    "affiliation": "Department of Meteorology and Geophysics, Faculty of Physics, Sofia University, 1164 Sofia, Bulgaria",
+                    "name": "Ventsislav Danchovski"
+                  }
+                ],
+                "link": [
+                  {
+                    "content_type": "text/html",
+                    "type": "fulltext",
+                    "url": "https://www.mdpi.com/2072-4292/16/9/1631"
+                  }
+                ],
+                "abstract": "Urban artificial surfaces and structures induce modifications in land–atmosphere interactions, affecting the exchange of energy, momentum, and substances. These modifications stimulate urban climate formation by altering the values and dynamics of atmospheric parameters, including cloud-related features. This study evaluates the presence and quantifies the extent of such changes over Sofia, Bulgaria. The findings reveal that estimations of low-level cloud base height (CBH) derived from lifting condensation level (LCL) calculations may produce unexpected outcomes due to microclimate influence. Ceilometer data indicate that the CBH of low-level clouds over urban areas exceeds that of surrounding regions by approximately 200 m during warm months and afternoon hours. Moreover, urban clouds exhibit reduced persistence relative to rural counterparts, particularly pronounced in May, June, and July afternoons. Reanalysis-derived low-level cloud cover (LCC) shows no significant disparities between urban and rural areas, although increased LCC is observed above the western and northern city boundaries. Satellite-derived cloud products reveal that the optically thinnest low-level clouds over urban areas exhibit slightly higher cloud tops, but the optically thickest clouds are more prevalent during warm months. These findings suggest an influence of urbanization on cloudiness, albeit nuanced and potentially influenced by the city size and surrounding physical and geographical features.",
+                "title": "Impact of Urbanization on Cloud Characteristics over Sofia, Bulgaria"
+              },
+              "id": "0001a9f021594f77a4b79242181b1948",
+              "created_date": "2024-05-10T13:30:44Z"
+            },
+            {
+              "last_updated": "2025-08-20T03:31:54Z",
+              "bibjson": {
+                "identifier": [
+                  {
+                    "id": "10.5194/acp-25-8163-2025",
+                    "type": "doi"
+                  },
+                  {
+                    "id": "1680-7316",
+                    "type": "pissn"
+                  },
+                  {
+                    "id": "1680-7324",
+                    "type": "eissn"
+                  }
+                ],
+                "journal": {
+                  "volume": "25",
+                  "country": "DE",
+                  "issns": [
+                    "1680-7316",
+                    "1680-7324"
+                  ],
+                  "publisher": "Copernicus Publications",
+                  "language": [
+                    "EN"
+                  ],
+                  "title": "Atmospheric Chemistry and Physics"
+                },
+                "month": "07",
+                "end_page": "8183",
+                "year": "2025",
+                "start_page": "8163",
+                "subject": [
+                  {
+                    "code": "QC1-999",
+                    "scheme": "LCC",
+                    "term": "Physics"
+                  },
+                  {
+                    "code": "QD1-999",
+                    "scheme": "LCC",
+                    "term": "Chemistry"
+                  }
+                ],
+                "author": [
+                  {
+                    "affiliation": "Joint International Research Laboratory of Atmospheric and Earth System Sciences, School of Atmospheric Sciences, Jiangsu Provincial Collaborative Innovation Center of Climate Change, Nanjing University, Nanjing, 210023, China",
+                    "name": "S. Lou"
+                  },
+                  {
+                    "affiliation": "Frontiers Science Center for Critical Earth Material Cycling, Nanjing University, Nanjing 210023, China",
+                    "name": "S. Lou"
+                  },
+                  {
+                    "affiliation": "State Key Laboratory of Severe Weather Meteorological Science and Technology, Nanjing University, Nanjing 210023, China",
+                    "name": "S. Lou"
+                  },
+                  {
+                    "affiliation": "Pacific Northwest National Laboratory, Richland, WA 99354, USA",
+                    "name": "M. Shrivastava"
+                  },
+                  {
+                    "affiliation": "Institut National de l'Environnement industriel et des RISques (INERIS), 60550, Verneuil-en-Halatte, France",
+                    "name": "A. Albinet"
+                  },
+                  {
+                    "affiliation": "Institut National de l'Environnement industriel et des RISques (INERIS), 60550, Verneuil-en-Halatte, France",
+                    "name": "S. Tomaz"
+                  },
+                  {
+                    "affiliation": "now at: INRS, 1 rue du Morvan CS 60027, 54519, Vandœuvre-lès-Nancy, France",
+                    "name": "S. Tomaz"
+                  },
+                  {
+                    "affiliation": "Institut National de l'Environnement industriel et des RISques (INERIS), 60550, Verneuil-en-Halatte, France",
+                    "name": "D. Srivastava"
+                  },
+                  {
+                    "affiliation": "now at: School of Geography Earth and Environmental Science, University of Birmingham, Edgbaston, Birmingham, B15 2TT, UK",
+                    "name": "D. Srivastava"
+                  },
+                  {
+                    "affiliation": "Institut National de l'Environnement industriel et des RISques (INERIS), 60550, Verneuil-en-Halatte, France",
+                    "name": "O. Favez"
+                  },
+                  {
+                    "affiliation": "Shenzhen Key Laboratory of Precision Measurement and Early Warning Technology for Urban Environmental Health Risks, School of Environmental Science and Engineering, Southern University of Science and Technology, Shenzhen 518055, China",
+                    "name": "H. Shen"
+                  },
+                  {
+                    "affiliation": "Joint International Research Laboratory of Atmospheric and Earth System Sciences, School of Atmospheric Sciences, Jiangsu Provincial Collaborative Innovation Center of Climate Change, Nanjing University, Nanjing, 210023, China",
+                    "name": "A. Ding"
+                  },
+                  {
+                    "affiliation": "Frontiers Science Center for Critical Earth Material Cycling, Nanjing University, Nanjing 210023, China",
+                    "name": "A. Ding"
+                  },
+                  {
+                    "affiliation": "State Key Laboratory of Severe Weather Meteorological Science and Technology, Nanjing University, Nanjing 210023, China",
+                    "name": "A. Ding"
+                  }
+                ],
+                "link": [
+                  {
+                    "content_type": "PDF",
+                    "type": "fulltext",
+                    "url": "https://acp.copernicus.org/articles/25/8163/2025/acp-25-8163-2025.pdf"
+                  }
+                ],
+                "abstract": "<p>We used the CAM5 model to examine how different particle-bound polycyclic aromatic hydrocarbon (PAH) degradation approaches affect the spatial distribution of benzo(a)pyrene (BaP). Three approaches were evaluated: NOA (no effect of OA coatings state on BaP), shielded (viscous OA coatings shield BaP from oxidation under cool and dry conditions) and ROI-T (viscous OA coatings slow BaP oxidation in response to temperature and humidity). Results show that BaP concentrations vary seasonally, influenced by emissions, deposition, transport and degradation approach, all of which are influenced by meteorological conditions. All simulations predict higher population-weighted global average (PWGA) fresh BaP concentrations during December–January–February (DJF) compared to June–July–August (JJA), due to increased emissions from household activities and reduced removal processes during colder months. The shielded and ROI-T approaches, which account for OA coatings, result in 2–6 times higher BaP concentrations in DJF compared to NOA. The shielded simulation predicts the highest PWGA fresh BaP concentration (1.3 <span class=\"inline-formula\">ng m<sup>−3</sup></span>), with 90 % of BaP protected from oxidation. In contrast, the ROI-T approach forecasts lower concentrations in middle to low latitudes, as it assumes less effective OA coatings under warmer, more humid conditions. Evaluations against observed BaP concentrations show the shielded approach performs best, with a normalized mean bias (NMB) within <span class=\"inline-formula\">±</span> 20 %. The combined incremental lifetime cancer risk (ILCR) for both fresh and oxidized PAHs is similar across simulations, emphasizing the importance of considering both forms in health risk assessments. This study highlights the critical role of accurate degradation approaches in PAH modeling.</p>",
+                "title": "Uncertainties in the effects of organic aerosol coatings on polycyclic aromatic hydrocarbon concentrations and their estimated health effects"
+              },
+              "id": "0001fb2d1bbe4fa78a118de2fe02b99a",
+              "created_date": "2025-07-30T07:32:26Z"
+            },
+            {
+              "last_updated": "2025-08-19T21:15:37Z",
+              "bibjson": {
+                "identifier": [
+                  {
+                    "id": "10.15407/socium2020.02.110",
+                    "type": "doi"
+                  },
+                  {
+                    "id": "1681-116X",
+                    "type": "pissn"
+                  },
+                  {
+                    "id": "2518-735X",
+                    "type": "eissn"
+                  }
+                ],
+                "journal": {
+                  "volume": "2",
+                  "number": "73",
+                  "country": "UA",
+                  "issns": [
+                    "1681-116X",
+                    "2518-735X"
+                  ],
+                  "publisher": "NGO “Ukrainian Institute for Social Research after Olexander Yaremenko”",
+                  "language": [
+                    "EN",
+                    "UK"
+                  ],
+                  "title": "Український соціум"
+                },
+                "month": "7",
+                "end_page": "122",
+                "keywords": [
+                  "generation values",
+                  "job values",
+                  "ideal supervisor",
+                  "generations x and y and z"
+                ],
+                "year": "2020",
+                "start_page": "110",
+                "subject": [
+                  {
+                    "code": "HM401-1281",
+                    "scheme": "LCC",
+                    "term": "Sociology (General)"
+                  },
+                  {
+                    "code": "J",
+                    "scheme": "LCC",
+                    "term": "Political science"
+                  }
+                ],
+                "author": [
+                  {
+                    "orcid_id": "",
+                    "affiliation": "Academy DTEK",
+                    "name": "Nagorniak K. M."
+                  }
+                ],
+                "link": [
+                  {
+                    "type": "fulltext",
+                    "url": "https://ukr-socium.org.ua/archive/no-2-73-2020/generation-x-y-and-z-values-in-ukraine/"
+                  }
+                ],
+                "abstract": "The paper presents findings of a survey into values of different generations conducted by Academy DTEK jointly with hh.ua|grc During two months of 2019 we polled 2,182 visitors of the Ukrainian Job portal hh.ua|grc (both job seekers and employers), followers of the survey organizers’ pages in social networks (Facebook and Telegram) aged between 15 and 72. The purpose of the study was to find out the central values of young people and older generations of Ukraine. To study the values of generations, the author used Shalom Schwartz’s method of ten fundamental individual values. The method was applied to three different generations. The findings of the poll enabled us to answer questions regarding values and job values of generations X, Y, and Z. What are the similarities and differences of generations, what motivates them at work, and which supervisor is more comfortable for them to work with. The outcome of this survey is a data-oriented database for Ukrainian businesses and the state and public sectors. As the survey shows, the youth upholds values related to individualistic preferences and openness to change: young people strive for new ideas, adventures, and risks and want to be creative and go their own way. The older generation holds values associated with the preservation of traditions and customs, conformity (following rules and norms), and security. Representatives of different generations need different things from their potential supervisors. For instance, Generation Z feels it is essential to be able to ask their supervisor any questions they like, even if they may sound “ridiculous”, and be treated as equals by their supervisor. For Generation Y, their supervisor must discuss professional development issues with them: their goals and expectations concerning career advancement. For Generation X, the supervisor must trust them and build a climate of mutual support and collaboration in the team.",
+                "title": "Generation X, Y and Z values in Ukraine"
+              },
+              "id": "000221bffa6a4d5a83cb6da32017ca2a",
+              "created_date": "2023-02-06T15:22:19Z"
+            }
+          ],
+          "next": "https://doaj.org/api/v4/search/articles/climate?page=2&pageSize=10",
+          "last": "https://doaj.org/api/v4/search/articles/climate?page=27528&pageSize=10"
+        },
+        "target_requests": 1
+      }
+    }
+  ],
+  "expected": {
+    "result": {
+      "kind": "outcome",
+      "outcome_id": "search_articles_result",
+      "outcome_class": "success",
+      "case_id": "search_articles_ok",
+      "data": {
+        "total": 275280,
+        "page": 1,
+        "pageSize": 10,
+        "timestamp": "2026-11-23T14:30:33.262080Z",
+        "query": "climate",
+        "results": [
+          {
+            "last_updated": "2025-08-19T17:13:32Z",
+            "bibjson": {
+              "identifier": [
+                {
+                  "id": "2045-7758",
+                  "type": "eissn"
+                },
+                {
+                  "id": "10.1002/ece3.8411",
+                  "type": "doi"
+                }
+              ],
+              "journal": {
+                "volume": "11",
+                "number": "24",
+                "country": "GB",
+                "issns": [
+                  "2045-7758"
+                ],
+                "publisher": "Wiley",
+                "language": [
+                  "EN"
+                ],
+                "title": "Ecology and Evolution"
+              },
+              "month": "12",
+              "end_page": "18150",
+              "keywords": [
+                "Atlantic herring",
+                "climate change",
+                "ecosystem",
+                "ecosystem‐based",
+                "egg predation",
+                "exploitation"
+              ],
+              "year": "2021",
+              "start_page": "18136",
+              "subject": [
+                {
+                  "code": "QH540-549.5",
+                  "scheme": "LCC",
+                  "term": "Ecology"
+                }
+              ],
+              "author": [
+                {
+                  "affiliation": "Ocean Sciences Division Bedford Institute of Oceanography Dartmouth NS Canada",
+                  "name": "Daniel G. Boyce"
+                },
+                {
+                  "affiliation": "Ocean Sciences Division Bedford Institute of Oceanography Dartmouth NS Canada",
+                  "name": "Brian Petrie"
+                },
+                {
+                  "affiliation": "Ocean Sciences Division Bedford Institute of Oceanography Dartmouth NS Canada",
+                  "name": "Kenneth T. Frank"
+                }
+              ],
+              "link": [
+                {
+                  "content_type": "HTML",
+                  "type": "fulltext",
+                  "url": "https://doi.org/10.1002/ece3.8411"
+                }
+              ],
+              "abstract": "Abstract Since 1960, landings of Atlantic herring have been the greatest of any marine species in Canada, surpassing Atlantic cod and accounting for 24% of the total seafood harvested in Atlantic Canada. The Scotian Shelf‐Bay of Fundy herring fisheries (NAFO Division 4VWX) is among Canada's oldest and drives this productivity, accounting for up to 75% of the total herring catch in some years. The stocks’ productivity and overall health have declined since 1965. Despite management measures to promote recovery implemented since 2003, biomass remains low and is declining. The factors that drive the productivity of 4VWX herring are primarily unresolved, likely impeding the effectiveness of management actions on this stock. We evaluated potential drivers of herring variability by analyzing 52 time‐series that describe the temporal and spatial evolution of the 4VWX herring population and the physical, ecological, and anthropogenic factors that could affect them using structural equation models. Variation in herring biomass was best accounted for by the exploitation rate's negative effect and the geographic distribution of fishing and recruitment. Thermal phenology and temperature adversely and egg predation positively impacted the early life stage mortality rate and, ultimately, adult biomass. These findings are broadly relevant to fisheries management, but particularly for 4VWX herring, where the current management approach does not consider their early life stage dynamics or assess them within the ecosystem or climate change contexts.",
+              "title": "Fishing, predation, and temperature drive herring decline in a large marine ecosystem"
+            },
+            "id": "000004687a3a411cb466625281f2ceb0",
+            "created_date": "2021-12-30T10:19:22Z"
+          },
+          {
+            "last_updated": "2025-08-19T16:14:52Z",
+            "bibjson": {
+              "identifier": [
+                {
+                  "id": "2028-991X",
+                  "type": "pissn"
+                },
+                {
+                  "id": "2028-991X",
+                  "type": "eissn"
+                }
+              ],
+              "journal": {
+                "volume": "3",
+                "number": "3",
+                "country": "MA",
+                "issns": [
+                  "2028-991X",
+                  "2550-4401"
+                ],
+                "publisher": "Institut Agronomique et Vétérinaire Hassan II",
+                "language": [
+                  "EN",
+                  "FR"
+                ],
+                "title": "Revue Marocaine des Sciences Agronomiques et Vétérinaires"
+              },
+              "month": "12",
+              "end_page": "70",
+              "year": "2015",
+              "start_page": "67",
+              "subject": [
+                {
+                  "code": "A",
+                  "scheme": "LCC",
+                  "term": "General Works"
+                }
+              ],
+              "author": [
+                {
+                  "affiliation": "Université Sidi Mohamed Ben Abdellah, Fez, Morocco",
+                  "name": "Khalid BOURAADA"
+                }
+              ],
+              "link": [
+                {
+                  "type": "fulltext",
+                  "url": "http://agrimaroc.org/index.php/Actes_IAVH2/article/view/383/347"
+                }
+              ],
+              "abstract": "In the context of a dedicated entomological survey mission of mobile sandy formations (dunes, nebkhas ...) and fixed by various perennial grasses in eastern Morocco, a newly identified specimen of the genus Scarabaeus of male sex has particularly caught our attention. Indeed, the great family of Scarabaeoidea whose species are mostly attracted to dung feces dominates the dune ecosystems in terms of number of species and individuals. The great taxonomic richness is denoted in Bouârfa region. It is the same for the abundance of which the high values are noted in this desertic station (Bouârfa). The low numbers of beetles in Saïdia region is related to the isolation of this type of dune in the region it is due primarily to the influence of the Mediterranean climate.",
+              "title": "Une espèce nouvelle du genre Scarabaeus d’Afrique du Nord (Coleoptera : Scarabaeidae, Scarabaeini)"
+            },
+            "created_date": "2017-01-14T22:50:16Z",
+            "id": "00003e9989f84eaebc36f9ce9273a611"
+          }
+        ],
+        "next": "https://doaj.org/api/v4/search/articles/climate?page=2&pageSize=10",
+        "last": "https://doaj.org/api/v4/search/articles/climate?page=27528&pageSize=10"
+      },
+      "retry_after_ms": null,
+      "attempts": 1
+    }
+  },
+  "caller_bounds": null,
+  "input_mode_id": null
+}

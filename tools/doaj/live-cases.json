@@ -13,6 +13,13 @@
             "query": "photosynthesis"
           },
           "expect": "photosynth"
+        },
+        {
+          "input": {
+            "query": "climate",
+            "page": "2",
+            "pageSize": "5"
+          }
         }
       ]
     },
@@ -43,14 +50,20 @@
           "input": {
             "issn": "2045-2322"
           }
+        },
+        {
+          "input": {
+            "page": "2",
+            "pageSize": "5"
+          }
         }
       ]
     }
   },
   "checked": {
-    "version": "0.1.1",
+    "version": "0.1.2",
     "date": "2026-12-25",
-    "source_sha256": "9af5e58fb24396ea07fff9881f5985cfb6130b793e1c6b4b9a92bdc6df85a53e",
-    "cases_sha256": "66179a803b8aa17ceb5774c217caa1b00ca986456d6a3f35d8bbb7ee3bd7b87f"
+    "source_sha256": "9019c786b708a0ec1236d8509057d7c855b060dbef2e461ee32c9cfbb1984daf",
+    "cases_sha256": "0e13216776567c76e20cc3731d065c761b671bfb7b6e47c13d4c98a5bcd40abc"
   }
 }

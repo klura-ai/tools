@@ -3,7 +3,7 @@
   "package": {
     "package_schema_version": 1,
     "package_id": "doaj",
-    "version": "0.1.1",
+    "version": "0.1.2",
     "authentication_contracts": {},
     "capabilities": {
       "search_articles": {
@@ -249,22 +249,12 @@
                               "additionalProperties": false
                             }
                           },
-                          "abstract": {
-                            "type": "string",
-                            "nullable": true
-                          },
                           "title": {
                             "type": "string",
                             "nullable": true
                           }
                         },
-                        "required": [
-                          "identifier",
-                          "journal",
-                          "subject",
-                          "author",
-                          "link"
-                        ],
+                        "required": [],
                         "additionalProperties": false
                       },
                       "id": {
@@ -276,7 +266,6 @@
                       }
                     },
                     "required": [
-                      "bibjson",
                       "id"
                     ],
                     "additionalProperties": false
@@ -319,48 +308,7 @@
                   ]
                 },
                 "projection": {
-                  "kind": "json_object",
-                  "entries": {
-                    "total": {
-                      "kind": "json_pointer",
-                      "pointer": "/total"
-                    },
-                    "page": {
-                      "kind": "json_pointer",
-                      "pointer": "/page"
-                    },
-                    "pageSize": {
-                      "kind": "json_pointer",
-                      "pointer": "/pageSize"
-                    },
-                    "timestamp": {
-                      "kind": "json_pointer",
-                      "pointer": "/timestamp"
-                    },
-                    "query": {
-                      "kind": "json_pointer",
-                      "pointer": "/query"
-                    },
-                    "results": {
-                      "kind": "json_array_map",
-                      "items_pointer": "/results",
-                      "include_when": null,
-                      "projection": {
-                        "op": "get",
-                        "from": "raw_item",
-                        "pointer": ""
-                      },
-                      "limit": 2
-                    },
-                    "next": {
-                      "kind": "json_pointer",
-                      "pointer": "/next"
-                    },
-                    "last": {
-                      "kind": "json_pointer",
-                      "pointer": "/last"
-                    }
-                  }
+                  "kind": "body"
                 },
                 "assertions": [],
                 "retry_after": null
@@ -1170,10 +1118,6 @@
                                   "type": "string",
                                   "nullable": true
                                 },
-                                "affiliation": {
-                                  "type": "string",
-                                  "nullable": true
-                                },
                                 "name": {
                                   "type": "string",
                                   "nullable": true
@@ -1205,22 +1149,12 @@
                               "additionalProperties": false
                             }
                           },
-                          "abstract": {
-                            "type": "string",
-                            "nullable": true
-                          },
                           "title": {
                             "type": "string",
                             "nullable": true
                           }
                         },
-                        "required": [
-                          "identifier",
-                          "journal",
-                          "subject",
-                          "author",
-                          "link"
-                        ],
+                        "required": [],
                         "additionalProperties": false
                       },
                       "id": {
@@ -1232,7 +1166,6 @@
                       }
                     },
                     "required": [
-                      "bibjson",
                       "id"
                     ],
                     "additionalProperties": false
@@ -1274,48 +1207,7 @@
                   ]
                 },
                 "projection": {
-                  "kind": "json_object",
-                  "entries": {
-                    "total": {
-                      "kind": "json_pointer",
-                      "pointer": "/total"
-                    },
-                    "page": {
-                      "kind": "json_pointer",
-                      "pointer": "/page"
-                    },
-                    "pageSize": {
-                      "kind": "json_pointer",
-                      "pointer": "/pageSize"
-                    },
-                    "timestamp": {
-                      "kind": "json_pointer",
-                      "pointer": "/timestamp"
-                    },
-                    "query": {
-                      "kind": "json_pointer",
-                      "pointer": "/query"
-                    },
-                    "results": {
-                      "kind": "json_array_map",
-                      "items_pointer": "/results",
-                      "include_when": null,
-                      "projection": {
-                        "op": "get",
-                        "from": "raw_item",
-                        "pointer": ""
-                      },
-                      "limit": 3
-                    },
-                    "next": {
-                      "kind": "json_pointer",
-                      "pointer": "/next"
-                    },
-                    "last": {
-                      "kind": "json_pointer",
-                      "pointer": "/last"
-                    }
-                  }
+                  "kind": "body"
                 },
                 "assertions": [],
                 "retry_after": null
