@@ -1,0 +1,815 @@
+{
+  "package_source_schema_version": 1,
+  "package": {
+    "package_schema_version": 1,
+    "package_id": "rijksmuseum",
+    "version": "0.1.2",
+    "authentication_contracts": {},
+    "capabilities": {
+      "get_artwork_details": {
+        "description": "One artwork with title, artist, date, materials, dimensions and description.",
+        "visibility": "public",
+        "effect": "read",
+        "authentication": {
+          "mode": "none"
+        },
+        "request_origins": [],
+        "navigation_origins": [
+          "https://www.rijksmuseum.nl"
+        ],
+        "origin_traffic_policies": [
+          {
+            "origin": "https://www.rijksmuseum.nl",
+            "max_concurrency": 4,
+            "requests_per_second": 5,
+            "burst": 4,
+            "min_delay_ms": 0,
+            "max_redirect_hops": 2,
+            "circuit_breaker": {
+              "transient_failure_threshold": 2,
+              "transient_window_ms": 30000,
+              "cooldown_ms": 60000
+            }
+          }
+        ],
+        "browser_resources": {
+          "egress_rules": [
+            {
+              "rule_id": "navigation_nl_collectie_objectnumber",
+              "phase": "navigation",
+              "origin": "https://www.rijksmuseum.nl",
+              "methods": [
+                "GET"
+              ],
+              "route": {
+                "path": {
+                  "kind": "prefix",
+                  "value": "/nl/collectie/"
+                },
+                "query": {
+                  "kind": "none"
+                }
+              },
+              "resource_types": [
+                "document"
+              ],
+              "max_requests": 4,
+              "max_encoded_request_body_bytes": 0,
+              "max_encoded_response_bytes": 8388608
+            },
+            {
+              "rule_id": "resource_collection",
+              "phase": "resource",
+              "origin": "https://www.rijksmuseum.nl",
+              "methods": [
+                "GET"
+              ],
+              "route": {
+                "path": {
+                  "kind": "prefix",
+                  "value": "/_collection/"
+                },
+                "query": {
+                  "kind": "none"
+                }
+              },
+              "resource_types": [
+                "fetch",
+                "xhr"
+              ],
+              "max_requests": 24,
+              "max_encoded_request_body_bytes": 0,
+              "max_encoded_response_bytes": 8388608
+            }
+          ],
+          "max_requests_per_browser_task": 28,
+          "max_encoded_request_body_bytes_per_browser_task": 0,
+          "max_encoded_response_bytes_per_browser_task": 33554432,
+          "max_proxy_wire_bytes_per_browser_task": 67108864,
+          "max_single_request_body_bytes": 0,
+          "max_single_response_bytes": 8388608,
+          "service_workers": "block",
+          "downloads": "block",
+          "popups": "block",
+          "websockets": "block",
+          "webtransport": "block",
+          "webrtc_direct_egress": "block",
+          "browser_cache": "block"
+        },
+        "max_target_requests_per_call": 28,
+        "max_encoded_outcome_bytes": 4096,
+        "call_timeouts": {
+          "per_request_timeout_ms": 30000,
+          "total_timeout_ms": 90000
+        },
+        "call_retry_policy": {
+          "max_retries": 0,
+          "on": [],
+          "base_delay_ms": 100,
+          "max_delay_ms": 100,
+          "jitter_ratio": 0,
+          "honor_structural_retry_after": false
+        },
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "objectNumber": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "objectNumber"
+          ],
+          "additionalProperties": false
+        },
+        "outcomes": [
+          {
+            "outcome_id": "get_artwork_details_result",
+            "class": "success",
+            "output_schema": {
+              "type": "object",
+              "properties": {
+                "objectNumber": {
+                  "type": "string"
+                },
+                "title": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "artist": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "date": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "materials": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "nullable": true
+                },
+                "dimensions": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "description": {
+                  "type": "string",
+                  "nullable": true
+                }
+              },
+              "required": [
+                "objectNumber"
+              ],
+              "additionalProperties": false
+            },
+            "cases": [
+              {
+                "case_id": "get_artwork_details_ok",
+                "strategy_ids": [
+                  "get_artwork_details_v1"
+                ],
+                "matcher": {
+                  "op": "all",
+                  "items": [
+                    {
+                      "op": "status_in",
+                      "values": [
+                        200
+                      ]
+                    },
+                    {
+                      "op": "body_kind",
+                      "value": "json_object"
+                    }
+                  ]
+                },
+                "projection": {
+                  "kind": "body"
+                },
+                "assertions": [],
+                "retry_after": null
+              }
+            ]
+          }
+        ],
+        "control": null,
+        "collection": null,
+        "strategies": [
+          {
+            "kind": "browser_page_script",
+            "strategy_id": "get_artwork_details_v1",
+            "url": {
+              "op": "concat",
+              "values": [
+                {
+                  "op": "literal",
+                  "value": "https://www.rijksmuseum.nl/nl/collectie/"
+                },
+                {
+                  "op": "to_string",
+                  "value": {
+                    "op": "input",
+                    "pointer": "/objectNumber"
+                  }
+                }
+              ]
+            },
+            "wait": {
+              "kind": "network_quiet",
+              "quiet_ms": 500,
+              "maximum_in_flight": 0
+            },
+            "interaction": null,
+            "program": {
+              "source": "async (args) => await ((() => {\n  const title = document.querySelector('h1.object-title')?.textContent.trim() || null;\n  const subtitle = document.querySelector('p.object-subtitle')?.textContent.trim() || '';\n  const description = document.querySelector('p.preferred-description')?.textContent.trim() || null;\n  let artist = null, date = null;\n  const commaIdx = subtitle.indexOf(',');\n  if (commaIdx !== -1) {\n    artist = subtitle.slice(0, commaIdx).trim();\n    date = subtitle.slice(commaIdx + 1).trim();\n  } else if (subtitle) {\n    artist = subtitle;\n  }\n  const facts = {};\n  document.querySelectorAll('ul.data-list li.data-list-item').forEach(li => {\n    const label = li.querySelector('.property-name');\n    const value = li.querySelector('.body');\n    if (label && value) facts[label.textContent.trim()] = value.textContent.trim();\n  });\n  const materials = [];\n  document.querySelectorAll('.facet-label').forEach(labelEl => {\n    if (labelEl.textContent.replace(/ /g,'').trim() === 'Materiaal') {\n      const item = labelEl.closest('li');\n      const valEl = item ? item.querySelector('.facet-title-text') : null;\n      if (valEl) {\n        const txt = valEl.textContent.trim();\n        if (txt && !materials.includes(txt)) materials.push(txt);\n      }\n    }\n  });\n  return {\n    objectNumber: facts['Objectnummer'] || null,\n    title,\n    artist,\n    date,\n    materials,\n    dimensions: facts['Afmetingen'] || null,\n    description\n  };\n})())",
+              "source_digest": null,
+              "arguments": {
+                "op": "object",
+                "fields": {}
+              },
+              "result_shape": {
+                "kind": "object",
+                "required_keys": [
+                  "objectNumber"
+                ]
+              },
+              "expect": {
+                "wait": null,
+                "egress_rule_ids": [],
+                "minimum_matching_requests": 0,
+                "maximum_matching_requests": 0
+              },
+              "request_body_limits": {
+                "max_encoded_request_body_bytes_per_script": 0,
+                "max_single_request_body_bytes": 0,
+                "max_encoded_request_body_bytes_by_rule": {}
+              }
+            },
+            "prerequisites": [],
+            "replay": "safe_read"
+          }
+        ]
+      },
+      "list_artist_artworks": {
+        "description": "Artworks by one artist with title and date.",
+        "visibility": "public",
+        "effect": "read",
+        "authentication": {
+          "mode": "none"
+        },
+        "request_origins": [],
+        "navigation_origins": [
+          "https://www.rijksmuseum.nl"
+        ],
+        "origin_traffic_policies": [
+          {
+            "origin": "https://www.rijksmuseum.nl",
+            "max_concurrency": 1,
+            "requests_per_second": 1,
+            "burst": 1,
+            "min_delay_ms": 1000,
+            "max_redirect_hops": 2,
+            "circuit_breaker": {
+              "transient_failure_threshold": 2,
+              "transient_window_ms": 30000,
+              "cooldown_ms": 60000
+            }
+          }
+        ],
+        "browser_resources": {
+          "egress_rules": [
+            {
+              "rule_id": "navigation_nl_collectie_zoeken",
+              "phase": "navigation",
+              "origin": "https://www.rijksmuseum.nl",
+              "methods": [
+                "GET"
+              ],
+              "route": {
+                "path": {
+                  "kind": "exact",
+                  "value": "/nl/collectie/zoeken"
+                },
+                "query": {
+                  "kind": "none"
+                }
+              },
+              "resource_types": [
+                "document"
+              ],
+              "max_requests": 4,
+              "max_encoded_request_body_bytes": 0,
+              "max_encoded_response_bytes": 8388608
+            },
+            {
+              "rule_id": "observed_get_b8212a10d825c405",
+              "phase": "page_script",
+              "origin": "https://www.rijksmuseum.nl",
+              "methods": [
+                "GET"
+              ],
+              "route": {
+                "path": {
+                  "kind": "exact",
+                  "value": "/api/v1/collection/search"
+                },
+                "query": {
+                  "kind": "keys",
+                  "required": [
+                    "page",
+                    "pageSize",
+                    "query",
+                    "sortingType"
+                  ],
+                  "allowed": [
+                    "page",
+                    "pageSize",
+                    "query",
+                    "sortingType"
+                  ]
+                }
+              },
+              "resource_types": [
+                "fetch",
+                "xhr"
+              ],
+              "max_requests": 1,
+              "max_encoded_request_body_bytes": 0,
+              "max_encoded_response_bytes": 8388608
+            }
+          ],
+          "max_requests_per_browser_task": 5,
+          "max_encoded_request_body_bytes_per_browser_task": 0,
+          "max_encoded_response_bytes_per_browser_task": 33554432,
+          "max_proxy_wire_bytes_per_browser_task": 67108864,
+          "max_single_request_body_bytes": 0,
+          "max_single_response_bytes": 8388608,
+          "service_workers": "block",
+          "downloads": "block",
+          "popups": "block",
+          "websockets": "block",
+          "webtransport": "block",
+          "webrtc_direct_egress": "block",
+          "browser_cache": "block"
+        },
+        "max_target_requests_per_call": 5,
+        "max_encoded_outcome_bytes": 4096,
+        "call_timeouts": {
+          "per_request_timeout_ms": 30000,
+          "total_timeout_ms": 90000
+        },
+        "call_retry_policy": {
+          "max_retries": 0,
+          "on": [],
+          "base_delay_ms": 100,
+          "max_delay_ms": 100,
+          "jitter_ratio": 0,
+          "honor_structural_retry_after": false
+        },
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "artist": {
+              "type": "string"
+            },
+            "page": {
+              "type": "number"
+            },
+            "page_size": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "artist"
+          ],
+          "additionalProperties": false
+        },
+        "outcomes": [
+          {
+            "outcome_id": "list_artist_artworks_result",
+            "class": "success",
+            "output_schema": {
+              "type": "object",
+              "properties": {
+                "artist": {
+                  "type": "string"
+                },
+                "page": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "pageSize": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "totalSearchResults": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "hasMoreSearchResults": {
+                  "type": "boolean",
+                  "nullable": true
+                },
+                "artworks": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "title": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "date": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "artist": {
+                        "type": "string"
+                      },
+                      "objectNumber": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "objectId": {
+                        "type": "string"
+                      },
+                      "objectUri": {
+                        "type": "string",
+                        "nullable": true
+                      }
+                    },
+                    "required": [
+                      "artist",
+                      "objectId"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "artist",
+                "artworks"
+              ],
+              "additionalProperties": false
+            },
+            "cases": [
+              {
+                "case_id": "list_artist_artworks_ok",
+                "strategy_ids": [
+                  "list_artist_artworks_v1"
+                ],
+                "matcher": {
+                  "op": "all",
+                  "items": [
+                    {
+                      "op": "status_in",
+                      "values": [
+                        200
+                      ]
+                    },
+                    {
+                      "op": "body_kind",
+                      "value": "json_object"
+                    }
+                  ]
+                },
+                "projection": {
+                  "kind": "body"
+                },
+                "assertions": [],
+                "retry_after": null
+              }
+            ]
+          }
+        ],
+        "control": null,
+        "collection": null,
+        "strategies": [
+          {
+            "kind": "browser_page_script",
+            "strategy_id": "list_artist_artworks_v1",
+            "url": {
+              "op": "literal",
+              "value": "https://www.rijksmuseum.nl/nl/collectie/zoeken"
+            },
+            "wait": {
+              "kind": "dom_content_loaded"
+            },
+            "interaction": null,
+            "program": {
+              "source": "async (args) => { for (const k of [\"page\",\"page_size\"]) { if (args[k] === '' || args[k] === null) delete args[k]; } return (async (args) => { const artist=String(args.artist||'').trim();if(!artist)throw new Error('artist is required');const page=Math.max(1,parseInt(args.page,10)||1);const pageSize=Math.min(50,Math.max(1,parseInt(args.page_size,10)||10));const url=new URL('/api/v1/collection/search',location.origin);url.searchParams.set('sortingType','Popularity');url.searchParams.set('page',String(page));url.searchParams.set('pageSize',String(pageSize));url.searchParams.set('query',artist);const res=await fetch(url.toString(),{method:'GET',headers:{accept:'application/json'}});if(!res.ok)throw new Error('Rijksmuseum collection search failed: HTTP '+res.status);const data=await res.json();const wanted=artist.toLocaleLowerCase('nl-NL');const artworks=(Array.isArray(data.artObjects)?data.artObjects:[]).filter(o=>{const line=typeof o.makerSubtitleLine==='string'?o.makerSubtitleLine:'';const comma=line.indexOf(',');const maker=(comma>=0?line.slice(0,comma):line).trim();return maker.toLocaleLowerCase('nl-NL')===wanted;}).map(o=>{const line=o.makerSubtitleLine;const comma=line.indexOf(',');return{title:typeof o.title==='string'?o.title:'',date:comma>=0?line.slice(comma+1).trim():'',artist:comma>=0?line.slice(0,comma).trim():line.trim(),objectNumber:typeof o.objectNumber==='string'?o.objectNumber:'',objectId:typeof o.objectNodeId==='string'?o.objectNodeId:'',objectUri:typeof o.objectNodeUri==='string'?o.objectNodeUri:''};});return{artist,page,pageSize,totalSearchResults:Number.isFinite(data.totalItemsArtObject)?data.totalItemsArtObject:0,hasMoreSearchResults:Boolean(data.hasMoreResults),artworks}; })(args); }",
+              "source_digest": null,
+              "arguments": {
+                "op": "input",
+                "pointer": ""
+              },
+              "result_shape": {
+                "kind": "object",
+                "required_keys": [
+                  "artworks"
+                ]
+              },
+              "expect": {
+                "wait": null,
+                "egress_rule_ids": [
+                  "observed_get_b8212a10d825c405"
+                ],
+                "minimum_matching_requests": 0,
+                "maximum_matching_requests": 1
+              },
+              "request_body_limits": {
+                "max_encoded_request_body_bytes_per_script": 0,
+                "max_single_request_body_bytes": 0,
+                "max_encoded_request_body_bytes_by_rule": {
+                  "observed_get_b8212a10d825c405": 0
+                }
+              }
+            },
+            "prerequisites": [],
+            "replay": "safe_read"
+          }
+        ]
+      },
+      "search_artworks": {
+        "description": "Keyword search returning artworks with title, artist and date.",
+        "visibility": "public",
+        "effect": "read",
+        "authentication": {
+          "mode": "none"
+        },
+        "request_origins": [],
+        "navigation_origins": [
+          "https://www.rijksmuseum.nl"
+        ],
+        "origin_traffic_policies": [
+          {
+            "origin": "https://www.rijksmuseum.nl",
+            "max_concurrency": 1,
+            "requests_per_second": 1,
+            "burst": 1,
+            "min_delay_ms": 1000,
+            "max_redirect_hops": 2,
+            "circuit_breaker": {
+              "transient_failure_threshold": 2,
+              "transient_window_ms": 30000,
+              "cooldown_ms": 60000
+            }
+          }
+        ],
+        "browser_resources": {
+          "egress_rules": [
+            {
+              "rule_id": "navigation_api_v1_collection_search",
+              "phase": "navigation",
+              "origin": "https://www.rijksmuseum.nl",
+              "methods": [
+                "GET"
+              ],
+              "route": {
+                "path": {
+                  "kind": "exact",
+                  "value": "/api/v1/collection/search"
+                },
+                "query": {
+                  "kind": "none"
+                }
+              },
+              "resource_types": [
+                "document"
+              ],
+              "max_requests": 4,
+              "max_encoded_request_body_bytes": 0,
+              "max_encoded_response_bytes": 8388608
+            },
+            {
+              "rule_id": "page_script_api_v1_collection_search",
+              "phase": "page_script",
+              "origin": "https://www.rijksmuseum.nl",
+              "methods": [
+                "GET"
+              ],
+              "route": {
+                "path": {
+                  "kind": "exact",
+                  "value": "/api/v1/collection/search"
+                },
+                "query": {
+                  "kind": "keys",
+                  "required": [],
+                  "allowed": [
+                    "collectionSearchContext",
+                    "language",
+                    "page",
+                    "pageSize",
+                    "query",
+                    "sortingType"
+                  ]
+                }
+              },
+              "resource_types": [
+                "fetch",
+                "xhr"
+              ],
+              "max_requests": 6,
+              "max_encoded_request_body_bytes": 0,
+              "max_encoded_response_bytes": 8388608
+            }
+          ],
+          "max_requests_per_browser_task": 10,
+          "max_encoded_request_body_bytes_per_browser_task": 0,
+          "max_encoded_response_bytes_per_browser_task": 33554432,
+          "max_proxy_wire_bytes_per_browser_task": 67108864,
+          "max_single_request_body_bytes": 0,
+          "max_single_response_bytes": 8388608,
+          "service_workers": "block",
+          "downloads": "block",
+          "popups": "block",
+          "websockets": "block",
+          "webtransport": "block",
+          "webrtc_direct_egress": "block",
+          "browser_cache": "block"
+        },
+        "max_target_requests_per_call": 10,
+        "max_encoded_outcome_bytes": 8192,
+        "call_timeouts": {
+          "per_request_timeout_ms": 30000,
+          "total_timeout_ms": 90000
+        },
+        "call_retry_policy": {
+          "max_retries": 0,
+          "on": [],
+          "base_delay_ms": 100,
+          "max_delay_ms": 100,
+          "jitter_ratio": 0,
+          "honor_structural_retry_after": false
+        },
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "query": {
+              "type": "string"
+            },
+            "page": {
+              "type": "number"
+            },
+            "page_size": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "query"
+          ],
+          "additionalProperties": false
+        },
+        "outcomes": [
+          {
+            "outcome_id": "search_artworks_result",
+            "class": "success",
+            "output_schema": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                },
+                "page": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "pageSize": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "totalResults": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "hasMoreResults": {
+                  "type": "boolean",
+                  "nullable": true
+                },
+                "artworks": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "title": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "artist": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "date": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "objectNumber": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "objectId": {
+                        "type": "string"
+                      },
+                      "objectUri": {
+                        "type": "string",
+                        "nullable": true
+                      }
+                    },
+                    "required": [
+                      "objectId"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "query",
+                "artworks"
+              ],
+              "additionalProperties": false
+            },
+            "cases": [
+              {
+                "case_id": "search_artworks_ok",
+                "strategy_ids": [
+                  "search_artworks_v1"
+                ],
+                "matcher": {
+                  "op": "all",
+                  "items": [
+                    {
+                      "op": "status_in",
+                      "values": [
+                        200
+                      ]
+                    },
+                    {
+                      "op": "body_kind",
+                      "value": "json_object"
+                    }
+                  ]
+                },
+                "projection": {
+                  "kind": "body"
+                },
+                "assertions": [],
+                "retry_after": null
+              }
+            ]
+          }
+        ],
+        "control": null,
+        "collection": null,
+        "strategies": [
+          {
+            "kind": "browser_page_script",
+            "strategy_id": "search_artworks_v1",
+            "url": {
+              "op": "literal",
+              "value": "https://www.rijksmuseum.nl/api/v1/collection/search"
+            },
+            "wait": {
+              "kind": "dom_content_loaded"
+            },
+            "interaction": null,
+            "program": {
+              "source": "async (args) => { for (const k of [\"page\",\"page_size\"]) { if (args[k] === '' || args[k] === null) delete args[k]; } return (async (args) => { const query = (typeof args.query === 'string' && !args.query.startsWith('{{')) ? args.query : ''; const page = Number(args.page) || 1; const pageSize = Number(args.page_size) || 10; const url = new URL('/api/v1/collection/search', location.origin); url.searchParams.set('language','nl'); url.searchParams.set('collectionSearchContext','Art'); url.searchParams.set('sortingType','Popularity'); url.searchParams.set('query', query); url.searchParams.set('page', String(page)); url.searchParams.set('pageSize', String(pageSize)); let data = {}; try { const res = await fetch(url.toString(), {headers:{accept:'application/json'}}); data = res.ok ? await res.json() : {}; } catch (e) { data = {}; } const artworks = (data.artObjects||[]).map(o => { const line = o.makerSubtitleLine || ''; const idx = line.indexOf(','); const artist = idx>=0 ? line.slice(0, idx).trim() : line.trim(); const date = idx>=0 ? line.slice(idx+1).trim() : ''; return {title: o.title, artist, date, objectNumber: o.objectNumber, objectId: o.objectNodeId, objectUri: o.objectNodeUri}; }); return {query, page, pageSize, totalResults: data.totalItemsArtObject ?? 0, hasMoreResults: !!data.hasMoreResults, artworks}; })(args); }",
+              "source_digest": null,
+              "arguments": {
+                "op": "input",
+                "pointer": ""
+              },
+              "result_shape": {
+                "kind": "object",
+                "required_keys": [
+                  "artworks"
+                ]
+              },
+              "expect": {
+                "wait": null,
+                "egress_rule_ids": [
+                  "page_script_api_v1_collection_search"
+                ],
+                "minimum_matching_requests": 0,
+                "maximum_matching_requests": 6
+              },
+              "request_body_limits": {
+                "max_encoded_request_body_bytes_per_script": 0,
+                "max_single_request_body_bytes": 0,
+                "max_encoded_request_body_bytes_by_rule": {
+                  "page_script_api_v1_collection_search": 0
+                }
+              }
+            },
+            "prerequisites": [],
+            "replay": "safe_read"
+          }
+        ]
+      }
+    }
+  }
+}
