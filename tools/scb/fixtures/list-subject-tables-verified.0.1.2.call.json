@@ -1,0 +1,169 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "call",
+  "version": "0.1.2",
+  "capability": "list_subject_tables",
+  "input": {
+    "path": "BE/BE0101/BE0101A"
+  },
+  "responses": [
+    {
+      "strategy_id": "list_subject_tables_v1",
+      "response": {
+        "status": 200,
+        "headers": {},
+        "media_type": "application/json",
+        "body_kind": "json_object",
+        "body": {
+          "subject_path": "BE/BE0101/BE0101A",
+          "total_tables": 12,
+          "page": 1,
+          "page_size": 50,
+          "tables": [
+            {
+              "code": "BefolkManadCKM",
+              "title": "Folkmängden per månad efter region, ålder och kön.  År 2025M01 - 2026M09",
+              "updated": "2026-11-11T08:00:00"
+            },
+            {
+              "code": "BefolkManad",
+              "title": "Folkmängden per månad efter region, ålder och kön. År 2000M01 - 2024M12",
+              "updated": "2025-02-21T08:00:00"
+            },
+            {
+              "code": "BefolkningR1860NCKM",
+              "title": "Folkmängden efter ålder och kön.  År 2025",
+              "updated": "2026-02-24T08:00:00"
+            },
+            {
+              "code": "BefolkningR1860N",
+              "title": "Folkmängden efter ålder och kön. År 1860 - 2024",
+              "updated": "2025-02-21T08:00:00"
+            },
+            {
+              "code": "BefolkningCKM",
+              "title": "Folkmängden efter region, civilstånd, ålder och kön. År 2025",
+              "updated": "2026-02-24T08:00:00"
+            },
+            {
+              "code": "BefolkningNy",
+              "title": "Folkmängden efter region, civilstånd, ålder och kön.  År 1968 - 2024",
+              "updated": "2025-02-21T08:00:00"
+            },
+            {
+              "code": "FolkmangdDecCKM",
+              "title": "Folkmängden efter region, ålder (utökade åldersgrupper) och kön. År 2025",
+              "updated": "2026-02-24T08:00:00"
+            },
+            {
+              "code": "FolkmangdDistriktCKM",
+              "title": "Folkmängden per distrikt, landskap, landsdel eller riket efter kön.  År 2025",
+              "updated": "2026-03-24T08:00:00"
+            },
+            {
+              "code": "FolkmangdDistrikt",
+              "title": "Folkmängden per distrikt, landskap, landsdel eller riket efter kön. År 2015 - 2024",
+              "updated": "2025-03-21T08:00:00"
+            },
+            {
+              "code": "FkvotHVD",
+              "title": "Demografisk försörjningskvot efter region. År 2000 - 2025",
+              "updated": "2026-03-24T08:00:00"
+            },
+            {
+              "code": "FolkmangdNovCKM",
+              "title": "Folkmängden den 1 november efter region, ålder och kön.  År 2025",
+              "updated": "2025-12-10T08:00:00"
+            },
+            {
+              "code": "FolkmangdNov",
+              "title": "Folkmängden den 1 november efter region, ålder och kön. År 2002 - 2024",
+              "updated": "2024-12-10T08:00:00"
+            }
+          ]
+        },
+        "target_requests": 2
+      }
+    }
+  ],
+  "expected": {
+    "result": {
+      "kind": "outcome",
+      "outcome_id": "list_subject_tables_result",
+      "outcome_class": "success",
+      "case_id": "list_subject_tables_ok",
+      "data": {
+        "subject_path": "BE/BE0101/BE0101A",
+        "total_tables": 12,
+        "page": 1,
+        "page_size": 50,
+        "tables": [
+          {
+            "code": "BefolkManadCKM",
+            "title": "Folkmängden per månad efter region, ålder och kön.  År 2025M01 - 2026M09",
+            "updated": "2026-11-11T08:00:00"
+          },
+          {
+            "code": "BefolkManad",
+            "title": "Folkmängden per månad efter region, ålder och kön. År 2000M01 - 2024M12",
+            "updated": "2025-02-21T08:00:00"
+          },
+          {
+            "code": "BefolkningR1860NCKM",
+            "title": "Folkmängden efter ålder och kön.  År 2025",
+            "updated": "2026-02-24T08:00:00"
+          },
+          {
+            "code": "BefolkningR1860N",
+            "title": "Folkmängden efter ålder och kön. År 1860 - 2024",
+            "updated": "2025-02-21T08:00:00"
+          },
+          {
+            "code": "BefolkningCKM",
+            "title": "Folkmängden efter region, civilstånd, ålder och kön. År 2025",
+            "updated": "2026-02-24T08:00:00"
+          },
+          {
+            "code": "BefolkningNy",
+            "title": "Folkmängden efter region, civilstånd, ålder och kön.  År 1968 - 2024",
+            "updated": "2025-02-21T08:00:00"
+          },
+          {
+            "code": "FolkmangdDecCKM",
+            "title": "Folkmängden efter region, ålder (utökade åldersgrupper) och kön. År 2025",
+            "updated": "2026-02-24T08:00:00"
+          },
+          {
+            "code": "FolkmangdDistriktCKM",
+            "title": "Folkmängden per distrikt, landskap, landsdel eller riket efter kön.  År 2025",
+            "updated": "2026-03-24T08:00:00"
+          },
+          {
+            "code": "FolkmangdDistrikt",
+            "title": "Folkmängden per distrikt, landskap, landsdel eller riket efter kön. År 2015 - 2024",
+            "updated": "2025-03-21T08:00:00"
+          },
+          {
+            "code": "FkvotHVD",
+            "title": "Demografisk försörjningskvot efter region. År 2000 - 2025",
+            "updated": "2026-03-24T08:00:00"
+          },
+          {
+            "code": "FolkmangdNovCKM",
+            "title": "Folkmängden den 1 november efter region, ålder och kön.  År 2025",
+            "updated": "2025-12-10T08:00:00"
+          },
+          {
+            "code": "FolkmangdNov",
+            "title": "Folkmängden den 1 november efter region, ålder och kön. År 2002 - 2024",
+            "updated": "2024-12-10T08:00:00"
+          }
+        ]
+      },
+      "retry_after_ms": null,
+      "attempts": 2
+    }
+  },
+  "caller_bounds": null,
+  "input_mode_id": null
+}
