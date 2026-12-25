@@ -26,7 +26,7 @@
         },
         {
           "input": {
-            "query": "co2 emissions"
+            "query": "emissions co2"
           },
           "expect": "co2"
         }
@@ -50,5 +50,11 @@
         }
       ]
     }
+  },
+  "checked": {
+    "version": "0.1.8",
+    "date": "2026-12-25",
+    "source_sha256": "377b31256061b5bba785083b996656d981adbe3cdbf11e27936dbd00fd4c192a",
+    "cases_sha256": "b1633785f9bf0c7b6ffa02d13c8dc9a222e481f8dd736c9c15846c9fa9e5cee9"
   }
 }

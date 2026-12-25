@@ -3,7 +3,7 @@
   "package": {
     "package_schema_version": 1,
     "package_id": "worldbank",
-    "version": "0.1.7",
+    "version": "0.1.8",
     "authentication_contracts": {},
     "capabilities": {
       "list_country_indicators": {
@@ -256,7 +256,13 @@
                   "value": "/indicator"
                 },
                 "query": {
-                  "kind": "none"
+                  "kind": "keys",
+                  "required": [
+                    "tab"
+                  ],
+                  "allowed": [
+                    "tab"
+                  ]
                 }
               },
               "resource_types": [
@@ -388,7 +394,7 @@
             "strategy_id": "search_indicators_v1",
             "url": {
               "op": "literal",
-              "value": "https://data.worldbank.org/indicator"
+              "value": "https://data.worldbank.org/indicator?tab=all"
             },
             "wait": {
               "kind": "selector",
@@ -398,7 +404,7 @@
             },
             "interaction": null,
             "program": {
-              "source": "async (args) => { for (const k of [\"maxResults\"]) { if (args[k] === '' || args[k] === null) delete args[k]; } return (async (args) => { const q=String(args.query==null?'':args.query).trim().toLowerCase(); let n=parseInt(args.maxResults,10); if(!Number.isFinite(n)||n<1)n=10; n=Math.min(n,10); const seen=new Set(); const out=[]; for(const a of document.querySelectorAll('a[href^=\"/indicator/\"]')){const href=a.getAttribute('href')||''; const code=(href.split('/')[2]||'').split('?')[0]; const name=(a.textContent||'').trim(); if(!code||!name||seen.has(code)||!name.toLowerCase().includes(q))continue; seen.add(code); out.push({name,code,source:{id:'2',name:'World Development Indicators'}}); if(out.length>=n)break;} return out; })(args); }",
+              "source": "async (args) => { for (const k of [\"maxResults\"]) { if (args[k] === '' || args[k] === null) delete args[k]; } return (async (args) => { const words=text=>text.toLowerCase().split(/[^\\p{L}\\p{N}$%]+/u).filter(Boolean); const wanted=words(String(args.query==null?'':args.query)); let n=parseInt(args.maxResults,10); if(!Number.isFinite(n)||n<1)n=10; n=Math.min(n,10); const seen=new Set(); const out=[]; for(const a of document.querySelectorAll('a[href^=\"/indicator/\"]')){const href=a.getAttribute('href')||''; const code=(href.split('/')[2]||'').split('?')[0]; const name=(a.textContent||'').trim(); if(!code||!name||seen.has(code)||!wanted.every(word=>words(name).some(w=>w.startsWith(word))))continue; seen.add(code); out.push({name,code,source:{id:'2',name:'World Development Indicators'}}); if(out.length>=n)break;} return out; })(args); }",
               "source_digest": null,
               "arguments": {
                 "op": "input",
