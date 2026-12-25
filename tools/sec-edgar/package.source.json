@@ -3,7 +3,7 @@
   "package": {
     "package_schema_version": 1,
     "package_id": "sec-edgar",
-    "version": "0.1.6",
+    "version": "0.1.7",
     "authentication_contracts": {},
     "capabilities": {
       "get_filing_details": {
@@ -937,7 +937,7 @@
             },
             "interaction": null,
             "program": {
-              "source": "async (args) => { const cik=encodeURIComponent(String(args.company_cik));const page=Math.max(1,Number(args.page));const pageSize=Math.max(1,Math.min(20,Number(args.page_size)));const from=(page-1)*pageSize;const r=await fetch(`/LATEST/search-index?ciks=${cik}&from=${from}`);if(!r.ok)throw new Error(`SEC ${r.status}`);const j=await r.json();return {page,page_size:pageSize,total:j.hits.total.value,total_relation:j.hits.total.relation,filings:j.hits.hits.slice(0,pageSize).map(h=>({filing_id:h._id,accession_number:h._source.adsh,company_ciks:h._source.ciks,company_names:h._source.display_names,form_type:h._source.form,filing_date:h._source.file_date}))}; }",
+              "source": "async (args) => { const cik=String(args.company_cik).trim().padStart(10,'0');if(!/^\\d{10}$/.test(cik))throw new Error('company_cik must be a number of at most 10 digits');const page=Math.max(1,Number(args.page));const pageSize=Math.max(1,Math.min(20,Number(args.page_size)));const from=(page-1)*pageSize;const r=await fetch(`/LATEST/search-index?ciks=${cik}&from=${from}`);if(!r.ok)throw new Error(`SEC ${r.status}`);const j=await r.json();return {page,page_size:pageSize,total:j.hits.total.value,total_relation:j.hits.total.relation,filings:j.hits.hits.slice(0,pageSize).map(h=>({filing_id:h._id,accession_number:h._source.adsh,company_ciks:h._source.ciks,company_names:h._source.display_names,form_type:h._source.form,filing_date:h._source.file_date}))}; }",
               "source_digest": null,
               "arguments": {
                 "op": "object",

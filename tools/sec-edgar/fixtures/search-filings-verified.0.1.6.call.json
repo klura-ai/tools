@@ -1,0 +1,291 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "call",
+  "version": "0.1.6",
+  "capability": "search_filings",
+  "input": {
+    "query": "artificial intelligence",
+    "page": 1,
+    "page_size": 10
+  },
+  "responses": [
+    {
+      "strategy_id": "search_filings_v1",
+      "response": {
+        "status": 200,
+        "headers": {},
+        "media_type": "application/json",
+        "body_kind": "json_object",
+        "body": {
+          "page": 1,
+          "page_size": 10,
+          "total": 10000,
+          "total_relation": "gte",
+          "filings": [
+            {
+              "filing_id": "0001213900-23-033683:f20f2022ex4-19_xiaoicorp.htm",
+              "company": [
+                "Xiao-I Corp  (AIXI)  (CIK 0001935172)"
+              ],
+              "company_cik": [
+                "0001935172"
+              ],
+              "form_type": "20-F",
+              "filing_date": "2023-04-28",
+              "accession_number": "0001213900-23-033683"
+            },
+            {
+              "filing_id": "0001432353-26-000271:ck0001432353-20260305.htm",
+              "company": [
+                "Global X Funds  (CIK 0001432353)"
+              ],
+              "company_cik": [
+                "0001432353"
+              ],
+              "form_type": "497",
+              "filing_date": "2026-03-05",
+              "accession_number": "0001432353-26-000271"
+            },
+            {
+              "filing_id": "0001631580-25-000002:ambrs.Exhibit1.pdf",
+              "company": [
+                "A.M. Best Rating Services, Inc.  (CIK 0001631580)"
+              ],
+              "company_cik": [
+                "0001631580"
+              ],
+              "form_type": "NRSRO-CE",
+              "filing_date": "2025-03-28",
+              "accession_number": "0001631580-25-000002"
+            },
+            {
+              "filing_id": "0001631580-26-000001:ambrs.Exhibit1.pdf",
+              "company": [
+                "A.M. Best Rating Services, Inc.  (CIK 0001631580)"
+              ],
+              "company_cik": [
+                "0001631580"
+              ],
+              "form_type": "NRSRO-CE",
+              "filing_date": "2026-03-27",
+              "accession_number": "0001631580-26-000001"
+            },
+            {
+              "filing_id": "0001631580-24-000005:ambrs.EXHIBIT1.pdf",
+              "company": [
+                "A.M. Best Rating Services, Inc.  (CIK 0001631580)"
+              ],
+              "company_cik": [
+                "0001631580"
+              ],
+              "form_type": "NRSRO-CE",
+              "filing_date": "2024-03-28",
+              "accession_number": "0001631580-24-000005"
+            },
+            {
+              "filing_id": "0001615774-20-005283:filename1.htm",
+              "company": [
+                "EXCHANGE TRADED CONCEPTS TRUST  (CIK 0001452937)"
+              ],
+              "company_cik": [
+                "0001452937"
+              ],
+              "form_type": "CORRESP",
+              "filing_date": "2020-04-30",
+              "accession_number": "0001615774-20-005283"
+            },
+            {
+              "filing_id": "0001680289-18-000112:filename1.htm",
+              "company": [
+                "OSI ETF Trust  (CIK 0001672826)"
+              ],
+              "company_cik": [
+                "0001672826"
+              ],
+              "form_type": "CORRESP",
+              "filing_date": "2018-06-04",
+              "accession_number": "0001680289-18-000112"
+            },
+            {
+              "filing_id": "0001398344-25-015979:fp0094752-5_497k.htm",
+              "company": [
+                "Janus Detroit Street Trust  (CIK 0001500604)"
+              ],
+              "company_cik": [
+                "0001500604"
+              ],
+              "form_type": "497K",
+              "filing_date": "2025-08-18",
+              "accession_number": "0001398344-25-015979"
+            },
+            {
+              "filing_id": "0001214659-23-008303:o66230fwp.htm",
+              "company": [
+                "BANK OF MONTREAL /CAN/  (BMO, BERZ, BULZ, CARD, CARU, DULL, FLYD, FLYU, FNGD, FNGO, FNGS, FNGU, GDXD, GDXU, JETD, JETU, OILD)  (CIK 0000927971)"
+              ],
+              "company_cik": [
+                "0000927971"
+              ],
+              "form_type": "FWP",
+              "filing_date": "2023-06-06",
+              "accession_number": "0001214659-23-008303"
+            },
+            {
+              "filing_id": "0001193125-19-218770:filename1.htm",
+              "company": [
+                "AllianzGI Artificial Intelligence Opportunities Fund  (AIO)  (CIK 0001778114)"
+              ],
+              "company_cik": [
+                "0001778114"
+              ],
+              "form_type": "CORRESP",
+              "filing_date": "2019-08-12",
+              "accession_number": "0001193125-19-218770"
+            }
+          ]
+        },
+        "target_requests": 2
+      }
+    }
+  ],
+  "expected": {
+    "result": {
+      "kind": "outcome",
+      "outcome_id": "search_filings_result",
+      "outcome_class": "success",
+      "case_id": "search_filings_ok",
+      "data": {
+        "page": 1,
+        "page_size": 10,
+        "total": 10000,
+        "total_relation": "gte",
+        "filings": [
+          {
+            "filing_id": "0001213900-23-033683:f20f2022ex4-19_xiaoicorp.htm",
+            "company": [
+              "Xiao-I Corp  (AIXI)  (CIK 0001935172)"
+            ],
+            "company_cik": [
+              "0001935172"
+            ],
+            "form_type": "20-F",
+            "filing_date": "2023-04-28",
+            "accession_number": "0001213900-23-033683"
+          },
+          {
+            "filing_id": "0001432353-26-000271:ck0001432353-20260305.htm",
+            "company": [
+              "Global X Funds  (CIK 0001432353)"
+            ],
+            "company_cik": [
+              "0001432353"
+            ],
+            "form_type": "497",
+            "filing_date": "2026-03-05",
+            "accession_number": "0001432353-26-000271"
+          },
+          {
+            "filing_id": "0001631580-25-000002:ambrs.Exhibit1.pdf",
+            "company": [
+              "A.M. Best Rating Services, Inc.  (CIK 0001631580)"
+            ],
+            "company_cik": [
+              "0001631580"
+            ],
+            "form_type": "NRSRO-CE",
+            "filing_date": "2025-03-28",
+            "accession_number": "0001631580-25-000002"
+          },
+          {
+            "filing_id": "0001631580-26-000001:ambrs.Exhibit1.pdf",
+            "company": [
+              "A.M. Best Rating Services, Inc.  (CIK 0001631580)"
+            ],
+            "company_cik": [
+              "0001631580"
+            ],
+            "form_type": "NRSRO-CE",
+            "filing_date": "2026-03-27",
+            "accession_number": "0001631580-26-000001"
+          },
+          {
+            "filing_id": "0001631580-24-000005:ambrs.EXHIBIT1.pdf",
+            "company": [
+              "A.M. Best Rating Services, Inc.  (CIK 0001631580)"
+            ],
+            "company_cik": [
+              "0001631580"
+            ],
+            "form_type": "NRSRO-CE",
+            "filing_date": "2024-03-28",
+            "accession_number": "0001631580-24-000005"
+          },
+          {
+            "filing_id": "0001615774-20-005283:filename1.htm",
+            "company": [
+              "EXCHANGE TRADED CONCEPTS TRUST  (CIK 0001452937)"
+            ],
+            "company_cik": [
+              "0001452937"
+            ],
+            "form_type": "CORRESP",
+            "filing_date": "2020-04-30",
+            "accession_number": "0001615774-20-005283"
+          },
+          {
+            "filing_id": "0001680289-18-000112:filename1.htm",
+            "company": [
+              "OSI ETF Trust  (CIK 0001672826)"
+            ],
+            "company_cik": [
+              "0001672826"
+            ],
+            "form_type": "CORRESP",
+            "filing_date": "2018-06-04",
+            "accession_number": "0001680289-18-000112"
+          },
+          {
+            "filing_id": "0001398344-25-015979:fp0094752-5_497k.htm",
+            "company": [
+              "Janus Detroit Street Trust  (CIK 0001500604)"
+            ],
+            "company_cik": [
+              "0001500604"
+            ],
+            "form_type": "497K",
+            "filing_date": "2025-08-18",
+            "accession_number": "0001398344-25-015979"
+          },
+          {
+            "filing_id": "0001214659-23-008303:o66230fwp.htm",
+            "company": [
+              "BANK OF MONTREAL /CAN/  (BMO, BERZ, BULZ, CARD, CARU, DULL, FLYD, FLYU, FNGD, FNGO, FNGS, FNGU, GDXD, GDXU, JETD, JETU, OILD)  (CIK 0000927971)"
+            ],
+            "company_cik": [
+              "0000927971"
+            ],
+            "form_type": "FWP",
+            "filing_date": "2023-06-06",
+            "accession_number": "0001214659-23-008303"
+          },
+          {
+            "filing_id": "0001193125-19-218770:filename1.htm",
+            "company": [
+              "AllianzGI Artificial Intelligence Opportunities Fund  (AIO)  (CIK 0001778114)"
+            ],
+            "company_cik": [
+              "0001778114"
+            ],
+            "form_type": "CORRESP",
+            "filing_date": "2019-08-12",
+            "accession_number": "0001193125-19-218770"
+          }
+        ]
+      },
+      "retry_after_ms": null,
+      "attempts": 2
+    }
+  },
+  "caller_bounds": null,
+  "input_mode_id": null
+}
