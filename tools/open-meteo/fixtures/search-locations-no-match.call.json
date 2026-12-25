@@ -1,0 +1,39 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "call",
+  "version": "0.1.4",
+  "capability": "search_locations",
+  "input": {
+    "name": "xyzzyqq"
+  },
+  "responses": [
+    {
+      "strategy_id": "search_locations_v1",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "media_type": "application/json",
+        "body_kind": "json_object",
+        "body": {
+          "generationtime_ms": 0.083328
+        },
+        "target_requests": 1
+      }
+    }
+  ],
+  "expected": {
+    "result": {
+      "kind": "outcome",
+      "outcome_id": "no_matching_place",
+      "outcome_class": "domain_error",
+      "case_id": "answer_without_results",
+      "data": null,
+      "retry_after_ms": null,
+      "attempts": 1
+    }
+  },
+  "caller_bounds": null,
+  "input_mode_id": null
+}

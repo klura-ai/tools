@@ -1,0 +1,72 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "call",
+  "version": "0.1.4",
+  "capability": "search_locations",
+  "input": {
+    "name": "Singapore",
+    "count": 1
+  },
+  "responses": [
+    {
+      "strategy_id": "search_locations_v1",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "media_type": "application/json",
+        "body_kind": "json_object",
+        "body": {
+          "results": [
+            {
+              "id": 1880252,
+              "name": "Singapore",
+              "latitude": 1.28967,
+              "longitude": 103.85007,
+              "elevation": 23,
+              "feature_code": "PPLC",
+              "country_code": "SG",
+              "timezone": "Asia/Singapore",
+              "population": 5638700,
+              "country_id": 1880251,
+              "country": "Singapore"
+            }
+          ],
+          "generationtime_ms": 0.140508
+        },
+        "target_requests": 1
+      }
+    }
+  ],
+  "expected": {
+    "result": {
+      "kind": "outcome",
+      "outcome_id": "search_locations_result",
+      "outcome_class": "success",
+      "case_id": "search_locations_ok",
+      "data": {
+        "results": [
+          {
+            "id": 1880252,
+            "name": "Singapore",
+            "latitude": 1.28967,
+            "longitude": 103.85007,
+            "elevation": 23,
+            "feature_code": "PPLC",
+            "country_code": "SG",
+            "timezone": "Asia/Singapore",
+            "population": 5638700,
+            "country_id": 1880251,
+            "country": "Singapore"
+          }
+        ],
+        "generationtime_ms": 0.140508
+      },
+      "retry_after_ms": null,
+      "attempts": 1
+    }
+  },
+  "caller_bounds": null,
+  "input_mode_id": null
+}

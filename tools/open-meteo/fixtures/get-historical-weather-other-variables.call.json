@@ -1,0 +1,95 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "call",
+  "version": "0.1.4",
+  "capability": "get_historical_weather",
+  "input": {
+    "latitude": "59.33",
+    "longitude": "18.07",
+    "start_date": "2023-07-01",
+    "end_date": "2023-07-02",
+    "daily": "sunrise,sunshine_duration"
+  },
+  "responses": [
+    {
+      "strategy_id": "get_historical_weather_v1",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "media_type": "application/json",
+        "body_kind": "json_object",
+        "body": {
+          "latitude": 59.36731,
+          "longitude": 18,
+          "generationtime_ms": 0.17249584197998047,
+          "utc_offset_seconds": 3600,
+          "timezone": "Europe/Stockholm",
+          "timezone_abbreviation": "GMT+1",
+          "elevation": 18,
+          "daily_units": {
+            "time": "iso8601",
+            "sunrise": "iso8601",
+            "sunshine_duration": "s"
+          },
+          "daily": {
+            "time": [
+              "2023-07-01",
+              "2023-07-02"
+            ],
+            "sunrise": [
+              "2023-07-01T02:36",
+              "2023-07-02T02:37"
+            ],
+            "sunshine_duration": [
+              56402.99,
+              32236.98
+            ]
+          }
+        },
+        "target_requests": 1
+      }
+    }
+  ],
+  "expected": {
+    "result": {
+      "kind": "outcome",
+      "outcome_id": "get_historical_weather_result",
+      "outcome_class": "success",
+      "case_id": "get_historical_weather_ok",
+      "data": {
+        "latitude": 59.36731,
+        "longitude": 18,
+        "generationtime_ms": 0.17249584197998047,
+        "utc_offset_seconds": 3600,
+        "timezone": "Europe/Stockholm",
+        "timezone_abbreviation": "GMT+1",
+        "elevation": 18,
+        "daily_units": {
+          "time": "iso8601",
+          "sunrise": "iso8601",
+          "sunshine_duration": "s"
+        },
+        "daily": {
+          "time": [
+            "2023-07-01",
+            "2023-07-02"
+          ],
+          "sunrise": [
+            "2023-07-01T02:36",
+            "2023-07-02T02:37"
+          ],
+          "sunshine_duration": [
+            56402.99,
+            32236.98
+          ]
+        }
+      },
+      "retry_after_ms": null,
+      "attempts": 1
+    }
+  },
+  "caller_bounds": null,
+  "input_mode_id": null
+}

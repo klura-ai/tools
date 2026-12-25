@@ -19,6 +19,37 @@
             "end_date": "2022-01-12"
           },
           "expect": "2022-01-11"
+        },
+        {
+          "input": {
+            "latitude": "59.33",
+            "longitude": "18.07",
+            "start_date": "2023-07-01",
+            "end_date": "2023-07-02",
+            "daily": "sunrise,sunshine_duration",
+            "timezone": "Asia/Tokyo"
+          },
+          "expect": "sunshine_duration.*32400"
+        },
+        {
+          "input": {
+            "latitude": "59.33",
+            "longitude": "18.07",
+            "start_date": "2022-01-01",
+            "end_date": "2022-12-31",
+            "timezone": "auto"
+          },
+          "expect": "2022-12-31"
+        },
+        {
+          "input": {
+            "latitude": "59.33",
+            "longitude": "18.07",
+            "start_date": "2023-07-01",
+            "end_date": "2023-07-02",
+            "daily": "nonsense"
+          },
+          "outcome": "invalid_request"
         }
       ]
     },
@@ -37,6 +68,22 @@
             "longitude": 151.21
           },
           "expect": "-33\\.|151\\."
+        },
+        {
+          "input": {
+            "latitude": 59.33,
+            "longitude": 18.07,
+            "forecast_days": 16
+          },
+          "expect": "59\\.3"
+        },
+        {
+          "input": {
+            "latitude": 59.33,
+            "longitude": 18.07,
+            "forecast_days": 40
+          },
+          "outcome": "invalid_request"
         }
       ]
     },
@@ -53,14 +100,53 @@
             "name": "Kyoto"
           },
           "expect": "kyoto"
+        },
+        {
+          "input": {
+            "name": "New York",
+            "count": 3
+          },
+          "expect": "united states"
+        },
+        {
+          "input": {
+            "name": "Singapore"
+          },
+          "expect": "singapore"
+        },
+        {
+          "input": {
+            "name": "Göteborg",
+            "language": "sv"
+          },
+          "expect": "sverige"
+        },
+        {
+          "input": {
+            "name": "Berlin",
+            "count": 30
+          },
+          "expect": "berlin"
+        },
+        {
+          "input": {
+            "name": "xyzzyqq"
+          },
+          "outcome": "no_matching_place"
+        },
+        {
+          "input": {
+            "name": "Berlin&count=1"
+          },
+          "outcome": "no_matching_place"
         }
       ]
     }
   },
   "checked": {
-    "version": "0.1.3",
+    "version": "0.1.4",
     "date": "2026-12-25",
-    "source_sha256": "392599e63043edd429aa59c1c8ff5c7387c444831038061a1c039cce20098ca6",
-    "cases_sha256": "9921b3820190b5da236157db49b3b7343f2aae3040e48c948639c652f109ba10"
+    "source_sha256": "ec18230819cd560a43685d2b76c9460db2bc88c2376d28390cba59131d7f2e16",
+    "cases_sha256": "5775de2465ad77045115577ef271b114e3b7d7af08f5c8858c79e6ce13980a5f"
   }
 }

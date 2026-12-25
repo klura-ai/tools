@@ -1,0 +1,42 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "call",
+  "version": "0.1.4",
+  "capability": "get_forecast",
+  "input": {
+    "latitude": 59.33,
+    "longitude": 18.07,
+    "forecast_days": 40
+  },
+  "responses": [
+    {
+      "strategy_id": "get_forecast_v1",
+      "response": {
+        "status": 400,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "media_type": "application/json",
+        "body_kind": "json_object",
+        "body": {
+          "error": true,
+          "reason": "Forecast days is invalid. Allowed range 0 to 16. Given 40."
+        },
+        "target_requests": 1
+      }
+    }
+  ],
+  "expected": {
+    "result": {
+      "kind": "outcome",
+      "outcome_id": "invalid_request",
+      "outcome_class": "caller_error",
+      "case_id": "request_refused",
+      "data": null,
+      "retry_after_ms": null,
+      "attempts": 1
+    }
+  },
+  "caller_bounds": null,
+  "input_mode_id": null
+}

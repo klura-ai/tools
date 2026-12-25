@@ -1,0 +1,882 @@
+{
+  "package_source_schema_version": 1,
+  "package": {
+    "package_schema_version": 1,
+    "package_id": "open-meteo",
+    "version": "0.1.3",
+    "authentication_contracts": {},
+    "capabilities": {
+      "get_historical_weather": {
+        "description": "Past daily weather for one coordinate and date range.",
+        "visibility": "public",
+        "effect": "read",
+        "authentication": {
+          "mode": "none"
+        },
+        "request_origins": [
+          "https://archive-api.open-meteo.com"
+        ],
+        "navigation_origins": [],
+        "origin_traffic_policies": [
+          {
+            "origin": "https://archive-api.open-meteo.com",
+            "max_concurrency": 1,
+            "requests_per_second": 1,
+            "burst": 1,
+            "min_delay_ms": 1000,
+            "max_redirect_hops": 2,
+            "circuit_breaker": {
+              "transient_failure_threshold": 2,
+              "transient_window_ms": 30000,
+              "cooldown_ms": 60000
+            }
+          }
+        ],
+        "browser_resources": null,
+        "max_target_requests_per_call": 2,
+        "max_encoded_outcome_bytes": 4096,
+        "call_timeouts": {
+          "per_request_timeout_ms": 15000,
+          "total_timeout_ms": 30000
+        },
+        "call_retry_policy": {
+          "max_retries": 1,
+          "on": [
+            "transport_failure"
+          ],
+          "base_delay_ms": 1000,
+          "max_delay_ms": 5000,
+          "jitter_ratio": 0.2,
+          "honor_structural_retry_after": true
+        },
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "latitude": {
+              "type": "string"
+            },
+            "longitude": {
+              "type": "string"
+            },
+            "start_date": {
+              "type": "string"
+            },
+            "end_date": {
+              "type": "string"
+            },
+            "daily": {
+              "type": "string"
+            },
+            "timezone": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "latitude",
+            "longitude",
+            "start_date",
+            "end_date"
+          ],
+          "additionalProperties": false
+        },
+        "outcomes": [
+          {
+            "outcome_id": "get_historical_weather_result",
+            "class": "success",
+            "output_schema": {
+              "type": "object",
+              "properties": {
+                "latitude": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "longitude": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "generationtime_ms": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "utc_offset_seconds": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "timezone": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "timezone_abbreviation": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "elevation": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "daily_units": {
+                  "type": "object",
+                  "properties": {
+                    "time": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "temperature_2m_max": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "temperature_2m_min": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "precipitation_sum": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "weather_code": {
+                      "type": "string",
+                      "nullable": true
+                    }
+                  },
+                  "required": [],
+                  "additionalProperties": false
+                },
+                "daily": {
+                  "type": "object",
+                  "properties": {
+                    "time": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "nullable": true
+                    },
+                    "temperature_2m_max": {
+                      "type": "array",
+                      "items": {
+                        "type": "number"
+                      },
+                      "nullable": true
+                    },
+                    "temperature_2m_min": {
+                      "type": "array",
+                      "items": {
+                        "type": "number"
+                      },
+                      "nullable": true
+                    },
+                    "precipitation_sum": {
+                      "type": "array",
+                      "items": {
+                        "type": "number"
+                      },
+                      "nullable": true
+                    },
+                    "weather_code": {
+                      "type": "array",
+                      "items": {
+                        "type": "number"
+                      },
+                      "nullable": true
+                    }
+                  },
+                  "required": [],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "daily_units",
+                "daily"
+              ],
+              "additionalProperties": false
+            },
+            "cases": [
+              {
+                "case_id": "get_historical_weather_ok",
+                "strategy_ids": [
+                  "get_historical_weather_v1"
+                ],
+                "matcher": {
+                  "op": "all",
+                  "items": [
+                    {
+                      "op": "status_in",
+                      "values": [
+                        200
+                      ]
+                    },
+                    {
+                      "op": "body_kind",
+                      "value": "json_object"
+                    }
+                  ]
+                },
+                "projection": {
+                  "kind": "body"
+                },
+                "assertions": [],
+                "retry_after": null
+              }
+            ]
+          }
+        ],
+        "control": null,
+        "collection": null,
+        "strategies": [
+          {
+            "kind": "http_request",
+            "context": "node",
+            "request": {
+              "strategy_id": "get_historical_weather_v1",
+              "method": "GET",
+              "base_url": "https://archive-api.open-meteo.com",
+              "endpoint": {
+                "op": "concat",
+                "values": [
+                  {
+                    "op": "literal",
+                    "value": "/v1/archive?latitude="
+                  },
+                  {
+                    "op": "url_encode",
+                    "value": {
+                      "op": "to_string",
+                      "value": {
+                        "op": "input",
+                        "pointer": "/latitude"
+                      }
+                    }
+                  },
+                  {
+                    "op": "literal",
+                    "value": "&longitude="
+                  },
+                  {
+                    "op": "url_encode",
+                    "value": {
+                      "op": "to_string",
+                      "value": {
+                        "op": "input",
+                        "pointer": "/longitude"
+                      }
+                    }
+                  },
+                  {
+                    "op": "literal",
+                    "value": "&start_date="
+                  },
+                  {
+                    "op": "url_encode",
+                    "value": {
+                      "op": "to_string",
+                      "value": {
+                        "op": "input",
+                        "pointer": "/start_date"
+                      }
+                    }
+                  },
+                  {
+                    "op": "literal",
+                    "value": "&end_date="
+                  },
+                  {
+                    "op": "url_encode",
+                    "value": {
+                      "op": "to_string",
+                      "value": {
+                        "op": "input",
+                        "pointer": "/end_date"
+                      }
+                    }
+                  },
+                  {
+                    "op": "literal",
+                    "value": "&daily=temperature_2m_max%2Ctemperature_2m_min%2Cprecipitation_sum%2Cweather_code&timezone=auto"
+                  }
+                ]
+              },
+              "headers": {},
+              "query": {
+                "daily": {
+                  "op": "optional_input",
+                  "pointer": "/daily"
+                },
+                "timezone": {
+                  "op": "optional_input",
+                  "pointer": "/timezone"
+                }
+              },
+              "body": null,
+              "response_body_limit_bytes": 1000000
+            },
+            "projection": {
+              "kind": "json"
+            },
+            "prerequisites": [],
+            "replay": "safe_read"
+          }
+        ]
+      },
+      "get_forecast": {
+        "description": "Hourly and daily forecast for one coordinate with temperature, precipitation and wind.",
+        "visibility": "public",
+        "effect": "read",
+        "authentication": {
+          "mode": "none"
+        },
+        "request_origins": [
+          "https://api.open-meteo.com"
+        ],
+        "navigation_origins": [],
+        "origin_traffic_policies": [
+          {
+            "origin": "https://api.open-meteo.com",
+            "max_concurrency": 1,
+            "requests_per_second": 1,
+            "burst": 1,
+            "min_delay_ms": 1000,
+            "max_redirect_hops": 2,
+            "circuit_breaker": {
+              "transient_failure_threshold": 2,
+              "transient_window_ms": 30000,
+              "cooldown_ms": 60000
+            }
+          }
+        ],
+        "browser_resources": null,
+        "max_target_requests_per_call": 2,
+        "max_encoded_outcome_bytes": 16384,
+        "call_timeouts": {
+          "per_request_timeout_ms": 15000,
+          "total_timeout_ms": 30000
+        },
+        "call_retry_policy": {
+          "max_retries": 1,
+          "on": [
+            "transport_failure"
+          ],
+          "base_delay_ms": 1000,
+          "max_delay_ms": 5000,
+          "jitter_ratio": 0.2,
+          "honor_structural_retry_after": true
+        },
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "latitude": {
+              "type": "number"
+            },
+            "longitude": {
+              "type": "number"
+            },
+            "forecast_days": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "latitude",
+            "longitude"
+          ],
+          "additionalProperties": false
+        },
+        "outcomes": [
+          {
+            "outcome_id": "get_forecast_result",
+            "class": "success",
+            "output_schema": {
+              "type": "object",
+              "properties": {
+                "latitude": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "longitude": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "generationtime_ms": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "utc_offset_seconds": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "timezone": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "timezone_abbreviation": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "elevation": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "hourly_units": {
+                  "type": "object",
+                  "properties": {
+                    "time": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "temperature_2m": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "precipitation": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "wind_speed_10m": {
+                      "type": "string",
+                      "nullable": true
+                    }
+                  },
+                  "required": [],
+                  "additionalProperties": false
+                },
+                "hourly": {
+                  "type": "object",
+                  "properties": {
+                    "time": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "nullable": true
+                    },
+                    "temperature_2m": {
+                      "type": "array",
+                      "items": {
+                        "type": "number"
+                      },
+                      "nullable": true
+                    },
+                    "precipitation": {
+                      "type": "array",
+                      "items": {
+                        "type": "number"
+                      },
+                      "nullable": true
+                    },
+                    "wind_speed_10m": {
+                      "type": "array",
+                      "items": {
+                        "type": "number"
+                      },
+                      "nullable": true
+                    }
+                  },
+                  "required": [],
+                  "additionalProperties": false
+                },
+                "daily_units": {
+                  "type": "object",
+                  "properties": {
+                    "time": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "temperature_2m_max": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "temperature_2m_min": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "precipitation_sum": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "wind_speed_10m_max": {
+                      "type": "string",
+                      "nullable": true
+                    }
+                  },
+                  "required": [],
+                  "additionalProperties": false
+                },
+                "daily": {
+                  "type": "object",
+                  "properties": {
+                    "time": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "nullable": true
+                    },
+                    "temperature_2m_max": {
+                      "type": "array",
+                      "items": {
+                        "type": "number"
+                      },
+                      "nullable": true
+                    },
+                    "temperature_2m_min": {
+                      "type": "array",
+                      "items": {
+                        "type": "number"
+                      },
+                      "nullable": true
+                    },
+                    "precipitation_sum": {
+                      "type": "array",
+                      "items": {
+                        "type": "number"
+                      },
+                      "nullable": true
+                    },
+                    "wind_speed_10m_max": {
+                      "type": "array",
+                      "items": {
+                        "type": "number"
+                      },
+                      "nullable": true
+                    }
+                  },
+                  "required": [],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "hourly_units",
+                "hourly",
+                "daily_units",
+                "daily"
+              ],
+              "additionalProperties": false
+            },
+            "cases": [
+              {
+                "case_id": "get_forecast_ok",
+                "strategy_ids": [
+                  "get_forecast_v1"
+                ],
+                "matcher": {
+                  "op": "all",
+                  "items": [
+                    {
+                      "op": "status_in",
+                      "values": [
+                        200
+                      ]
+                    },
+                    {
+                      "op": "body_kind",
+                      "value": "json_object"
+                    }
+                  ]
+                },
+                "projection": {
+                  "kind": "body"
+                },
+                "assertions": [],
+                "retry_after": null
+              }
+            ]
+          }
+        ],
+        "control": null,
+        "collection": null,
+        "strategies": [
+          {
+            "kind": "http_request",
+            "context": "node",
+            "request": {
+              "strategy_id": "get_forecast_v1",
+              "method": "GET",
+              "base_url": "https://api.open-meteo.com",
+              "endpoint": {
+                "op": "concat",
+                "values": [
+                  {
+                    "op": "literal",
+                    "value": "/v1/forecast?latitude="
+                  },
+                  {
+                    "op": "to_string",
+                    "value": {
+                      "op": "input",
+                      "pointer": "/latitude"
+                    }
+                  },
+                  {
+                    "op": "literal",
+                    "value": "&longitude="
+                  },
+                  {
+                    "op": "to_string",
+                    "value": {
+                      "op": "input",
+                      "pointer": "/longitude"
+                    }
+                  },
+                  {
+                    "op": "literal",
+                    "value": "&hourly=temperature_2m,precipitation,wind_speed_10m&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,wind_speed_10m_max&timezone=auto"
+                  }
+                ]
+              },
+              "headers": {},
+              "query": {
+                "forecast_days": {
+                  "op": "optional_input",
+                  "pointer": "/forecast_days"
+                }
+              },
+              "body": null,
+              "response_body_limit_bytes": 1000000
+            },
+            "projection": {
+              "kind": "json"
+            },
+            "prerequisites": [],
+            "replay": "safe_read"
+          }
+        ]
+      },
+      "search_locations": {
+        "description": "Place-name geocoding returning matches with coordinates and country.",
+        "visibility": "public",
+        "effect": "read",
+        "authentication": {
+          "mode": "none"
+        },
+        "request_origins": [
+          "https://geocoding-api.open-meteo.com"
+        ],
+        "navigation_origins": [],
+        "origin_traffic_policies": [
+          {
+            "origin": "https://geocoding-api.open-meteo.com",
+            "max_concurrency": 1,
+            "requests_per_second": 1,
+            "burst": 1,
+            "min_delay_ms": 1000,
+            "max_redirect_hops": 2,
+            "circuit_breaker": {
+              "transient_failure_threshold": 2,
+              "transient_window_ms": 30000,
+              "cooldown_ms": 60000
+            }
+          }
+        ],
+        "browser_resources": null,
+        "max_target_requests_per_call": 2,
+        "max_encoded_outcome_bytes": 4096,
+        "call_timeouts": {
+          "per_request_timeout_ms": 15000,
+          "total_timeout_ms": 30000
+        },
+        "call_retry_policy": {
+          "max_retries": 1,
+          "on": [
+            "transport_failure"
+          ],
+          "base_delay_ms": 1000,
+          "max_delay_ms": 5000,
+          "jitter_ratio": 0.2,
+          "honor_structural_retry_after": true
+        },
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "count": {
+              "type": "number"
+            },
+            "language": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "name"
+          ],
+          "additionalProperties": false
+        },
+        "outcomes": [
+          {
+            "outcome_id": "search_locations_result",
+            "class": "success",
+            "output_schema": {
+              "type": "object",
+              "properties": {
+                "results": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "number"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "latitude": {
+                        "type": "number",
+                        "nullable": true
+                      },
+                      "longitude": {
+                        "type": "number",
+                        "nullable": true
+                      },
+                      "elevation": {
+                        "type": "number",
+                        "nullable": true
+                      },
+                      "feature_code": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "country_code": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "admin1_id": {
+                        "type": "number"
+                      },
+                      "admin2_id": {
+                        "type": "number"
+                      },
+                      "timezone": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "population": {
+                        "type": "number",
+                        "nullable": true
+                      },
+                      "postcodes": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        },
+                        "nullable": true
+                      },
+                      "country_id": {
+                        "type": "number"
+                      },
+                      "country": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "admin1": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "admin2": {
+                        "type": "string",
+                        "nullable": true
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "name",
+                      "admin1_id",
+                      "admin2_id",
+                      "country_id"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "generationtime_ms": {
+                  "type": "number",
+                  "nullable": true
+                }
+              },
+              "required": [
+                "results"
+              ],
+              "additionalProperties": false
+            },
+            "cases": [
+              {
+                "case_id": "search_locations_ok",
+                "strategy_ids": [
+                  "search_locations_v1"
+                ],
+                "matcher": {
+                  "op": "all",
+                  "items": [
+                    {
+                      "op": "status_in",
+                      "values": [
+                        200
+                      ]
+                    },
+                    {
+                      "op": "body_kind",
+                      "value": "json_object"
+                    }
+                  ]
+                },
+                "projection": {
+                  "kind": "body"
+                },
+                "assertions": [],
+                "retry_after": null
+              }
+            ]
+          }
+        ],
+        "control": null,
+        "collection": null,
+        "strategies": [
+          {
+            "kind": "http_request",
+            "context": "node",
+            "request": {
+              "strategy_id": "search_locations_v1",
+              "method": "GET",
+              "base_url": "https://geocoding-api.open-meteo.com",
+              "endpoint": {
+                "op": "concat",
+                "values": [
+                  {
+                    "op": "literal",
+                    "value": "/v1/search?name="
+                  },
+                  {
+                    "op": "to_string",
+                    "value": {
+                      "op": "input",
+                      "pointer": "/name"
+                    }
+                  },
+                  {
+                    "op": "literal",
+                    "value": "&format=json"
+                  }
+                ]
+              },
+              "headers": {},
+              "query": {
+                "count": {
+                  "op": "optional_input",
+                  "pointer": "/count"
+                },
+                "language": {
+                  "op": "optional_input",
+                  "pointer": "/language"
+                }
+              },
+              "body": null,
+              "response_body_limit_bytes": 1000000
+            },
+            "projection": {
+              "kind": "json"
+            },
+            "prerequisites": [],
+            "replay": "safe_read"
+          }
+        ]
+      }
+    }
+  }
+}
