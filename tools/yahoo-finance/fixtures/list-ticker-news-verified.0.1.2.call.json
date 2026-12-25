@@ -1,0 +1,191 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "call",
+  "version": "0.1.2",
+  "capability": "list_ticker_news",
+  "input": {
+    "ticker": "AAPL",
+    "page": 1,
+    "page_size": 10
+  },
+  "responses": [
+    {
+      "strategy_id": "list_ticker_news_v1",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "media_type": "application/json",
+        "body_kind": "json_object",
+        "body": {
+          "ticker": "AAPL",
+          "page": 1,
+          "page_size": 10,
+          "items": [
+            {
+              "id": "8eb5762f-a4c3-3ebb-ae47-954af220e1e3",
+              "source_id": "Motley Fool",
+              "source": "Motley Fool",
+              "headline": "Apple vs. Microsoft: Here's Where I'd Put $2,000 Right Now",
+              "timestamp": "33m ago"
+            },
+            {
+              "id": "c7ae614e-99a3-33f3-b09e-9bcca899aff6",
+              "source_id": "Just Style",
+              "source": "Just Style",
+              "headline": "Chuck Shehadi named Unspun CEO as OneWeave enters global rollout",
+              "timestamp": "1h ago"
+            },
+            {
+              "id": "42a07355-8bf5-30a2-9c9c-76549a94a576",
+              "source_id": "Trefis",
+              "source": "Trefis",
+              "headline": "What Will Move Netflix Stock Over Six Months?",
+              "timestamp": "34m ago"
+            },
+            {
+              "id": "c56b3fb7-0b45-38bc-95e8-c23a354eca9a",
+              "source_id": "Benzinga",
+              "source": "Benzinga",
+              "headline": "Aswath Damodaran Sets $140 Nvidia ‘Limit Buy’ After Jensen Huang Exit, Calls Tim Cook ‘Not A Good Fit’ Except As Temporary CEO During Crisis",
+              "timestamp": "1h ago"
+            },
+            {
+              "id": "d530a2bd-0492-39f5-a61d-05d69a39e988",
+              "source_id": "GuruFocus.com",
+              "source": "GuruFocus.com",
+              "headline": "Michael Burry Says Apple, Costco and Walmart Could Face a Delayed Selloff",
+              "timestamp": "2h ago"
+            },
+            {
+              "id": "95e6525f-a64f-3d18-83f5-45446ab54919",
+              "source_id": "GuruFocus.com",
+              "source": "GuruFocus.com",
+              "headline": "What iShares S&P 500 Value ETF (IVE) Bought: Apple Leads on Nov. 19",
+              "timestamp": "3h ago"
+            },
+            {
+              "id": "187d551f-f575-3a5c-8463-fb42b56ac650",
+              "source_id": "GuruFocus.com",
+              "source": "GuruFocus.com",
+              "headline": "What State Street SPDR Portfolio S&P 500 ETF (SPYM) Bought: Apple Leads on Nov. 19",
+              "timestamp": "3h ago"
+            },
+            {
+              "id": "56098c8e-3e31-3e6e-bc24-c98fd8dfe938",
+              "source_id": "GuruFocus.com",
+              "source": "GuruFocus.com",
+              "headline": "What iShares Core S&P 500 ETF (IVV) Bought: Apple Leads on Nov. 19",
+              "timestamp": "3h ago"
+            },
+            {
+              "id": "4c37c81c-4b03-35eb-a6b9-9f9359516dd5",
+              "source_id": "GuruFocus.com",
+              "source": "GuruFocus.com",
+              "headline": "What INVESCO QQQ Trust (QQQ) Sold: Apple Leads on Nov. 19",
+              "timestamp": "3h ago"
+            },
+            {
+              "id": "3996ac38-278a-36f3-b45c-4faf9563db48",
+              "source_id": "GuruFocus.com",
+              "source": "GuruFocus.com",
+              "headline": "ETFs Are Net Sellers of Apple (AAPL) on Thursday",
+              "timestamp": "3h ago"
+            }
+          ]
+        },
+        "target_requests": 1
+      }
+    }
+  ],
+  "expected": {
+    "result": {
+      "kind": "outcome",
+      "outcome_id": "list_ticker_news_result",
+      "outcome_class": "success",
+      "case_id": "list_ticker_news_ok",
+      "data": {
+        "ticker": "AAPL",
+        "page": 1,
+        "page_size": 10,
+        "items": [
+          {
+            "id": "8eb5762f-a4c3-3ebb-ae47-954af220e1e3",
+            "source_id": "Motley Fool",
+            "source": "Motley Fool",
+            "headline": "Apple vs. Microsoft: Here's Where I'd Put $2,000 Right Now",
+            "timestamp": "33m ago"
+          },
+          {
+            "id": "c7ae614e-99a3-33f3-b09e-9bcca899aff6",
+            "source_id": "Just Style",
+            "source": "Just Style",
+            "headline": "Chuck Shehadi named Unspun CEO as OneWeave enters global rollout",
+            "timestamp": "1h ago"
+          },
+          {
+            "id": "42a07355-8bf5-30a2-9c9c-76549a94a576",
+            "source_id": "Trefis",
+            "source": "Trefis",
+            "headline": "What Will Move Netflix Stock Over Six Months?",
+            "timestamp": "34m ago"
+          },
+          {
+            "id": "c56b3fb7-0b45-38bc-95e8-c23a354eca9a",
+            "source_id": "Benzinga",
+            "source": "Benzinga",
+            "headline": "Aswath Damodaran Sets $140 Nvidia ‘Limit Buy’ After Jensen Huang Exit, Calls Tim Cook ‘Not A Good Fit’ Except As Temporary CEO During Crisis",
+            "timestamp": "1h ago"
+          },
+          {
+            "id": "d530a2bd-0492-39f5-a61d-05d69a39e988",
+            "source_id": "GuruFocus.com",
+            "source": "GuruFocus.com",
+            "headline": "Michael Burry Says Apple, Costco and Walmart Could Face a Delayed Selloff",
+            "timestamp": "2h ago"
+          },
+          {
+            "id": "95e6525f-a64f-3d18-83f5-45446ab54919",
+            "source_id": "GuruFocus.com",
+            "source": "GuruFocus.com",
+            "headline": "What iShares S&P 500 Value ETF (IVE) Bought: Apple Leads on Nov. 19",
+            "timestamp": "3h ago"
+          },
+          {
+            "id": "187d551f-f575-3a5c-8463-fb42b56ac650",
+            "source_id": "GuruFocus.com",
+            "source": "GuruFocus.com",
+            "headline": "What State Street SPDR Portfolio S&P 500 ETF (SPYM) Bought: Apple Leads on Nov. 19",
+            "timestamp": "3h ago"
+          },
+          {
+            "id": "56098c8e-3e31-3e6e-bc24-c98fd8dfe938",
+            "source_id": "GuruFocus.com",
+            "source": "GuruFocus.com",
+            "headline": "What iShares Core S&P 500 ETF (IVV) Bought: Apple Leads on Nov. 19",
+            "timestamp": "3h ago"
+          },
+          {
+            "id": "4c37c81c-4b03-35eb-a6b9-9f9359516dd5",
+            "source_id": "GuruFocus.com",
+            "source": "GuruFocus.com",
+            "headline": "What INVESCO QQQ Trust (QQQ) Sold: Apple Leads on Nov. 19",
+            "timestamp": "3h ago"
+          },
+          {
+            "id": "3996ac38-278a-36f3-b45c-4faf9563db48",
+            "source_id": "GuruFocus.com",
+            "source": "GuruFocus.com",
+            "headline": "ETFs Are Net Sellers of Apple (AAPL) on Thursday",
+            "timestamp": "3h ago"
+          }
+        ]
+      },
+      "retry_after_ms": null,
+      "attempts": 1
+    }
+  },
+  "caller_bounds": null,
+  "input_mode_id": null
+}
