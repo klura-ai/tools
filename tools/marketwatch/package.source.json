@@ -3,7 +3,7 @@
   "package": {
     "package_schema_version": 1,
     "package_id": "marketwatch",
-    "version": "0.1.1",
+    "version": "0.1.2",
     "authentication_contracts": {},
     "capabilities": {
       "list_market_news": {
@@ -215,7 +215,7 @@
             },
             "interaction": null,
             "program": {
-              "source": "async (args) => await ((()=>{const root=document.querySelector('#__NEXT_DATA__');if(!root)throw new Error('MarketWatch __NEXT_DATA__ payload not found');const data=JSON.parse(root.textContent);const rows=data?.props?.pageProps?.marketoverview?.latestNews;if(!Array.isArray(rows))throw new Error('MarketWatch latestNews feed not found');const page=Number(args.page),pageSize=Number(args.page_size);if(!Number.isInteger(page)||page<1)throw new Error('page must be a positive integer');if(!Number.isInteger(pageSize)||pageSize<1||pageSize>10)throw new Error('page_size must be an integer from 1 to 10');const start=(page-1)*pageSize;return {page,page_size:pageSize,items:rows.slice(start,start+pageSize).map(x=>{const cleanUrl=String(x.Url||'').split('?')[0];const m=cleanUrl.match(/-([0-9a-f]{8})$/i);return {id:m?m[1]:'',headline:String(x.Headline||''),source:'MarketWatch',time:new Date(Number(x.TimestampUtc?.value)).toISOString(),time_epoch_ms:Number(x.TimestampUtc?.value),url:cleanUrl,stream_sequence:String(x.WhiteRabbitConfig?.Sequence||''),message_number:Number(x.WhiteRabbitConfig?.LastMessageNumber),label:String(x.Flashline||'')};})};})())",
+              "source": "async (args) => await ((()=>{const root=document.querySelector('#__NEXT_DATA__');if(!root)throw new Error('MarketWatch __NEXT_DATA__ payload not found');const data=JSON.parse(root.textContent);const rows=data?.props?.pageProps?.marketoverview?.latestNews;if(!Array.isArray(rows))throw new Error('MarketWatch latestNews feed not found');const page=Number(args.page),pageSize=Number(args.page_size);if(!Number.isInteger(page)||page<1)throw new Error('page must be a positive integer');if(!Number.isInteger(pageSize)||pageSize<1||pageSize>10)throw new Error('page_size must be an integer from 1 to 10');const start=(page-1)*pageSize;return {page,page_size:pageSize,items:rows.slice(start,start+pageSize).map(x=>{const cleanUrl=String(x.Url||'').split('?')[0];const m=cleanUrl.match(/-([0-9a-f]{8}(?:-[0-9a-f]{12})?)$/i);return {id:m?m[1]:'',headline:String(x.Headline||''),source:'MarketWatch',time:new Date(Number(x.TimestampUtc?.value)).toISOString(),time_epoch_ms:Number(x.TimestampUtc?.value),url:cleanUrl,stream_sequence:String(x.WhiteRabbitConfig?.Sequence||''),message_number:Number(x.WhiteRabbitConfig?.LastMessageNumber),label:x.Flashline?String(x.Flashline):null};})};})())",
               "source_digest": null,
               "arguments": {
                 "op": "object",
