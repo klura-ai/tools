@@ -3,7 +3,7 @@
   "package": {
     "package_schema_version": 1,
     "package_id": "lever",
-    "version": "0.1.2",
+    "version": "0.1.3",
     "authentication_contracts": {},
     "capabilities": {
       "list_company_jobs": {
@@ -194,11 +194,58 @@
                     {
                       "op": "body_kind",
                       "value": "json_object"
+                    },
+                    {
+                      "op": "json_pointer",
+                      "pointer": "/company_found",
+                      "test": "equals",
+                      "value": true,
+                      "expected_type": null
                     }
                   ]
                 },
                 "projection": {
                   "kind": "body"
+                },
+                "assertions": [],
+                "retry_after": null
+              }
+            ]
+          },
+          {
+            "outcome_id": "company_not_found",
+            "class": "domain_error",
+            "output_schema": null,
+            "cases": [
+              {
+                "case_id": "no_job_board",
+                "strategy_ids": [
+                  "list_company_jobs_v1"
+                ],
+                "matcher": {
+                  "op": "all",
+                  "items": [
+                    {
+                      "op": "status_in",
+                      "values": [
+                        200
+                      ]
+                    },
+                    {
+                      "op": "body_kind",
+                      "value": "json_object"
+                    },
+                    {
+                      "op": "json_pointer",
+                      "pointer": "/company_found",
+                      "test": "equals",
+                      "value": false,
+                      "expected_type": null
+                    }
+                  ]
+                },
+                "projection": {
+                  "kind": "none"
                 },
                 "assertions": [],
                 "retry_after": null
@@ -233,7 +280,7 @@
             },
             "interaction": null,
             "program": {
-              "source": "async (args) => await ((() => { const groups = Array.from(document.querySelectorAll('.postings-group')).map(g => ({ department: (g.querySelector('.large-category-header')||{}).textContent ? g.querySelector('.large-category-header').textContent.trim() : null, team: (g.querySelector('.posting-category-title')||{}).textContent ? g.querySelector('.posting-category-title').textContent.trim() : null, postingIds: Array.from(g.querySelectorAll('.posting')).map(p => p.getAttribute('data-qa-posting-id')) })); const postings = Array.from(document.querySelectorAll('.posting')).map(p => { const name = p.querySelector('[data-qa=\"posting-name\"]'); const loc = p.querySelector('.posting-categories .location'); const com = p.querySelector('.posting-categories .commitment'); const wt = p.querySelector('.posting-categories .workplaceTypes'); const a = p.querySelector('a.posting-title'); return { id: p.getAttribute('data-qa-posting-id'), title: name ? name.textContent.trim() : null, location: loc ? loc.textContent.trim() : null, commitment: com ? com.textContent.trim() : null, workplaceType: wt ? wt.textContent.trim() : null, applyUrl: a ? a.getAttribute('href') : null }; }); const fitting = []; let bytes = 200; const size = (value) => new TextEncoder().encode(JSON.stringify(value)).length + 1; for (const posting of postings) { const group = groups.find(g => g.postingIds.includes(posting.id)); const first = group && !fitting.some(p => group.postingIds.includes(p.id)); bytes += size(posting) + 40 + (first ? size({ ...group, postingIds: [] }) : 0); if (bytes > 15000) break; fitting.push(posting); } const kept = new Set(fitting.map(p => p.id)); return { total_postings: postings.length, groups: groups.map(g => ({ ...g, postingIds: g.postingIds.filter(id => kept.has(id)) })).filter(g => g.postingIds.length > 0), postings: fitting }; })())",
+              "source": "async (args) => await ((() => { const groups = Array.from(document.querySelectorAll('.postings-group')).map(g => ({ department: (g.querySelector('.large-category-header')||{}).textContent ? g.querySelector('.large-category-header').textContent.trim() : null, team: (g.querySelector('.posting-category-title')||{}).textContent ? g.querySelector('.posting-category-title').textContent.trim() : null, postingIds: Array.from(g.querySelectorAll('.posting')).map(p => p.getAttribute('data-qa-posting-id')) })); const postings = Array.from(document.querySelectorAll('.posting')).map(p => { const name = p.querySelector('[data-qa=\"posting-name\"]'); const loc = p.querySelector('.posting-categories .location'); const com = p.querySelector('.posting-categories .commitment'); const wt = p.querySelector('.posting-categories .workplaceTypes'); const a = p.querySelector('a.posting-title'); return { id: p.getAttribute('data-qa-posting-id'), title: name ? name.textContent.trim() : null, location: loc ? loc.textContent.trim() : null, commitment: com ? com.textContent.trim() : null, workplaceType: wt ? wt.textContent.trim() : null, applyUrl: a ? a.getAttribute('href') : null }; }); const fitting = []; let bytes = 200; const size = (value) => new TextEncoder().encode(JSON.stringify(value)).length + 1; for (const posting of postings) { const group = groups.find(g => g.postingIds.includes(posting.id)); const first = group && !fitting.some(p => group.postingIds.includes(p.id)); bytes += size(posting) + 40 + (first ? size({ ...group, postingIds: [] }) : 0); if (bytes > 15000) break; fitting.push(posting); } const kept = new Set(fitting.map(p => p.id)); return { company_found: Boolean(document.querySelector('.postings-wrapper')), total_postings: postings.length, groups: groups.map(g => ({ ...g, postingIds: g.postingIds.filter(id => kept.has(id)) })).filter(g => g.postingIds.length > 0), postings: fitting }; })())",
               "source_digest": null,
               "arguments": {
                 "op": "object",
@@ -780,7 +827,7 @@
             },
             "interaction": null,
             "program": {
-              "source": "async (args) => await ((() => { const nodes = Array.from(document.querySelectorAll('.posting')); return nodes.map(p => { const id = p.getAttribute('data-qa-posting-id'); const title = (p.querySelector('[data-qa=\"posting-name\"]')||{}).textContent || ''; const hostedUrl = (p.querySelector('a.posting-title')||{}).getAttribute ? p.querySelector('a.posting-title').getAttribute('href') : ''; const spans = Array.from(p.querySelectorAll('.posting-categories span')).map(s => s.textContent.trim()); const location = spans.length ? spans[spans.length - 1] : ''; return { id, title, location, hostedUrl: hostedUrl || '', applyUrl: hostedUrl ? hostedUrl + '/apply' : '' }; }); })())",
+              "source": "async (args) => await ((() => { if (!document.querySelector('.postings-wrapper')) throw new Error('No such job board'); const nodes = Array.from(document.querySelectorAll('.posting')); return nodes.map(p => { const id = p.getAttribute('data-qa-posting-id'); const title = (p.querySelector('[data-qa=\"posting-name\"]')||{}).textContent || ''; const hostedUrl = (p.querySelector('a.posting-title')||{}).getAttribute ? p.querySelector('a.posting-title').getAttribute('href') : ''; const spans = Array.from(p.querySelectorAll('.posting-categories span')).map(s => s.textContent.trim()); const location = spans.length ? spans[spans.length - 1] : ''; return { id, title, location, hostedUrl: hostedUrl || '', applyUrl: hostedUrl ? hostedUrl + '/apply' : '' }; }); })())",
               "source_digest": null,
               "arguments": {
                 "op": "object",

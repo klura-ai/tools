@@ -9,6 +9,12 @@
           "input": {
             "company": "matchgroup"
           }
+        },
+        {
+          "input": {
+            "company": "zzqxvkjwqh"
+          },
+          "outcome": "company_not_found"
         }
       ]
     },
@@ -39,9 +45,9 @@
     }
   },
   "checked": {
-    "version": "0.1.2",
+    "version": "0.1.3",
     "date": "2026-12-25",
-    "source_sha256": "7970199aa89be48d5e03c418538c5d3fe4b57d2363246d5af1db1c4527ee72b8",
-    "cases_sha256": "37d1b2688fadbfa50a8dd951a7ba479bb4f213b29ae5f3f4af59e372eeb2fae0"
+    "source_sha256": "41d3d933adb62c928877306d224b08824963e647cdef4a60014c48c469089f82",
+    "cases_sha256": "74cb75c616f537249714f17934f05997bd14f33ba77e4df437258d2b5e39b619"
   }
 }
