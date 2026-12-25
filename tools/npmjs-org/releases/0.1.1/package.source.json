@@ -1,0 +1,671 @@
+{
+  "package_source_schema_version": 1,
+  "package": {
+    "package_schema_version": 1,
+    "package_id": "npmjs-org",
+    "version": "0.1.1",
+    "authentication_contracts": {},
+    "capabilities": {
+      "list_package_dependents": {
+        "description": "Packages depending on one package with name and description.",
+        "visibility": "public",
+        "effect": "read",
+        "authentication": {
+          "mode": "none"
+        },
+        "request_origins": [],
+        "navigation_origins": [
+          "https://www.npmjs.com"
+        ],
+        "origin_traffic_policies": [
+          {
+            "origin": "https://www.npmjs.com",
+            "max_concurrency": 1,
+            "requests_per_second": 1,
+            "burst": 1,
+            "min_delay_ms": 1000,
+            "max_redirect_hops": 2,
+            "circuit_breaker": {
+              "transient_failure_threshold": 2,
+              "transient_window_ms": 30000,
+              "cooldown_ms": 60000
+            }
+          }
+        ],
+        "browser_resources": {
+          "egress_rules": [
+            {
+              "rule_id": "navigation_browse_depended_package_name",
+              "phase": "navigation",
+              "origin": "https://www.npmjs.com",
+              "methods": [
+                "GET"
+              ],
+              "route": {
+                "path": {
+                  "kind": "prefix",
+                  "value": "/browse/depended/"
+                },
+                "query": {
+                  "kind": "keys",
+                  "required": [],
+                  "allowed": [
+                    "offset"
+                  ]
+                }
+              },
+              "resource_types": [
+                "document"
+              ],
+              "max_requests": 4,
+              "max_encoded_request_body_bytes": 0,
+              "max_encoded_response_bytes": 8388608
+            }
+          ],
+          "max_requests_per_browser_task": 4,
+          "max_encoded_request_body_bytes_per_browser_task": 0,
+          "max_encoded_response_bytes_per_browser_task": 16777216,
+          "max_proxy_wire_bytes_per_browser_task": 33554432,
+          "max_single_request_body_bytes": 0,
+          "max_single_response_bytes": 8388608,
+          "service_workers": "block",
+          "downloads": "block",
+          "popups": "block",
+          "websockets": "block",
+          "webtransport": "block",
+          "webrtc_direct_egress": "block",
+          "browser_cache": "block"
+        },
+        "max_target_requests_per_call": 4,
+        "max_encoded_outcome_bytes": 16384,
+        "call_timeouts": {
+          "per_request_timeout_ms": 30000,
+          "total_timeout_ms": 90000
+        },
+        "call_retry_policy": {
+          "max_retries": 0,
+          "on": [],
+          "base_delay_ms": 100,
+          "max_delay_ms": 100,
+          "jitter_ratio": 0,
+          "honor_structural_retry_after": false
+        },
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "package_name": {
+              "type": "string"
+            },
+            "offset": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "package_name"
+          ],
+          "additionalProperties": false
+        },
+        "outcomes": [
+          {
+            "outcome_id": "list_package_dependents_result",
+            "class": "success",
+            "output_schema": {
+              "type": "object",
+              "properties": {
+                "dependents": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "description": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "package_id": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "package_id"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "dependents"
+              ],
+              "additionalProperties": false
+            },
+            "cases": [
+              {
+                "case_id": "list_package_dependents_ok",
+                "strategy_ids": [
+                  "list_package_dependents_v1"
+                ],
+                "matcher": {
+                  "op": "all",
+                  "items": [
+                    {
+                      "op": "status_in",
+                      "values": [
+                        200
+                      ]
+                    },
+                    {
+                      "op": "body_kind",
+                      "value": "json_object"
+                    }
+                  ]
+                },
+                "projection": {
+                  "kind": "body"
+                },
+                "assertions": [],
+                "retry_after": null
+              }
+            ]
+          }
+        ],
+        "control": null,
+        "collection": null,
+        "strategies": [
+          {
+            "kind": "browser_page_script",
+            "strategy_id": "list_package_dependents_v1",
+            "url": {
+              "op": "concat",
+              "values": [
+                {
+                  "op": "literal",
+                  "value": "https://www.npmjs.com/browse/depended/"
+                },
+                {
+                  "op": "to_string",
+                  "value": {
+                    "op": "input",
+                    "pointer": "/package_name"
+                  }
+                }
+              ]
+            },
+            "query_segments": [
+              {
+                "key": "offset",
+                "optional_input": "offset"
+              }
+            ],
+            "wait": {
+              "kind": "dom_content_loaded"
+            },
+            "interaction": null,
+            "program": {
+              "source": "async (args) => await ((async () => { const items = Array.from(document.querySelectorAll(\"main ul > li\")).map((li) => { const h3 = li.querySelector(\"h3\"); const p = li.querySelector(\"p\"); const a = li.querySelector(\"a[href^='/package/']\"); return { name: h3 ? h3.textContent.trim() : null, description: p ? p.textContent.trim() : null, package_id: a ? a.getAttribute(\"href\") : null }; }); return { dependents: items }; })())",
+              "source_digest": null,
+              "arguments": {
+                "op": "object",
+                "fields": {}
+              },
+              "result_shape": {
+                "kind": "object",
+                "required_keys": [
+                  "dependents"
+                ]
+              },
+              "expect": {
+                "wait": null,
+                "egress_rule_ids": [],
+                "minimum_matching_requests": 0,
+                "maximum_matching_requests": 0
+              },
+              "request_body_limits": {
+                "max_encoded_request_body_bytes_per_script": 0,
+                "max_single_request_body_bytes": 0,
+                "max_encoded_request_body_bytes_by_rule": {}
+              }
+            },
+            "prerequisites": [],
+            "replay": "safe_read"
+          }
+        ]
+      },
+      "get_package_readme": {
+        "description": "Latest README Markdown and registry update time for one package.",
+        "visibility": "public",
+        "effect": "read",
+        "authentication": {
+          "mode": "none"
+        },
+        "request_origins": [],
+        "navigation_origins": [
+          "https://registry.npmjs.org"
+        ],
+        "origin_traffic_policies": [
+          {
+            "origin": "https://registry.npmjs.org",
+            "max_concurrency": 1,
+            "requests_per_second": 1,
+            "burst": 1,
+            "min_delay_ms": 1000,
+            "max_redirect_hops": 0,
+            "circuit_breaker": {
+              "transient_failure_threshold": 2,
+              "transient_window_ms": 30000,
+              "cooldown_ms": 60000
+            }
+          }
+        ],
+        "browser_resources": {
+          "egress_rules": [
+            {
+              "rule_id": "package_metadata",
+              "phase": "navigation",
+              "origin": "https://registry.npmjs.org",
+              "methods": [
+                "GET"
+              ],
+              "route": {
+                "path": {
+                  "kind": "prefix",
+                  "value": "/"
+                },
+                "query": {
+                  "kind": "none"
+                }
+              },
+              "resource_types": [
+                "document"
+              ],
+              "max_requests": 1,
+              "max_encoded_request_body_bytes": 0,
+              "max_encoded_response_bytes": 8388608
+            }
+          ],
+          "max_requests_per_browser_task": 1,
+          "max_encoded_request_body_bytes_per_browser_task": 0,
+          "max_encoded_response_bytes_per_browser_task": 8388608,
+          "max_proxy_wire_bytes_per_browser_task": 16777216,
+          "max_single_request_body_bytes": 0,
+          "max_single_response_bytes": 8388608,
+          "service_workers": "block",
+          "downloads": "block",
+          "popups": "block",
+          "websockets": "block",
+          "webtransport": "block",
+          "webrtc_direct_egress": "block",
+          "browser_cache": "block"
+        },
+        "max_target_requests_per_call": 1,
+        "max_encoded_outcome_bytes": 16384,
+        "call_timeouts": {
+          "per_request_timeout_ms": 30000,
+          "total_timeout_ms": 90000
+        },
+        "call_retry_policy": {
+          "max_retries": 0,
+          "on": [],
+          "base_delay_ms": 100,
+          "max_delay_ms": 100,
+          "jitter_ratio": 0,
+          "honor_structural_retry_after": false
+        },
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "package_name": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "package_name"
+          ],
+          "additionalProperties": false
+        },
+        "outcomes": [
+          {
+            "outcome_id": "get_package_readme_result",
+            "class": "success",
+            "output_schema": {
+              "type": "object",
+              "properties": {
+                "resolved_package_name": {
+                  "type": "string"
+                },
+                "latest_version": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "last_modified_at": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "readme_markdown": {
+                  "type": "string",
+                  "nullable": true
+                }
+              },
+              "required": [
+                "resolved_package_name"
+              ],
+              "additionalProperties": false
+            },
+            "cases": [
+              {
+                "case_id": "get_package_readme_ok",
+                "strategy_ids": [
+                  "get_package_readme_v1"
+                ],
+                "matcher": {
+                  "op": "all",
+                  "items": [
+                    {
+                      "op": "status_in",
+                      "values": [
+                        200
+                      ]
+                    },
+                    {
+                      "op": "body_kind",
+                      "value": "json_object"
+                    }
+                  ]
+                },
+                "projection": {
+                  "kind": "body"
+                },
+                "assertions": [],
+                "retry_after": null
+              }
+            ]
+          }
+        ],
+        "control": null,
+        "collection": null,
+        "strategies": [
+          {
+            "kind": "browser_page_script",
+            "strategy_id": "get_package_readme_v1",
+            "url": {
+              "op": "concat",
+              "values": [
+                {
+                  "op": "literal",
+                  "value": "https://registry.npmjs.org/"
+                },
+                {
+                  "op": "url_encode",
+                  "value": {
+                    "op": "input",
+                    "pointer": "/package_name"
+                  }
+                }
+              ]
+            },
+            "wait": {
+              "kind": "dom_content_loaded"
+            },
+            "interaction": null,
+            "program": {
+              "source": "async (args) => { const metadata = JSON.parse(document.body.innerText); const distTags = metadata[\"dist-tags\"] || {}; const time = metadata.time || {}; return { resolved_package_name: metadata.name || null, latest_version: distTags.latest || null, last_modified_at: time.modified || null, readme_markdown: typeof metadata.readme === \"string\" ? metadata.readme : null }; }",
+              "source_digest": null,
+              "arguments": {
+                "op": "object",
+                "fields": {}
+              },
+              "result_shape": {
+                "kind": "object",
+                "required_keys": [
+                  "resolved_package_name"
+                ]
+              },
+              "expect": {
+                "wait": null,
+                "egress_rule_ids": [],
+                "minimum_matching_requests": 0,
+                "maximum_matching_requests": 0
+              },
+              "request_body_limits": {
+                "max_encoded_request_body_bytes_per_script": 0,
+                "max_single_request_body_bytes": 0,
+                "max_encoded_request_body_bytes_by_rule": {}
+              }
+            },
+            "prerequisites": [],
+            "replay": "safe_read"
+          }
+        ]
+      },
+      "list_package_maintainers": {
+        "description": "Maintainers for one package with name and email domain.",
+        "visibility": "public",
+        "effect": "read",
+        "authentication": {
+          "mode": "none"
+        },
+        "request_origins": [],
+        "navigation_origins": [
+          "https://registry.npmjs.org"
+        ],
+        "origin_traffic_policies": [
+          {
+            "origin": "https://registry.npmjs.org",
+            "max_concurrency": 1,
+            "requests_per_second": 1,
+            "burst": 1,
+            "min_delay_ms": 1000,
+            "max_redirect_hops": 2,
+            "circuit_breaker": {
+              "transient_failure_threshold": 2,
+              "transient_window_ms": 30000,
+              "cooldown_ms": 60000
+            }
+          }
+        ],
+        "browser_resources": {
+          "egress_rules": [
+            {
+              "rule_id": "navigation_package_name_latest",
+              "phase": "navigation",
+              "origin": "https://registry.npmjs.org",
+              "methods": [
+                "GET"
+              ],
+              "route": {
+                "path": {
+                  "kind": "prefix",
+                  "value": "/"
+                },
+                "query": {
+                  "kind": "none"
+                }
+              },
+              "resource_types": [
+                "document"
+              ],
+              "max_requests": 4,
+              "max_encoded_request_body_bytes": 0,
+              "max_encoded_response_bytes": 8388608
+            }
+          ],
+          "max_requests_per_browser_task": 4,
+          "max_encoded_request_body_bytes_per_browser_task": 0,
+          "max_encoded_response_bytes_per_browser_task": 16777216,
+          "max_proxy_wire_bytes_per_browser_task": 33554432,
+          "max_single_request_body_bytes": 0,
+          "max_single_response_bytes": 8388608,
+          "service_workers": "block",
+          "downloads": "block",
+          "popups": "block",
+          "websockets": "block",
+          "webtransport": "block",
+          "webrtc_direct_egress": "block",
+          "browser_cache": "block"
+        },
+        "max_target_requests_per_call": 4,
+        "max_encoded_outcome_bytes": 4096,
+        "call_timeouts": {
+          "per_request_timeout_ms": 30000,
+          "total_timeout_ms": 90000
+        },
+        "call_retry_policy": {
+          "max_retries": 0,
+          "on": [],
+          "base_delay_ms": 100,
+          "max_delay_ms": 100,
+          "jitter_ratio": 0,
+          "honor_structural_retry_after": false
+        },
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "package_name": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "package_name"
+          ],
+          "additionalProperties": false
+        },
+        "outcomes": [
+          {
+            "outcome_id": "list_package_maintainers_result",
+            "class": "success",
+            "output_schema": {
+              "type": "object",
+              "properties": {
+                "package_id": {
+                  "type": "string"
+                },
+                "package_name": {
+                  "type": "string"
+                },
+                "version": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "maintainers": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "email_domain": {
+                        "type": "string",
+                        "nullable": true
+                      }
+                    },
+                    "required": [],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "package_id",
+                "package_name",
+                "maintainers"
+              ],
+              "additionalProperties": false
+            },
+            "cases": [
+              {
+                "case_id": "list_package_maintainers_ok",
+                "strategy_ids": [
+                  "list_package_maintainers_v1"
+                ],
+                "matcher": {
+                  "op": "all",
+                  "items": [
+                    {
+                      "op": "status_in",
+                      "values": [
+                        200
+                      ]
+                    },
+                    {
+                      "op": "body_kind",
+                      "value": "json_object"
+                    }
+                  ]
+                },
+                "projection": {
+                  "kind": "body"
+                },
+                "assertions": [],
+                "retry_after": null
+              }
+            ]
+          }
+        ],
+        "control": null,
+        "collection": null,
+        "strategies": [
+          {
+            "kind": "browser_page_script",
+            "strategy_id": "list_package_maintainers_v1",
+            "url": {
+              "op": "concat",
+              "values": [
+                {
+                  "op": "literal",
+                  "value": "https://registry.npmjs.org/"
+                },
+                {
+                  "op": "to_string",
+                  "value": {
+                    "op": "input",
+                    "pointer": "/package_name"
+                  }
+                },
+                {
+                  "op": "literal",
+                  "value": "/latest"
+                }
+              ]
+            },
+            "wait": {
+              "kind": "dom_content_loaded"
+            },
+            "interaction": null,
+            "program": {
+              "source": "async (args) => { const j = JSON.parse(document.body.textContent); const maintainers = Array.isArray(j.maintainers) ? j.maintainers.map(function(m){ var name = (m && m.name != null) ? String(m.name) : null; var email = (m && typeof m.email === 'string') ? m.email : null; var at = email ? email.lastIndexOf('@') : -1; var domain = (email && at > -1) ? email.slice(at + 1) : null; return { name: name, email_domain: domain }; }) : []; return { package_id: j._id || null, package_name: j.name || null, version: j.version || null, maintainers: maintainers }; }",
+              "source_digest": null,
+              "arguments": {
+                "op": "object",
+                "fields": {}
+              },
+              "result_shape": {
+                "kind": "object",
+                "required_keys": [
+                  "maintainers",
+                  "package_id",
+                  "package_name"
+                ]
+              },
+              "expect": {
+                "wait": null,
+                "egress_rule_ids": [],
+                "minimum_matching_requests": 0,
+                "maximum_matching_requests": 0
+              },
+              "request_body_limits": {
+                "max_encoded_request_body_bytes_per_script": 0,
+                "max_single_request_body_bytes": 0,
+                "max_encoded_request_body_bytes_by_rule": {}
+              }
+            },
+            "prerequisites": [],
+            "replay": "safe_read"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -11,6 +11,12 @@
           "input": {
             "package_name": "lodash"
           }
+        },
+        {
+          "input": {
+            "package_name": "react",
+            "offset": 36
+          }
         }
       ]
     },
@@ -46,9 +52,9 @@
     }
   },
   "checked": {
-    "version": "0.1.1",
+    "version": "0.1.2",
     "date": "2026-12-25",
-    "source_sha256": "bb952265d8bf49f4f4acffd8b7ad9c76da8cff258a48c6fbfed0a7cdd4e57fb4",
-    "cases_sha256": "500a6fa509330523ce315f1700575be6e310cd3d8e6201705f3f4840d1d36e41"
+    "source_sha256": "ac68932250988053ac9e55ea813f0f90026cc751245b6f754cc22526eeae1781",
+    "cases_sha256": "32cc49926c1024b6585432930e4592d9aca85976d7b37e198c36569d8c0a82c2"
   }
 }
