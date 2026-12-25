@@ -1,10 +1,10 @@
 {
   "fixture_schema_version": 1,
   "kind": "call",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "capability": "get_event_details",
   "input": {
-    "url": "https://www.visitstockholm.com/events/christmas-market-in-old-town/next/"
+    "url": "https://www.visitstockholm.com/events/post/next/"
   },
   "responses": [
     {
@@ -17,20 +17,22 @@
         "media_type": "application/json",
         "body_kind": "json_object",
         "body": {
-          "title": "Christmas Market in Old Town 2026",
-          "startDate": "2026-12-03",
-          "endDate": "2026-12-23",
-          "venue": {
-            "name": "Stortorget",
-            "address": {
-              "streetAddress": "Stortorget, Stockholm, Sweden",
-              "postalCode": "114 44",
-              "locality": null
+          "state": "found",
+          "event": {
+            "title": "POST",
+            "startDate": "2026-12-24",
+            "endDate": "2034-10-19",
+            "venue": {
+              "name": "Postmuseum",
+              "address": {
+                "streetAddress": "Stora Nygatan 6",
+                "postalCode": "111 28"
+              }
+            },
+            "organizer": {
+              "name": "Postmuseum",
+              "url": "https://www.postmuseum.se/utstallning/post/"
             }
-          },
-          "organizer": {
-            "name": "Stortorget",
-            "url": "https://upplevelsestockholm.se/julmarknad-gamla-stan/"
           }
         },
         "target_requests": 1
@@ -44,19 +46,19 @@
       "outcome_class": "success",
       "case_id": "get_event_details_ok",
       "data": {
-        "title": "Christmas Market in Old Town 2026",
-        "startDate": "2026-12-03",
-        "endDate": "2026-12-23",
+        "title": "POST",
+        "startDate": "2026-12-24",
+        "endDate": "2034-10-19",
         "venue": {
-          "name": "Stortorget",
+          "name": "Postmuseum",
           "address": {
-            "streetAddress": "Stortorget, Stockholm, Sweden",
-            "postalCode": "114 44"
+            "streetAddress": "Stora Nygatan 6",
+            "postalCode": "111 28"
           }
         },
         "organizer": {
-          "name": "Stortorget",
-          "url": "https://upplevelsestockholm.se/julmarknad-gamla-stan/"
+          "name": "Postmuseum",
+          "url": "https://www.postmuseum.se/utstallning/post/"
         }
       },
       "retry_after_ms": null,

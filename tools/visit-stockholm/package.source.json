@@ -3,11 +3,11 @@
   "package": {
     "package_schema_version": 1,
     "package_id": "visit-stockholm",
-    "version": "0.1.2",
+    "version": "0.1.3",
     "authentication_contracts": {},
     "capabilities": {
       "get_event_details": {
-        "description": "Given a public event URL return title, published dates, venue and organizer link when displayed.",
+        "description": "Given an event URL from list_events return title, published dates, venue and organizer link when displayed.",
         "visibility": "public",
         "effect": "read",
         "authentication": {
@@ -35,7 +35,7 @@
         "browser_resources": {
           "egress_rules": [
             {
-              "rule_id": "navigation_events_christmas_market_in_old_town_next",
+              "rule_id": "event_page",
               "phase": "navigation",
               "origin": "https://www.visitstockholm.com",
               "methods": [
@@ -43,11 +43,15 @@
               ],
               "route": {
                 "path": {
-                  "kind": "exact",
-                  "value": "/events/christmas-market-in-old-town/next/"
+                  "kind": "prefix",
+                  "value": "/events/"
                 },
                 "query": {
-                  "kind": "none"
+                  "kind": "keys",
+                  "required": [],
+                  "allowed": [
+                    "passed"
+                  ]
                 }
               },
               "resource_types": [
@@ -153,7 +157,8 @@
                       "nullable": true
                     },
                     "url": {
-                      "type": "string"
+                      "type": "string",
+                      "nullable": true
                     }
                   },
                   "required": [
@@ -184,13 +189,90 @@
                       ]
                     },
                     {
-                      "op": "body_kind",
-                      "value": "json_object"
+                      "op": "json_pointer",
+                      "pointer": "/state",
+                      "test": "equals",
+                      "value": "found",
+                      "expected_type": null
                     }
                   ]
                 },
                 "projection": {
-                  "kind": "body"
+                  "kind": "json_pointer",
+                  "pointer": "/event"
+                },
+                "assertions": [],
+                "retry_after": null
+              }
+            ]
+          },
+          {
+            "outcome_id": "event_passed",
+            "class": "domain_error",
+            "output_schema": null,
+            "cases": [
+              {
+                "case_id": "event_passed",
+                "strategy_ids": [
+                  "get_event_details_v1"
+                ],
+                "matcher": {
+                  "op": "all",
+                  "items": [
+                    {
+                      "op": "status_in",
+                      "values": [
+                        200
+                      ]
+                    },
+                    {
+                      "op": "json_pointer",
+                      "pointer": "/state",
+                      "test": "equals",
+                      "value": "passed",
+                      "expected_type": null
+                    }
+                  ]
+                },
+                "projection": {
+                  "kind": "none"
+                },
+                "assertions": [],
+                "retry_after": null
+              }
+            ]
+          },
+          {
+            "outcome_id": "event_not_found",
+            "class": "domain_error",
+            "output_schema": null,
+            "cases": [
+              {
+                "case_id": "event_not_found",
+                "strategy_ids": [
+                  "get_event_details_v1"
+                ],
+                "matcher": {
+                  "op": "all",
+                  "items": [
+                    {
+                      "op": "status_in",
+                      "values": [
+                        200,
+                        404
+                      ]
+                    },
+                    {
+                      "op": "json_pointer",
+                      "pointer": "/state",
+                      "test": "equals",
+                      "value": "not_found",
+                      "expected_type": null
+                    }
+                  ]
+                },
+                "projection": {
+                  "kind": "none"
                 },
                 "assertions": [],
                 "retry_after": null
@@ -205,33 +287,24 @@
             "kind": "browser_page_script",
             "strategy_id": "get_event_details_v1",
             "url": {
-              "op": "literal",
-              "value": "https://www.visitstockholm.com/events/christmas-market-in-old-town/next/"
+              "op": "input",
+              "pointer": "/url"
             },
             "wait": {
               "kind": "dom_content_loaded"
             },
             "interaction": null,
             "program": {
-              "source": "async (args) => { const url = args.url; const pathMatch = url.match(/\\/events\\/([^/]+)\\/next\\//); if (!pathMatch) return null; const path = pathMatch[1]; const scripts = document.querySelectorAll('script[type=\"application/ld+json\"]'); for (const script of scripts) { try { const data = JSON.parse(script.textContent); if (Array.isArray(data)) { for (const item of data) { if (item['@type'] === 'Event') { const venue = item.location ? { name: item.location.name || null, address: item.location.address ? { streetAddress: item.location.address.streetAddress || null, postalCode: item.location.address.postalCode || null, locality: item.location.address.addressLocality || null } : null } : null; const organizer = item.organizer ? { name: item.organizer.name || null, url: item.organizer.url || null } : null; return { title: item.name || null, startDate: item.startDate || null, endDate: item.endDate || null, venue: venue, organizer: organizer }; } } } } catch (e) {} } return null; }",
+              "source": "async () => {\n  const event = [...document.querySelectorAll('script[type=\"application/ld+json\"]')]\n    .flatMap((script) => { try { return JSON.parse(script.textContent); } catch { return []; } })\n    .find((item) => item && item['@type'] === 'Event');\n  if (!event) return { state: new URLSearchParams(location.search).has('passed') ? 'passed' : 'not_found' };\n  const place = event.location || {};\n  const address = place.address || {};\n  const organizer = event.organizer || {};\n  return {\n    state: 'found',\n    event: {\n      title: event.name || null,\n      startDate: event.startDate || null,\n      endDate: event.endDate || null,\n      venue: {\n        name: place.name || null,\n        address: { streetAddress: address.streetAddress || null, postalCode: address.postalCode || null }\n      },\n      organizer: { name: organizer.name || null, url: organizer.url || null }\n    }\n  };\n}",
               "source_digest": null,
               "arguments": {
                 "op": "object",
-                "fields": {
-                  "url": {
-                    "op": "to_string",
-                    "value": {
-                      "op": "input",
-                      "pointer": "/url"
-                    }
-                  }
-                }
+                "fields": {}
               },
               "result_shape": {
                 "kind": "object",
                 "required_keys": [
-                  "organizer",
-                  "venue"
+                  "state"
                 ]
               },
               "expect": {

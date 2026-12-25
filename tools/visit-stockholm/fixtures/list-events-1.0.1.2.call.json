@@ -1,0 +1,410 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "call",
+  "version": "0.1.2",
+  "capability": "list_events",
+  "input": {
+    "end_date": "2026-12-31",
+    "start_date": "2026-12-01"
+  },
+  "responses": [
+    {
+      "strategy_id": "read_document",
+      "response": {
+        "status": 200,
+        "headers": {},
+        "media_type": "application/json",
+        "body_kind": "json_object",
+        "body": {
+          "total_available": 31,
+          "count": 26,
+          "events": [
+            {
+              "id": "13759",
+              "title": "Christmas Market in Old Town 2026",
+              "date": "2026-12-03",
+              "end_date": "2026-12-23",
+              "url": "https://www.visitstockholm.com/events/christmas-market-in-old-town/next/"
+            },
+            {
+              "id": "63",
+              "title": "#Stockholmsjul Christmas Lights 2026",
+              "date": "2026-12-03",
+              "end_date": "2027-01-16",
+              "url": "https://www.visitstockholm.com/events/stockholmsjul-christmas-lights/next/"
+            },
+            {
+              "id": "10029",
+              "title": "Gingerbread House 2026 by ArkDes",
+              "date": "2026-12-03",
+              "end_date": "2027-01-10",
+              "url": "https://www.visitstockholm.com/events/gingerbread-house-2024-by-arkdes/next/"
+            },
+            {
+              "id": "13765",
+              "title": "Skansen Christmas Market 2026",
+              "date": "2026-12-04",
+              "end_date": "2026-12-20",
+              "url": "https://www.visitstockholm.com/events/skansen-christmas-market/next/"
+            },
+            {
+              "id": "18562",
+              "title": "Come and see painting art at Gallery T !",
+              "date": "2026-12-03",
+              "end_date": "2026-12-03",
+              "url": "https://www.visitstockholm.com/events/come-and-see-painting-art-at-gallery-t/next/"
+            },
+            {
+              "id": "18678",
+              "title": "Embassy of the Baltic Sea opens a consulate",
+              "date": "2026-12-03",
+              "end_date": "2026-12-05",
+              "url": "https://www.visitstockholm.com/events/embassy-of-the-baltic-sea-opens-a-consulate/next/"
+            },
+            {
+              "id": "18568",
+              "title": "Queer Christmas Market with Tattoos and Piercing",
+              "date": "2026-12-05",
+              "end_date": "2026-12-05",
+              "url": "https://www.visitstockholm.com/events/queer-christmas-market-with-tattooing-and-pierci-2/next/"
+            },
+            {
+              "id": "18550",
+              "title": "Nobel Week Lights Run",
+              "date": "2026-12-06",
+              "end_date": "2026-12-06",
+              "url": "https://www.visitstockholm.com/events/nobel-week-lights-run-tensta/next/"
+            },
+            {
+              "id": "17625",
+              "title": "Vinyl Night with Hot Records",
+              "date": "2026-12-03",
+              "end_date": "2026-12-03",
+              "url": "https://www.visitstockholm.com/events/vinyl-night-with-hot-records/next/"
+            },
+            {
+              "id": "17677",
+              "title": "Nationalteaterns Rockorkester",
+              "date": "2026-12-03",
+              "end_date": "2026-12-03",
+              "url": "https://www.visitstockholm.com/events/nationalteaterns-rockorkester/next/"
+            },
+            {
+              "id": "18597",
+              "title": "A Light in Advent",
+              "date": "2026-12-03",
+              "end_date": "2026-12-03",
+              "url": "https://www.visitstockholm.com/events/a-light-in-advent-christmas-concert-with-gustaf-sj/next/"
+            },
+            {
+              "id": "18631",
+              "title": "Christmas Gospel feat. Maria Magdalena Gospel Choir",
+              "date": "2026-12-03",
+              "end_date": "2026-12-03",
+              "url": "https://www.visitstockholm.com/events/christmas-gospel-with-maria-magdalena-gospel-choir/next/"
+            },
+            {
+              "id": "18573",
+              "title": "Harry Potter at Westfield Mall of Scandinavia",
+              "date": "2026-12-03",
+              "end_date": "2026-12-27",
+              "url": "https://www.visitstockholm.com/events/harry-potter-experience-at-westfield-mall-of-scand/next/"
+            },
+            {
+              "id": "16286",
+              "title": "The Nutcracker feat. the Royal Swedish Ballet",
+              "date": "2026-12-03",
+              "end_date": "2027-01-09",
+              "url": "https://www.visitstockholm.com/events/the-nutcracker-with-the-royal-swedish-ballet/next/"
+            },
+            {
+              "id": "13718",
+              "title": "A Christmas Carol at Folkoperan",
+              "date": "2026-12-03",
+              "end_date": "2026-12-20",
+              "url": "https://www.visitstockholm.com/events/a-christmas-carol-at-folkoperan/next/"
+            },
+            {
+              "id": "14213",
+              "title": "Lucia in Engelbrekt Church 2026",
+              "date": "2026-12-12",
+              "end_date": "2026-12-13",
+              "url": "https://www.visitstockholm.com/events/lucia-in-engelbrekt-church/next/"
+            },
+            {
+              "id": "14255",
+              "title": "Nobel Week Lights 2026",
+              "date": "2026-12-05",
+              "end_date": "2026-12-13",
+              "url": "https://www.visitstockholm.com/events/nobel-week-lights-2/next/"
+            },
+            {
+              "id": "17857",
+              "title": "Dinos Experience",
+              "date": "2026-12-03",
+              "end_date": "2028-09-01",
+              "url": "https://www.visitstockholm.com/events/dinos-experience/next/"
+            },
+            {
+              "id": "17070",
+              "title": "Thursday evenings at Nationalmuseum",
+              "date": "2026-12-03",
+              "end_date": "2026-12-17",
+              "url": "https://www.visitstockholm.com/events/thursday-evenings-at-nationalmuseum-3/next/"
+            },
+            {
+              "id": "17716",
+              "title": "Prehistoric Planet: Discovering Dinosaurs",
+              "date": "2026-12-03",
+              "end_date": "2027-04-04",
+              "url": "https://www.visitstockholm.com/events/prehistoric-planet-discovering-dinosaurs/next/"
+            },
+            {
+              "id": "14562",
+              "title": "Stockholm Santa Run 2026",
+              "date": "2026-12-06",
+              "end_date": "2026-12-06",
+              "url": "https://www.visitstockholm.com/events/stockholm-santa-run-2025/next/"
+            },
+            {
+              "id": "17990",
+              "title": "Winter City Kayak Tour",
+              "date": "2026-12-03",
+              "end_date": "2027-04-18",
+              "url": "https://www.visitstockholm.com/events/winter-city-kayak-tour/next/"
+            },
+            {
+              "id": "17894",
+              "title": "Lucia on Water: A Spectacular Christmas Swim Show",
+              "date": "2026-12-09",
+              "end_date": "2026-12-13",
+              "url": "https://www.visitstockholm.com/events/lucia-on-water-a-spectacular-christmas-swim-show/next/"
+            },
+            {
+              "id": "15259",
+              "title": "Flatenbastun – Lakeside Sauna Experience",
+              "date": "2026-12-03",
+              "end_date": "2026-12-31",
+              "url": "https://www.visitstockholm.com/events/flatenbastun-lakeside-sauna-experience/next/"
+            },
+            {
+              "id": "17701",
+              "title": "Creative Show & Tell",
+              "date": "2026-12-03",
+              "end_date": "2026-12-03",
+              "url": "https://www.visitstockholm.com/events/creative-show-tell-third-place-cafe-thursday-sep-1/next/"
+            },
+            {
+              "id": "18651",
+              "title": "Life as a nature photographer – meet Niclas Ahlberg",
+              "date": "2026-12-03",
+              "end_date": "2026-12-03",
+              "url": "https://www.visitstockholm.com/events/lecture-and-film-screening-life-as-a-nature-photog/next/"
+            }
+          ]
+        },
+        "target_requests": 1
+      }
+    }
+  ],
+  "caller_bounds": null,
+  "input_mode_id": null,
+  "expected": {
+    "result": {
+      "kind": "outcome",
+      "outcome_id": "found",
+      "outcome_class": "success",
+      "case_id": "matched",
+      "data": {
+        "total_available": 31,
+        "count": 26,
+        "events": [
+          {
+            "id": "13759",
+            "title": "Christmas Market in Old Town 2026",
+            "date": "2026-12-03",
+            "end_date": "2026-12-23",
+            "url": "https://www.visitstockholm.com/events/christmas-market-in-old-town/next/"
+          },
+          {
+            "id": "63",
+            "title": "#Stockholmsjul Christmas Lights 2026",
+            "date": "2026-12-03",
+            "end_date": "2027-01-16",
+            "url": "https://www.visitstockholm.com/events/stockholmsjul-christmas-lights/next/"
+          },
+          {
+            "id": "10029",
+            "title": "Gingerbread House 2026 by ArkDes",
+            "date": "2026-12-03",
+            "end_date": "2027-01-10",
+            "url": "https://www.visitstockholm.com/events/gingerbread-house-2024-by-arkdes/next/"
+          },
+          {
+            "id": "13765",
+            "title": "Skansen Christmas Market 2026",
+            "date": "2026-12-04",
+            "end_date": "2026-12-20",
+            "url": "https://www.visitstockholm.com/events/skansen-christmas-market/next/"
+          },
+          {
+            "id": "18562",
+            "title": "Come and see painting art at Gallery T !",
+            "date": "2026-12-03",
+            "end_date": "2026-12-03",
+            "url": "https://www.visitstockholm.com/events/come-and-see-painting-art-at-gallery-t/next/"
+          },
+          {
+            "id": "18678",
+            "title": "Embassy of the Baltic Sea opens a consulate",
+            "date": "2026-12-03",
+            "end_date": "2026-12-05",
+            "url": "https://www.visitstockholm.com/events/embassy-of-the-baltic-sea-opens-a-consulate/next/"
+          },
+          {
+            "id": "18568",
+            "title": "Queer Christmas Market with Tattoos and Piercing",
+            "date": "2026-12-05",
+            "end_date": "2026-12-05",
+            "url": "https://www.visitstockholm.com/events/queer-christmas-market-with-tattooing-and-pierci-2/next/"
+          },
+          {
+            "id": "18550",
+            "title": "Nobel Week Lights Run",
+            "date": "2026-12-06",
+            "end_date": "2026-12-06",
+            "url": "https://www.visitstockholm.com/events/nobel-week-lights-run-tensta/next/"
+          },
+          {
+            "id": "17625",
+            "title": "Vinyl Night with Hot Records",
+            "date": "2026-12-03",
+            "end_date": "2026-12-03",
+            "url": "https://www.visitstockholm.com/events/vinyl-night-with-hot-records/next/"
+          },
+          {
+            "id": "17677",
+            "title": "Nationalteaterns Rockorkester",
+            "date": "2026-12-03",
+            "end_date": "2026-12-03",
+            "url": "https://www.visitstockholm.com/events/nationalteaterns-rockorkester/next/"
+          },
+          {
+            "id": "18597",
+            "title": "A Light in Advent",
+            "date": "2026-12-03",
+            "end_date": "2026-12-03",
+            "url": "https://www.visitstockholm.com/events/a-light-in-advent-christmas-concert-with-gustaf-sj/next/"
+          },
+          {
+            "id": "18631",
+            "title": "Christmas Gospel feat. Maria Magdalena Gospel Choir",
+            "date": "2026-12-03",
+            "end_date": "2026-12-03",
+            "url": "https://www.visitstockholm.com/events/christmas-gospel-with-maria-magdalena-gospel-choir/next/"
+          },
+          {
+            "id": "18573",
+            "title": "Harry Potter at Westfield Mall of Scandinavia",
+            "date": "2026-12-03",
+            "end_date": "2026-12-27",
+            "url": "https://www.visitstockholm.com/events/harry-potter-experience-at-westfield-mall-of-scand/next/"
+          },
+          {
+            "id": "16286",
+            "title": "The Nutcracker feat. the Royal Swedish Ballet",
+            "date": "2026-12-03",
+            "end_date": "2027-01-09",
+            "url": "https://www.visitstockholm.com/events/the-nutcracker-with-the-royal-swedish-ballet/next/"
+          },
+          {
+            "id": "13718",
+            "title": "A Christmas Carol at Folkoperan",
+            "date": "2026-12-03",
+            "end_date": "2026-12-20",
+            "url": "https://www.visitstockholm.com/events/a-christmas-carol-at-folkoperan/next/"
+          },
+          {
+            "id": "14213",
+            "title": "Lucia in Engelbrekt Church 2026",
+            "date": "2026-12-12",
+            "end_date": "2026-12-13",
+            "url": "https://www.visitstockholm.com/events/lucia-in-engelbrekt-church/next/"
+          },
+          {
+            "id": "14255",
+            "title": "Nobel Week Lights 2026",
+            "date": "2026-12-05",
+            "end_date": "2026-12-13",
+            "url": "https://www.visitstockholm.com/events/nobel-week-lights-2/next/"
+          },
+          {
+            "id": "17857",
+            "title": "Dinos Experience",
+            "date": "2026-12-03",
+            "end_date": "2028-09-01",
+            "url": "https://www.visitstockholm.com/events/dinos-experience/next/"
+          },
+          {
+            "id": "17070",
+            "title": "Thursday evenings at Nationalmuseum",
+            "date": "2026-12-03",
+            "end_date": "2026-12-17",
+            "url": "https://www.visitstockholm.com/events/thursday-evenings-at-nationalmuseum-3/next/"
+          },
+          {
+            "id": "17716",
+            "title": "Prehistoric Planet: Discovering Dinosaurs",
+            "date": "2026-12-03",
+            "end_date": "2027-04-04",
+            "url": "https://www.visitstockholm.com/events/prehistoric-planet-discovering-dinosaurs/next/"
+          },
+          {
+            "id": "14562",
+            "title": "Stockholm Santa Run 2026",
+            "date": "2026-12-06",
+            "end_date": "2026-12-06",
+            "url": "https://www.visitstockholm.com/events/stockholm-santa-run-2025/next/"
+          },
+          {
+            "id": "17990",
+            "title": "Winter City Kayak Tour",
+            "date": "2026-12-03",
+            "end_date": "2027-04-18",
+            "url": "https://www.visitstockholm.com/events/winter-city-kayak-tour/next/"
+          },
+          {
+            "id": "17894",
+            "title": "Lucia on Water: A Spectacular Christmas Swim Show",
+            "date": "2026-12-09",
+            "end_date": "2026-12-13",
+            "url": "https://www.visitstockholm.com/events/lucia-on-water-a-spectacular-christmas-swim-show/next/"
+          },
+          {
+            "id": "15259",
+            "title": "Flatenbastun – Lakeside Sauna Experience",
+            "date": "2026-12-03",
+            "end_date": "2026-12-31",
+            "url": "https://www.visitstockholm.com/events/flatenbastun-lakeside-sauna-experience/next/"
+          },
+          {
+            "id": "17701",
+            "title": "Creative Show & Tell",
+            "date": "2026-12-03",
+            "end_date": "2026-12-03",
+            "url": "https://www.visitstockholm.com/events/creative-show-tell-third-place-cafe-thursday-sep-1/next/"
+          },
+          {
+            "id": "18651",
+            "title": "Life as a nature photographer – meet Niclas Ahlberg",
+            "date": "2026-12-03",
+            "end_date": "2026-12-03",
+            "url": "https://www.visitstockholm.com/events/lecture-and-film-screening-life-as-a-nature-photog/next/"
+          }
+        ]
+      },
+      "retry_after_ms": null,
+      "attempts": 1
+    }
+  }
+}

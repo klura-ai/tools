@@ -1,0 +1,39 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "call",
+  "version": "0.1.3",
+  "capability": "get_event_details",
+  "input": {
+    "url": "https://www.visitstockholm.com/events/no-such-event/next/"
+  },
+  "responses": [
+    {
+      "strategy_id": "get_event_details_v1",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "media_type": "application/json",
+        "body_kind": "json_object",
+        "body": {
+          "state": "not_found"
+        },
+        "target_requests": 1
+      }
+    }
+  ],
+  "expected": {
+    "result": {
+      "kind": "outcome",
+      "outcome_id": "event_not_found",
+      "outcome_class": "domain_error",
+      "case_id": "event_not_found",
+      "data": null,
+      "retry_after_ms": null,
+      "attempts": 1
+    }
+  },
+  "caller_bounds": null,
+  "input_mode_id": null
+}
