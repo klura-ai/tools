@@ -1,12 +1,11 @@
 {
   "fixture_schema_version": 1,
   "kind": "call",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "capability": "search_statistics",
   "input": {
     "keyword": "befolkning",
-    "page": 1,
-    "page_size": 10
+    "page": 1
   },
   "responses": [
     {
