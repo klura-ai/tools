@@ -1,0 +1,209 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "call",
+  "version": "0.1.2",
+  "capability": "search_products",
+  "input": {
+    "keyword": "gitarre",
+    "page": 1,
+    "page_size": 8
+  },
+  "responses": [
+    {
+      "strategy_id": "search_products_v1",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "media_type": "application/json",
+        "body_kind": "json_object",
+        "body": {
+          "page": 1,
+          "page_size": 8,
+          "products": [
+            {
+              "id": 221256,
+              "article_number": "321012",
+              "name": "Harley Benton DS-10 Mini",
+              "url": "https://www.thomann.de/de/harley_benton_ds_10_mini.htm?type=quickSearch",
+              "price": 69,
+              "currency": "EUR",
+              "rating": 7.9787,
+              "rating_count": 377
+            },
+            {
+              "id": 502930,
+              "article_number": "602272",
+              "name": "Yamaha TAG3 C Natural",
+              "url": "https://www.thomann.de/de/yamaha_tag3_c_natural.htm?type=quickSearch",
+              "price": 1599,
+              "currency": "EUR",
+              "rating": 9.4285,
+              "rating_count": 7
+            },
+            {
+              "id": 506730,
+              "article_number": "606072",
+              "name": "Martin Guitar HD28E LRB",
+              "url": "https://www.thomann.de/de/martin_guitar_hd28e_lrb.htm?type=quickSearch",
+              "price": 4999,
+              "currency": "EUR",
+              "rating": 10,
+              "rating_count": 1
+            },
+            {
+              "id": 543037,
+              "article_number": "642384",
+              "name": "Yamaha TAG1 C Sand Burst",
+              "url": "https://www.thomann.de/de/yamaha_tag1_c_sand_burst.htm?type=quickSearch",
+              "price": 999,
+              "currency": "EUR",
+              "rating": 0,
+              "rating_count": 0
+            },
+            {
+              "id": 506534,
+              "article_number": "605876",
+              "name": "Martin Guitar D28",
+              "url": "https://www.thomann.de/de/martin_guitars_d28.htm?type=quickSearch",
+              "price": 4299,
+              "currency": "EUR",
+              "rating": 9.3333,
+              "rating_count": 3
+            },
+            {
+              "id": 525653,
+              "article_number": "624995",
+              "name": "Cort Earth Mini GO",
+              "url": "https://www.thomann.de/de/cort_earth_mini_go.htm?type=quickSearch",
+              "price": 356,
+              "currency": "EUR",
+              "rating": 10,
+              "rating_count": 2
+            },
+            {
+              "id": 276923,
+              "article_number": "376665",
+              "name": "Mono Cases Dual Acoustic + Electric",
+              "url": "https://www.thomann.de/de/mono_cases_dual_acoustic_electric.htm?type=quickSearch",
+              "price": 349,
+              "currency": "EUR",
+              "rating": 9.6666,
+              "rating_count": 24
+            },
+            {
+              "id": 297122,
+              "article_number": "396703",
+              "name": "Taylor Baby Mahogany BT2",
+              "url": "https://www.thomann.de/de/taylor_baby_mahogany_bt2.htm?type=quickSearch",
+              "price": 398,
+              "currency": "EUR",
+              "rating": 9.0212,
+              "rating_count": 47
+            }
+          ]
+        },
+        "target_requests": 1
+      }
+    }
+  ],
+  "expected": {
+    "result": {
+      "kind": "outcome",
+      "outcome_id": "search_products_result",
+      "outcome_class": "success",
+      "case_id": "search_products_ok",
+      "data": {
+        "page": 1,
+        "page_size": 8,
+        "products": [
+          {
+            "id": 221256,
+            "article_number": "321012",
+            "name": "Harley Benton DS-10 Mini",
+            "url": "https://www.thomann.de/de/harley_benton_ds_10_mini.htm?type=quickSearch",
+            "price": 69,
+            "currency": "EUR",
+            "rating": 7.9787,
+            "rating_count": 377
+          },
+          {
+            "id": 502930,
+            "article_number": "602272",
+            "name": "Yamaha TAG3 C Natural",
+            "url": "https://www.thomann.de/de/yamaha_tag3_c_natural.htm?type=quickSearch",
+            "price": 1599,
+            "currency": "EUR",
+            "rating": 9.4285,
+            "rating_count": 7
+          },
+          {
+            "id": 506730,
+            "article_number": "606072",
+            "name": "Martin Guitar HD28E LRB",
+            "url": "https://www.thomann.de/de/martin_guitar_hd28e_lrb.htm?type=quickSearch",
+            "price": 4999,
+            "currency": "EUR",
+            "rating": 10,
+            "rating_count": 1
+          },
+          {
+            "id": 543037,
+            "article_number": "642384",
+            "name": "Yamaha TAG1 C Sand Burst",
+            "url": "https://www.thomann.de/de/yamaha_tag1_c_sand_burst.htm?type=quickSearch",
+            "price": 999,
+            "currency": "EUR",
+            "rating": 0,
+            "rating_count": 0
+          },
+          {
+            "id": 506534,
+            "article_number": "605876",
+            "name": "Martin Guitar D28",
+            "url": "https://www.thomann.de/de/martin_guitars_d28.htm?type=quickSearch",
+            "price": 4299,
+            "currency": "EUR",
+            "rating": 9.3333,
+            "rating_count": 3
+          },
+          {
+            "id": 525653,
+            "article_number": "624995",
+            "name": "Cort Earth Mini GO",
+            "url": "https://www.thomann.de/de/cort_earth_mini_go.htm?type=quickSearch",
+            "price": 356,
+            "currency": "EUR",
+            "rating": 10,
+            "rating_count": 2
+          },
+          {
+            "id": 276923,
+            "article_number": "376665",
+            "name": "Mono Cases Dual Acoustic + Electric",
+            "url": "https://www.thomann.de/de/mono_cases_dual_acoustic_electric.htm?type=quickSearch",
+            "price": 349,
+            "currency": "EUR",
+            "rating": 9.6666,
+            "rating_count": 24
+          },
+          {
+            "id": 297122,
+            "article_number": "396703",
+            "name": "Taylor Baby Mahogany BT2",
+            "url": "https://www.thomann.de/de/taylor_baby_mahogany_bt2.htm?type=quickSearch",
+            "price": 398,
+            "currency": "EUR",
+            "rating": 9.0212,
+            "rating_count": 47
+          }
+        ]
+      },
+      "retry_after_ms": null,
+      "attempts": 1
+    }
+  },
+  "caller_bounds": null,
+  "input_mode_id": null
+}
