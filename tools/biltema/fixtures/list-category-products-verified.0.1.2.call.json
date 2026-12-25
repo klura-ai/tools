@@ -1,0 +1,99 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "call",
+  "version": "0.1.2",
+  "capability": "list_category_products",
+  "input": {
+    "categoryId": 1947
+  },
+  "responses": [
+    {
+      "strategy_id": "list_category_products_v1",
+      "response": {
+        "status": 200,
+        "headers": {},
+        "media_type": "application/json",
+        "body_kind": "json_object",
+        "body": {
+          "categoryId": "1947",
+          "categoryName": "Handöverfräsar",
+          "totalProducts": 3,
+          "page": 1,
+          "pageSize": 20,
+          "products": [
+            {
+              "id": "2000021086",
+              "name": "Överhandfräs, 1200 W",
+              "price": 699,
+              "currency": ":-",
+              "articleNumber": "17-221",
+              "relativeUrl": "/verktyg/elverktyg/handoverfrasar/overhandfras-1200-w-2000021086"
+            },
+            {
+              "id": "2000020683",
+              "name": "Hårdmetallfrässats, 10 delar",
+              "price": 419,
+              "currency": ":-",
+              "articleNumber": "16-359",
+              "relativeUrl": "/verktyg/elverktyg/handoverfrasar/hardmetallfrassats-10-delar-2000020683"
+            },
+            {
+              "id": "2000020619",
+              "name": "Hårdmetallfrässats, 6 delar",
+              "price": 229,
+              "currency": ":-",
+              "articleNumber": "16-358",
+              "relativeUrl": "/verktyg/elverktyg/handoverfrasar/hardmetallfrassats-6-delar-2000020619"
+            }
+          ]
+        },
+        "target_requests": 2
+      }
+    }
+  ],
+  "expected": {
+    "result": {
+      "kind": "outcome",
+      "outcome_id": "list_category_products_result",
+      "outcome_class": "success",
+      "case_id": "list_category_products_ok",
+      "data": {
+        "categoryId": "1947",
+        "categoryName": "Handöverfräsar",
+        "totalProducts": 3,
+        "page": 1,
+        "pageSize": 20,
+        "products": [
+          {
+            "id": "2000021086",
+            "name": "Överhandfräs, 1200 W",
+            "price": 699,
+            "currency": ":-",
+            "articleNumber": "17-221",
+            "relativeUrl": "/verktyg/elverktyg/handoverfrasar/overhandfras-1200-w-2000021086"
+          },
+          {
+            "id": "2000020683",
+            "name": "Hårdmetallfrässats, 10 delar",
+            "price": 419,
+            "currency": ":-",
+            "articleNumber": "16-359",
+            "relativeUrl": "/verktyg/elverktyg/handoverfrasar/hardmetallfrassats-10-delar-2000020683"
+          },
+          {
+            "id": "2000020619",
+            "name": "Hårdmetallfrässats, 6 delar",
+            "price": 229,
+            "currency": ":-",
+            "articleNumber": "16-358",
+            "relativeUrl": "/verktyg/elverktyg/handoverfrasar/hardmetallfrassats-6-delar-2000020619"
+          }
+        ]
+      },
+      "retry_after_ms": null,
+      "attempts": 2
+    }
+  },
+  "caller_bounds": null,
+  "input_mode_id": null
+}

@@ -1,0 +1,175 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "call",
+  "version": "0.1.2",
+  "capability": "get_product_details",
+  "input": {
+    "productId": "2000018584"
+  },
+  "responses": [
+    {
+      "strategy_id": "get_product_details_v1",
+      "response": {
+        "status": 200,
+        "headers": {},
+        "media_type": "application/json",
+        "body_kind": "json_object",
+        "body": {
+          "productId": "2000018584",
+          "name": "Kompostgaller, grönt, 407 L",
+          "description": "<p>Stålnätverk med rostskyddande ytbehandling. Mått: 68 x 88 cm (4 st). Kan användas tillsammans med kompoststöd, som säljs separat.</p>",
+          "url": "https://www.biltema.se/fritid/tradgard/komposter/kompostgaller-gront-407-l-2000018584",
+          "category": {
+            "id": "1000018146",
+            "name": "Komposter"
+          },
+          "manufacturer": {
+            "name": "Biltema Nordic Services",
+            "address": "Garnisonsgatan 26, 254 66 Helsingborg, Sverige",
+            "description": "På Biltema är vi stolta över att kunna erbjuda kvalitativa varor, till låga priser, för hela familjen.",
+            "contact": "https://www.biltema.com"
+          },
+          "article": {
+            "number": "45313",
+            "friendlyName": "45-313"
+          },
+          "price": {
+            "currency": "SEK",
+            "incVat": 129,
+            "exVat": 103.2,
+            "previousPrice": 0,
+            "isPriceReduced": false
+          },
+          "availability": {
+            "isPhasedOut": false,
+            "hidePhasedOut": false,
+            "forSale": true,
+            "replacedBy": null
+          },
+          "specifications": [
+            {
+              "propertyId": 10162,
+              "name": "Volym",
+              "value": "407",
+              "unit": "l",
+              "additionalFreetextValue": null
+            },
+            {
+              "propertyId": 10092,
+              "name": "Bredd",
+              "value": "68",
+              "unit": "cm",
+              "additionalFreetextValue": null
+            },
+            {
+              "propertyId": 10124,
+              "name": "Höjd",
+              "value": "88",
+              "unit": "cm",
+              "additionalFreetextValue": null
+            },
+            {
+              "propertyId": 10119,
+              "name": "Färg",
+              "value": "Grön",
+              "unit": null,
+              "additionalFreetextValue": null
+            },
+            {
+              "propertyId": 10077,
+              "name": "Antal",
+              "value": "4",
+              "unit": "st.",
+              "additionalFreetextValue": null
+            }
+          ],
+          "images": {
+            "main": "https://productimages.biltema.com/v1/Image/product/xlarge/2000018584/1",
+            "mainLarge": "https://productimages.biltema.com/v1/Image/product/xxlarge/2000018584/1"
+          }
+        },
+        "target_requests": 2
+      }
+    }
+  ],
+  "expected": {
+    "result": {
+      "kind": "outcome",
+      "outcome_id": "get_product_details_result",
+      "outcome_class": "success",
+      "case_id": "get_product_details_ok",
+      "data": {
+        "productId": "2000018584",
+        "name": "Kompostgaller, grönt, 407 L",
+        "description": "<p>Stålnätverk med rostskyddande ytbehandling. Mått: 68 x 88 cm (4 st). Kan användas tillsammans med kompoststöd, som säljs separat.</p>",
+        "url": "https://www.biltema.se/fritid/tradgard/komposter/kompostgaller-gront-407-l-2000018584",
+        "category": {
+          "id": "1000018146",
+          "name": "Komposter"
+        },
+        "manufacturer": {
+          "name": "Biltema Nordic Services",
+          "address": "Garnisonsgatan 26, 254 66 Helsingborg, Sverige",
+          "description": "På Biltema är vi stolta över att kunna erbjuda kvalitativa varor, till låga priser, för hela familjen.",
+          "contact": "https://www.biltema.com"
+        },
+        "article": {
+          "number": "45313",
+          "friendlyName": "45-313"
+        },
+        "price": {
+          "currency": "SEK",
+          "incVat": 129,
+          "exVat": 103.2,
+          "previousPrice": 0,
+          "isPriceReduced": false
+        },
+        "availability": {
+          "isPhasedOut": false,
+          "hidePhasedOut": false,
+          "forSale": true
+        },
+        "specifications": [
+          {
+            "propertyId": 10162,
+            "name": "Volym",
+            "value": "407",
+            "unit": "l"
+          },
+          {
+            "propertyId": 10092,
+            "name": "Bredd",
+            "value": "68",
+            "unit": "cm"
+          },
+          {
+            "propertyId": 10124,
+            "name": "Höjd",
+            "value": "88",
+            "unit": "cm"
+          },
+          {
+            "propertyId": 10119,
+            "name": "Färg",
+            "value": "Grön",
+            "unit": null
+          },
+          {
+            "propertyId": 10077,
+            "name": "Antal",
+            "value": "4",
+            "unit": "st."
+          }
+        ],
+        "images": {
+          "main": "https://productimages.biltema.com/v1/Image/product/xlarge/2000018584/1",
+          "mainLarge": "https://productimages.biltema.com/v1/Image/product/xxlarge/2000018584/1"
+        }
+      },
+      "retry_after_ms": null,
+      "attempts": 2
+    }
+  },
+  "caller_bounds": null,
+  "input_mode_id": null
+}
