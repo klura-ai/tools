@@ -13,6 +13,20 @@
             "keyword": "wireshark"
           },
           "expect": "CVE-"
+        },
+        {
+          "input": {
+            "keyword": "openssl",
+            "rowCount": "5",
+            "startIndex": "0"
+          }
+        },
+        {
+          "input": {
+            "keyword": "openssl",
+            "rowCount": "5",
+            "startIndex": "5"
+          }
         }
       ]
     },
@@ -50,9 +64,9 @@
     }
   },
   "checked": {
-    "version": "0.1.0",
+    "version": "0.1.1",
     "date": "2026-12-25",
-    "source_sha256": "75b690319e3144cb56db77b3d0b68ada860c33d73d8cbb9abbd2b86e106dc0a3",
-    "cases_sha256": "11692380812df671ecc509892f60d70cb66bea9e900967961a1ac886c37edacb"
+    "source_sha256": "fdce1fc5da202af657300c00b36be73ed9b99b13dcae6813381a7952e99c2cc2",
+    "cases_sha256": "29202186f399a101e7252f9c7b48906746f0c4eeebd15cb80b8c51b46a518f94"
   }
 }
