@@ -1,0 +1,56 @@
+{
+  "capabilities": {
+    "get_company_profile": {
+      "cases": [
+        {
+          "input": {
+            "ticker": "MSFT"
+          },
+          "expect": "microsoft"
+        },
+        {
+          "input": {
+            "ticker": "VOLV-B.ST"
+          },
+          "expect": "volvo"
+        }
+      ],
+      "always_empty": {
+        "/officers/*/exercised_value": "Yahoo reports 0 for these officers",
+        "/officers/*/unexercised_value": "Yahoo reports 0 for these officers"
+      }
+    },
+    "get_quote": {
+      "cases": [
+        {
+          "input": {
+            "ticker": "MSFT"
+          },
+          "expect": "microsoft|MSFT"
+        },
+        {
+          "input": {
+            "ticker": "VOLV-B.ST"
+          },
+          "expect": "volvo|VOLV"
+        }
+      ]
+    },
+    "list_ticker_news": {
+      "cases": [
+        {
+          "input": {
+            "ticker": "MSFT"
+          },
+          "expect": "microsoft|MSFT"
+        },
+        {
+          "input": {
+            "ticker": "TSLA"
+          },
+          "expect": "tesla"
+        }
+      ]
+    }
+  }
+}

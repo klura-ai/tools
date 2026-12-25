@@ -1,0 +1,55 @@
+{
+  "capabilities": {
+    "list_recent_preprints": {
+      "cases": [
+        {
+          "input": {
+            "page": "1"
+          }
+        },
+        {
+          "input": {
+            "page": "3"
+          }
+        }
+      ]
+    },
+    "search_preprints": {
+      "cases": [
+        {
+          "input": {
+            "keyword": "malaria"
+          },
+          "expect": "malaria|plasmodium"
+        },
+        {
+          "input": {
+            "keyword": "zebrafish"
+          },
+          "expect": "zebrafish"
+        }
+      ]
+    },
+    "get_preprint_details": {
+      "cases": [
+        {
+          "input": {
+            "doi": "10.64898/2026.12.16.774656"
+          }
+        },
+        {
+          "input": {
+            "doi": "10.64898/2026.11.24.768957"
+          },
+          "expect": "malaria|plasmod"
+        }
+      ]
+    }
+  },
+  "checked": {
+    "version": "0.1.4",
+    "date": "2026-12-25",
+    "source_sha256": "206df6ee92c9c2bad950a8dad2947d7d22fc6c1b0994549a04e4cf7c5d75bf3e",
+    "cases_sha256": "db6fdb9da5bfdfd70bc96dfcad607d6a58395c0b22d71c770531b772ca6c365a"
+  }
+}

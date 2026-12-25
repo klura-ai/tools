@@ -1,0 +1,42 @@
+{
+  "capabilities": {
+    "get_package_details": {
+      "cases": [
+        {
+          "input": {
+            "package_name": "django"
+          },
+          "expect": "django"
+        },
+        {
+          "input": {
+            "package_name": "numpy"
+          },
+          "expect": "numpy"
+        }
+      ]
+    },
+    "list_package_releases": {
+      "cases": [
+        {
+          "input": {
+            "package_name": "django"
+          },
+          "expect": "5\\.\\d"
+        },
+        {
+          "input": {
+            "package_name": "numpy"
+          },
+          "expect": "2\\.\\d"
+        }
+      ]
+    }
+  },
+  "checked": {
+    "version": "0.1.0",
+    "date": "2026-12-25",
+    "source_sha256": "5ee6abcbc0fcf8bed25c315d0535e7c720067750aa8580bf97547e256bc49a96",
+    "cases_sha256": "3e8c936a285aac560b87c64a1c309aadcc511db4984b61f9d7ab81aed7ce8fa6"
+  }
+}

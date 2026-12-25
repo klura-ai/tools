@@ -1,0 +1,56 @@
+{
+  "capabilities": {
+    "search_questions": {
+      "cases": [
+        {
+          "input": {}
+        },
+        {
+          "input": {
+            "q": "sourdough",
+            "site": "cooking"
+          },
+          "expect": "sourdough"
+        }
+      ]
+    },
+    "get_question": {
+      "cases": [
+        {
+          "input": {
+            "id": "11227809"
+          },
+          "expect": "sorted array|branch"
+        },
+        {
+          "input": {
+            "id": "927358"
+          },
+          "expect": "undo|commit"
+        }
+      ]
+    },
+    "list_sites": {
+      "cases": [
+        {
+          "input": {
+            "page": 1,
+            "page_size": 1
+          }
+        },
+        {
+          "input": {
+            "page": 2,
+            "page_size": 3
+          }
+        }
+      ]
+    }
+  },
+  "checked": {
+    "version": "0.1.5",
+    "date": "2026-12-25",
+    "source_sha256": "83512cd5eb95714d234d32d89ced2ecf433bbbf5dbcbd407e81b0098cdc13ce0",
+    "cases_sha256": "7748386b7bc57046582c2b8a0a53b1f29c3a6dca187cfc191a6f26ebb7ef7ee4"
+  }
+}

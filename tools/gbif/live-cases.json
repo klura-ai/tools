@@ -1,0 +1,55 @@
+{
+  "capabilities": {
+    "search_species": {
+      "cases": [
+        {
+          "input": {
+            "name": "Canis lupus"
+          },
+          "expect": "canis lupus"
+        },
+        {
+          "input": {
+            "name": "Quercus robur"
+          },
+          "expect": "quercus"
+        }
+      ]
+    },
+    "get_species_details": {
+      "cases": [
+        {
+          "input": {
+            "name": "Canis lupus"
+          },
+          "expect": "canis lupus"
+        },
+        {
+          "input": {
+            "name": "Quercus robur"
+          },
+          "expect": "quercus"
+        }
+      ]
+    },
+    "list_species_occurrences": {
+      "cases": [
+        {
+          "input": {}
+        },
+        {
+          "input": {
+            "taxon_key": 2435099
+          },
+          "expect": "puma"
+        }
+      ]
+    }
+  },
+  "checked": {
+    "version": "0.1.4",
+    "date": "2026-12-25",
+    "source_sha256": "e1b1343a3739d915bc9ba22a36800d10b543f1c68dc076f51a43b21ee2e0197e",
+    "cases_sha256": "3e189a231238c6e6df2b691980a3ab211b73203b5be15bc742efa10716df86b1"
+  }
+}

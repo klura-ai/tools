@@ -1,0 +1,61 @@
+{
+  "capabilities": {
+    "list_top_coins": {
+      "cases": [
+        {
+          "input": {
+            "start": "101",
+            "limit": "5"
+          },
+          "expect": "rank"
+        },
+        {
+          "input": {
+            "start": "1",
+            "limit": "5",
+            "convert": "EUR"
+          },
+          "expect": "bitcoin"
+        }
+      ]
+    },
+    "get_coin_details": {
+      "cases": [
+        {
+          "input": {
+            "slug": "ethereum"
+          },
+          "expect": "ethereum"
+        },
+        {
+          "input": {
+            "slug": "solana"
+          },
+          "expect": "solana"
+        }
+      ]
+    },
+    "list_coin_markets": {
+      "cases": [
+        {
+          "input": {
+            "coin_id": 1027
+          },
+          "expect": "ETH"
+        },
+        {
+          "input": {
+            "coin_id": 5426
+          },
+          "expect": "SOL"
+        }
+      ]
+    }
+  },
+  "checked": {
+    "version": "0.1.5",
+    "date": "2026-12-25",
+    "source_sha256": "f51649765d59105f003543c0a2e640ae62c29bf83e0acdc02f10f93cd58c8992",
+    "cases_sha256": "7fd042549602622f0b3eee64e39533ed379fc5c305a098278867d15871dec536"
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "capabilities": {
+    "list_products": {
+      "cases": [
+        {
+          "input": {
+            "category": "computers",
+            "subcategory": "tablets"
+          },
+          "expect": "tab|pad"
+        },
+        {
+          "input": {
+            "category": "phones",
+            "subcategory": "touch"
+          },
+          "expect": "nokia|iphone|galaxy|phone"
+        }
+      ]
+    },
+    "list_categories": {
+      "cases": [
+        {
+          "input": {}
+        }
+      ]
+    },
+    "get_product": {
+      "cases": [
+        {
+          "input": {
+            "category": "phones"
+          },
+          "expect": "phone|nokia|iphone|galaxy|lg|samsung"
+        },
+        {
+          "input": {}
+        }
+      ]
+    },
+    "list_product_reviews": {
+      "cases": [
+        {
+          "input": {
+            "category": "phones"
+          }
+        },
+        {
+          "input": {}
+        }
+      ]
+    }
+  },
+  "checked": {
+    "version": "0.1.1",
+    "date": "2026-12-25",
+    "source_sha256": "1f25631551b9e40e2063bd81551febd517aef0fcc3e882b2f7df57befeaa5243",
+    "cases_sha256": "8c8d7cd4d8947cc3a36b4d0023b2614d7ec8dbd07f1f3ac479f46e408e599fef"
+  }
+}

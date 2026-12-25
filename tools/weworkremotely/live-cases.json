@@ -1,0 +1,63 @@
+{
+  "capabilities": {
+    "search_jobs": {
+      "cases": [
+        {
+          "input": {
+            "keyword": "python"
+          },
+          "expect": "python"
+        },
+        {
+          "input": {
+            "keyword": "designer"
+          },
+          "expect": "design"
+        }
+      ]
+    },
+    "get_job_details": {
+      "cases": [
+        {
+          "from": {
+            "capability": "list_category_jobs",
+            "input": {
+              "category": "remote-design-jobs",
+              "page": 1,
+              "page_size": 10
+            },
+            "take": {
+              "job_slug": {
+                "field": "job_url",
+                "match": "([^/?#]+)/?(?:[?#].*)?$"
+              }
+            },
+            "expect": "title"
+          }
+        }
+      ]
+    },
+    "list_category_jobs": {
+      "cases": [
+        {
+          "input": {
+            "category": "remote-design-jobs"
+          },
+          "expect": "design"
+        },
+        {
+          "input": {
+            "category": "remote-customer-support-jobs"
+          },
+          "expect": "support|customer"
+        }
+      ]
+    }
+  },
+  "checked": {
+    "version": "0.1.2",
+    "date": "2026-12-25",
+    "source_sha256": "276e29ac88b2889108aa8fdb520773ee54f2b732eae470e6576ece199367415d",
+    "cases_sha256": "ad7968bd6c2dbaa4e810a37eaf4688ca16d567fc453c643340c101d14fd7e122"
+  }
+}

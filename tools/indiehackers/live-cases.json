@@ -1,0 +1,30 @@
+{
+  "capabilities": {
+    "get_post_content": {
+      "cases": [
+        {
+          "from": {
+            "capability": "list_posts",
+            "input": {},
+            "take": {
+              "post_id": "post_id"
+            }
+          }
+        }
+      ]
+    },
+    "list_posts": {
+      "cases": [
+        {
+          "input": {}
+        }
+      ]
+    }
+  },
+  "checked": {
+    "version": "0.1.3",
+    "date": "2026-12-25",
+    "source_sha256": "95de7473a46f9885a9630a9d3d148bc0ee895512c0237fd256d58cc5aafabd08",
+    "cases_sha256": "866f1e530ff034a6c27152b8add3994f8e3ee777b875fba9adad809eb149a061"
+  }
+}

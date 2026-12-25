@@ -1,0 +1,41 @@
+{
+  "capabilities": {
+    "list_company_jobs": {
+      "cases": [
+        {
+          "input": {}
+        },
+        {
+          "input": {
+            "company": "wealthfront"
+          }
+        }
+      ]
+    },
+    "get_job_details": {
+      "cases": [
+        {
+          "from": {
+            "capability": "list_company_jobs",
+            "input": {},
+            "take": {
+              "title": "title"
+            }
+          }
+        }
+      ]
+    },
+    "list_jobs_by_team": {
+      "cases": [
+        {
+          "input": {}
+        },
+        {
+          "input": {
+            "team": "Executive"
+          }
+        }
+      ]
+    }
+  }
+}

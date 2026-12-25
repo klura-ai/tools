@@ -1,0 +1,58 @@
+{
+  "capabilities": {
+    "get_item_details": {
+      "cases": [
+        {
+          "input": {
+            "itemId": 35486668
+          },
+          "expect": "data sheet"
+        },
+        {
+          "input": {
+            "itemId": 35482081
+          },
+          "expect": "lithospheric"
+        }
+      ]
+    },
+    "search_items": {
+      "cases": [
+        {
+          "input": {
+            "keyword": "malaria",
+            "page_size": 5
+          },
+          "expect": "malaria"
+        },
+        {
+          "input": {
+            "keyword": "glacier",
+            "page_size": 5
+          },
+          "expect": "glaci"
+        }
+      ]
+    },
+    "list_category_items": {
+      "cases": [
+        {
+          "input": {
+            "category_id": 24130
+          }
+        },
+        {
+          "input": {
+            "category_id": 24136
+          }
+        }
+      ]
+    }
+  },
+  "checked": {
+    "version": "0.1.5",
+    "date": "2026-12-25",
+    "source_sha256": "8a1e9c9b43e76e882604c33eb0ad0b2ca9fc0b58133c8cf163d2cceeb07b9547",
+    "cases_sha256": "e40420a3292a2ece91e2f41077b87073b98ee06ea4e1b2542b0e8ee17d2de9b3"
+  }
+}

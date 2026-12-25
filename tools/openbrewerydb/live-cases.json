@@ -1,0 +1,58 @@
+{
+  "capabilities": {
+    "search_breweries": {
+      "cases": [
+        {
+          "input": {
+            "query": "stone"
+          },
+          "expect": "stone"
+        },
+        {
+          "input": {
+            "query": "river"
+          },
+          "expect": "river"
+        }
+      ]
+    },
+    "list_city_breweries": {
+      "cases": [
+        {
+          "input": {
+            "city": "Portland"
+          },
+          "expect": "portland"
+        },
+        {
+          "input": {
+            "city": "Denver"
+          },
+          "expect": "denver"
+        }
+      ]
+    },
+    "get_brewery_details": {
+      "cases": [
+        {
+          "input": {
+            "name": "Sierra Nevada"
+          },
+          "expect": "sierra"
+        },
+        {
+          "input": {
+            "name": "Stone Brewing"
+          },
+          "expect": "stone"
+        }
+      ]
+    }
+  },
+  "checked": {
+    "version": "0.1.1",
+    "date": "2026-12-25",
+    "source_sha256": "353e2eaec864e09a41f10ac2eb4781024ff4d1109fd13288d3c001498722cd2c",
+    "cases_sha256": "9c2cfc7879167205453f6e5c22885762dbc96ab2be799572c5931b50990632e0"
+  }
+}

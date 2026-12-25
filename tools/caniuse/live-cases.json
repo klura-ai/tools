@@ -1,0 +1,56 @@
+{
+  "capabilities": {
+    "search_features": {
+      "cases": [
+        {
+          "input": {
+            "query": "grid"
+          },
+          "expect": "grid"
+        },
+        {
+          "input": {
+            "query": "webp"
+          },
+          "expect": "webp"
+        }
+      ]
+    },
+    "list_feature_notes": {
+      "cases": [
+        {
+          "input": {
+            "feature": "flexbox"
+          }
+        },
+        {
+          "input": {
+            "feature": "webp"
+          }
+        }
+      ]
+    },
+    "get_feature_support": {
+      "cases": [
+        {
+          "input": {
+            "feature": "webp"
+          },
+          "expect": "webp"
+        },
+        {
+          "input": {
+            "feature": "css-grid"
+          },
+          "expect": "grid"
+        }
+      ]
+    }
+  },
+  "checked": {
+    "version": "0.1.2",
+    "date": "2026-12-25",
+    "source_sha256": "c676c5b60f35d20eeb3da15c7339aa1f00a68455729186ff7b6905fdf2f0a513",
+    "cases_sha256": "fa551e3be651b65729f0c2cfea3a55db558c3da3d85747d44e506c8468f89082"
+  }
+}

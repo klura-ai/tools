@@ -1,0 +1,52 @@
+{
+  "capabilities": {
+    "search_questions": {
+      "cases": [
+        {
+          "input": {
+            "keywords": "ssh key"
+          },
+          "expect": "ssh"
+        },
+        {
+          "input": {
+            "keywords": "excel formula"
+          },
+          "expect": "excel"
+        }
+      ]
+    },
+    "get_question": {
+      "cases": [
+        {
+          "input": {
+            "question_id": "20679"
+          },
+          "expect": "ssh"
+        },
+        {
+          "input": {}
+        }
+      ]
+    },
+    "list_tag_questions": {
+      "cases": [
+        {
+          "input": {}
+        },
+        {
+          "input": {
+            "tag": "ssh"
+          },
+          "expect": "ssh"
+        }
+      ]
+    }
+  },
+  "checked": {
+    "version": "0.1.3",
+    "date": "2026-12-25",
+    "source_sha256": "8ae169473bacadd97ced27a6015bf7ac72c513f4de804a73cc481707b1df1132",
+    "cases_sha256": "4190db4e17cf5fa44808741285d14075db1d52aace120f765754c49405846372"
+  }
+}

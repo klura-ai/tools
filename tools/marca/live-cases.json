@@ -1,0 +1,26 @@
+{
+  "capabilities": {
+    "list_team_news": {
+      "cases": [
+        {
+          "input": {
+            "team": "barcelona"
+          },
+          "expect": "bar[cç]a|barcelona"
+        },
+        {
+          "input": {
+            "team": "sevilla"
+          },
+          "expect": "sevilla"
+        }
+      ]
+    }
+  },
+  "checked": {
+    "version": "0.1.0",
+    "date": "2026-12-25",
+    "source_sha256": "d1242efc2fcaf8160b5be40113fe9885333ee3c2f1a4192b48cdf024e9d0fea2",
+    "cases_sha256": "26846ff5576642937baa0dc095f24eb9c233ad78744915b9c09a67f50a5dd168"
+  }
+}

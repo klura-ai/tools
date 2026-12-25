@@ -1,0 +1,53 @@
+{
+  "capabilities": {
+    "list_tag_stories": {
+      "cases": [
+        {
+          "input": {
+            "tag": "python"
+          },
+          "expect": "python"
+        },
+        {
+          "input": {
+            "tag": "security"
+          },
+          "expect": "security"
+        }
+      ]
+    },
+    "get_story": {
+      "cases": [
+        {
+          "input": {}
+        },
+        {
+          "input": {
+            "short_id": "4fbd1w"
+          },
+          "expect": "anacron"
+        }
+      ]
+    },
+    "list_front_page": {
+      "cases": [
+        {
+          "input": {
+            "page": 1
+          }
+        },
+        {
+          "input": {
+            "page": 2
+          }
+        }
+      ]
+    }
+  },
+  "checked": {
+    "version": "0.1.3",
+    "date": "2026-12-25",
+    "source_sha256": "9f24dcc821a9e5e422e1de73a8b9881d85139faf624ad277fb63e44a970e54a2",
+    "cases_sha256": "b1538e782b6974aba84640413e64a631275f5a912d14cc9b69a058429cd4ba9d"
+  }
+}

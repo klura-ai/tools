@@ -1,0 +1,56 @@
+{
+  "capabilities": {
+    "search_games": {
+      "cases": [
+        {
+          "input": {
+            "term": "portal"
+          },
+          "expect": "portal"
+        },
+        {
+          "input": {
+            "term": "stardew"
+          },
+          "expect": "stardew"
+        }
+      ]
+    },
+    "get_game_details": {
+      "cases": [
+        {
+          "input": {
+            "appid": "620"
+          },
+          "expect": "portal 2"
+        },
+        {
+          "input": {
+            "appid": "413150"
+          },
+          "expect": "stardew"
+        }
+      ]
+    },
+    "list_game_reviews": {
+      "cases": [
+        {
+          "input": {
+            "app_id": "620"
+          }
+        },
+        {
+          "input": {
+            "app_id": "413150"
+          }
+        }
+      ]
+    }
+  },
+  "checked": {
+    "version": "0.1.2",
+    "date": "2026-12-25",
+    "source_sha256": "a19d09bf7a330b6b27aae708b962fd7343e944f1cffce4150bc30ec3e06e4105",
+    "cases_sha256": "0a1d18a07e37c78c6f309a4c1b35c79b35a2c270d9c6b2b267176ef7ea1c7958"
+  }
+}

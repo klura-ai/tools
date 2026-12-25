@@ -1,0 +1,32 @@
+{
+  "capabilities": {
+    "find_stores": {
+      "cases": [
+        {
+          "input": {
+            "town": "Malmö"
+          },
+          "expect": "malmö"
+        },
+        {
+          "input": {
+            "town": "umeå"
+          },
+          "expect": "umeå"
+        },
+        {
+          "input": {
+            "town": ""
+          },
+          "expect": "alingsås"
+        }
+      ]
+    }
+  },
+  "checked": {
+    "version": "0.1.1",
+    "date": "2026-12-25",
+    "source_sha256": "eaf716dd50fe8a2f66dc786ef07e491e950e681ff473d2a87320a2b1b3b58729",
+    "cases_sha256": "24170cf18e62b6688e28683d823d0de58475109d782ce2a1d69c461e0012a3da"
+  }
+}

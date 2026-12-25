@@ -1,0 +1,61 @@
+{
+  "capabilities": {
+    "list_region_destinations": {
+      "cases": [
+        {
+          "input": {
+            "region": "Tuscany"
+          },
+          "expect": "florence|pisa|siena"
+        },
+        {
+          "input": {
+            "region": "Scania"
+          },
+          "expect": "malm|lund"
+        }
+      ]
+    },
+    "search_destinations": {
+      "cases": [
+        {
+          "input": {
+            "keyword": "Kyoto"
+          },
+          "expect": "kyoto"
+        },
+        {
+          "input": {
+            "keyword": "Lisbon"
+          },
+          "expect": "lisbon"
+        }
+      ],
+      "always_empty": {
+        "/query/search/*/ns": "0 is the number of the article namespace"
+      }
+    },
+    "get_destination_guide": {
+      "cases": [
+        {
+          "input": {
+            "destination": "Kyoto"
+          },
+          "expect": "kyoto"
+        },
+        {
+          "input": {
+            "destination": "Gothenburg"
+          },
+          "expect": "gothenburg|göteborg"
+        }
+      ]
+    }
+  },
+  "checked": {
+    "version": "0.1.5",
+    "date": "2026-12-25",
+    "source_sha256": "06fae49f6db49330663ba3e46003994dd88424fa17223625307df594c4ac488f",
+    "cases_sha256": "4851d5347d043fe6b459ee385a3ede22dfb9e837c0dd250b08064168717b42c7"
+  }
+}

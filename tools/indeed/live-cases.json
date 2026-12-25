@@ -1,0 +1,46 @@
+{
+  "capabilities": {
+    "search_jobs": {
+      "cases": [
+        {
+          "input": {
+            "role": "nurse",
+            "location": "Chicago, IL"
+          },
+          "expect": "nurs"
+        },
+        {
+          "input": {
+            "role": "electrician",
+            "location": "Dallas, TX"
+          },
+          "expect": "electric"
+        }
+      ]
+    },
+    "get_job": {
+      "cases": [
+        {
+          "input": {
+            "query": "sjuksköterska",
+            "location": "Göteborg"
+          },
+          "expect": "sjuksk|nurse"
+        },
+        {
+          "input": {
+            "query": "elektriker",
+            "location": "Malmö"
+          },
+          "expect": "elektr"
+        }
+      ]
+    }
+  },
+  "checked": {
+    "version": "0.1.5",
+    "date": "2026-12-25",
+    "source_sha256": "cbbc723b609448531e22a6870e7774253a684bdb6d648c0cb3647e623cc02224",
+    "cases_sha256": "b28986834a967787b4fb03437f008b5895b30b5f9f3ffe48833ef33b81472686"
+  }
+}

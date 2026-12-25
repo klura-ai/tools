@@ -1,0 +1,54 @@
+{
+  "capabilities": {
+    "search_images": {
+      "cases": [
+        {
+          "input": {
+            "q": "postgres"
+          },
+          "expect": "postgres"
+        },
+        {
+          "input": {
+            "q": "redis"
+          },
+          "expect": "redis"
+        }
+      ]
+    },
+    "list_image_tags": {
+      "cases": [
+        {
+          "input": {
+            "repository": "redis"
+          },
+          "expect": "alpine|\\d\\.\\d"
+        },
+        {
+          "input": {
+            "namespace": "grafana",
+            "repository": "grafana"
+          },
+          "expect": "\\d+\\.\\d"
+        }
+      ]
+    },
+    "get_image_details": {
+      "cases": [
+        {
+          "input": {
+            "repository": "redis"
+          },
+          "expect": "redis"
+        },
+        {
+          "input": {
+            "namespace": "grafana",
+            "repository": "grafana"
+          },
+          "expect": "grafana"
+        }
+      ]
+    }
+  }
+}

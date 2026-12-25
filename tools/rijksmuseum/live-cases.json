@@ -1,0 +1,58 @@
+{
+  "capabilities": {
+    "get_artwork_details": {
+      "cases": [
+        {
+          "input": {
+            "objectNumber": "SK-C-5"
+          },
+          "expect": "night|nacht"
+        },
+        {
+          "input": {
+            "objectNumber": "SK-A-2344"
+          },
+          "expect": "milk|melk"
+        }
+      ]
+    },
+    "list_artist_artworks": {
+      "cases": [
+        {
+          "input": {
+            "artist": "Jan Steen"
+          },
+          "expect": "steen"
+        },
+        {
+          "input": {
+            "artist": "Rembrandt"
+          },
+          "expect": "nachtwacht"
+        }
+      ]
+    },
+    "search_artworks": {
+      "cases": [
+        {
+          "input": {
+            "query": "ship"
+          },
+          "expect": "ship|schip"
+        },
+        {
+          "input": {
+            "query": "tulip"
+          },
+          "expect": "tulip|tulp"
+        }
+      ]
+    }
+  },
+  "checked": {
+    "version": "0.1.3",
+    "date": "2026-12-25",
+    "source_sha256": "aa54e5f3db99e531e40245b8ca775268f127e6969977535a4a9d7fd3434f0ff1",
+    "cases_sha256": "7f457f28e7b1b6e90acc12bb8ddae9f47c4011bbb516d7b0c39ba0d7dde64ca5"
+  }
+}

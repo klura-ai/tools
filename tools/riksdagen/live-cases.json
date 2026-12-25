@@ -1,0 +1,59 @@
+{
+  "capabilities": {
+    "list_member_documents": {
+      "cases": [
+        {
+          "input": {
+            "member_id": "0218878014918"
+          }
+        },
+        {
+          "input": {
+            "member_id": "0584659199514"
+          }
+        }
+      ]
+    },
+    "search_documents": {
+      "cases": [
+        {
+          "input": {
+            "query": "försvar",
+            "page": "1"
+          }
+        },
+        {
+          "input": {
+            "query": "skola",
+            "page": "1"
+          }
+        }
+      ]
+    },
+    "get_document_details": {
+      "cases": [
+        {
+          "from": {
+            "capability": "search_documents",
+            "input": {
+              "query": "skola",
+              "page": "1",
+              "limit": "10",
+              "sort": "datum"
+            },
+            "take": {
+              "document_id": "dok_id"
+            },
+            "expect": "title"
+          }
+        }
+      ]
+    }
+  },
+  "checked": {
+    "version": "0.1.1",
+    "date": "2026-12-25",
+    "source_sha256": "74e5af91442e1739072d1b3336e37dbb37b2195bd17670b312e32c1af8f54e1d",
+    "cases_sha256": "5da9667053c4bfd02f6f76a9920ed09bfa4f053cdcec01e31c0c38361ad88238"
+  }
+}

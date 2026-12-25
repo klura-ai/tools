@@ -1,0 +1,42 @@
+{
+  "capabilities": {
+    "search_titles": {
+      "cases": [
+        {
+          "input": {
+            "keyword": "alien"
+          },
+          "expect": "alien"
+        },
+        {
+          "input": {
+            "keyword": "parasite"
+          },
+          "expect": "parasite"
+        }
+      ]
+    },
+    "get_title_scores": {
+      "cases": [
+        {
+          "input": {
+            "title_id": "m/alien"
+          },
+          "expect": "alien"
+        },
+        {
+          "input": {
+            "title_id": "m/parasite_2019"
+          },
+          "expect": "parasite"
+        }
+      ]
+    }
+  },
+  "checked": {
+    "version": "0.1.2",
+    "date": "2026-12-25",
+    "source_sha256": "f8cb012597d4928428644163bbad30fc98255fd413cc2908866412e9a90cc115",
+    "cases_sha256": "de839ebb7c71fefa8e206df5e8b432feecfd4c22e79b0e3f53ebc777d30be13e"
+  }
+}

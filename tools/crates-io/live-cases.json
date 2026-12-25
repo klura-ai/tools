@@ -1,0 +1,58 @@
+{
+  "capabilities": {
+    "get_crate_details": {
+      "cases": [
+        {
+          "input": {
+            "crate_name": "serde"
+          },
+          "expect": "serde"
+        },
+        {
+          "input": {
+            "crate_name": "rand"
+          },
+          "expect": "random"
+        }
+      ]
+    },
+    "search_crates": {
+      "cases": [
+        {
+          "input": {
+            "keyword": "jpeg"
+          },
+          "expect": "jpe?g"
+        },
+        {
+          "input": {
+            "keyword": "sqlite"
+          },
+          "expect": "sqlite"
+        }
+      ]
+    },
+    "list_crate_versions": {
+      "cases": [
+        {
+          "input": {
+            "crate": "rand"
+          },
+          "expect": "0\\.\\d+"
+        },
+        {
+          "input": {
+            "crate": "tokio"
+          },
+          "expect": "1\\.\\d+"
+        }
+      ]
+    }
+  },
+  "checked": {
+    "version": "0.1.1",
+    "date": "2026-12-25",
+    "source_sha256": "df5c32cb27052aa33b6452b3bc47fa0ae498ede7ef01210f3e07e4fdece9de12",
+    "cases_sha256": "218378e6245f575392c175644187f6770cdb86e783c4afe1bd15b464aca8b4c4"
+  }
+}

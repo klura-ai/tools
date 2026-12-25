@@ -1,0 +1,69 @@
+{
+  "capabilities": {
+    "search_texts": {
+      "cases": [
+        {
+          "input": {
+            "query": "raven"
+          },
+          "expect": "raven"
+        },
+        {
+          "input": {
+            "query": "whale"
+          },
+          "expect": "whale"
+        }
+      ],
+      "always_empty": {
+        "/query/search/*/ns": "0 is the number of the article namespace"
+      }
+    },
+    "get_text_content": {
+      "cases": [
+        {
+          "input": {
+            "title": "The Road Not Taken"
+          },
+          "expect": "road"
+        },
+        {
+          "input": {
+            "title": "Ozymandias (Shelley)"
+          },
+          "expect": "ozymandias|antique"
+        }
+      ]
+    },
+    "list_author_texts": {
+      "cases": [
+        {
+          "input": {
+            "author_id": "Author:Mark_Twain",
+            "page_size": 20
+          },
+          "expect": "sketches"
+        },
+        {
+          "input": {
+            "author_id": "Author:Jane_Austen",
+            "page_size": 20
+          },
+          "expect": "emma"
+        },
+        {
+          "input": {
+            "author_id": "Author:Edgar_Allan_Poe"
+          },
+          "expect": "poe"
+        }
+      ]
+    }
+  },
+  "checked": {
+    "version": "0.1.6",
+    "date": "2026-12-25",
+    "source_sha256": "edf084db674e6583b721cb166f712caba59a1f22ef26a2c5dd09c25a16d464b2",
+    "cases_sha256": "b928eb35201a71c94f9f8e70d3183269fc6884eda3f93a2523fa88944f0b3ad7"
+  }
+}

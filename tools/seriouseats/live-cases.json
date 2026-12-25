@@ -1,0 +1,46 @@
+{
+  "capabilities": {
+    "search_recipes": {
+      "cases": [
+        {
+          "input": {
+            "q": "lasagna"
+          },
+          "expect": "lasagna"
+        },
+        {
+          "input": {
+            "q": "pancakes"
+          },
+          "expect": "pancake"
+        }
+      ]
+    },
+    "get_recipe_details": {
+      "cases": [
+        {
+          "input": {}
+        },
+        {
+          "input": {
+            "slug": "basic-new-york-style-pizza-dough"
+          },
+          "expect": "pizza"
+        }
+      ]
+    },
+    "get_article_content": {
+      "cases": [
+        {
+          "input": {}
+        },
+        {
+          "input": {
+            "slug": "how-to-make-breadcrumbs-7482253"
+          },
+          "expect": "bread"
+        }
+      ]
+    }
+  }
+}

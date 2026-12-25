@@ -1,0 +1,82 @@
+{
+  "capabilities": {
+    "get_filing_details": {
+      "cases": [
+        {
+          "input": {
+            "cik": "789019"
+          },
+          "from": {
+            "capability": "list_company_filings",
+            "input": {
+              "company_cik": "0000789019",
+              "page": 1,
+              "page_size": 5
+            },
+            "take": {
+              "accession_number": "accession_number"
+            },
+            "count": 1
+          },
+          "expect": "microsoft|789019"
+        },
+        {
+          "input": {
+            "cik": "1318605"
+          },
+          "from": {
+            "capability": "list_company_filings",
+            "input": {
+              "company_cik": "0001318605",
+              "page": 1,
+              "page_size": 5
+            },
+            "take": {
+              "accession_number": "accession_number"
+            },
+            "count": 1
+          },
+          "expect": "tesla|1318605"
+        }
+      ]
+    },
+    "search_filings": {
+      "cases": [
+        {
+          "input": {
+            "query": "lithium mining"
+          },
+          "expect": "lithium|min"
+        },
+        {
+          "input": {
+            "query": "airline pilots"
+          },
+          "expect": "air"
+        }
+      ]
+    },
+    "list_company_filings": {
+      "cases": [
+        {
+          "input": {
+            "company_cik": "0000789019"
+          },
+          "expect": "789019|microsoft"
+        },
+        {
+          "input": {
+            "company_cik": "0001318605"
+          },
+          "expect": "1318605|tesla"
+        }
+      ]
+    }
+  },
+  "checked": {
+    "version": "0.1.6",
+    "date": "2026-12-25",
+    "source_sha256": "4e74e2cc93b822b1963cd38d1287431c78a63255cf891648b3ce327acdf36157",
+    "cases_sha256": "b5e322430ec2ea3d1ef84b58e305b93f831afb2b780dadb87f42e0dec42ea2de"
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "capabilities": {
+    "search_taxa": {
+      "cases": [
+        {
+          "input": {
+            "query": "mallard"
+          },
+          "expect": "mallard"
+        },
+        {
+          "input": {
+            "query": "monarch butterfly"
+          },
+          "expect": "monarch"
+        }
+      ]
+    },
+    "get_taxon_details": {
+      "cases": [
+        {
+          "input": {
+            "taxon_id": "6930"
+          },
+          "expect": "mallard|platyrhynchos"
+        },
+        {
+          "input": {
+            "taxon_id": "48662"
+          },
+          "expect": "monarch|plexippus"
+        }
+      ]
+    },
+    "list_taxon_observations": {
+      "cases": [
+        {
+          "input": {
+            "taxon_id": "6930"
+          },
+          "expect": "platyrhynchos|mallard"
+        },
+        {
+          "input": {
+            "taxon_id": "48662"
+          },
+          "expect": "plexippus|monarch"
+        }
+      ]
+    }
+  },
+  "checked": {
+    "version": "0.1.2",
+    "date": "2026-12-25",
+    "source_sha256": "7da71ad9a72e72fe4a44fa52ad8562d17a076dc2c8b9ed7654170c1b21c7890e",
+    "cases_sha256": "ad11a6af2e906bb1a0f08dd91c2eb80b6269f334047fc52966dafc80bd652616"
+  }
+}

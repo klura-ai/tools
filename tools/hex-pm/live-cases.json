@@ -1,0 +1,58 @@
+{
+  "capabilities": {
+    "search_packages": {
+      "cases": [
+        {
+          "input": {
+            "query": "json"
+          },
+          "expect": "json"
+        },
+        {
+          "input": {
+            "query": "redis"
+          },
+          "expect": "redis|redix"
+        }
+      ]
+    },
+    "get_package_details": {
+      "cases": [
+        {
+          "input": {
+            "package_name": "jason"
+          },
+          "expect": "jason"
+        },
+        {
+          "input": {
+            "package_name": "phoenix"
+          },
+          "expect": "phoenix"
+        }
+      ]
+    },
+    "list_package_releases": {
+      "cases": [
+        {
+          "input": {
+            "package": "jason"
+          },
+          "expect": "1\\.\\d"
+        },
+        {
+          "input": {
+            "package": "phoenix"
+          },
+          "expect": "1\\.\\d"
+        }
+      ]
+    }
+  },
+  "checked": {
+    "version": "0.1.2",
+    "date": "2026-12-25",
+    "source_sha256": "cabcb3e8fb2a20d5986fc7bf23c0ad8c916c222422e6db37900420a64097c410",
+    "cases_sha256": "45afb54f46eb8d0b23d197ef32da6de508f8456b4b598d305e8d6400d293494f"
+  }
+}

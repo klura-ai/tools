@@ -1,0 +1,54 @@
+{
+  "capabilities": {
+    "get_weekly_downloads": {
+      "cases": [
+        {
+          "input": {
+            "package": "react"
+          }
+        },
+        {
+          "input": {
+            "package": "express"
+          }
+        }
+      ]
+    },
+    "search_packages": {
+      "cases": [
+        {
+          "input": {
+            "query": "markdown"
+          },
+          "expect": "markdown"
+        },
+        {
+          "input": {
+            "query": "postgres"
+          },
+          "expect": "postgres|pg"
+        }
+      ]
+    },
+    "get_latest_package": {
+      "cases": [
+        {
+          "input": {
+            "package": "react"
+          }
+        },
+        {
+          "input": {
+            "package": "express"
+          }
+        }
+      ]
+    }
+  },
+  "checked": {
+    "version": "1.0.0",
+    "date": "2026-12-25",
+    "source_sha256": "4c765c6e01ef363195d11dae572a178b13f43ca75eab8260a345a7bdfb892ffb",
+    "cases_sha256": "d3112769f922a15fced4203557134e3c06f38924dd40d3f27283bd0160e5da0e"
+  }
+}

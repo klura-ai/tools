@@ -1,0 +1,54 @@
+{
+  "capabilities": {
+    "list_country_indicators": {
+      "cases": [
+        {
+          "input": {
+            "country": "SE"
+          },
+          "expect": "population, total\",\"value\":\"10,"
+        },
+        {
+          "input": {
+            "country": "BR"
+          },
+          "expect": "population, total\",\"value\":\"2\\d\\d,"
+        }
+      ]
+    },
+    "search_indicators": {
+      "cases": [
+        {
+          "input": {
+            "query": "unemployment"
+          },
+          "expect": "unemploy"
+        },
+        {
+          "input": {
+            "query": "co2 emissions"
+          },
+          "expect": "co2"
+        }
+      ]
+    },
+    "get_indicator_series": {
+      "cases": [
+        {
+          "input": {
+            "country": "SE",
+            "indicator": "SP.POP.TOTL"
+          },
+          "expect": "sweden|SE"
+        },
+        {
+          "input": {
+            "country": "BR",
+            "indicator": "SP.DYN.LE00.IN"
+          },
+          "expect": "brazil|BR"
+        }
+      ]
+    }
+  }
+}

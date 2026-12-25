@@ -1,0 +1,52 @@
+{
+  "capabilities": {
+    "get_work_details": {
+      "cases": [
+        {
+          "input": {
+            "work_id": "W2194775991"
+          },
+          "expect": "residual"
+        },
+        {
+          "input": {
+            "work_id": "W2964121744"
+          }
+        }
+      ]
+    },
+    "search_works": {
+      "cases": [
+        {
+          "input": {}
+        },
+        {
+          "input": {
+            "query": "malaria"
+          },
+          "expect": "malaria"
+        }
+      ]
+    },
+    "list_author_works": {
+      "cases": [
+        {
+          "input": {
+            "author_id": "A5086198262"
+          }
+        },
+        {
+          "input": {
+            "author_id": "A5108093963"
+          }
+        }
+      ]
+    }
+  },
+  "checked": {
+    "version": "0.1.3",
+    "date": "2026-12-25",
+    "source_sha256": "cb4e979b0150b5fa5f09ca1ce873f73a1fd699e81146cd0993679a806a89d429",
+    "cases_sha256": "be0a70f08942e2afe16e59216b0718ede812f0787cac68be05d834d42769d620"
+  }
+}

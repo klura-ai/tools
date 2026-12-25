@@ -1,0 +1,42 @@
+{
+  "capabilities": {
+    "get_event_details": {
+      "cases": [
+        {
+          "from": {
+            "capability": "list_events",
+            "input": {},
+            "take": {
+              "url": "url"
+            },
+            "expect": "title"
+          }
+        }
+      ]
+    },
+    "list_events": {
+      "cases": [
+        {
+          "input": {
+            "start_date": "2027-02-01",
+            "end_date": "2027-02-28"
+          },
+          "expect": "2027-02|design week"
+        },
+        {
+          "input": {
+            "start_date": "2027-04-20",
+            "end_date": "2027-05-02"
+          },
+          "expect": "chase|flames"
+        }
+      ]
+    }
+  },
+  "checked": {
+    "version": "0.1.3",
+    "date": "2026-12-25",
+    "source_sha256": "8c4dedb243b370ab872161d5524749229497200313ba9118c21f277da5588064",
+    "cases_sha256": "499923d49d32f6b47155bbc42106aa7fd29719a56231cc40da7dd532176fc525"
+  }
+}

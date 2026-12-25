@@ -1,0 +1,57 @@
+{
+  "capabilities": {
+    "search_entries": {
+      "cases": [
+        {
+          "input": {
+            "query": "house"
+          },
+          "expect": "house"
+        },
+        {
+          "input": {
+            "query": "whale"
+          },
+          "expect": "whale"
+        }
+      ]
+    },
+    "list_entry_translations": {
+      "cases": [
+        {
+          "input": {
+            "term": "water"
+          },
+          "expect": "agua|eau|wasser|vatten"
+        },
+        {
+          "input": {
+            "term": "dog"
+          }
+        }
+      ]
+    },
+    "get_entry_details": {
+      "cases": [
+        {
+          "input": {
+            "term": "house"
+          },
+          "expect": "house|building|dwell"
+        },
+        {
+          "input": {
+            "term": "whale"
+          },
+          "expect": "whale|cetace|mammal"
+        }
+      ]
+    }
+  },
+  "checked": {
+    "version": "0.1.3",
+    "date": "2026-12-25",
+    "source_sha256": "34d39ef883f3d2b93b10c42f8440c08027facaca9c0e9d7c6c54e6239b6ce6ff",
+    "cases_sha256": "6f4d04eb5e8a6c0d0ff6a3b13a5b6f7acf9678abe22ebcb68d5db1f954bae9d7"
+  }
+}

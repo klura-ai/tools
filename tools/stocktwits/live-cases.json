@@ -1,0 +1,24 @@
+{
+  "capabilities": {
+    "list_trending_symbols": {
+      "cases": [
+        {
+          "input": {
+            "limit": 3
+          }
+        },
+        {
+          "input": {
+            "limit": 10
+          }
+        }
+      ]
+    }
+  },
+  "checked": {
+    "version": "0.1.0",
+    "date": "2026-12-25",
+    "source_sha256": "ba35a12be36e7b32ef70cf47ca17242ad96713d9021fa7c7588e226cc099ab7c",
+    "cases_sha256": "9f4d99934da7a5c08b8e1d74daba0291896b2f29932edd3ff4ae73d2fe708f2f"
+  }
+}

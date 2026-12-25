@@ -1,0 +1,58 @@
+{
+  "capabilities": {
+    "search_films": {
+      "cases": [
+        {
+          "input": {
+            "query": "parasite"
+          },
+          "expect": "parasite"
+        },
+        {
+          "input": {
+            "query": "alien"
+          },
+          "expect": "alien"
+        }
+      ]
+    },
+    "get_film_details": {
+      "cases": [
+        {
+          "input": {
+            "slug": "parasite-2019"
+          },
+          "expect": "parasite"
+        },
+        {
+          "input": {
+            "slug": "alien"
+          },
+          "expect": "alien"
+        }
+      ]
+    },
+    "list_film_reviews": {
+      "cases": [
+        {
+          "input": {
+            "film_slug": "parasite-2019"
+          },
+          "expect": "parasite"
+        },
+        {
+          "input": {
+            "film_slug": "alien"
+          },
+          "expect": "alien"
+        }
+      ]
+    }
+  },
+  "checked": {
+    "version": "0.1.4",
+    "date": "2026-12-25",
+    "source_sha256": "7172b99c3aea317e00cc2238f417d7738dbd4d197f5d87b198d0c79586e99ffd",
+    "cases_sha256": "42ccf0edd073e70ef800cae439638f3aa13981aa201e4cc4ba8c5a44c564a220"
+  }
+}

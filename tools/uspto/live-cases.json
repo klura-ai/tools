@@ -1,0 +1,50 @@
+{
+  "capabilities": {
+    "search_patents": {
+      "cases": [
+        {
+          "input": {
+            "q": "battery"
+          }
+        },
+        {
+          "input": {
+            "q": "solar panel"
+          }
+        }
+      ]
+    },
+    "list_assignee_patents": {
+      "cases": [
+        {
+          "input": {
+            "assignee": "Microsoft Corporation"
+          },
+          "expect": "patentNumber"
+        },
+        {
+          "input": {
+            "assignee": "Tesla, Inc."
+          },
+          "expect": "patentNumber"
+        }
+      ]
+    },
+    "get_patent_details": {
+      "cases": [
+        {
+          "input": {
+            "patentNumber": "9000000"
+          },
+          "expect": "windshield|wash"
+        },
+        {
+          "input": {
+            "patentNumber": "8000000"
+          },
+          "expect": "visual prosthesis|visual"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "capabilities": {
+    "search_products": {
+      "cases": [
+        {
+          "input": {}
+        },
+        {
+          "input": {
+            "query": "hörlurar"
+          }
+        }
+      ]
+    },
+    "list_category_products": {
+      "cases": [
+        {
+          "input": {}
+        },
+        {
+          "input": {
+            "page": "2"
+          }
+        }
+      ]
+    },
+    "get_product_details": {
+      "cases": [
+        {
+          "input": {
+            "product_id": "32303"
+          },
+          "expect": "AAA"
+        },
+        {
+          "input": {
+            "product_id": "32301"
+          },
+          "expect": "AA-batt"
+        }
+      ]
+    }
+  }
+}

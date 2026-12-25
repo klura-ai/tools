@@ -1,0 +1,52 @@
+{
+  "capabilities": {
+    "get_scoreboard": {
+      "cases": [
+        {
+          "input": {}
+        },
+        {
+          "input": {
+            "date": "20260920"
+          }
+        }
+      ]
+    },
+    "get_team_schedule": {
+      "cases": [
+        {
+          "input": {
+            "team": "dal"
+          },
+          "expect": "dallas|cowboys"
+        },
+        {
+          "input": {
+            "sport": "basketball",
+            "league": "nba",
+            "team": "lal"
+          },
+          "expect": "lakers"
+        }
+      ]
+    },
+    "get_standings": {
+      "cases": [
+        {
+          "input": {
+            "sport": "basketball",
+            "league": "nba"
+          },
+          "expect": "celtics|lakers|knicks"
+        },
+        {
+          "input": {
+            "sport": "hockey",
+            "league": "nhl"
+          },
+          "expect": "bruins|rangers|panthers"
+        }
+      ]
+    }
+  }
+}

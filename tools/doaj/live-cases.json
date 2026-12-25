@@ -1,0 +1,56 @@
+{
+  "capabilities": {
+    "search_articles": {
+      "cases": [
+        {
+          "input": {
+            "query": "malaria"
+          },
+          "expect": "malaria"
+        },
+        {
+          "input": {
+            "query": "photosynthesis"
+          },
+          "expect": "photosynth"
+        }
+      ]
+    },
+    "get_journal_details": {
+      "cases": [
+        {
+          "input": {
+            "issn": "1932-6203"
+          },
+          "expect": "plos one"
+        },
+        {
+          "input": {
+            "issn": "2045-2322"
+          },
+          "expect": "scientific reports"
+        }
+      ]
+    },
+    "list_journal_articles": {
+      "cases": [
+        {
+          "input": {
+            "issn": "1932-6203"
+          }
+        },
+        {
+          "input": {
+            "issn": "2045-2322"
+          }
+        }
+      ]
+    }
+  },
+  "checked": {
+    "version": "0.1.1",
+    "date": "2026-12-25",
+    "source_sha256": "9af5e58fb24396ea07fff9881f5985cfb6130b793e1c6b4b9a92bdc6df85a53e",
+    "cases_sha256": "66179a803b8aa17ceb5774c217caa1b00ca986456d6a3f35d8bbb7ee3bd7b87f"
+  }
+}

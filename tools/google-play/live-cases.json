@@ -1,0 +1,56 @@
+{
+  "capabilities": {
+    "search_apps": {
+      "cases": [
+        {
+          "input": {
+            "query": "weather"
+          },
+          "expect": "weather"
+        },
+        {
+          "input": {
+            "query": "chess"
+          },
+          "expect": "chess"
+        }
+      ]
+    },
+    "get_app_details": {
+      "cases": [
+        {
+          "input": {
+            "appId": "com.duolingo"
+          },
+          "expect": "duolingo"
+        },
+        {
+          "input": {
+            "appId": "org.mozilla.firefox"
+          },
+          "expect": "firefox"
+        }
+      ]
+    },
+    "list_app_reviews": {
+      "cases": [
+        {
+          "input": {
+            "app_id": "com.duolingo"
+          }
+        },
+        {
+          "input": {
+            "app_id": "org.mozilla.firefox"
+          }
+        }
+      ]
+    }
+  },
+  "checked": {
+    "version": "0.1.4",
+    "date": "2026-12-25",
+    "source_sha256": "5ce1ec3ca1424e51129f1c3d000a9eff68e99d3be4ca90129ff05e86c0464269",
+    "cases_sha256": "af78fb5d1d7263878ec6ded30ba0c8294c7a54fe3edb16b101230bdd3125b6f4"
+  }
+}
