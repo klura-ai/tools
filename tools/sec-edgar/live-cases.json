@@ -69,14 +69,20 @@
             "company_cik": "0001318605"
           },
           "expect": "1318605|tesla"
+        },
+        {
+          "input": {
+            "company_cik": "320193"
+          },
+          "expect": "apple"
         }
       ]
     }
   },
   "checked": {
-    "version": "0.1.6",
+    "version": "0.1.7",
     "date": "2026-12-25",
-    "source_sha256": "4e74e2cc93b822b1963cd38d1287431c78a63255cf891648b3ce327acdf36157",
-    "cases_sha256": "b5e322430ec2ea3d1ef84b58e305b93f831afb2b780dadb87f42e0dec42ea2de"
+    "source_sha256": "323cfb9580939f49d883ff3ad74d824e481eefcf3520bb50e419e2ef14b72a45",
+    "cases_sha256": "a7205bc1f2fe78196522074fb09b7a01ba3a65de559e38b77d2df40809335258"
   }
 }

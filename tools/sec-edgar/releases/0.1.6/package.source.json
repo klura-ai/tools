@@ -1,0 +1,993 @@
+{
+  "package_source_schema_version": 1,
+  "package": {
+    "package_schema_version": 1,
+    "package_id": "sec-edgar",
+    "version": "0.1.6",
+    "authentication_contracts": {},
+    "capabilities": {
+      "get_filing_details": {
+        "description": "One filing with company, form type, period, items and document list.",
+        "visibility": "public",
+        "effect": "read",
+        "authentication": {
+          "mode": "none"
+        },
+        "request_origins": [
+          "https://www.sec.gov"
+        ],
+        "navigation_origins": [],
+        "origin_traffic_policies": [
+          {
+            "origin": "https://www.sec.gov",
+            "max_concurrency": 1,
+            "requests_per_second": 1,
+            "burst": 1,
+            "min_delay_ms": 1000,
+            "max_redirect_hops": 2,
+            "circuit_breaker": {
+              "transient_failure_threshold": 2,
+              "transient_window_ms": 30000,
+              "cooldown_ms": 60000
+            }
+          }
+        ],
+        "browser_resources": null,
+        "max_target_requests_per_call": 2,
+        "max_encoded_outcome_bytes": 16384,
+        "call_timeouts": {
+          "per_request_timeout_ms": 15000,
+          "total_timeout_ms": 30000
+        },
+        "call_retry_policy": {
+          "max_retries": 1,
+          "on": [
+            "transport_failure"
+          ],
+          "base_delay_ms": 1000,
+          "max_delay_ms": 5000,
+          "jitter_ratio": 0.2,
+          "honor_structural_retry_after": true
+        },
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "cik": {
+              "type": "string"
+            },
+            "accession_number": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "cik",
+            "accession_number"
+          ],
+          "additionalProperties": false
+        },
+        "outcomes": [
+          {
+            "outcome_id": "get_filing_details_result",
+            "class": "success",
+            "output_schema": {
+              "type": "object",
+              "properties": {
+                "form_name_raw": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "accession_number_raw": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "info_labels": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "nullable": true
+                },
+                "info_values": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "nullable": true
+                },
+                "filers": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name_and_role_text": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "cik_text": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "cik_link": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "ident_info_text": {
+                        "type": "string",
+                        "nullable": true
+                      }
+                    },
+                    "required": [],
+                    "additionalProperties": false
+                  }
+                },
+                "sic_codes": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "nullable": true
+                },
+                "sic_links": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "nullable": true
+                },
+                "file_numbers": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "nullable": true
+                },
+                "file_number_links": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "nullable": true
+                },
+                "documents": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "seq": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "description": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "document_name": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "document_url": {
+                        "type": "string"
+                      },
+                      "type": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "size_bytes": {
+                        "type": "string",
+                        "nullable": true
+                      }
+                    },
+                    "required": [
+                      "document_url"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "filers",
+                "documents"
+              ],
+              "additionalProperties": false
+            },
+            "cases": [
+              {
+                "case_id": "get_filing_details_ok",
+                "strategy_ids": [
+                  "get_filing_details_v1"
+                ],
+                "matcher": {
+                  "op": "all",
+                  "items": [
+                    {
+                      "op": "status_in",
+                      "values": [
+                        200
+                      ]
+                    },
+                    {
+                      "op": "body_kind",
+                      "value": "json_object"
+                    }
+                  ]
+                },
+                "projection": {
+                  "kind": "body"
+                },
+                "assertions": [],
+                "retry_after": null
+              }
+            ]
+          }
+        ],
+        "control": null,
+        "collection": null,
+        "strategies": [
+          {
+            "kind": "http_request",
+            "context": "node",
+            "request": {
+              "strategy_id": "get_filing_details_v1",
+              "method": "GET",
+              "base_url": "https://www.sec.gov",
+              "endpoint": {
+                "op": "concat",
+                "values": [
+                  {
+                    "op": "literal",
+                    "value": "/Archives/edgar/data/"
+                  },
+                  {
+                    "op": "to_string",
+                    "value": {
+                      "op": "input",
+                      "pointer": "/cik"
+                    }
+                  },
+                  {
+                    "op": "literal",
+                    "value": "/"
+                  },
+                  {
+                    "op": "to_string",
+                    "value": {
+                      "op": "input",
+                      "pointer": "/accession_number"
+                    }
+                  },
+                  {
+                    "op": "literal",
+                    "value": "-index.htm"
+                  }
+                ]
+              },
+              "headers": {
+                "user-agent": {
+                  "op": "literal",
+                  "value": "klura-sec-edgar-capability/1.0 (open-data reader; contact via https://www.sec.gov/os/webmaster-faq#code-support)"
+                }
+              },
+              "query": {},
+              "body": null,
+              "response_body_limit_bytes": 1000000
+            },
+            "projection": {
+              "kind": "html",
+              "extract": {
+                "form_name_raw": {
+                  "selector": "#formName",
+                  "attr": null,
+                  "multiple": false,
+                  "fields": null
+                },
+                "accession_number_raw": {
+                  "selector": "#secNum",
+                  "attr": null,
+                  "multiple": false,
+                  "fields": null
+                },
+                "info_labels": {
+                  "selector": ".formContent .infoHead",
+                  "attr": null,
+                  "multiple": true,
+                  "fields": null
+                },
+                "info_values": {
+                  "selector": ".formContent .info",
+                  "attr": null,
+                  "multiple": true,
+                  "fields": null
+                },
+                "filers": {
+                  "selector": ".companyInfo",
+                  "attr": null,
+                  "multiple": true,
+                  "fields": {
+                    "name_and_role_text": {
+                      "selector": ".companyName",
+                      "attr": null,
+                      "multiple": false
+                    },
+                    "cik_text": {
+                      "selector": ".companyName a",
+                      "attr": null,
+                      "multiple": false
+                    },
+                    "cik_link": {
+                      "selector": ".companyName a",
+                      "attr": "href",
+                      "multiple": false
+                    },
+                    "ident_info_text": {
+                      "selector": ".identInfo",
+                      "attr": null,
+                      "multiple": false
+                    }
+                  }
+                },
+                "sic_codes": {
+                  "selector": ".companyInfo .identInfo a[href*=\"SIC=\"]",
+                  "attr": null,
+                  "multiple": true,
+                  "fields": null
+                },
+                "sic_links": {
+                  "selector": ".companyInfo .identInfo a[href*=\"SIC=\"]",
+                  "attr": "href",
+                  "multiple": true,
+                  "fields": null
+                },
+                "file_numbers": {
+                  "selector": ".companyInfo .identInfo a[href*=\"filenum=\"]",
+                  "attr": null,
+                  "multiple": true,
+                  "fields": null
+                },
+                "file_number_links": {
+                  "selector": ".companyInfo .identInfo a[href*=\"filenum=\"]",
+                  "attr": "href",
+                  "multiple": true,
+                  "fields": null
+                },
+                "documents": {
+                  "selector": "table.tableFile tr",
+                  "attr": null,
+                  "multiple": true,
+                  "fields": {
+                    "seq": {
+                      "selector": "td:nth-child(1)",
+                      "attr": null,
+                      "multiple": false
+                    },
+                    "description": {
+                      "selector": "td:nth-child(2)",
+                      "attr": null,
+                      "multiple": false
+                    },
+                    "document_name": {
+                      "selector": "td:nth-child(3) a",
+                      "attr": null,
+                      "multiple": false
+                    },
+                    "document_url": {
+                      "selector": "td:nth-child(3) a",
+                      "attr": "href",
+                      "multiple": false
+                    },
+                    "type": {
+                      "selector": "td:nth-child(4)",
+                      "attr": null,
+                      "multiple": false
+                    },
+                    "size_bytes": {
+                      "selector": "td:nth-child(5)",
+                      "attr": null,
+                      "multiple": false
+                    }
+                  }
+                }
+              }
+            },
+            "prerequisites": [],
+            "replay": "safe_read"
+          }
+        ]
+      },
+      "search_filings": {
+        "description": "Full-text search returning filings with company, form type, filing date and accession number. At most 25 per page.",
+        "visibility": "public",
+        "effect": "read",
+        "authentication": {
+          "mode": "none"
+        },
+        "request_origins": [],
+        "navigation_origins": [
+          "https://efts.sec.gov"
+        ],
+        "origin_traffic_policies": [
+          {
+            "origin": "https://efts.sec.gov",
+            "max_concurrency": 1,
+            "requests_per_second": 1,
+            "burst": 1,
+            "min_delay_ms": 1000,
+            "max_redirect_hops": 2,
+            "circuit_breaker": {
+              "transient_failure_threshold": 2,
+              "transient_window_ms": 30000,
+              "cooldown_ms": 60000
+            }
+          }
+        ],
+        "browser_resources": {
+          "egress_rules": [
+            {
+              "rule_id": "navigation_latest_search_index",
+              "phase": "navigation",
+              "origin": "https://efts.sec.gov",
+              "methods": [
+                "GET"
+              ],
+              "route": {
+                "path": {
+                  "kind": "exact",
+                  "value": "/LATEST/search-index"
+                },
+                "query": {
+                  "kind": "none"
+                }
+              },
+              "resource_types": [
+                "document"
+              ],
+              "max_requests": 4,
+              "max_encoded_request_body_bytes": 0,
+              "max_encoded_response_bytes": 8388608
+            },
+            {
+              "rule_id": "page_script_latest_search_index",
+              "phase": "page_script",
+              "origin": "https://efts.sec.gov",
+              "methods": [
+                "GET"
+              ],
+              "route": {
+                "path": {
+                  "kind": "exact",
+                  "value": "/LATEST/search-index"
+                },
+                "query": {
+                  "kind": "keys",
+                  "required": [],
+                  "allowed": [
+                    "from",
+                    "page",
+                    "q",
+                    "size"
+                  ]
+                }
+              },
+              "resource_types": [
+                "fetch",
+                "xhr"
+              ],
+              "max_requests": 6,
+              "max_encoded_request_body_bytes": 0,
+              "max_encoded_response_bytes": 8388608
+            }
+          ],
+          "max_requests_per_browser_task": 10,
+          "max_encoded_request_body_bytes_per_browser_task": 0,
+          "max_encoded_response_bytes_per_browser_task": 33554432,
+          "max_proxy_wire_bytes_per_browser_task": 67108864,
+          "max_single_request_body_bytes": 0,
+          "max_single_response_bytes": 8388608,
+          "service_workers": "block",
+          "downloads": "block",
+          "popups": "block",
+          "websockets": "block",
+          "webtransport": "block",
+          "webrtc_direct_egress": "block",
+          "browser_cache": "block"
+        },
+        "max_target_requests_per_call": 10,
+        "max_encoded_outcome_bytes": 8192,
+        "call_timeouts": {
+          "per_request_timeout_ms": 30000,
+          "total_timeout_ms": 90000
+        },
+        "call_retry_policy": {
+          "max_retries": 0,
+          "on": [],
+          "base_delay_ms": 100,
+          "max_delay_ms": 100,
+          "jitter_ratio": 0,
+          "honor_structural_retry_after": false
+        },
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "query": {
+              "type": "string"
+            },
+            "page": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "page_size": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 25
+            }
+          },
+          "required": [
+            "query",
+            "page",
+            "page_size"
+          ],
+          "additionalProperties": false
+        },
+        "outcomes": [
+          {
+            "outcome_id": "search_filings_result",
+            "class": "success",
+            "output_schema": {
+              "type": "object",
+              "properties": {
+                "page": {
+                  "type": "number"
+                },
+                "page_size": {
+                  "type": "number"
+                },
+                "total": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "total_relation": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "filings": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "filing_id": {
+                        "type": "string"
+                      },
+                      "company": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        },
+                        "nullable": true
+                      },
+                      "company_cik": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        },
+                        "nullable": true
+                      },
+                      "form_type": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "filing_date": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "accession_number": {
+                        "type": "string",
+                        "nullable": true
+                      }
+                    },
+                    "required": [
+                      "filing_id"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "page",
+                "page_size",
+                "filings"
+              ],
+              "additionalProperties": false
+            },
+            "cases": [
+              {
+                "case_id": "search_filings_ok",
+                "strategy_ids": [
+                  "search_filings_v1"
+                ],
+                "matcher": {
+                  "op": "all",
+                  "items": [
+                    {
+                      "op": "status_in",
+                      "values": [
+                        200
+                      ]
+                    },
+                    {
+                      "op": "body_kind",
+                      "value": "json_object"
+                    }
+                  ]
+                },
+                "projection": {
+                  "kind": "body"
+                },
+                "assertions": [],
+                "retry_after": null
+              }
+            ]
+          }
+        ],
+        "control": null,
+        "collection": null,
+        "strategies": [
+          {
+            "kind": "browser_page_script",
+            "strategy_id": "search_filings_v1",
+            "url": {
+              "op": "literal",
+              "value": "https://efts.sec.gov/LATEST/search-index"
+            },
+            "wait": {
+              "kind": "dom_content_loaded"
+            },
+            "interaction": null,
+            "program": {
+              "source": "async (args) => { const page=Number(args.page),pageSize=Number(args.page_size);if(!Number.isInteger(page)||page<1)throw new Error(\"page must be a positive integer\");if(!Number.isInteger(pageSize)||pageSize<1||pageSize>25)throw new Error(\"page_size must be an integer from 1 to 25\");const u=new URL(\"/LATEST/search-index\",location.origin);u.searchParams.set(\"q\",String(args.query));u.searchParams.set(\"page\",String(page));u.searchParams.set(\"from\",String((page-1)*pageSize));u.searchParams.set(\"size\",String(pageSize));const r=await fetch(u);if(!r.ok)throw new Error(\"SEC search HTTP \"+r.status);const j=await r.json();return {page,page_size:pageSize,total:j.hits.total.value,total_relation:j.hits.total.relation,filings:j.hits.hits.slice(0,pageSize).map(h=>({filing_id:h._id,company:h._source.display_names,company_cik:h._source.ciks,form_type:h._source.form,filing_date:h._source.file_date,accession_number:h._source.adsh}))}; }",
+              "source_digest": null,
+              "arguments": {
+                "op": "object",
+                "fields": {
+                  "query": {
+                    "op": "to_string",
+                    "value": {
+                      "op": "input",
+                      "pointer": "/query"
+                    }
+                  },
+                  "page": {
+                    "op": "input",
+                    "pointer": "/page"
+                  },
+                  "page_size": {
+                    "op": "input",
+                    "pointer": "/page_size"
+                  }
+                }
+              },
+              "result_shape": {
+                "kind": "object",
+                "required_keys": [
+                  "filings",
+                  "page",
+                  "page_size"
+                ]
+              },
+              "expect": {
+                "wait": null,
+                "egress_rule_ids": [
+                  "page_script_latest_search_index"
+                ],
+                "minimum_matching_requests": 0,
+                "maximum_matching_requests": 6
+              },
+              "request_body_limits": {
+                "max_encoded_request_body_bytes_per_script": 0,
+                "max_single_request_body_bytes": 0,
+                "max_encoded_request_body_bytes_by_rule": {
+                  "page_script_latest_search_index": 0
+                }
+              }
+            },
+            "prerequisites": [],
+            "replay": "safe_read"
+          }
+        ]
+      },
+      "list_company_filings": {
+        "description": "Filings by one company with form type and date.",
+        "visibility": "public",
+        "effect": "read",
+        "authentication": {
+          "mode": "none"
+        },
+        "request_origins": [],
+        "navigation_origins": [
+          "https://efts.sec.gov"
+        ],
+        "origin_traffic_policies": [
+          {
+            "origin": "https://efts.sec.gov",
+            "max_concurrency": 1,
+            "requests_per_second": 1,
+            "burst": 1,
+            "min_delay_ms": 1000,
+            "max_redirect_hops": 2,
+            "circuit_breaker": {
+              "transient_failure_threshold": 2,
+              "transient_window_ms": 30000,
+              "cooldown_ms": 60000
+            }
+          }
+        ],
+        "browser_resources": {
+          "egress_rules": [
+            {
+              "rule_id": "navigation_latest_search_index",
+              "phase": "navigation",
+              "origin": "https://efts.sec.gov",
+              "methods": [
+                "GET"
+              ],
+              "route": {
+                "path": {
+                  "kind": "exact",
+                  "value": "/LATEST/search-index"
+                },
+                "query": {
+                  "kind": "none"
+                }
+              },
+              "resource_types": [
+                "document"
+              ],
+              "max_requests": 4,
+              "max_encoded_request_body_bytes": 0,
+              "max_encoded_response_bytes": 8388608
+            },
+            {
+              "rule_id": "page_script_latest_search_index",
+              "phase": "page_script",
+              "origin": "https://efts.sec.gov",
+              "methods": [
+                "GET"
+              ],
+              "route": {
+                "path": {
+                  "kind": "exact",
+                  "value": "/LATEST/search-index"
+                },
+                "query": {
+                  "kind": "keys",
+                  "required": [],
+                  "allowed": [
+                    "ciks",
+                    "from"
+                  ]
+                }
+              },
+              "resource_types": [
+                "fetch",
+                "xhr"
+              ],
+              "max_requests": 6,
+              "max_encoded_request_body_bytes": 0,
+              "max_encoded_response_bytes": 8388608
+            }
+          ],
+          "max_requests_per_browser_task": 10,
+          "max_encoded_request_body_bytes_per_browser_task": 0,
+          "max_encoded_response_bytes_per_browser_task": 33554432,
+          "max_proxy_wire_bytes_per_browser_task": 67108864,
+          "max_single_request_body_bytes": 0,
+          "max_single_response_bytes": 8388608,
+          "service_workers": "block",
+          "downloads": "block",
+          "popups": "block",
+          "websockets": "block",
+          "webtransport": "block",
+          "webrtc_direct_egress": "block",
+          "browser_cache": "block"
+        },
+        "max_target_requests_per_call": 10,
+        "max_encoded_outcome_bytes": 8192,
+        "call_timeouts": {
+          "per_request_timeout_ms": 30000,
+          "total_timeout_ms": 90000
+        },
+        "call_retry_policy": {
+          "max_retries": 0,
+          "on": [],
+          "base_delay_ms": 100,
+          "max_delay_ms": 100,
+          "jitter_ratio": 0,
+          "honor_structural_retry_after": false
+        },
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "company_cik": {
+              "type": "string"
+            },
+            "page": {
+              "type": "number"
+            },
+            "page_size": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "company_cik",
+            "page",
+            "page_size"
+          ],
+          "additionalProperties": false
+        },
+        "outcomes": [
+          {
+            "outcome_id": "list_company_filings_result",
+            "class": "success",
+            "output_schema": {
+              "type": "object",
+              "properties": {
+                "page": {
+                  "type": "number"
+                },
+                "page_size": {
+                  "type": "number"
+                },
+                "total": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "total_relation": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "filings": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "filing_id": {
+                        "type": "string"
+                      },
+                      "accession_number": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "company_ciks": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        },
+                        "nullable": true
+                      },
+                      "company_names": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        },
+                        "nullable": true
+                      },
+                      "form_type": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "filing_date": {
+                        "type": "string",
+                        "nullable": true
+                      }
+                    },
+                    "required": [
+                      "filing_id"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "page",
+                "page_size",
+                "filings"
+              ],
+              "additionalProperties": false
+            },
+            "cases": [
+              {
+                "case_id": "list_company_filings_ok",
+                "strategy_ids": [
+                  "list_company_filings_v1"
+                ],
+                "matcher": {
+                  "op": "all",
+                  "items": [
+                    {
+                      "op": "status_in",
+                      "values": [
+                        200
+                      ]
+                    },
+                    {
+                      "op": "body_kind",
+                      "value": "json_object"
+                    }
+                  ]
+                },
+                "projection": {
+                  "kind": "body"
+                },
+                "assertions": [],
+                "retry_after": null
+              }
+            ]
+          }
+        ],
+        "control": null,
+        "collection": null,
+        "strategies": [
+          {
+            "kind": "browser_page_script",
+            "strategy_id": "list_company_filings_v1",
+            "url": {
+              "op": "literal",
+              "value": "https://efts.sec.gov/LATEST/search-index"
+            },
+            "wait": {
+              "kind": "dom_content_loaded"
+            },
+            "interaction": null,
+            "program": {
+              "source": "async (args) => { const cik=encodeURIComponent(String(args.company_cik));const page=Math.max(1,Number(args.page));const pageSize=Math.max(1,Math.min(20,Number(args.page_size)));const from=(page-1)*pageSize;const r=await fetch(`/LATEST/search-index?ciks=${cik}&from=${from}`);if(!r.ok)throw new Error(`SEC ${r.status}`);const j=await r.json();return {page,page_size:pageSize,total:j.hits.total.value,total_relation:j.hits.total.relation,filings:j.hits.hits.slice(0,pageSize).map(h=>({filing_id:h._id,accession_number:h._source.adsh,company_ciks:h._source.ciks,company_names:h._source.display_names,form_type:h._source.form,filing_date:h._source.file_date}))}; }",
+              "source_digest": null,
+              "arguments": {
+                "op": "object",
+                "fields": {
+                  "company_cik": {
+                    "op": "to_string",
+                    "value": {
+                      "op": "input",
+                      "pointer": "/company_cik"
+                    }
+                  },
+                  "page": {
+                    "op": "input",
+                    "pointer": "/page"
+                  },
+                  "page_size": {
+                    "op": "input",
+                    "pointer": "/page_size"
+                  }
+                }
+              },
+              "result_shape": {
+                "kind": "object",
+                "required_keys": [
+                  "filings",
+                  "page",
+                  "page_size"
+                ]
+              },
+              "expect": {
+                "wait": null,
+                "egress_rule_ids": [
+                  "page_script_latest_search_index"
+                ],
+                "minimum_matching_requests": 0,
+                "maximum_matching_requests": 6
+              },
+              "request_body_limits": {
+                "max_encoded_request_body_bytes_per_script": 0,
+                "max_single_request_body_bytes": 0,
+                "max_encoded_request_body_bytes_by_rule": {
+                  "page_script_latest_search_index": 0
+                }
+              }
+            },
+            "prerequisites": [],
+            "replay": "safe_read"
+          }
+        ]
+      }
+    }
+  }
+}
