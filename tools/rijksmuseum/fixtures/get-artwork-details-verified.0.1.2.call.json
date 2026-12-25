@@ -1,0 +1,61 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "call",
+  "version": "0.1.2",
+  "capability": "get_artwork_details",
+  "input": {
+    "objectNumber": "SK-A-2860"
+  },
+  "responses": [
+    {
+      "strategy_id": "get_artwork_details_v1",
+      "response": {
+        "status": 200,
+        "headers": {},
+        "media_type": "application/json",
+        "body_kind": "json_object",
+        "body": {
+          "objectNumber": "SK-A-2860",
+          "title": "Gezicht op huizen in Delft, bekend als ‘Het straatje’",
+          "artist": "Johannes Vermeer",
+          "date": "ca. 1658",
+          "materials": [
+            "verf",
+            "textiel",
+            "doek",
+            "olieverf"
+          ],
+          "dimensions": "doekmaat: hoogte 54,3 cm x breedte 44 cm x diepte 9 cm",
+          "description": "Een ongewoon schilderij in Vermeers oeuvre, en als portret van gewone huizen ook bijzonder voor zijn tijd. De compositie is even spannend als evenwichtig. De oude muren met bakstenen, witkalk en scheuren zijn bijna tastbaar. De locatie is Vlamingstraat 40–42 in Delft. In het rechterhuis woonde Vermeers tante Ariaentgen Claes met haar kinderen, van ongeveer 1645 tot haar dood in 1670."
+        },
+        "target_requests": 18
+      }
+    }
+  ],
+  "expected": {
+    "result": {
+      "kind": "outcome",
+      "outcome_id": "get_artwork_details_result",
+      "outcome_class": "success",
+      "case_id": "get_artwork_details_ok",
+      "data": {
+        "objectNumber": "SK-A-2860",
+        "title": "Gezicht op huizen in Delft, bekend als ‘Het straatje’",
+        "artist": "Johannes Vermeer",
+        "date": "ca. 1658",
+        "materials": [
+          "verf",
+          "textiel",
+          "doek",
+          "olieverf"
+        ],
+        "dimensions": "doekmaat: hoogte 54,3 cm x breedte 44 cm x diepte 9 cm",
+        "description": "Een ongewoon schilderij in Vermeers oeuvre, en als portret van gewone huizen ook bijzonder voor zijn tijd. De compositie is even spannend als evenwichtig. De oude muren met bakstenen, witkalk en scheuren zijn bijna tastbaar. De locatie is Vlamingstraat 40–42 in Delft. In het rechterhuis woonde Vermeers tante Ariaentgen Claes met haar kinderen, van ongeveer 1645 tot haar dood in 1670."
+      },
+      "retry_after_ms": null,
+      "attempts": 18
+    }
+  },
+  "caller_bounds": null,
+  "input_mode_id": null
+}

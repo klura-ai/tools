@@ -1,0 +1,117 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "call",
+  "version": "0.1.2",
+  "capability": "list_artist_artworks",
+  "input": {
+    "artist": "Johannes Vermeer"
+  },
+  "responses": [
+    {
+      "strategy_id": "list_artist_artworks_v1",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "media_type": "application/json",
+        "body_kind": "json_object",
+        "body": {
+          "artist": "Johannes Vermeer",
+          "page": 1,
+          "pageSize": 10,
+          "totalSearchResults": 208,
+          "hasMoreSearchResults": true,
+          "artworks": [
+            {
+              "title": "Het melkmeisje",
+              "date": "ca. 1660",
+              "artist": "Johannes Vermeer",
+              "objectNumber": "SK-A-2344",
+              "objectId": "42dd0e658c2979aec8e144d2357c55c0",
+              "objectUri": "https://id.rijksmuseum.nl/200108369"
+            },
+            {
+              "title": "Gezicht op huizen in Delft, bekend als ‘Het straatje’",
+              "date": "ca. 1658",
+              "artist": "Johannes Vermeer",
+              "objectNumber": "SK-A-2860",
+              "objectId": "a7dbf937cbd6f7c30f66f8aca4a0207c",
+              "objectUri": "https://id.rijksmuseum.nl/200108371"
+            },
+            {
+              "title": "Brieflezende vrouw",
+              "date": "ca. 1663",
+              "artist": "Johannes Vermeer",
+              "objectNumber": "SK-C-251",
+              "objectId": "8e9e02c8045362ffb2171b2fb52953ba",
+              "objectUri": "https://id.rijksmuseum.nl/200108372"
+            },
+            {
+              "title": "De liefdesbrief",
+              "date": "ca. 1669 - ca. 1670",
+              "artist": "Johannes Vermeer",
+              "objectNumber": "SK-A-1595",
+              "objectId": "508513eb7ee162ec2f68ea3d3138d912",
+              "objectUri": "https://id.rijksmuseum.nl/200108370"
+            }
+          ]
+        },
+        "target_requests": 1
+      }
+    }
+  ],
+  "expected": {
+    "result": {
+      "kind": "outcome",
+      "outcome_id": "list_artist_artworks_result",
+      "outcome_class": "success",
+      "case_id": "list_artist_artworks_ok",
+      "data": {
+        "artist": "Johannes Vermeer",
+        "page": 1,
+        "pageSize": 10,
+        "totalSearchResults": 208,
+        "hasMoreSearchResults": true,
+        "artworks": [
+          {
+            "title": "Het melkmeisje",
+            "date": "ca. 1660",
+            "artist": "Johannes Vermeer",
+            "objectNumber": "SK-A-2344",
+            "objectId": "42dd0e658c2979aec8e144d2357c55c0",
+            "objectUri": "https://id.rijksmuseum.nl/200108369"
+          },
+          {
+            "title": "Gezicht op huizen in Delft, bekend als ‘Het straatje’",
+            "date": "ca. 1658",
+            "artist": "Johannes Vermeer",
+            "objectNumber": "SK-A-2860",
+            "objectId": "a7dbf937cbd6f7c30f66f8aca4a0207c",
+            "objectUri": "https://id.rijksmuseum.nl/200108371"
+          },
+          {
+            "title": "Brieflezende vrouw",
+            "date": "ca. 1663",
+            "artist": "Johannes Vermeer",
+            "objectNumber": "SK-C-251",
+            "objectId": "8e9e02c8045362ffb2171b2fb52953ba",
+            "objectUri": "https://id.rijksmuseum.nl/200108372"
+          },
+          {
+            "title": "De liefdesbrief",
+            "date": "ca. 1669 - ca. 1670",
+            "artist": "Johannes Vermeer",
+            "objectNumber": "SK-A-1595",
+            "objectId": "508513eb7ee162ec2f68ea3d3138d912",
+            "objectUri": "https://id.rijksmuseum.nl/200108370"
+          }
+        ]
+      },
+      "retry_after_ms": null,
+      "attempts": 1
+    }
+  },
+  "caller_bounds": null,
+  "input_mode_id": null
+}
