@@ -3,11 +3,11 @@
   "package": {
     "package_schema_version": 1,
     "package_id": "docker-hub",
-    "version": "0.1.3",
+    "version": "0.1.4",
     "authentication_contracts": {},
     "capabilities": {
       "search_images": {
-        "description": "Keyword search returning repositories with description, star count and pull count.",
+        "description": "Docker Hub repositories matching a search text, with stars and pulls. The owner is the part of repo_name before the slash.",
         "visibility": "public",
         "effect": "read",
         "authentication": {
@@ -186,10 +186,6 @@
                         "pointer": "/q"
                       }
                     }
-                  },
-                  {
-                    "op": "literal",
-                    "value": "&page=1&page_size=25"
                   }
                 ]
               },
