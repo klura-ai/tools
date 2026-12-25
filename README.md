@@ -93,7 +93,6 @@ klura run github.search_repositories --input '{"query":"web scraping"}' --output
 | OpenWeatherMap (website) | `openweathermap-org.get_city_weather`, `openweathermap-org.list_city_forecast`, `openweathermap-org.search_cities` | City search, current weather and forecast | No |
 | Rightmove | `rightmove.search_properties` | Property listings by area | No |
 | Rotten Tomatoes | `rottentomatoes.search_titles`, `rottentomatoes.get_title_scores` | Title search and one title's scores | No |
-| Serious Eats | `seriouseats.search_recipes`, `seriouseats.get_recipe_details`, `seriouseats.get_article_content` | Recipe search, one recipe and one article | No |
 | Sofascore | `sofascore.get_live_events`, `sofascore.get_match_details`, `sofascore.get_team_fixtures` | Live matches, one match and a team's fixtures | No |
 | Stocktwits | `stocktwits.list_trending_symbols` | Trending symbols | No |
 | Thomann | `thomann.get_product_details`, `thomann.search_products`, `thomann.list_category_products` | Product search, category listings and one product | No |
