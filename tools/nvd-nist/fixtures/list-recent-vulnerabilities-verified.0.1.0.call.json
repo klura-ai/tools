@@ -1,0 +1,443 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "call",
+  "version": "0.1.0",
+  "capability": "list_recent_vulnerabilities",
+  "input": {
+    "limit": "20"
+  },
+  "responses": [
+    {
+      "strategy_id": "list_recent_vulnerabilities_v1",
+      "response": {
+        "status": 200,
+        "headers": {},
+        "media_type": "application/json",
+        "body_kind": "json_object",
+        "body": {
+          "totalResults": 74906,
+          "vulnerabilities": [
+            {
+              "id": "CVE-2026-9999",
+              "published": "2026-05-28T23:16:58.140",
+              "lastModified": "2026-07-21T12:10:00.090",
+              "vulnStatus": "Analyzed",
+              "cvssVersion": "3.1",
+              "baseScore": 8.8,
+              "baseSeverity": "HIGH",
+              "description": "Inappropriate implementation in ANGLE in Google Chrome on Mac prior to 148.0.7778.216 allowed a remote attacker to execute arbitrary code inside a sandbox via a crafted HTML page. (Chromium security severity: High)"
+            },
+            {
+              "id": "CVE-2026-9998",
+              "published": "2026-05-28T23:16:58.037",
+              "lastModified": "2026-07-21T12:10:00.090",
+              "vulnStatus": "Analyzed",
+              "cvssVersion": "3.1",
+              "baseScore": 8.3,
+              "baseSeverity": "HIGH",
+              "description": "Integer overflow in Skia in Google Chrome prior to 148.0.7778.216 allowed a remote attacker who had compromised the renderer process to potentially perform a sandbox escape via a crafted HTML page. (Chromium security severity: High)"
+            },
+            {
+              "id": "CVE-2026-9997",
+              "published": "2026-05-28T23:16:57.933",
+              "lastModified": "2026-07-21T12:10:00.090",
+              "vulnStatus": "Analyzed",
+              "cvssVersion": "3.1",
+              "baseScore": 8.3,
+              "baseSeverity": "HIGH",
+              "description": "Use after free in Input in Google Chrome prior to 148.0.7778.216 allowed a remote attacker who had compromised the renderer process to potentially perform a sandbox escape via a crafted HTML page. (Chromium security severity: High)"
+            },
+            {
+              "id": "CVE-2026-9996",
+              "published": "2026-05-28T23:16:57.830",
+              "lastModified": "2026-07-21T12:10:00.090",
+              "vulnStatus": "Analyzed",
+              "cvssVersion": "3.1",
+              "baseScore": 6.5,
+              "baseSeverity": "MEDIUM",
+              "description": "Out of bounds read in WebRTC in Google Chrome on Mac prior to 148.0.7778.216 allowed a remote attacker to obtain potentially sensitive information from process memory via a crafted HTML page. (Chromium security severity: High)"
+            },
+            {
+              "id": "CVE-2026-9995",
+              "published": "2026-05-28T23:16:57.730",
+              "lastModified": "2026-07-21T12:10:00.090",
+              "vulnStatus": "Analyzed",
+              "cvssVersion": "3.1",
+              "baseScore": 8.8,
+              "baseSeverity": "HIGH",
+              "description": "Use after free in WebXR in Google Chrome prior to 148.0.7778.216 allowed a remote attacker to execute arbitrary code inside a sandbox via a crafted HTML page. (Chromium security severity: High)"
+            },
+            {
+              "id": "CVE-2026-9994",
+              "published": "2026-05-28T23:16:57.630",
+              "lastModified": "2026-07-21T12:10:00.090",
+              "vulnStatus": "Analyzed",
+              "cvssVersion": "3.1",
+              "baseScore": 8.3,
+              "baseSeverity": "HIGH",
+              "description": "Use after free in Core in Google Chrome on Windows prior to 148.0.7778.216 allowed a remote attacker who had compromised the renderer process to potentially perform a sandbox escape via a crafted HTML page. (Chromium security severity: High)"
+            },
+            {
+              "id": "CVE-2026-9993",
+              "published": "2026-05-28T23:16:57.530",
+              "lastModified": "2026-07-21T12:10:00.090",
+              "vulnStatus": "Analyzed",
+              "cvssVersion": "3.1",
+              "baseScore": 8.3,
+              "baseSeverity": "HIGH",
+              "description": "Use after free in Views in Google Chrome prior to 148.0.7778.216 allowed a remote attacker who had compromised the renderer process to potentially perform a sandbox escape via a crafted PDF file. (Chromium security severity: High)"
+            },
+            {
+              "id": "CVE-2026-9992",
+              "published": "2026-05-28T23:16:57.433",
+              "lastModified": "2026-07-21T12:10:00.090",
+              "vulnStatus": "Analyzed",
+              "cvssVersion": "3.1",
+              "baseScore": 8.8,
+              "baseSeverity": "HIGH",
+              "description": "Use after free in Network in Google Chrome prior to 148.0.7778.216 allowed a remote attacker to execute arbitrary code inside a sandbox via a crafted HTML page. (Chromium security severity: High)"
+            },
+            {
+              "id": "CVE-2026-9991",
+              "published": "2026-05-28T23:16:57.340",
+              "lastModified": "2026-07-21T12:10:00.090",
+              "vulnStatus": "Analyzed",
+              "cvssVersion": "3.1",
+              "baseScore": 3.1,
+              "baseSeverity": "LOW",
+              "description": "Inappropriate implementation in Media in Google Chrome on Windows prior to 148.0.7778.216 allowed a remote attacker who had compromised the renderer process to leak cross-origin data via a crafted HTML page. (Chromium security severity: High)"
+            },
+            {
+              "id": "CVE-2026-9990",
+              "published": "2026-05-28T23:16:57.233",
+              "lastModified": "2026-07-21T12:10:00.090",
+              "vulnStatus": "Analyzed",
+              "cvssVersion": "3.1",
+              "baseScore": 7.5,
+              "baseSeverity": "HIGH",
+              "description": "Use after free in WebAppInstalls in Google Chrome on Mac prior to 148.0.7778.216 allowed a remote attacker who convinced a user to engage in specific UI gestures to potentially exploit heap corruption via a crafted HTML page. (Chromium security severity: High)"
+            },
+            {
+              "id": "CVE-2026-9989",
+              "published": "2026-05-28T23:16:57.140",
+              "lastModified": "2026-07-21T12:10:00.090",
+              "vulnStatus": "Analyzed",
+              "cvssVersion": "3.1",
+              "baseScore": 6.3,
+              "baseSeverity": "MEDIUM",
+              "description": "Inappropriate implementation in Media in Google Chrome prior to 148.0.7778.216 allowed a remote attacker to bypass same origin policy via a crafted video file. (Chromium security severity: High)"
+            },
+            {
+              "id": "CVE-2026-9988",
+              "published": "2026-05-28T23:16:57.040",
+              "lastModified": "2026-07-21T12:10:00.090",
+              "vulnStatus": "Analyzed",
+              "cvssVersion": "3.1",
+              "baseScore": 8.3,
+              "baseSeverity": "HIGH",
+              "description": "Use after free in WebRTC in Google Chrome on Linux prior to 148.0.7778.216 allowed a remote attacker to potentially perform a sandbox escape via a crafted HTML page. (Chromium security severity: High)"
+            },
+            {
+              "id": "CVE-2026-9987",
+              "published": "2026-05-28T23:16:56.940",
+              "lastModified": "2026-07-21T12:10:00.090",
+              "vulnStatus": "Analyzed",
+              "cvssVersion": "3.1",
+              "baseScore": 7.8,
+              "baseSeverity": "HIGH",
+              "description": "Insufficient validation of untrusted input in WebAppInstalls in Google Chrome on Android prior to 148.0.7778.216 allowed a local attacker to execute arbitrary code via a malicious file. (Chromium security severity: High)"
+            },
+            {
+              "id": "CVE-2026-9986",
+              "published": "2026-05-28T23:16:56.840",
+              "lastModified": "2026-07-21T12:10:00.090",
+              "vulnStatus": "Analyzed",
+              "cvssVersion": "3.1",
+              "baseScore": 4.2,
+              "baseSeverity": "MEDIUM",
+              "description": "Insufficient validation of untrusted input in OptimizationGuide in Google Chrome prior to 148.0.7778.216 allowed a remote attacker who had compromised the renderer process to perform UI spoofing via a crafted HTML page. (Chromium security severity: High)"
+            },
+            {
+              "id": "CVE-2026-9985",
+              "published": "2026-05-28T23:16:56.740",
+              "lastModified": "2026-07-21T12:10:00.090",
+              "vulnStatus": "Analyzed",
+              "cvssVersion": "3.1",
+              "baseScore": 5.3,
+              "baseSeverity": "MEDIUM",
+              "description": "Insufficient validation of untrusted input in Media in Google Chrome on ChromeOS prior to 148.0.7778.216 allowed a remote attacker who had compromised the renderer process to obtain potentially sensitive information from process memory via a crafted HTML page. (Chromium security severity: High)"
+            },
+            {
+              "id": "CVE-2026-9984",
+              "published": "2026-05-28T23:16:56.637",
+              "lastModified": "2026-07-21T12:10:00.090",
+              "vulnStatus": "Analyzed",
+              "cvssVersion": "3.1",
+              "baseScore": 8.8,
+              "baseSeverity": "HIGH",
+              "description": "Use after free in UI in Google Chrome on Windows prior to 148.0.7778.216 allowed a remote attacker to execute arbitrary code via a crafted HTML page. (Chromium security severity: High)"
+            },
+            {
+              "id": "CVE-2026-9983",
+              "published": "2026-05-28T23:16:56.537",
+              "lastModified": "2026-07-21T12:10:00.090",
+              "vulnStatus": "Analyzed",
+              "cvssVersion": "3.1",
+              "baseScore": 8.8,
+              "baseSeverity": "HIGH",
+              "description": "Type Confusion in Skia in Google Chrome prior to 148.0.7778.216 allowed a remote attacker to execute arbitrary code inside a sandbox via a crafted HTML page. (Chromium security severity: High)"
+            },
+            {
+              "id": "CVE-2026-9982",
+              "published": "2026-05-28T23:16:56.437",
+              "lastModified": "2026-07-21T12:10:00.090",
+              "vulnStatus": "Analyzed",
+              "cvssVersion": "3.1",
+              "baseScore": 8.3,
+              "baseSeverity": "HIGH",
+              "description": "Insufficient validation of untrusted input in ANGLE in Google Chrome prior to 148.0.7778.216 allowed a remote attacker who had compromised the renderer process to potentially perform a sandbox escape via a crafted HTML page. (Chromium security severity: High)"
+            },
+            {
+              "id": "CVE-2026-9981",
+              "published": "2026-05-28T23:16:56.333",
+              "lastModified": "2026-07-21T12:10:00.090",
+              "vulnStatus": "Analyzed",
+              "cvssVersion": "3.1",
+              "baseScore": 6.5,
+              "baseSeverity": "MEDIUM",
+              "description": "Inappropriate implementation in Skia in Google Chrome prior to 148.0.7778.216 allowed a remote attacker to obtain potentially sensitive information from process memory via a crafted HTML page. (Chromium security severity: High)"
+            },
+            {
+              "id": "CVE-2026-9980",
+              "published": "2026-05-28T23:16:56.230",
+              "lastModified": "2026-07-21T12:10:00.090",
+              "vulnStatus": "Analyzed",
+              "cvssVersion": "3.1",
+              "baseScore": 5,
+              "baseSeverity": "MEDIUM",
+              "description": "Insufficient validation of untrusted input in Printing in Google Chrome prior to 148.0.7778.216 allowed a remote attacker who had compromised the renderer process to bypass site isolation via a crafted HTML page. (Chromium security severity: High)"
+            }
+          ]
+        },
+        "target_requests": 2
+      }
+    }
+  ],
+  "expected": {
+    "result": {
+      "kind": "outcome",
+      "outcome_id": "list_recent_vulnerabilities_result",
+      "outcome_class": "success",
+      "case_id": "list_recent_vulnerabilities_ok",
+      "data": {
+        "totalResults": 74906,
+        "vulnerabilities": [
+          {
+            "id": "CVE-2026-9999",
+            "published": "2026-05-28T23:16:58.140",
+            "lastModified": "2026-07-21T12:10:00.090",
+            "vulnStatus": "Analyzed",
+            "cvssVersion": "3.1",
+            "baseScore": 8.8,
+            "baseSeverity": "HIGH",
+            "description": "Inappropriate implementation in ANGLE in Google Chrome on Mac prior to 148.0.7778.216 allowed a remote attacker to execute arbitrary code inside a sandbox via a crafted HTML page. (Chromium security severity: High)"
+          },
+          {
+            "id": "CVE-2026-9998",
+            "published": "2026-05-28T23:16:58.037",
+            "lastModified": "2026-07-21T12:10:00.090",
+            "vulnStatus": "Analyzed",
+            "cvssVersion": "3.1",
+            "baseScore": 8.3,
+            "baseSeverity": "HIGH",
+            "description": "Integer overflow in Skia in Google Chrome prior to 148.0.7778.216 allowed a remote attacker who had compromised the renderer process to potentially perform a sandbox escape via a crafted HTML page. (Chromium security severity: High)"
+          },
+          {
+            "id": "CVE-2026-9997",
+            "published": "2026-05-28T23:16:57.933",
+            "lastModified": "2026-07-21T12:10:00.090",
+            "vulnStatus": "Analyzed",
+            "cvssVersion": "3.1",
+            "baseScore": 8.3,
+            "baseSeverity": "HIGH",
+            "description": "Use after free in Input in Google Chrome prior to 148.0.7778.216 allowed a remote attacker who had compromised the renderer process to potentially perform a sandbox escape via a crafted HTML page. (Chromium security severity: High)"
+          },
+          {
+            "id": "CVE-2026-9996",
+            "published": "2026-05-28T23:16:57.830",
+            "lastModified": "2026-07-21T12:10:00.090",
+            "vulnStatus": "Analyzed",
+            "cvssVersion": "3.1",
+            "baseScore": 6.5,
+            "baseSeverity": "MEDIUM",
+            "description": "Out of bounds read in WebRTC in Google Chrome on Mac prior to 148.0.7778.216 allowed a remote attacker to obtain potentially sensitive information from process memory via a crafted HTML page. (Chromium security severity: High)"
+          },
+          {
+            "id": "CVE-2026-9995",
+            "published": "2026-05-28T23:16:57.730",
+            "lastModified": "2026-07-21T12:10:00.090",
+            "vulnStatus": "Analyzed",
+            "cvssVersion": "3.1",
+            "baseScore": 8.8,
+            "baseSeverity": "HIGH",
+            "description": "Use after free in WebXR in Google Chrome prior to 148.0.7778.216 allowed a remote attacker to execute arbitrary code inside a sandbox via a crafted HTML page. (Chromium security severity: High)"
+          },
+          {
+            "id": "CVE-2026-9994",
+            "published": "2026-05-28T23:16:57.630",
+            "lastModified": "2026-07-21T12:10:00.090",
+            "vulnStatus": "Analyzed",
+            "cvssVersion": "3.1",
+            "baseScore": 8.3,
+            "baseSeverity": "HIGH",
+            "description": "Use after free in Core in Google Chrome on Windows prior to 148.0.7778.216 allowed a remote attacker who had compromised the renderer process to potentially perform a sandbox escape via a crafted HTML page. (Chromium security severity: High)"
+          },
+          {
+            "id": "CVE-2026-9993",
+            "published": "2026-05-28T23:16:57.530",
+            "lastModified": "2026-07-21T12:10:00.090",
+            "vulnStatus": "Analyzed",
+            "cvssVersion": "3.1",
+            "baseScore": 8.3,
+            "baseSeverity": "HIGH",
+            "description": "Use after free in Views in Google Chrome prior to 148.0.7778.216 allowed a remote attacker who had compromised the renderer process to potentially perform a sandbox escape via a crafted PDF file. (Chromium security severity: High)"
+          },
+          {
+            "id": "CVE-2026-9992",
+            "published": "2026-05-28T23:16:57.433",
+            "lastModified": "2026-07-21T12:10:00.090",
+            "vulnStatus": "Analyzed",
+            "cvssVersion": "3.1",
+            "baseScore": 8.8,
+            "baseSeverity": "HIGH",
+            "description": "Use after free in Network in Google Chrome prior to 148.0.7778.216 allowed a remote attacker to execute arbitrary code inside a sandbox via a crafted HTML page. (Chromium security severity: High)"
+          },
+          {
+            "id": "CVE-2026-9991",
+            "published": "2026-05-28T23:16:57.340",
+            "lastModified": "2026-07-21T12:10:00.090",
+            "vulnStatus": "Analyzed",
+            "cvssVersion": "3.1",
+            "baseScore": 3.1,
+            "baseSeverity": "LOW",
+            "description": "Inappropriate implementation in Media in Google Chrome on Windows prior to 148.0.7778.216 allowed a remote attacker who had compromised the renderer process to leak cross-origin data via a crafted HTML page. (Chromium security severity: High)"
+          },
+          {
+            "id": "CVE-2026-9990",
+            "published": "2026-05-28T23:16:57.233",
+            "lastModified": "2026-07-21T12:10:00.090",
+            "vulnStatus": "Analyzed",
+            "cvssVersion": "3.1",
+            "baseScore": 7.5,
+            "baseSeverity": "HIGH",
+            "description": "Use after free in WebAppInstalls in Google Chrome on Mac prior to 148.0.7778.216 allowed a remote attacker who convinced a user to engage in specific UI gestures to potentially exploit heap corruption via a crafted HTML page. (Chromium security severity: High)"
+          },
+          {
+            "id": "CVE-2026-9989",
+            "published": "2026-05-28T23:16:57.140",
+            "lastModified": "2026-07-21T12:10:00.090",
+            "vulnStatus": "Analyzed",
+            "cvssVersion": "3.1",
+            "baseScore": 6.3,
+            "baseSeverity": "MEDIUM",
+            "description": "Inappropriate implementation in Media in Google Chrome prior to 148.0.7778.216 allowed a remote attacker to bypass same origin policy via a crafted video file. (Chromium security severity: High)"
+          },
+          {
+            "id": "CVE-2026-9988",
+            "published": "2026-05-28T23:16:57.040",
+            "lastModified": "2026-07-21T12:10:00.090",
+            "vulnStatus": "Analyzed",
+            "cvssVersion": "3.1",
+            "baseScore": 8.3,
+            "baseSeverity": "HIGH",
+            "description": "Use after free in WebRTC in Google Chrome on Linux prior to 148.0.7778.216 allowed a remote attacker to potentially perform a sandbox escape via a crafted HTML page. (Chromium security severity: High)"
+          },
+          {
+            "id": "CVE-2026-9987",
+            "published": "2026-05-28T23:16:56.940",
+            "lastModified": "2026-07-21T12:10:00.090",
+            "vulnStatus": "Analyzed",
+            "cvssVersion": "3.1",
+            "baseScore": 7.8,
+            "baseSeverity": "HIGH",
+            "description": "Insufficient validation of untrusted input in WebAppInstalls in Google Chrome on Android prior to 148.0.7778.216 allowed a local attacker to execute arbitrary code via a malicious file. (Chromium security severity: High)"
+          },
+          {
+            "id": "CVE-2026-9986",
+            "published": "2026-05-28T23:16:56.840",
+            "lastModified": "2026-07-21T12:10:00.090",
+            "vulnStatus": "Analyzed",
+            "cvssVersion": "3.1",
+            "baseScore": 4.2,
+            "baseSeverity": "MEDIUM",
+            "description": "Insufficient validation of untrusted input in OptimizationGuide in Google Chrome prior to 148.0.7778.216 allowed a remote attacker who had compromised the renderer process to perform UI spoofing via a crafted HTML page. (Chromium security severity: High)"
+          },
+          {
+            "id": "CVE-2026-9985",
+            "published": "2026-05-28T23:16:56.740",
+            "lastModified": "2026-07-21T12:10:00.090",
+            "vulnStatus": "Analyzed",
+            "cvssVersion": "3.1",
+            "baseScore": 5.3,
+            "baseSeverity": "MEDIUM",
+            "description": "Insufficient validation of untrusted input in Media in Google Chrome on ChromeOS prior to 148.0.7778.216 allowed a remote attacker who had compromised the renderer process to obtain potentially sensitive information from process memory via a crafted HTML page. (Chromium security severity: High)"
+          },
+          {
+            "id": "CVE-2026-9984",
+            "published": "2026-05-28T23:16:56.637",
+            "lastModified": "2026-07-21T12:10:00.090",
+            "vulnStatus": "Analyzed",
+            "cvssVersion": "3.1",
+            "baseScore": 8.8,
+            "baseSeverity": "HIGH",
+            "description": "Use after free in UI in Google Chrome on Windows prior to 148.0.7778.216 allowed a remote attacker to execute arbitrary code via a crafted HTML page. (Chromium security severity: High)"
+          },
+          {
+            "id": "CVE-2026-9983",
+            "published": "2026-05-28T23:16:56.537",
+            "lastModified": "2026-07-21T12:10:00.090",
+            "vulnStatus": "Analyzed",
+            "cvssVersion": "3.1",
+            "baseScore": 8.8,
+            "baseSeverity": "HIGH",
+            "description": "Type Confusion in Skia in Google Chrome prior to 148.0.7778.216 allowed a remote attacker to execute arbitrary code inside a sandbox via a crafted HTML page. (Chromium security severity: High)"
+          },
+          {
+            "id": "CVE-2026-9982",
+            "published": "2026-05-28T23:16:56.437",
+            "lastModified": "2026-07-21T12:10:00.090",
+            "vulnStatus": "Analyzed",
+            "cvssVersion": "3.1",
+            "baseScore": 8.3,
+            "baseSeverity": "HIGH",
+            "description": "Insufficient validation of untrusted input in ANGLE in Google Chrome prior to 148.0.7778.216 allowed a remote attacker who had compromised the renderer process to potentially perform a sandbox escape via a crafted HTML page. (Chromium security severity: High)"
+          },
+          {
+            "id": "CVE-2026-9981",
+            "published": "2026-05-28T23:16:56.333",
+            "lastModified": "2026-07-21T12:10:00.090",
+            "vulnStatus": "Analyzed",
+            "cvssVersion": "3.1",
+            "baseScore": 6.5,
+            "baseSeverity": "MEDIUM",
+            "description": "Inappropriate implementation in Skia in Google Chrome prior to 148.0.7778.216 allowed a remote attacker to obtain potentially sensitive information from process memory via a crafted HTML page. (Chromium security severity: High)"
+          },
+          {
+            "id": "CVE-2026-9980",
+            "published": "2026-05-28T23:16:56.230",
+            "lastModified": "2026-07-21T12:10:00.090",
+            "vulnStatus": "Analyzed",
+            "cvssVersion": "3.1",
+            "baseScore": 5,
+            "baseSeverity": "MEDIUM",
+            "description": "Insufficient validation of untrusted input in Printing in Google Chrome prior to 148.0.7778.216 allowed a remote attacker who had compromised the renderer process to bypass site isolation via a crafted HTML page. (Chromium security severity: High)"
+          }
+        ]
+      },
+      "retry_after_ms": null,
+      "attempts": 2
+    }
+  },
+  "caller_bounds": null,
+  "input_mode_id": null
+}

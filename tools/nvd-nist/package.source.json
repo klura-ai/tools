@@ -3,7 +3,7 @@
   "package": {
     "package_schema_version": 1,
     "package_id": "nvd-nist",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "authentication_contracts": {},
     "capabilities": {
       "search_vulnerabilities": {
@@ -74,9 +74,9 @@
                   "required": [],
                   "allowed": [
                     "keyword",
+                    "offset",
                     "resultType",
-                    "rowCount",
-                    "startIndex"
+                    "rowCount"
                   ]
                 }
               },
@@ -234,7 +234,7 @@
             },
             "interaction": null,
             "program": {
-              "source": "async (args) => JSON.parse(await (async (args) => { const kw = args.keyword; const rc = (args.rowCount != null && args.rowCount !== '') ? args.rowCount : '25'; const si = (args.startIndex != null && args.startIndex !== '') ? args.startIndex : '0'; const url = 'https://nvd.nist.gov/public/service/rest/json/nvd/cve/search/results?keyword=' + encodeURIComponent(kw) + '&resultType=records&rowCount=' + encodeURIComponent(rc) + '&startIndex=' + encodeURIComponent(si); const res = await fetch(url, { headers: { Accept: 'application/json' }, credentials: 'omit' }); const data = await res.json(); const grid = (data.response && data.response[0] && data.response[0].grid) || {}; function pick(arr){ return (arr && arr[0]) || null; } const vulnerabilities = (grid.vulnerabilities || []).map(function(v){ const cve = v.cve || {}; const m = cve.metrics || {}; const entry = pick(m.cvssMetricV40) || pick(m.cvssMetricV31) || pick(m.cvssMetricV30) || pick(m.cvssMetricV2); let severity = null, baseScore = null; if (entry) { severity = (entry.cvssData && entry.cvssData.baseSeverity) || entry.baseSeverity || null; baseScore = (entry.cvssData && typeof entry.cvssData.baseScore === 'number') ? entry.cvssData.baseScore : null; } return { id: cve.id || null, published: cve.published || null, severity: severity, baseScore: baseScore }; }); return JSON.stringify({ totalResults: (grid.totalResults != null ? grid.totalResults : null), startIndex: (grid.startIndex != null ? grid.startIndex : null), resultsPerPage: (grid.resultsPerPage != null ? grid.resultsPerPage : null), vulnerabilities: vulnerabilities }); })(args))",
+              "source": "async (args) => JSON.parse(await (async (args) => { const kw = args.keyword; const rc = (args.rowCount != null && args.rowCount !== '') ? args.rowCount : '25'; const si = (args.startIndex != null && args.startIndex !== '') ? args.startIndex : '0'; const url = 'https://nvd.nist.gov/public/service/rest/json/nvd/cve/search/results?keyword=' + encodeURIComponent(kw) + '&resultType=records&rowCount=' + encodeURIComponent(rc) + '&offset=' + encodeURIComponent(si); const res = await fetch(url, { headers: { Accept: 'application/json' }, credentials: 'omit' }); const data = await res.json(); const grid = (data.response && data.response[0] && data.response[0].grid) || {}; function pick(arr){ return (arr && arr[0]) || null; } const vulnerabilities = (grid.vulnerabilities || []).map(function(v){ const cve = v.cve || {}; const m = cve.metrics || {}; const entry = pick(m.cvssMetricV40) || pick(m.cvssMetricV31) || pick(m.cvssMetricV30) || pick(m.cvssMetricV2); let severity = null, baseScore = null; if (entry) { severity = (entry.cvssData && entry.cvssData.baseSeverity) || entry.baseSeverity || null; baseScore = (entry.cvssData && typeof entry.cvssData.baseScore === 'number') ? entry.cvssData.baseScore : null; } return { id: cve.id || null, published: cve.published || null, severity: severity, baseScore: baseScore }; }); return JSON.stringify({ totalResults: (grid.totalResults != null ? grid.totalResults : null), startIndex: (grid.startIndex != null ? grid.startIndex : null), resultsPerPage: (grid.resultsPerPage != null ? grid.resultsPerPage : null), vulnerabilities: vulnerabilities }); })(args))",
               "source_digest": null,
               "arguments": {
                 "op": "object",
