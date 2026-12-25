@@ -89,7 +89,6 @@ klura run github.search_repositories --input '{"query":"web scraping"}' --output
 | Indie Hackers | `indiehackers.get_post_content`, `indiehackers.list_posts` | Recent posts and one post with comments | No |
 | Letterboxd | `letterboxd.search_films`, `letterboxd.get_film_details`, `letterboxd.list_film_reviews` | Film search, film details and member reviews | No |
 | Marca | `marca.list_team_news` | Recent headlines for one club | No |
-| MarketWatch | `marketwatch.list_market_news` | Latest market headlines | No |
 | OpenWeatherMap (website) | `openweathermap-org.get_city_weather`, `openweathermap-org.list_city_forecast`, `openweathermap-org.search_cities` | City search, current weather and forecast | No |
 | Rightmove | `rightmove.search_properties` | Property listings by area | No |
 | Rotten Tomatoes | `rottentomatoes.search_titles`, `rottentomatoes.get_title_scores` | Title search and one title's scores | No |
@@ -98,7 +97,7 @@ klura run github.search_repositories --input '{"query":"web scraping"}' --output
 | Stocktwits | `stocktwits.list_trending_symbols` | Trending symbols | No |
 | Thomann | `thomann.get_product_details`, `thomann.search_products`, `thomann.list_category_products` | Product search, category listings and one product | No |
 | Transfermarkt | `transfermarkt.search_players`, `transfermarkt.get_player_profile`, `transfermarkt.list_team_squad` | Player search, one player's profile and a club's squad | No |
-| Tripadvisor | `tripadvisor.search_locations`, `tripadvisor.get_location_details` | Place search and one place's profile | No |
+| Tripadvisor | `tripadvisor.search_locations` | Place search | No |
 | WEBTOON | `webtoon.list_series_episodes` | A series' public episodes | No |
 | Yahoo Finance | `yahoo-finance.get_company_profile`, `yahoo-finance.get_quote`, `yahoo-finance.list_ticker_news` | One ticker's quote, company profile and news | No |
 
