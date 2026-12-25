@@ -1,7 +1,7 @@
 {
   "fixture_schema_version": 1,
   "kind": "call",
-  "version": "0.1.5",
+  "version": "0.1.6",
   "capability": "list_author_texts",
   "input": {
     "author_id": "Author:William_Shakespeare_(1564-1616)",
@@ -23,7 +23,6 @@
           },
           "page": 1,
           "page_size": 10,
-          "total": 44,
           "texts": [
             {
               "id": "All's_Well_That_Ends_Well_(Shakespeare)",
@@ -75,7 +74,8 @@
               "title": "The Taming of the Shrew",
               "year": 1594
             }
-          ]
+          ],
+          "total": 81
         },
         "target_requests": 1
       }
@@ -94,7 +94,6 @@
         },
         "page": 1,
         "page_size": 10,
-        "total": 44,
         "texts": [
           {
             "id": "All's_Well_That_Ends_Well_(Shakespeare)",
@@ -146,7 +145,8 @@
             "title": "The Taming of the Shrew",
             "year": 1594
           }
-        ]
+        ],
+        "total": 81
       },
       "retry_after_ms": null,
       "attempts": 1
