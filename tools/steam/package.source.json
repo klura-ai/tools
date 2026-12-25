@@ -3,7 +3,7 @@
   "package": {
     "package_schema_version": 1,
     "package_id": "steam",
-    "version": "0.1.2",
+    "version": "0.1.3",
     "authentication_contracts": {},
     "capabilities": {
       "search_games": {
@@ -709,13 +709,11 @@
                   "kind": "keys",
                   "required": [
                     "browsefilter",
-                    "filterLanguage",
-                    "p"
+                    "filterLanguage"
                   ],
                   "allowed": [
                     "browsefilter",
-                    "filterLanguage",
-                    "p"
+                    "filterLanguage"
                   ]
                 }
               },
@@ -761,16 +759,12 @@
             "app_id": {
               "type": "string"
             },
-            "page": {
-              "type": "number"
-            },
             "page_size": {
               "type": "number"
             }
           },
           "required": [
             "app_id",
-            "page",
             "page_size"
           ],
           "additionalProperties": false
@@ -880,21 +874,7 @@
                 },
                 {
                   "op": "literal",
-                  "value": "/reviews/?browsefilter=mostrecent&p="
-                },
-                {
-                  "op": "url_encode",
-                  "value": {
-                    "op": "to_string",
-                    "value": {
-                      "op": "input",
-                      "pointer": "/page"
-                    }
-                  }
-                },
-                {
-                  "op": "literal",
-                  "value": "&filterLanguage=all"
+                  "value": "/reviews/?browsefilter=mostrecent&filterLanguage=all"
                 }
               ]
             },

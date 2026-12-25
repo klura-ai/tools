@@ -48,9 +48,9 @@
     }
   },
   "checked": {
-    "version": "0.1.2",
+    "version": "0.1.3",
     "date": "2026-12-25",
-    "source_sha256": "a19d09bf7a330b6b27aae708b962fd7343e944f1cffce4150bc30ec3e06e4105",
+    "source_sha256": "ce91bba33a1fcd6dd61875c621981aecd71738719cc46f11c44f337140312eb9",
     "cases_sha256": "0a1d18a07e37c78c6f309a4c1b35c79b35a2c270d9c6b2b267176ef7ea1c7958"
   }
 }

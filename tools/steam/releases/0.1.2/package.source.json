@@ -1,0 +1,942 @@
+{
+  "package_source_schema_version": 1,
+  "package": {
+    "package_schema_version": 1,
+    "package_id": "steam",
+    "version": "0.1.2",
+    "authentication_contracts": {},
+    "capabilities": {
+      "search_games": {
+        "description": "Keyword search returning store items with price, release date and review summary.",
+        "visibility": "public",
+        "effect": "read",
+        "authentication": {
+          "mode": "none"
+        },
+        "request_origins": [
+          "https://store.steampowered.com"
+        ],
+        "navigation_origins": [],
+        "origin_traffic_policies": [
+          {
+            "origin": "https://store.steampowered.com",
+            "max_concurrency": 1,
+            "requests_per_second": 1,
+            "burst": 1,
+            "min_delay_ms": 1000,
+            "max_redirect_hops": 2,
+            "circuit_breaker": {
+              "transient_failure_threshold": 2,
+              "transient_window_ms": 30000,
+              "cooldown_ms": 60000
+            }
+          }
+        ],
+        "browser_resources": null,
+        "max_target_requests_per_call": 2,
+        "max_encoded_outcome_bytes": 16384,
+        "call_timeouts": {
+          "per_request_timeout_ms": 15000,
+          "total_timeout_ms": 30000
+        },
+        "call_retry_policy": {
+          "max_retries": 1,
+          "on": [
+            "transport_failure"
+          ],
+          "base_delay_ms": 1000,
+          "max_delay_ms": 5000,
+          "jitter_ratio": 0.2,
+          "honor_structural_retry_after": true
+        },
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "term": {
+              "type": "string"
+            },
+            "page": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "term",
+            "page"
+          ],
+          "additionalProperties": false
+        },
+        "outcomes": [
+          {
+            "outcome_id": "search_games_result",
+            "class": "success",
+            "output_schema": {
+              "type": "object",
+              "properties": {
+                "items": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "appid": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "name": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "released": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "price_final_cents": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "discount_percent": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "review_tooltip": {
+                        "type": "string",
+                        "nullable": true
+                      }
+                    },
+                    "required": [],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "items"
+              ],
+              "additionalProperties": false
+            },
+            "cases": [
+              {
+                "case_id": "search_games_ok",
+                "strategy_ids": [
+                  "search_games_v1"
+                ],
+                "matcher": {
+                  "op": "all",
+                  "items": [
+                    {
+                      "op": "status_in",
+                      "values": [
+                        200
+                      ]
+                    },
+                    {
+                      "op": "body_kind",
+                      "value": "json_object"
+                    }
+                  ]
+                },
+                "projection": {
+                  "kind": "body"
+                },
+                "assertions": [],
+                "retry_after": null
+              }
+            ]
+          }
+        ],
+        "control": null,
+        "collection": null,
+        "strategies": [
+          {
+            "kind": "http_request",
+            "context": "node",
+            "request": {
+              "strategy_id": "search_games_v1",
+              "method": "GET",
+              "base_url": "https://store.steampowered.com",
+              "endpoint": {
+                "op": "concat",
+                "values": [
+                  {
+                    "op": "literal",
+                    "value": "/search/?term="
+                  },
+                  {
+                    "op": "to_string",
+                    "value": {
+                      "op": "input",
+                      "pointer": "/term"
+                    }
+                  },
+                  {
+                    "op": "literal",
+                    "value": "&page="
+                  },
+                  {
+                    "op": "to_string",
+                    "value": {
+                      "op": "input",
+                      "pointer": "/page"
+                    }
+                  }
+                ]
+              },
+              "headers": {},
+              "query": {},
+              "body": null,
+              "response_body_limit_bytes": 1000000
+            },
+            "projection": {
+              "kind": "html",
+              "extract": {
+                "items": {
+                  "selector": "#search_resultsRows > a",
+                  "attr": null,
+                  "multiple": true,
+                  "fields": {
+                    "appid": {
+                      "selector": ":scope",
+                      "attr": "data-ds-appid",
+                      "multiple": false
+                    },
+                    "name": {
+                      "selector": ".title",
+                      "attr": null,
+                      "multiple": false
+                    },
+                    "released": {
+                      "selector": ".search_released",
+                      "attr": null,
+                      "multiple": false
+                    },
+                    "price_final_cents": {
+                      "selector": ".search_price_discount_combined",
+                      "attr": "data-price-final",
+                      "multiple": false
+                    },
+                    "discount_percent": {
+                      "selector": ".discount_block",
+                      "attr": "data-discount",
+                      "multiple": false
+                    },
+                    "review_tooltip": {
+                      "selector": ".search_review_summary",
+                      "attr": "data-tooltip-html",
+                      "multiple": false
+                    }
+                  }
+                }
+              }
+            },
+            "prerequisites": [],
+            "replay": "safe_read"
+          }
+        ]
+      },
+      "get_game_details": {
+        "description": "One store item with description, developer, publisher, tags, price and platform requirements.",
+        "visibility": "public",
+        "effect": "read",
+        "authentication": {
+          "mode": "none"
+        },
+        "request_origins": [],
+        "navigation_origins": [
+          "https://store.steampowered.com"
+        ],
+        "origin_traffic_policies": [
+          {
+            "origin": "https://store.steampowered.com",
+            "max_concurrency": 1,
+            "requests_per_second": 1,
+            "burst": 1,
+            "min_delay_ms": 1000,
+            "max_redirect_hops": 2,
+            "circuit_breaker": {
+              "transient_failure_threshold": 2,
+              "transient_window_ms": 30000,
+              "cooldown_ms": 60000
+            }
+          }
+        ],
+        "browser_resources": {
+          "egress_rules": [
+            {
+              "rule_id": "navigation_root",
+              "phase": "navigation",
+              "origin": "https://store.steampowered.com",
+              "methods": [
+                "GET"
+              ],
+              "route": {
+                "path": {
+                  "kind": "exact",
+                  "value": "/"
+                },
+                "query": {
+                  "kind": "none"
+                }
+              },
+              "resource_types": [
+                "document"
+              ],
+              "max_requests": 4,
+              "max_encoded_request_body_bytes": 0,
+              "max_encoded_response_bytes": 8388608
+            },
+            {
+              "rule_id": "page_script_api_appdetails",
+              "phase": "page_script",
+              "origin": "https://store.steampowered.com",
+              "methods": [
+                "GET"
+              ],
+              "route": {
+                "path": {
+                  "kind": "exact",
+                  "value": "/api/appdetails"
+                },
+                "query": {
+                  "kind": "keys",
+                  "required": [],
+                  "allowed": [
+                    "appids",
+                    "cc",
+                    "l"
+                  ]
+                }
+              },
+              "resource_types": [
+                "fetch",
+                "xhr"
+              ],
+              "max_requests": 6,
+              "max_encoded_request_body_bytes": 0,
+              "max_encoded_response_bytes": 8388608
+            }
+          ],
+          "max_requests_per_browser_task": 10,
+          "max_encoded_request_body_bytes_per_browser_task": 0,
+          "max_encoded_response_bytes_per_browser_task": 33554432,
+          "max_proxy_wire_bytes_per_browser_task": 67108864,
+          "max_single_request_body_bytes": 0,
+          "max_single_response_bytes": 8388608,
+          "service_workers": "block",
+          "downloads": "block",
+          "popups": "block",
+          "websockets": "block",
+          "webtransport": "block",
+          "webrtc_direct_egress": "block",
+          "browser_cache": "block"
+        },
+        "max_target_requests_per_call": 10,
+        "max_encoded_outcome_bytes": 8192,
+        "call_timeouts": {
+          "per_request_timeout_ms": 30000,
+          "total_timeout_ms": 90000
+        },
+        "call_retry_policy": {
+          "max_retries": 0,
+          "on": [],
+          "base_delay_ms": 100,
+          "max_delay_ms": 100,
+          "jitter_ratio": 0,
+          "honor_structural_retry_after": false
+        },
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "appid": {
+              "type": "string"
+            },
+            "cc": {
+              "type": "string"
+            },
+            "lang": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "appid",
+            "cc",
+            "lang"
+          ],
+          "additionalProperties": false
+        },
+        "outcomes": [
+          {
+            "outcome_id": "get_game_details_result",
+            "class": "success",
+            "output_schema": {
+              "type": "object",
+              "properties": {
+                "success": {
+                  "type": "boolean",
+                  "nullable": true
+                },
+                "steam_appid": {
+                  "type": "number"
+                },
+                "name": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "type": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "is_free": {
+                  "type": "boolean",
+                  "nullable": true
+                },
+                "short_description": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "developers": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "nullable": true
+                },
+                "publishers": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "nullable": true
+                },
+                "genres": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "description": {
+                        "type": "string",
+                        "nullable": true
+                      }
+                    },
+                    "required": [
+                      "id"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "categories": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "number"
+                      },
+                      "description": {
+                        "type": "string",
+                        "nullable": true
+                      }
+                    },
+                    "required": [
+                      "id"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "price_overview": {
+                  "type": "object",
+                  "properties": {
+                    "currency": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "initial": {
+                      "type": "number",
+                      "nullable": true
+                    },
+                    "final": {
+                      "type": "number",
+                      "nullable": true
+                    },
+                    "discount_percent": {
+                      "type": "number",
+                      "nullable": true
+                    },
+                    "initial_formatted": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "final_formatted": {
+                      "type": "string",
+                      "nullable": true
+                    }
+                  },
+                  "required": [],
+                  "additionalProperties": false
+                },
+                "platforms": {
+                  "type": "object",
+                  "properties": {
+                    "windows": {
+                      "type": "boolean",
+                      "nullable": true
+                    },
+                    "mac": {
+                      "type": "boolean",
+                      "nullable": true
+                    },
+                    "linux": {
+                      "type": "boolean",
+                      "nullable": true
+                    }
+                  },
+                  "required": [],
+                  "additionalProperties": false
+                },
+                "pc_requirements": {
+                  "type": "object",
+                  "properties": {
+                    "minimum": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "recommended": {
+                      "type": "string",
+                      "nullable": true
+                    }
+                  },
+                  "required": [],
+                  "additionalProperties": false
+                },
+                "mac_requirements": {
+                  "type": "object",
+                  "properties": {
+                    "minimum": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "recommended": {
+                      "type": "string",
+                      "nullable": true
+                    }
+                  },
+                  "required": [],
+                  "additionalProperties": false
+                },
+                "linux_requirements": {
+                  "type": "object",
+                  "properties": {
+                    "minimum": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "recommended": {
+                      "type": "string",
+                      "nullable": true
+                    }
+                  },
+                  "required": [],
+                  "additionalProperties": false
+                },
+                "release_date": {
+                  "type": "object",
+                  "properties": {
+                    "coming_soon": {
+                      "type": "boolean",
+                      "nullable": true
+                    },
+                    "date": {
+                      "type": "string",
+                      "nullable": true
+                    }
+                  },
+                  "required": [],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "steam_appid",
+                "genres",
+                "categories",
+                "price_overview",
+                "platforms",
+                "pc_requirements",
+                "mac_requirements",
+                "linux_requirements",
+                "release_date"
+              ],
+              "additionalProperties": false
+            },
+            "cases": [
+              {
+                "case_id": "get_game_details_ok",
+                "strategy_ids": [
+                  "get_game_details_v1"
+                ],
+                "matcher": {
+                  "op": "all",
+                  "items": [
+                    {
+                      "op": "status_in",
+                      "values": [
+                        200
+                      ]
+                    },
+                    {
+                      "op": "body_kind",
+                      "value": "json_object"
+                    }
+                  ]
+                },
+                "projection": {
+                  "kind": "body"
+                },
+                "assertions": [],
+                "retry_after": null
+              }
+            ]
+          }
+        ],
+        "control": null,
+        "collection": null,
+        "strategies": [
+          {
+            "kind": "browser_page_script",
+            "strategy_id": "get_game_details_v1",
+            "url": {
+              "op": "literal",
+              "value": "https://store.steampowered.com/"
+            },
+            "wait": {
+              "kind": "dom_content_loaded"
+            },
+            "interaction": null,
+            "program": {
+              "source": "async (args) => await ((async () => { const appid = String(args.appid); const cc = args.cc || ''; const l = args.lang || ''; const qs = new URLSearchParams({ appids: appid }); if (cc) qs.set('cc', cc); if (l) qs.set('l', l); const res = await fetch('/api/appdetails?' + qs.toString()); const json = await res.json(); const entry = json[appid]; if (!entry || !entry.success || !entry.data) { return { success: false, appid: appid }; } const d = entry.data; return { success: true, steam_appid: d.steam_appid, name: d.name, type: d.type, is_free: d.is_free, short_description: d.short_description, developers: d.developers || [], publishers: d.publishers || [], genres: (d.genres || []).map(g => ({ id: g.id, description: g.description })), categories: (d.categories || []).map(c => ({ id: c.id, description: c.description })), price_overview: d.price_overview ? { currency: d.price_overview.currency, initial: d.price_overview.initial, final: d.price_overview.final, discount_percent: d.price_overview.discount_percent, initial_formatted: d.price_overview.initial_formatted, final_formatted: d.price_overview.final_formatted } : null, platforms: d.platforms, pc_requirements: d.pc_requirements || null, mac_requirements: d.mac_requirements || null, linux_requirements: d.linux_requirements || null, release_date: d.release_date }; })())",
+              "source_digest": null,
+              "arguments": {
+                "op": "object",
+                "fields": {
+                  "appid": {
+                    "op": "to_string",
+                    "value": {
+                      "op": "input",
+                      "pointer": "/appid"
+                    }
+                  },
+                  "cc": {
+                    "op": "to_string",
+                    "value": {
+                      "op": "input",
+                      "pointer": "/cc"
+                    }
+                  },
+                  "lang": {
+                    "op": "to_string",
+                    "value": {
+                      "op": "input",
+                      "pointer": "/lang"
+                    }
+                  }
+                }
+              },
+              "result_shape": {
+                "kind": "object",
+                "required_keys": []
+              },
+              "expect": {
+                "wait": null,
+                "egress_rule_ids": [
+                  "page_script_api_appdetails"
+                ],
+                "minimum_matching_requests": 0,
+                "maximum_matching_requests": 6
+              },
+              "request_body_limits": {
+                "max_encoded_request_body_bytes_per_script": 0,
+                "max_single_request_body_bytes": 0,
+                "max_encoded_request_body_bytes_by_rule": {
+                  "page_script_api_appdetails": 0
+                }
+              }
+            },
+            "prerequisites": [],
+            "replay": "safe_read"
+          }
+        ]
+      },
+      "list_game_reviews": {
+        "description": "User reviews for one store item with recommendation, playtime, text and date.",
+        "visibility": "public",
+        "effect": "read",
+        "authentication": {
+          "mode": "none"
+        },
+        "request_origins": [],
+        "navigation_origins": [
+          "https://steamcommunity.com"
+        ],
+        "origin_traffic_policies": [
+          {
+            "origin": "https://steamcommunity.com",
+            "max_concurrency": 1,
+            "requests_per_second": 1,
+            "burst": 1,
+            "min_delay_ms": 1000,
+            "max_redirect_hops": 2,
+            "circuit_breaker": {
+              "transient_failure_threshold": 2,
+              "transient_window_ms": 30000,
+              "cooldown_ms": 60000
+            }
+          }
+        ],
+        "browser_resources": {
+          "egress_rules": [
+            {
+              "rule_id": "navigation_app_app_id_reviews",
+              "phase": "navigation",
+              "origin": "https://steamcommunity.com",
+              "methods": [
+                "GET"
+              ],
+              "route": {
+                "path": {
+                  "kind": "prefix",
+                  "value": "/app/"
+                },
+                "query": {
+                  "kind": "keys",
+                  "required": [
+                    "browsefilter",
+                    "filterLanguage",
+                    "p"
+                  ],
+                  "allowed": [
+                    "browsefilter",
+                    "filterLanguage",
+                    "p"
+                  ]
+                }
+              },
+              "resource_types": [
+                "document"
+              ],
+              "max_requests": 4,
+              "max_encoded_request_body_bytes": 0,
+              "max_encoded_response_bytes": 8388608
+            }
+          ],
+          "max_requests_per_browser_task": 4,
+          "max_encoded_request_body_bytes_per_browser_task": 0,
+          "max_encoded_response_bytes_per_browser_task": 16777216,
+          "max_proxy_wire_bytes_per_browser_task": 33554432,
+          "max_single_request_body_bytes": 0,
+          "max_single_response_bytes": 8388608,
+          "service_workers": "block",
+          "downloads": "block",
+          "popups": "block",
+          "websockets": "block",
+          "webtransport": "block",
+          "webrtc_direct_egress": "block",
+          "browser_cache": "block"
+        },
+        "max_target_requests_per_call": 4,
+        "max_encoded_outcome_bytes": 8192,
+        "call_timeouts": {
+          "per_request_timeout_ms": 30000,
+          "total_timeout_ms": 90000
+        },
+        "call_retry_policy": {
+          "max_retries": 0,
+          "on": [],
+          "base_delay_ms": 100,
+          "max_delay_ms": 100,
+          "jitter_ratio": 0,
+          "honor_structural_retry_after": false
+        },
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "app_id": {
+              "type": "string"
+            },
+            "page": {
+              "type": "number"
+            },
+            "page_size": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "app_id",
+            "page",
+            "page_size"
+          ],
+          "additionalProperties": false
+        },
+        "outcomes": [
+          {
+            "outcome_id": "list_game_reviews_result",
+            "class": "success",
+            "output_schema": {
+              "type": "object",
+              "properties": {
+                "reviews": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "author_steam_id": {
+                        "type": "string",
+                        "privacy": "withheld"
+                      },
+                      "store_app_id": {
+                        "type": "string"
+                      },
+                      "review_url": {
+                        "type": "string",
+                        "privacy": "personal"
+                      },
+                      "recommendation": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "playtime_hours": {
+                        "type": "number",
+                        "nullable": true
+                      },
+                      "text": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "date": {
+                        "type": "string",
+                        "nullable": true
+                      }
+                    },
+                    "required": [
+                      "store_app_id",
+                      "review_url"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "reviews"
+              ],
+              "additionalProperties": false
+            },
+            "cases": [
+              {
+                "case_id": "list_game_reviews_ok",
+                "strategy_ids": [
+                  "list_game_reviews_v1"
+                ],
+                "matcher": {
+                  "op": "all",
+                  "items": [
+                    {
+                      "op": "status_in",
+                      "values": [
+                        200
+                      ]
+                    },
+                    {
+                      "op": "body_kind",
+                      "value": "json_object"
+                    }
+                  ]
+                },
+                "projection": {
+                  "kind": "body"
+                },
+                "assertions": [],
+                "retry_after": null
+              }
+            ]
+          }
+        ],
+        "control": null,
+        "collection": null,
+        "strategies": [
+          {
+            "kind": "browser_page_script",
+            "strategy_id": "list_game_reviews_v1",
+            "url": {
+              "op": "concat",
+              "values": [
+                {
+                  "op": "literal",
+                  "value": "https://steamcommunity.com/app/"
+                },
+                {
+                  "op": "to_string",
+                  "value": {
+                    "op": "input",
+                    "pointer": "/app_id"
+                  }
+                },
+                {
+                  "op": "literal",
+                  "value": "/reviews/?browsefilter=mostrecent&p="
+                },
+                {
+                  "op": "url_encode",
+                  "value": {
+                    "op": "to_string",
+                    "value": {
+                      "op": "input",
+                      "pointer": "/page"
+                    }
+                  }
+                },
+                {
+                  "op": "literal",
+                  "value": "&filterLanguage=all"
+                }
+              ]
+            },
+            "wait": {
+              "kind": "dom_content_loaded"
+            },
+            "interaction": null,
+            "program": {
+              "source": "async (args) => await ((()=>{const limit=Number(args.page_size);return{reviews:[...document.querySelectorAll('.apphub_Card')].slice(0,limit).map(c=>{const u=c.getAttribute('data-modal-content-url')||'',m=u.match(/\\/profiles\\/(\\d+)\\/recommended\\/(\\d+)/),b=c.querySelector('.apphub_CardTextContent')?.cloneNode(true);b?.querySelectorAll('.date_posted,.received_compensation,br').forEach(x=>x.remove());const h=(c.querySelector('.hours')?.textContent||'').replace(/,/g,'').match(/[\\d.]+/);return{author_steam_id:m?.[1]||'',store_app_id:m?.[2]||'',review_url:u,recommendation:(c.querySelector('.title')?.textContent||'').trim(),playtime_hours:h?Number(h[0]):0,text:(b?.textContent||'').trim(),date:(c.querySelector('.date_posted')?.textContent||'').replace(/^Posted:\\s*/,'').trim()}})}})())",
+              "source_digest": null,
+              "arguments": {
+                "op": "object",
+                "fields": {
+                  "page_size": {
+                    "op": "input",
+                    "pointer": "/page_size"
+                  }
+                }
+              },
+              "result_shape": {
+                "kind": "object",
+                "required_keys": [
+                  "reviews"
+                ]
+              },
+              "expect": {
+                "wait": null,
+                "egress_rule_ids": [],
+                "minimum_matching_requests": 0,
+                "maximum_matching_requests": 0
+              },
+              "request_body_limits": {
+                "max_encoded_request_body_bytes_per_script": 0,
+                "max_single_request_body_bytes": 0,
+                "max_encoded_request_body_bytes_by_rule": {}
+              }
+            },
+            "prerequisites": [],
+            "replay": "safe_read"
+          }
+        ]
+      }
+    }
+  }
+}

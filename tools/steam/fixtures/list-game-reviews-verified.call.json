@@ -1,11 +1,10 @@
 {
   "fixture_schema_version": 1,
   "kind": "call",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "capability": "list_game_reviews",
   "input": {
     "app_id": "570",
-    "page": 1,
     "page_size": 5
   },
   "responses": [
