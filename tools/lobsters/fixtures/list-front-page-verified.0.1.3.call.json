@@ -1,0 +1,280 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "call",
+  "version": "0.1.3",
+  "capability": "list_front_page",
+  "input": {
+    "page": 1,
+    "page_size": 10
+  },
+  "responses": [
+    {
+      "strategy_id": "list_front_page_v1",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "media_type": "application/json",
+        "body_kind": "json_object",
+        "body": {
+          "page": 1,
+          "page_size": 10,
+          "stories": [
+            {
+              "id": "leqwqu",
+              "title": "GitHub Actions accepts invalid YAML",
+              "url": "https://yossarian.net/til/post/github-actions-accepts-invalid-yaml/",
+              "score": 64,
+              "tags": [
+                "programming"
+              ],
+              "comment_count": 25,
+              "discussion_url": "https://lobste.rs/s/leqwqu/github_actions_accepts_invalid_yaml"
+            },
+            {
+              "id": "vldbcn",
+              "title": "Signal is Serious About Protecting Your Privacy",
+              "url": "https://signal.org/blog/protecting-your-privacy/",
+              "score": 41,
+              "tags": [
+                "mobile",
+                "privacy"
+              ],
+              "comment_count": 15,
+              "discussion_url": "https://lobste.rs/s/vldbcn/signal_is_serious_about_protecting_your"
+            },
+            {
+              "id": "l8u1tj",
+              "title": "Good morning and welcome to my idea of a new web",
+              "url": "https://dave.writersweb.org/index.md",
+              "score": 14,
+              "tags": [
+                "web"
+              ],
+              "comment_count": 17,
+              "discussion_url": "https://lobste.rs/s/l8u1tj/good_morning_welcome_my_idea_new_web"
+            },
+            {
+              "id": "lnpwpu",
+              "title": "Quality IMAP, Part 2: Mailbox Concurrency",
+              "url": "https://aerogramme.deuxfleurs.fr/blog/2026-quality-imap-part-2/",
+              "score": 6,
+              "tags": [
+                "distributed",
+                "email",
+                "testing"
+              ],
+              "comment_count": 0,
+              "discussion_url": "https://lobste.rs/s/lnpwpu/quality_imap_part_2_mailbox_concurrency"
+            },
+            {
+              "id": "t8c4vj",
+              "title": "What are you doing this week?",
+              "url": "https://lobste.rs/s/t8c4vj/what_are_you_doing_this_week",
+              "score": 6,
+              "tags": [
+                "ask",
+                "programming"
+              ],
+              "comment_count": 10,
+              "discussion_url": "https://lobste.rs/s/t8c4vj/what_are_you_doing_this_week"
+            },
+            {
+              "id": "wc8fla",
+              "title": "Gliver completes the Guix desktop",
+              "url": "https://dustycloud.org/blog/gliver-completes-the-guix-desktop/",
+              "score": 51,
+              "tags": [
+                "linux",
+                "lisp"
+              ],
+              "comment_count": 4,
+              "discussion_url": "https://lobste.rs/s/wc8fla/gliver_completes_guix_desktop"
+            },
+            {
+              "id": "bjoete",
+              "title": "Falsehoods Programmers Believe About ATProto",
+              "url": "https://reiver.link/atproto/falsehoods-programmers-believe/",
+              "score": 37,
+              "tags": [
+                "api"
+              ],
+              "comment_count": 5,
+              "discussion_url": "https://lobste.rs/s/bjoete/falsehoods_programmers_believe_about"
+            },
+            {
+              "id": "32rhzb",
+              "title": "Researcher plants 2m canaries into the AI supply chain. A privacy disaster surfaced",
+              "url": "https://arstechnica.com/security/2026/11/a-leaky-ai-supply-chain-is-exposing-secret-user-data-at-an-alarming-rate/",
+              "score": 137,
+              "tags": [
+                "security"
+              ],
+              "comment_count": 19,
+              "discussion_url": "https://lobste.rs/s/32rhzb/researcher_plants_2m_canaries_into_ai"
+            },
+            {
+              "id": "zorlwr",
+              "title": "On self-healing code and the obvious issue",
+              "url": "https://gynvael.coldwind.pl/?id=766",
+              "score": 7,
+              "tags": [
+                "building-ai-tooling",
+                "security"
+              ],
+              "comment_count": 1,
+              "discussion_url": "https://lobste.rs/s/zorlwr/on_self_healing_code_obvious_issue"
+            },
+            {
+              "id": "uqd28a",
+              "title": "GPP -- Build on Go with classes, generics, exceptions, and more",
+              "url": "https://gpp.telga.in/",
+              "score": 2,
+              "tags": [
+                "go"
+              ],
+              "comment_count": 3,
+              "discussion_url": "https://lobste.rs/s/uqd28a/gpp_build_on_go_with_classes_generics"
+            }
+          ]
+        },
+        "target_requests": 1
+      }
+    }
+  ],
+  "expected": {
+    "result": {
+      "kind": "outcome",
+      "outcome_id": "list_front_page_result",
+      "outcome_class": "success",
+      "case_id": "list_front_page_ok",
+      "data": {
+        "page": 1,
+        "page_size": 10,
+        "stories": [
+          {
+            "id": "leqwqu",
+            "title": "GitHub Actions accepts invalid YAML",
+            "url": "https://yossarian.net/til/post/github-actions-accepts-invalid-yaml/",
+            "score": 64,
+            "tags": [
+              "programming"
+            ],
+            "comment_count": 25,
+            "discussion_url": "https://lobste.rs/s/leqwqu/github_actions_accepts_invalid_yaml"
+          },
+          {
+            "id": "vldbcn",
+            "title": "Signal is Serious About Protecting Your Privacy",
+            "url": "https://signal.org/blog/protecting-your-privacy/",
+            "score": 41,
+            "tags": [
+              "mobile",
+              "privacy"
+            ],
+            "comment_count": 15,
+            "discussion_url": "https://lobste.rs/s/vldbcn/signal_is_serious_about_protecting_your"
+          },
+          {
+            "id": "l8u1tj",
+            "title": "Good morning and welcome to my idea of a new web",
+            "url": "https://dave.writersweb.org/index.md",
+            "score": 14,
+            "tags": [
+              "web"
+            ],
+            "comment_count": 17,
+            "discussion_url": "https://lobste.rs/s/l8u1tj/good_morning_welcome_my_idea_new_web"
+          },
+          {
+            "id": "lnpwpu",
+            "title": "Quality IMAP, Part 2: Mailbox Concurrency",
+            "url": "https://aerogramme.deuxfleurs.fr/blog/2026-quality-imap-part-2/",
+            "score": 6,
+            "tags": [
+              "distributed",
+              "email",
+              "testing"
+            ],
+            "comment_count": 0,
+            "discussion_url": "https://lobste.rs/s/lnpwpu/quality_imap_part_2_mailbox_concurrency"
+          },
+          {
+            "id": "t8c4vj",
+            "title": "What are you doing this week?",
+            "url": "https://lobste.rs/s/t8c4vj/what_are_you_doing_this_week",
+            "score": 6,
+            "tags": [
+              "ask",
+              "programming"
+            ],
+            "comment_count": 10,
+            "discussion_url": "https://lobste.rs/s/t8c4vj/what_are_you_doing_this_week"
+          },
+          {
+            "id": "wc8fla",
+            "title": "Gliver completes the Guix desktop",
+            "url": "https://dustycloud.org/blog/gliver-completes-the-guix-desktop/",
+            "score": 51,
+            "tags": [
+              "linux",
+              "lisp"
+            ],
+            "comment_count": 4,
+            "discussion_url": "https://lobste.rs/s/wc8fla/gliver_completes_guix_desktop"
+          },
+          {
+            "id": "bjoete",
+            "title": "Falsehoods Programmers Believe About ATProto",
+            "url": "https://reiver.link/atproto/falsehoods-programmers-believe/",
+            "score": 37,
+            "tags": [
+              "api"
+            ],
+            "comment_count": 5,
+            "discussion_url": "https://lobste.rs/s/bjoete/falsehoods_programmers_believe_about"
+          },
+          {
+            "id": "32rhzb",
+            "title": "Researcher plants 2m canaries into the AI supply chain. A privacy disaster surfaced",
+            "url": "https://arstechnica.com/security/2026/11/a-leaky-ai-supply-chain-is-exposing-secret-user-data-at-an-alarming-rate/",
+            "score": 137,
+            "tags": [
+              "security"
+            ],
+            "comment_count": 19,
+            "discussion_url": "https://lobste.rs/s/32rhzb/researcher_plants_2m_canaries_into_ai"
+          },
+          {
+            "id": "zorlwr",
+            "title": "On self-healing code and the obvious issue",
+            "url": "https://gynvael.coldwind.pl/?id=766",
+            "score": 7,
+            "tags": [
+              "building-ai-tooling",
+              "security"
+            ],
+            "comment_count": 1,
+            "discussion_url": "https://lobste.rs/s/zorlwr/on_self_healing_code_obvious_issue"
+          },
+          {
+            "id": "uqd28a",
+            "title": "GPP -- Build on Go with classes, generics, exceptions, and more",
+            "url": "https://gpp.telga.in/",
+            "score": 2,
+            "tags": [
+              "go"
+            ],
+            "comment_count": 3,
+            "discussion_url": "https://lobste.rs/s/uqd28a/gpp_build_on_go_with_classes_generics"
+          }
+        ]
+      },
+      "retry_after_ms": null,
+      "attempts": 1
+    }
+  },
+  "caller_bounds": null,
+  "input_mode_id": null
+}

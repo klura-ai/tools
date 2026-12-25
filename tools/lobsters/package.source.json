@@ -3,7 +3,7 @@
   "package": {
     "package_schema_version": 1,
     "package_id": "lobsters",
-    "version": "0.1.3",
+    "version": "0.1.4",
     "authentication_contracts": {},
     "capabilities": {
       "list_tag_stories": {
@@ -534,8 +534,8 @@
               ],
               "route": {
                 "path": {
-                  "kind": "exact",
-                  "value": "/"
+                  "kind": "prefix",
+                  "value": "/page/"
                 },
                 "query": {
                   "kind": "none"
@@ -564,7 +564,7 @@
           "browser_cache": "block"
         },
         "max_target_requests_per_call": 4,
-        "max_encoded_outcome_bytes": 8192,
+        "max_encoded_outcome_bytes": 16384,
         "call_timeouts": {
           "per_request_timeout_ms": 30000,
           "total_timeout_ms": 90000
@@ -582,14 +582,10 @@
           "properties": {
             "page": {
               "type": "number"
-            },
-            "page_size": {
-              "type": "number"
             }
           },
           "required": [
-            "page",
-            "page_size"
+            "page"
           ],
           "additionalProperties": false
         },
@@ -693,15 +689,30 @@
             "kind": "browser_page_script",
             "strategy_id": "list_front_page_v1",
             "url": {
-              "op": "literal",
-              "value": "https://lobste.rs/"
+              "op": "concat",
+              "values": [
+                {
+                  "op": "literal",
+                  "value": "https://lobste.rs/page/"
+                },
+                {
+                  "op": "url_encode",
+                  "value": {
+                    "op": "to_string",
+                    "value": {
+                      "op": "input",
+                      "pointer": "/page"
+                    }
+                  }
+                }
+              ]
             },
             "wait": {
               "kind": "dom_content_loaded"
             },
             "interaction": null,
             "program": {
-              "source": "async (args) => await ((()=>{const page=Math.max(1,Number(args.page)||1),pageSize=Math.min(25,Math.max(1,Number(args.page_size)||10)),start=(page-1)*pageSize;const stories=[...document.querySelectorAll('li.story')].slice(start,start+pageSize).map(row=>{const titleLink=row.querySelector('h2.link a.u-url'),discussion=row.querySelector('.comments_label a'),id=row.dataset.shortid||row.id.replace(/^story_/,'');return {id,title:(titleLink?.textContent||'').trim(),url:titleLink?.href||'',score:Number((row.querySelector('.upvoter')?.textContent||'0').trim()),tags:[...row.querySelectorAll('ul.tags a.tag')].map(a=>a.textContent.trim()),comment_count:Number((row.querySelector('a.mobile_comments span')?.textContent||'0').trim()),discussion_url:discussion?new URL(discussion.getAttribute('href'),location.origin).href:''}});return {page,page_size:pageSize,stories}})())",
+              "source": "async (args) => await ((()=>{const page=Math.max(1,Number(args.page)||1);if(!document.querySelector('ol.stories'))throw new Error('Lobsters did not serve its front page');const stories=[...document.querySelectorAll('li.story')].map(row=>{const titleLink=row.querySelector('h2.link a.u-url'),discussion=row.querySelector('.comments_label a'),id=row.dataset.shortid||row.id.replace(/^story_/,'');return {id,title:(titleLink?.textContent||'').trim(),url:titleLink?.href||'',score:Number((row.querySelector('.upvoter')?.textContent||'0').trim()),tags:[...row.querySelectorAll('ul.tags a.tag')].map(a=>a.textContent.trim()),comment_count:Number((row.querySelector('a.mobile_comments span')?.textContent||'0').trim()),discussion_url:discussion?new URL(discussion.getAttribute('href'),location.origin).href:''}});return {page,page_size:stories.length,stories}})())",
               "source_digest": null,
               "arguments": {
                 "op": "object",
@@ -709,10 +720,6 @@
                   "page": {
                     "op": "input",
                     "pointer": "/page"
-                  },
-                  "page_size": {
-                    "op": "input",
-                    "pointer": "/page_size"
                   }
                 }
               },
