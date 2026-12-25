@@ -13,8 +13,19 @@
             "q": "redis"
           },
           "expect": "redis"
+        },
+        {
+          "input": {
+            "q": "redis",
+            "page": "2",
+            "page_size": "5"
+          },
+          "expect": "redis"
         }
-      ]
+      ],
+      "always_empty": {
+        "/results/*/repo_owner": "Docker Hub leaves the field empty"
+      }
     },
     "list_image_tags": {
       "cases": [
@@ -50,5 +61,11 @@
         }
       ]
     }
+  },
+  "checked": {
+    "version": "0.1.4",
+    "date": "2026-12-25",
+    "source_sha256": "87eb7f7fce46bec2ae5d32026ee890f873667ed79cc2802915e48153a602a7f2",
+    "cases_sha256": "3f8f233c9c767b4afb13dd0c7c386a8ccaf840ce1da6060c6f6985909366340a"
   }
 }
