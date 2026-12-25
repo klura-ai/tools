@@ -3,11 +3,11 @@
   "package": {
     "package_schema_version": 1,
     "package_id": "lever",
-    "version": "0.1.1",
+    "version": "0.1.2",
     "authentication_contracts": {},
     "capabilities": {
       "list_company_jobs": {
-        "description": "Open roles on one company board with title, team, location and commitment.",
+        "description": "Open roles on one company board with title, team, location and commitment. total_postings tells how many there are when a large board does not fit.",
         "visibility": "public",
         "effect": "read",
         "authentication": {
@@ -73,7 +73,7 @@
           "browser_cache": "block"
         },
         "max_target_requests_per_call": 4,
-        "max_encoded_outcome_bytes": 8192,
+        "max_encoded_outcome_bytes": 16384,
         "call_timeouts": {
           "per_request_timeout_ms": 30000,
           "total_timeout_ms": 90000
@@ -164,6 +164,10 @@
                     ],
                     "additionalProperties": false
                   }
+                },
+                "total_postings": {
+                  "type": "number",
+                  "nullable": true
                 }
               },
               "required": [
@@ -229,7 +233,7 @@
             },
             "interaction": null,
             "program": {
-              "source": "async (args) => await ((() => { const groups = Array.from(document.querySelectorAll('.postings-group')).map(g => ({ department: (g.querySelector('.large-category-header')||{}).textContent ? g.querySelector('.large-category-header').textContent.trim() : null, team: (g.querySelector('.posting-category-title')||{}).textContent ? g.querySelector('.posting-category-title').textContent.trim() : null, postingIds: Array.from(g.querySelectorAll('.posting')).map(p => p.getAttribute('data-qa-posting-id')) })); const postings = Array.from(document.querySelectorAll('.posting')).map(p => { const name = p.querySelector('[data-qa=\"posting-name\"]'); const loc = p.querySelector('.posting-categories .location'); const com = p.querySelector('.posting-categories .commitment'); const wt = p.querySelector('.posting-categories .workplaceTypes'); const a = p.querySelector('a.posting-title'); return { id: p.getAttribute('data-qa-posting-id'), title: name ? name.textContent.trim() : null, location: loc ? loc.textContent.trim() : null, commitment: com ? com.textContent.trim() : null, workplaceType: wt ? wt.textContent.trim() : null, applyUrl: a ? a.getAttribute('href') : null }; }); return { groups, postings }; })())",
+              "source": "async (args) => await ((() => { const groups = Array.from(document.querySelectorAll('.postings-group')).map(g => ({ department: (g.querySelector('.large-category-header')||{}).textContent ? g.querySelector('.large-category-header').textContent.trim() : null, team: (g.querySelector('.posting-category-title')||{}).textContent ? g.querySelector('.posting-category-title').textContent.trim() : null, postingIds: Array.from(g.querySelectorAll('.posting')).map(p => p.getAttribute('data-qa-posting-id')) })); const postings = Array.from(document.querySelectorAll('.posting')).map(p => { const name = p.querySelector('[data-qa=\"posting-name\"]'); const loc = p.querySelector('.posting-categories .location'); const com = p.querySelector('.posting-categories .commitment'); const wt = p.querySelector('.posting-categories .workplaceTypes'); const a = p.querySelector('a.posting-title'); return { id: p.getAttribute('data-qa-posting-id'), title: name ? name.textContent.trim() : null, location: loc ? loc.textContent.trim() : null, commitment: com ? com.textContent.trim() : null, workplaceType: wt ? wt.textContent.trim() : null, applyUrl: a ? a.getAttribute('href') : null }; }); const fitting = []; let bytes = 200; const size = (value) => new TextEncoder().encode(JSON.stringify(value)).length + 1; for (const posting of postings) { const group = groups.find(g => g.postingIds.includes(posting.id)); const first = group && !fitting.some(p => group.postingIds.includes(p.id)); bytes += size(posting) + 40 + (first ? size({ ...group, postingIds: [] }) : 0); if (bytes > 15000) break; fitting.push(posting); } const kept = new Set(fitting.map(p => p.id)); return { total_postings: postings.length, groups: groups.map(g => ({ ...g, postingIds: g.postingIds.filter(id => kept.has(id)) })).filter(g => g.postingIds.length > 0), postings: fitting }; })())",
               "source_digest": null,
               "arguments": {
                 "op": "object",
@@ -452,7 +456,8 @@
                     }
                   },
                   "required": [],
-                  "additionalProperties": false
+                  "additionalProperties": false,
+                  "nullable": true
                 },
                 "hostedUrl": {
                   "type": "string"
