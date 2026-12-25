@@ -1,0 +1,253 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "call",
+  "version": "0.1.3",
+  "capability": "list_project_versions",
+  "input": {
+    "project": "pip",
+    "page": 1,
+    "page_size": 10
+  },
+  "responses": [
+    {
+      "strategy_id": "list_project_versions_v1",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "media_type": "application/json",
+        "body_kind": "json_object",
+        "body": {
+          "project_slug": "pip",
+          "page": 1,
+          "page_size": 10,
+          "count": 16,
+          "versions": [
+            {
+              "id": 3681,
+              "slug": "latest",
+              "state": {
+                "built": true,
+                "active": true,
+                "hidden": false
+              },
+              "type": "branch"
+            },
+            {
+              "id": 1437428,
+              "slug": "stable",
+              "state": {
+                "built": true,
+                "active": true,
+                "hidden": false
+              },
+              "type": "tag"
+            },
+            {
+              "id": 3274425,
+              "slug": "0.5",
+              "state": {
+                "built": true,
+                "active": false,
+                "hidden": false
+              },
+              "type": "tag"
+            },
+            {
+              "id": 3274427,
+              "slug": "0.6.1",
+              "state": {
+                "built": true,
+                "active": false,
+                "hidden": false
+              },
+              "type": "tag"
+            },
+            {
+              "id": 3274430,
+              "slug": "0.7.2",
+              "state": {
+                "built": true,
+                "active": false,
+                "hidden": false
+              },
+              "type": "tag"
+            },
+            {
+              "id": 3274434,
+              "slug": "0.8.3",
+              "state": {
+                "built": true,
+                "active": false,
+                "hidden": false
+              },
+              "type": "tag"
+            },
+            {
+              "id": 3274435,
+              "slug": "1.0",
+              "state": {
+                "built": true,
+                "active": false,
+                "hidden": false
+              },
+              "type": "tag"
+            },
+            {
+              "id": 3274436,
+              "slug": "1.0.1",
+              "state": {
+                "built": true,
+                "active": false,
+                "hidden": false
+              },
+              "type": "tag"
+            },
+            {
+              "id": 3274437,
+              "slug": "1.0.2",
+              "state": {
+                "built": true,
+                "active": false,
+                "hidden": false
+              },
+              "type": "tag"
+            },
+            {
+              "id": 3274438,
+              "slug": "1.1",
+              "state": {
+                "built": true,
+                "active": false,
+                "hidden": false
+              },
+              "type": "tag"
+            }
+          ]
+        },
+        "target_requests": 1
+      }
+    }
+  ],
+  "expected": {
+    "result": {
+      "kind": "outcome",
+      "outcome_id": "list_project_versions_result",
+      "outcome_class": "success",
+      "case_id": "list_project_versions_ok",
+      "data": {
+        "project_slug": "pip",
+        "page": 1,
+        "page_size": 10,
+        "count": 16,
+        "versions": [
+          {
+            "id": 3681,
+            "slug": "latest",
+            "state": {
+              "built": true,
+              "active": true,
+              "hidden": false
+            },
+            "type": "branch"
+          },
+          {
+            "id": 1437428,
+            "slug": "stable",
+            "state": {
+              "built": true,
+              "active": true,
+              "hidden": false
+            },
+            "type": "tag"
+          },
+          {
+            "id": 3274425,
+            "slug": "0.5",
+            "state": {
+              "built": true,
+              "active": false,
+              "hidden": false
+            },
+            "type": "tag"
+          },
+          {
+            "id": 3274427,
+            "slug": "0.6.1",
+            "state": {
+              "built": true,
+              "active": false,
+              "hidden": false
+            },
+            "type": "tag"
+          },
+          {
+            "id": 3274430,
+            "slug": "0.7.2",
+            "state": {
+              "built": true,
+              "active": false,
+              "hidden": false
+            },
+            "type": "tag"
+          },
+          {
+            "id": 3274434,
+            "slug": "0.8.3",
+            "state": {
+              "built": true,
+              "active": false,
+              "hidden": false
+            },
+            "type": "tag"
+          },
+          {
+            "id": 3274435,
+            "slug": "1.0",
+            "state": {
+              "built": true,
+              "active": false,
+              "hidden": false
+            },
+            "type": "tag"
+          },
+          {
+            "id": 3274436,
+            "slug": "1.0.1",
+            "state": {
+              "built": true,
+              "active": false,
+              "hidden": false
+            },
+            "type": "tag"
+          },
+          {
+            "id": 3274437,
+            "slug": "1.0.2",
+            "state": {
+              "built": true,
+              "active": false,
+              "hidden": false
+            },
+            "type": "tag"
+          },
+          {
+            "id": 3274438,
+            "slug": "1.1",
+            "state": {
+              "built": true,
+              "active": false,
+              "hidden": false
+            },
+            "type": "tag"
+          }
+        ]
+      },
+      "retry_after_ms": null,
+      "attempts": 1
+    }
+  },
+  "caller_bounds": null,
+  "input_mode_id": null
+}
