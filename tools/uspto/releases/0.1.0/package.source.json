@@ -1,0 +1,1017 @@
+{
+  "package_source_schema_version": 1,
+  "package": {
+    "package_schema_version": 1,
+    "package_id": "uspto",
+    "version": "0.1.0",
+    "authentication_contracts": {},
+    "capabilities": {
+      "search_patents": {
+        "description": "Keyword search returning patents with title, number, date and assignee.",
+        "visibility": "public",
+        "effect": "read",
+        "authentication": {
+          "mode": "none"
+        },
+        "request_origins": [],
+        "navigation_origins": [
+          "https://ppubs.uspto.gov"
+        ],
+        "origin_traffic_policies": [
+          {
+            "origin": "https://ppubs.uspto.gov",
+            "max_concurrency": 1,
+            "requests_per_second": 1,
+            "burst": 1,
+            "min_delay_ms": 1000,
+            "max_redirect_hops": 2,
+            "circuit_breaker": {
+              "transient_failure_threshold": 2,
+              "transient_window_ms": 30000,
+              "cooldown_ms": 60000
+            }
+          }
+        ],
+        "browser_resources": {
+          "egress_rules": [
+            {
+              "rule_id": "navigation_pubwebapp",
+              "phase": "navigation",
+              "origin": "https://ppubs.uspto.gov",
+              "methods": [
+                "GET"
+              ],
+              "route": {
+                "path": {
+                  "kind": "exact",
+                  "value": "/pubwebapp/"
+                },
+                "query": {
+                  "kind": "none"
+                }
+              },
+              "resource_types": [
+                "document"
+              ],
+              "max_requests": 4,
+              "max_encoded_request_body_bytes": 0,
+              "max_encoded_response_bytes": 8388608
+            },
+            {
+              "rule_id": "page_script_api_searches_searchwithbefamily",
+              "phase": "page_script",
+              "origin": "https://ppubs.uspto.gov",
+              "methods": [
+                "POST"
+              ],
+              "route": {
+                "path": {
+                  "kind": "exact",
+                  "value": "/api/searches/searchWithBeFamily"
+                },
+                "query": {
+                  "kind": "none"
+                }
+              },
+              "resource_types": [
+                "fetch",
+                "xhr"
+              ],
+              "max_requests": 6,
+              "max_encoded_request_body_bytes": 16384,
+              "max_encoded_response_bytes": 8388608
+            },
+            {
+              "rule_id": "page_script_api_users_me_session",
+              "phase": "page_script",
+              "origin": "https://ppubs.uspto.gov",
+              "methods": [
+                "POST"
+              ],
+              "route": {
+                "path": {
+                  "kind": "exact",
+                  "value": "/api/users/me/session"
+                },
+                "query": {
+                  "kind": "none"
+                }
+              },
+              "resource_types": [
+                "fetch",
+                "xhr"
+              ],
+              "max_requests": 6,
+              "max_encoded_request_body_bytes": 16384,
+              "max_encoded_response_bytes": 8388608
+            }
+          ],
+          "max_requests_per_browser_task": 16,
+          "max_encoded_request_body_bytes_per_browser_task": 32768,
+          "max_encoded_response_bytes_per_browser_task": 33554432,
+          "max_proxy_wire_bytes_per_browser_task": 67108864,
+          "max_single_request_body_bytes": 16384,
+          "max_single_response_bytes": 8388608,
+          "service_workers": "block",
+          "downloads": "block",
+          "popups": "block",
+          "websockets": "block",
+          "webtransport": "block",
+          "webrtc_direct_egress": "block",
+          "browser_cache": "block"
+        },
+        "max_target_requests_per_call": 16,
+        "max_encoded_outcome_bytes": 16384,
+        "call_timeouts": {
+          "per_request_timeout_ms": 30000,
+          "total_timeout_ms": 90000
+        },
+        "call_retry_policy": {
+          "max_retries": 0,
+          "on": [],
+          "base_delay_ms": 100,
+          "max_delay_ms": 100,
+          "jitter_ratio": 0,
+          "honor_structural_retry_after": false
+        },
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "q": {
+              "type": "string"
+            },
+            "page": {
+              "type": "string"
+            },
+            "page_size": {
+              "type": "string"
+            },
+            "database": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "q",
+            "page",
+            "page_size",
+            "database"
+          ],
+          "additionalProperties": false
+        },
+        "outcomes": [
+          {
+            "outcome_id": "search_patents_result",
+            "class": "success",
+            "output_schema": {
+              "type": "object",
+              "properties": {
+                "totalResults": {
+                  "type": "number"
+                },
+                "numFound": {
+                  "type": "number"
+                },
+                "page": {
+                  "type": "number"
+                },
+                "pageSize": {
+                  "type": "number"
+                },
+                "patents": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "guid": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "patentNumber": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "documentId": {
+                        "type": "string"
+                      },
+                      "title": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "datePublished": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "assignee": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        },
+                        "nullable": true
+                      },
+                      "applicant": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        },
+                        "nullable": true
+                      },
+                      "source": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "documentId",
+                      "source"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "totalResults",
+                "numFound",
+                "page",
+                "pageSize",
+                "patents"
+              ],
+              "additionalProperties": false
+            },
+            "cases": [
+              {
+                "case_id": "search_patents_ok",
+                "strategy_ids": [
+                  "search_patents_v1"
+                ],
+                "matcher": {
+                  "op": "all",
+                  "items": [
+                    {
+                      "op": "status_in",
+                      "values": [
+                        200
+                      ]
+                    },
+                    {
+                      "op": "body_kind",
+                      "value": "json_object"
+                    }
+                  ]
+                },
+                "projection": {
+                  "kind": "body"
+                },
+                "assertions": [],
+                "retry_after": null
+              }
+            ]
+          }
+        ],
+        "control": null,
+        "collection": null,
+        "strategies": [
+          {
+            "kind": "browser_page_script",
+            "strategy_id": "search_patents_v1",
+            "url": {
+              "op": "literal",
+              "value": "https://ppubs.uspto.gov/pubwebapp/"
+            },
+            "wait": {
+              "kind": "dom_content_loaded"
+            },
+            "interaction": null,
+            "program": {
+              "source": "async (args) => JSON.parse(await (async (args) => { function cleanHtml(s){if(typeof s!=='string')return s;const d=document.createElement('div');d.innerHTML=s;return (d.textContent||d.innerText||'').trim();}const q=args.q;const pageParsed=parseInt(args.page,10);const page=Number.isFinite(pageParsed)?Math.max(0,pageParsed):0;const psParsed=parseInt(args.page_size,10);const pageSize=Number.isFinite(psParsed)?Math.min(Math.max(1,psParsed),25):20;const dbRaw=args.database;const database=(dbRaw&&typeof dbRaw==='string'&&dbRaw.indexOf('{{')===-1)?dbRaw:'USPAT';const sr=await fetch('/api/users/me/session',{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},credentials:'include',body:'-1'});const token=sr.headers.get('x-access-token');const sj=await sr.json();const caseId=sj.userCase.caseId;const body={start:page*pageSize,pageCount:pageSize,sort:'date_publ desc',docFamilyFiltering:'familyIdFiltering',searchType:1,familyIdEnglishOnly:true,familyIdFirstPreferred:'US-PGPUB',familyIdSecondPreferred:'USPAT',familyIdThirdPreferred:'FPRS',showDocPerFamilyPref:'showEnglish',queryId:0,tagDocSearch:false,query:{anchorDocIds:null,querySource:'brs',caseId:caseId,hl_snippets:'2',op:'OR',q:q,queryName:q,highlights:'0',qt:'brs',spellCheck:false,viewName:'tile',plurals:true,britishEquivalents:true,databaseFilters:[{databaseName:database,countryCodes:[]}],searchType:1,ignorePersist:true,userEnteredQuery:q}};const res=await fetch('/api/searches/searchWithBeFamily',{method:'POST',headers:{'Content-Type':'application/json; charset=UTF-8','x-access-token':token,'X-Requested-With':'XMLHttpRequest'},credentials:'include',body:JSON.stringify(body)});const rj=await res.json();const patents=(rj.patents||[]).map(p=>({guid:p.guid,patentNumber:p.publicationReferenceDocumentNumber,documentId:p.documentId,title:cleanHtml(p.inventionTitle),datePublished:p.datePublished,assignee:(p.assigneeName||[]).map(cleanHtml),applicant:(p.applicantName||[]).map(cleanHtml),source:p.type}));return JSON.stringify({totalResults:rj.totalResults,numFound:rj.numFound,page:page,pageSize:pageSize,patents:patents}); })(args))",
+              "source_digest": null,
+              "arguments": {
+                "op": "object",
+                "fields": {
+                  "q": {
+                    "op": "to_string",
+                    "value": {
+                      "op": "input",
+                      "pointer": "/q"
+                    }
+                  },
+                  "page": {
+                    "op": "to_string",
+                    "value": {
+                      "op": "input",
+                      "pointer": "/page"
+                    }
+                  },
+                  "page_size": {
+                    "op": "to_string",
+                    "value": {
+                      "op": "input",
+                      "pointer": "/page_size"
+                    }
+                  },
+                  "database": {
+                    "op": "to_string",
+                    "value": {
+                      "op": "input",
+                      "pointer": "/database"
+                    }
+                  }
+                }
+              },
+              "result_shape": {
+                "kind": "object",
+                "required_keys": []
+              },
+              "expect": {
+                "wait": null,
+                "egress_rule_ids": [
+                  "page_script_api_searches_searchwithbefamily",
+                  "page_script_api_users_me_session"
+                ],
+                "minimum_matching_requests": 0,
+                "maximum_matching_requests": 12
+              },
+              "request_body_limits": {
+                "max_encoded_request_body_bytes_per_script": 32768,
+                "max_single_request_body_bytes": 16384,
+                "max_encoded_request_body_bytes_by_rule": {
+                  "page_script_api_users_me_session": 16384,
+                  "page_script_api_searches_searchwithbefamily": 16384
+                }
+              }
+            },
+            "prerequisites": [],
+            "replay": "safe_read"
+          }
+        ]
+      },
+      "list_assignee_patents": {
+        "description": "Patents assigned to one organisation with title and date.",
+        "visibility": "public",
+        "effect": "read",
+        "authentication": {
+          "mode": "none"
+        },
+        "request_origins": [],
+        "navigation_origins": [
+          "https://ppubs.uspto.gov"
+        ],
+        "origin_traffic_policies": [
+          {
+            "origin": "https://ppubs.uspto.gov",
+            "max_concurrency": 1,
+            "requests_per_second": 1,
+            "burst": 1,
+            "min_delay_ms": 1000,
+            "max_redirect_hops": 2,
+            "circuit_breaker": {
+              "transient_failure_threshold": 2,
+              "transient_window_ms": 30000,
+              "cooldown_ms": 60000
+            }
+          }
+        ],
+        "browser_resources": {
+          "egress_rules": [
+            {
+              "rule_id": "navigation_pubwebapp",
+              "phase": "navigation",
+              "origin": "https://ppubs.uspto.gov",
+              "methods": [
+                "GET"
+              ],
+              "route": {
+                "path": {
+                  "kind": "exact",
+                  "value": "/pubwebapp/"
+                },
+                "query": {
+                  "kind": "none"
+                }
+              },
+              "resource_types": [
+                "document"
+              ],
+              "max_requests": 4,
+              "max_encoded_request_body_bytes": 0,
+              "max_encoded_response_bytes": 8388608
+            },
+            {
+              "rule_id": "page_script_api_searches_searchwithbefamily",
+              "phase": "page_script",
+              "origin": "https://ppubs.uspto.gov",
+              "methods": [
+                "POST"
+              ],
+              "route": {
+                "path": {
+                  "kind": "exact",
+                  "value": "/api/searches/searchWithBeFamily"
+                },
+                "query": {
+                  "kind": "none"
+                }
+              },
+              "resource_types": [
+                "fetch",
+                "xhr"
+              ],
+              "max_requests": 6,
+              "max_encoded_request_body_bytes": 16384,
+              "max_encoded_response_bytes": 8388608
+            },
+            {
+              "rule_id": "page_script_api_users_me_session",
+              "phase": "page_script",
+              "origin": "https://ppubs.uspto.gov",
+              "methods": [
+                "POST"
+              ],
+              "route": {
+                "path": {
+                  "kind": "exact",
+                  "value": "/api/users/me/session"
+                },
+                "query": {
+                  "kind": "none"
+                }
+              },
+              "resource_types": [
+                "fetch",
+                "xhr"
+              ],
+              "max_requests": 6,
+              "max_encoded_request_body_bytes": 16384,
+              "max_encoded_response_bytes": 8388608
+            }
+          ],
+          "max_requests_per_browser_task": 16,
+          "max_encoded_request_body_bytes_per_browser_task": 32768,
+          "max_encoded_response_bytes_per_browser_task": 33554432,
+          "max_proxy_wire_bytes_per_browser_task": 67108864,
+          "max_single_request_body_bytes": 16384,
+          "max_single_response_bytes": 8388608,
+          "service_workers": "block",
+          "downloads": "block",
+          "popups": "block",
+          "websockets": "block",
+          "webtransport": "block",
+          "webrtc_direct_egress": "block",
+          "browser_cache": "block"
+        },
+        "max_target_requests_per_call": 16,
+        "max_encoded_outcome_bytes": 8192,
+        "call_timeouts": {
+          "per_request_timeout_ms": 30000,
+          "total_timeout_ms": 90000
+        },
+        "call_retry_policy": {
+          "max_retries": 0,
+          "on": [],
+          "base_delay_ms": 100,
+          "max_delay_ms": 100,
+          "jitter_ratio": 0,
+          "honor_structural_retry_after": false
+        },
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "assignee": {
+              "type": "string"
+            },
+            "page": {
+              "type": "string"
+            },
+            "page_size": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "assignee",
+            "page",
+            "page_size"
+          ],
+          "additionalProperties": false
+        },
+        "outcomes": [
+          {
+            "outcome_id": "list_assignee_patents_result",
+            "class": "success",
+            "output_schema": {
+              "type": "object",
+              "properties": {
+                "assignee": {
+                  "type": "string"
+                },
+                "totalMatchingFamilies": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "page": {
+                  "type": "number"
+                },
+                "pageSize": {
+                  "type": "number"
+                },
+                "returned": {
+                  "type": "number"
+                },
+                "patents": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "guid": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "patentNumber": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "documentId": {
+                        "type": "string"
+                      },
+                      "title": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "datePublished": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "assignee": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        },
+                        "nullable": true
+                      }
+                    },
+                    "required": [
+                      "documentId"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "assignee",
+                "page",
+                "pageSize",
+                "returned",
+                "patents"
+              ],
+              "additionalProperties": false
+            },
+            "cases": [
+              {
+                "case_id": "list_assignee_patents_ok",
+                "strategy_ids": [
+                  "list_assignee_patents_v1"
+                ],
+                "matcher": {
+                  "op": "all",
+                  "items": [
+                    {
+                      "op": "status_in",
+                      "values": [
+                        200
+                      ]
+                    },
+                    {
+                      "op": "body_kind",
+                      "value": "json_object"
+                    }
+                  ]
+                },
+                "projection": {
+                  "kind": "body"
+                },
+                "assertions": [],
+                "retry_after": null
+              }
+            ]
+          }
+        ],
+        "control": null,
+        "collection": null,
+        "strategies": [
+          {
+            "kind": "browser_page_script",
+            "strategy_id": "list_assignee_patents_v1",
+            "url": {
+              "op": "literal",
+              "value": "https://ppubs.uspto.gov/pubwebapp/"
+            },
+            "wait": {
+              "kind": "dom_content_loaded"
+            },
+            "interaction": null,
+            "program": {
+              "source": "async (args) => JSON.parse(await (async (args) => { function cleanHtml(s){if(typeof s!=='string')return s;const d=document.createElement('div');d.innerHTML=s;return (d.textContent||d.innerText||'').trim();}\nconst orgRaw=String(args.assignee||'').trim();\nif(!orgRaw){throw new Error('assignee is required');}\nconst DQ=String.fromCharCode(34);\nconst org=orgRaw.split(DQ).join('');\nconst q=JSON.stringify(org)+'.as.';\nconst pageParsed=parseInt(args.page,10);\nconst page=Number.isFinite(pageParsed)?Math.max(0,pageParsed):0;\nconst psParsed=parseInt(args.page_size,10);\nconst pageSize=Number.isFinite(psParsed)?Math.min(Math.max(1,psParsed),25):20;\nconst sr=await fetch('/api/users/me/session',{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},credentials:'include',body:'-1'});\nconst token=sr.headers.get('x-access-token');\nconst sj=await sr.json();\nconst caseId=sj.userCase.caseId;\nconst body={start:page*pageSize,pageCount:pageSize,sort:'date_publ desc',docFamilyFiltering:'familyIdFiltering',searchType:1,familyIdEnglishOnly:true,familyIdFirstPreferred:'US-PGPUB',familyIdSecondPreferred:'USPAT',familyIdThirdPreferred:'FPRS',showDocPerFamilyPref:'showEnglish',queryId:0,tagDocSearch:false,query:{anchorDocIds:null,querySource:'brs',caseId:caseId,hl_snippets:'2',op:'OR',q:q,queryName:q,highlights:'0',qt:'brs',spellCheck:false,viewName:'tile',plurals:true,britishEquivalents:true,databaseFilters:[{databaseName:'USPAT',countryCodes:[]}],searchType:1,ignorePersist:true,userEnteredQuery:q}};\nconst res=await fetch('/api/searches/searchWithBeFamily',{method:'POST',headers:{'Content-Type':'application/json; charset=UTF-8','x-access-token':token,'X-Requested-With':'XMLHttpRequest'},credentials:'include',body:JSON.stringify(body)});\nconst rj=await res.json();\nconst patents=(rj.patents||[]).map(p=>({guid:p.guid,patentNumber:p.publicationReferenceDocumentNumber,documentId:p.documentId,title:cleanHtml(p.inventionTitle),datePublished:p.datePublished,assignee:(p.assigneeName||[]).map(cleanHtml)}));\nreturn JSON.stringify({assignee:org,totalMatchingFamilies:rj.numberOfFamilies,page:page,pageSize:pageSize,returned:patents.length,patents:patents}); })(args))",
+              "source_digest": null,
+              "arguments": {
+                "op": "object",
+                "fields": {
+                  "assignee": {
+                    "op": "to_string",
+                    "value": {
+                      "op": "input",
+                      "pointer": "/assignee"
+                    }
+                  },
+                  "page": {
+                    "op": "to_string",
+                    "value": {
+                      "op": "input",
+                      "pointer": "/page"
+                    }
+                  },
+                  "page_size": {
+                    "op": "to_string",
+                    "value": {
+                      "op": "input",
+                      "pointer": "/page_size"
+                    }
+                  }
+                }
+              },
+              "result_shape": {
+                "kind": "object",
+                "required_keys": []
+              },
+              "expect": {
+                "wait": null,
+                "egress_rule_ids": [
+                  "page_script_api_searches_searchwithbefamily",
+                  "page_script_api_users_me_session"
+                ],
+                "minimum_matching_requests": 0,
+                "maximum_matching_requests": 12
+              },
+              "request_body_limits": {
+                "max_encoded_request_body_bytes_per_script": 32768,
+                "max_single_request_body_bytes": 16384,
+                "max_encoded_request_body_bytes_by_rule": {
+                  "page_script_api_users_me_session": 16384,
+                  "page_script_api_searches_searchwithbefamily": 16384
+                }
+              }
+            },
+            "prerequisites": [],
+            "replay": "safe_read"
+          }
+        ]
+      },
+      "get_patent_details": {
+        "description": "One patent with title, abstract, inventors, assignee, claims count and dates.",
+        "visibility": "public",
+        "effect": "read",
+        "authentication": {
+          "mode": "none"
+        },
+        "request_origins": [],
+        "navigation_origins": [
+          "https://ppubs.uspto.gov"
+        ],
+        "origin_traffic_policies": [
+          {
+            "origin": "https://ppubs.uspto.gov",
+            "max_concurrency": 1,
+            "requests_per_second": 1,
+            "burst": 1,
+            "min_delay_ms": 1000,
+            "max_redirect_hops": 2,
+            "circuit_breaker": {
+              "transient_failure_threshold": 2,
+              "transient_window_ms": 30000,
+              "cooldown_ms": 60000
+            }
+          }
+        ],
+        "browser_resources": {
+          "egress_rules": [
+            {
+              "rule_id": "navigation_pubwebapp",
+              "phase": "navigation",
+              "origin": "https://ppubs.uspto.gov",
+              "methods": [
+                "GET"
+              ],
+              "route": {
+                "path": {
+                  "kind": "exact",
+                  "value": "/pubwebapp/"
+                },
+                "query": {
+                  "kind": "none"
+                }
+              },
+              "resource_types": [
+                "document"
+              ],
+              "max_requests": 4,
+              "max_encoded_request_body_bytes": 0,
+              "max_encoded_response_bytes": 8388608
+            },
+            {
+              "rule_id": "page_script_api_patents_highlight_us",
+              "phase": "page_script",
+              "origin": "https://ppubs.uspto.gov",
+              "methods": [
+                "GET"
+              ],
+              "route": {
+                "path": {
+                  "kind": "prefix",
+                  "value": "/api/patents/highlight/US-"
+                },
+                "query": {
+                  "kind": "keys",
+                  "required": [],
+                  "allowed": [
+                    "includeSections",
+                    "queryId",
+                    "source",
+                    "uniqueId"
+                  ]
+                }
+              },
+              "resource_types": [
+                "fetch",
+                "xhr"
+              ],
+              "max_requests": 6,
+              "max_encoded_request_body_bytes": 0,
+              "max_encoded_response_bytes": 8388608
+            },
+            {
+              "rule_id": "page_script_api_searches_counts",
+              "phase": "page_script",
+              "origin": "https://ppubs.uspto.gov",
+              "methods": [
+                "POST"
+              ],
+              "route": {
+                "path": {
+                  "kind": "exact",
+                  "value": "/api/searches/counts"
+                },
+                "query": {
+                  "kind": "none"
+                }
+              },
+              "resource_types": [
+                "fetch",
+                "xhr"
+              ],
+              "max_requests": 6,
+              "max_encoded_request_body_bytes": 16384,
+              "max_encoded_response_bytes": 8388608
+            },
+            {
+              "rule_id": "page_script_api_searches_searchwithbefamily",
+              "phase": "page_script",
+              "origin": "https://ppubs.uspto.gov",
+              "methods": [
+                "POST"
+              ],
+              "route": {
+                "path": {
+                  "kind": "exact",
+                  "value": "/api/searches/searchWithBeFamily"
+                },
+                "query": {
+                  "kind": "none"
+                }
+              },
+              "resource_types": [
+                "fetch",
+                "xhr"
+              ],
+              "max_requests": 6,
+              "max_encoded_request_body_bytes": 16384,
+              "max_encoded_response_bytes": 8388608
+            },
+            {
+              "rule_id": "page_script_api_users_me_session",
+              "phase": "page_script",
+              "origin": "https://ppubs.uspto.gov",
+              "methods": [
+                "POST"
+              ],
+              "route": {
+                "path": {
+                  "kind": "exact",
+                  "value": "/api/users/me/session"
+                },
+                "query": {
+                  "kind": "none"
+                }
+              },
+              "resource_types": [
+                "fetch",
+                "xhr"
+              ],
+              "max_requests": 6,
+              "max_encoded_request_body_bytes": 16384,
+              "max_encoded_response_bytes": 8388608
+            }
+          ],
+          "max_requests_per_browser_task": 28,
+          "max_encoded_request_body_bytes_per_browser_task": 49152,
+          "max_encoded_response_bytes_per_browser_task": 33554432,
+          "max_proxy_wire_bytes_per_browser_task": 67108864,
+          "max_single_request_body_bytes": 16384,
+          "max_single_response_bytes": 8388608,
+          "service_workers": "block",
+          "downloads": "block",
+          "popups": "block",
+          "websockets": "block",
+          "webtransport": "block",
+          "webrtc_direct_egress": "block",
+          "browser_cache": "block"
+        },
+        "max_target_requests_per_call": 28,
+        "max_encoded_outcome_bytes": 4096,
+        "call_timeouts": {
+          "per_request_timeout_ms": 30000,
+          "total_timeout_ms": 90000
+        },
+        "call_retry_policy": {
+          "max_retries": 0,
+          "on": [],
+          "base_delay_ms": 100,
+          "max_delay_ms": 100,
+          "jitter_ratio": 0,
+          "honor_structural_retry_after": false
+        },
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "patentNumber": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "patentNumber"
+          ],
+          "additionalProperties": false
+        },
+        "outcomes": [
+          {
+            "outcome_id": "get_patent_details_result",
+            "class": "success",
+            "output_schema": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "abstract": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "inventors": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "nullable": true
+                },
+                "assignee": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "nullable": true
+                },
+                "claimsCount": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "datePublished": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "applicationFilingDate": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "nullable": true
+                },
+                "guid": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "compositeId": {
+                  "type": "string"
+                },
+                "familyIdentifierCur": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "documentId": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "compositeId",
+                "documentId"
+              ],
+              "additionalProperties": false
+            },
+            "cases": [
+              {
+                "case_id": "get_patent_details_ok",
+                "strategy_ids": [
+                  "get_patent_details_v1"
+                ],
+                "matcher": {
+                  "op": "all",
+                  "items": [
+                    {
+                      "op": "status_in",
+                      "values": [
+                        200
+                      ]
+                    },
+                    {
+                      "op": "body_kind",
+                      "value": "json_object"
+                    }
+                  ]
+                },
+                "projection": {
+                  "kind": "body"
+                },
+                "assertions": [],
+                "retry_after": null
+              }
+            ]
+          }
+        ],
+        "control": null,
+        "collection": null,
+        "strategies": [
+          {
+            "kind": "browser_page_script",
+            "strategy_id": "get_patent_details_v1",
+            "url": {
+              "op": "literal",
+              "value": "https://ppubs.uspto.gov/pubwebapp/"
+            },
+            "wait": {
+              "kind": "dom_content_loaded"
+            },
+            "interaction": null,
+            "program": {
+              "source": "async (args) => JSON.parse(await (async (args) => { const pn = args.patentNumber; const sr = await fetch('/api/users/me/session', {method:'POST', headers:{'Content-Type':'text/plain;charset=UTF-8'}, body:'-1', credentials:'include'}); const token = sr.headers.get('x-access-token'); const sj = await sr.json(); const caseId = sj.userCase.caseId; const q = '\"' + pn + '\".pn.'; const queryBase = {anchorDocIds:null,querySource:'brs',caseId,hl_snippets:'2',op:'OR',q,queryName:q,highlights:'1',qt:'brs',spellCheck:false,viewName:'tile',plurals:true,britishEquivalents:true,databaseFilters:[{databaseName:'US-PGPUB',countryCodes:[]},{databaseName:'USPAT',countryCodes:[]},{databaseName:'USOCR',countryCodes:[]}],searchType:1,userEnteredQuery:q}; const searchQuery = Object.assign({}, queryBase, {ignorePersist:true}); const searchBody = {start:0,pageCount:1,sort:'date_publ desc',docFamilyFiltering:'familyIdFiltering',searchType:1,familyIdEnglishOnly:true,familyIdFirstPreferred:'US-PGPUB',familyIdSecondPreferred:'USPAT',familyIdThirdPreferred:'FPRS',showDocPerFamilyPref:'showEnglish',queryId:0,tagDocSearch:false,query:searchQuery}; const sRes = await fetch('/api/searches/searchWithBeFamily', {method:'POST', headers:{'Content-Type':'application/json; charset=UTF-8','X-Requested-With':'XMLHttpRequest','x-access-token': token}, credentials:'include', body: JSON.stringify(searchBody)}); const sj2 = await sRes.json(); if (!sj2.patents || !sj2.patents.length) { throw new Error('no patent found for PN ' + pn); } const p = sj2.patents[0]; const guid = p.guid; const source = p.type; const countsQuery = Object.assign({}, queryBase, {ignorePersist:false}); const cRes = await fetch('/api/searches/counts', {method:'POST', headers:{'Content-Type':'application/json; charset=UTF-8','X-Requested-With':'XMLHttpRequest','x-access-token': token}, credentials:'include', body: JSON.stringify(countsQuery)}); const cj = await cRes.json(); const queryId = cj.id; const hUrl = '/api/patents/highlight/' + encodeURIComponent(guid) + '?queryId=' + queryId + '&source=' + source + '&includeSections=true&uniqueId='; const hRes = await fetch(hUrl, {headers:{'x-access-token': token,'X-Requested-With':'XMLHttpRequest','Content-Type':'application/json; charset=UTF-8'}, credentials:'include'}); const hj = await hRes.json(); const out = {title: hj.inventionTitle, abstract: hj.abstractHtml, inventors: hj.inventorsName, assignee: hj.assigneeName, claimsCount: hj.numberOfClaims, datePublished: hj.datePublished, applicationFilingDate: hj.applicationFilingDate, guid: hj.guid, compositeId: hj.compositeId, familyIdentifierCur: hj.familyIdentifierCur, documentId: hj.documentId}; return JSON.stringify(out); })(args))",
+              "source_digest": null,
+              "arguments": {
+                "op": "object",
+                "fields": {
+                  "patentNumber": {
+                    "op": "to_string",
+                    "value": {
+                      "op": "input",
+                      "pointer": "/patentNumber"
+                    }
+                  }
+                }
+              },
+              "result_shape": {
+                "kind": "object",
+                "required_keys": []
+              },
+              "expect": {
+                "wait": null,
+                "egress_rule_ids": [
+                  "page_script_api_patents_highlight_us",
+                  "page_script_api_searches_counts",
+                  "page_script_api_searches_searchwithbefamily",
+                  "page_script_api_users_me_session"
+                ],
+                "minimum_matching_requests": 0,
+                "maximum_matching_requests": 24
+              },
+              "request_body_limits": {
+                "max_encoded_request_body_bytes_per_script": 49152,
+                "max_single_request_body_bytes": 16384,
+                "max_encoded_request_body_bytes_by_rule": {
+                  "page_script_api_users_me_session": 16384,
+                  "page_script_api_searches_searchwithbefamily": 16384,
+                  "page_script_api_searches_counts": 16384,
+                  "page_script_api_patents_highlight_us": 0
+                }
+              }
+            },
+            "prerequisites": [],
+            "replay": "safe_read"
+          }
+        ]
+      }
+    }
+  }
+}

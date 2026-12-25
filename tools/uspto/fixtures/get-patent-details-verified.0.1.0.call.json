@@ -1,0 +1,71 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "call",
+  "version": "0.1.0",
+  "capability": "get_patent_details",
+  "input": {
+    "patentNumber": "10000000"
+  },
+  "responses": [
+    {
+      "strategy_id": "get_patent_details_v1",
+      "response": {
+        "status": 200,
+        "headers": {},
+        "media_type": "application/json",
+        "body_kind": "json_object",
+        "body": {
+          "title": "Coherent LADAR using intra-pixel quadrature detection",
+          "abstract": "A frequency modulated (coherent) laser detection and ranging system includes a read-out integrated circuit formed with a two-dimensional array of detector elements each including a photosensitive region receiving both return light reflected from a target and light from a local oscillator, and local processing circuitry sampling the output of the photosensitive region four times during each sample period clock cycle to obtain quadrature components. A data bus coupled to one or more outputs of each of the detector elements receives the quadrature components from each of the detector elements for each sample period and serializes the received quadrature components. A processor coupled to the data bus receives the serialized quadrature components and determines an amplitude and a phase for at least one interfering frequency corresponding to interference between the return light and the local oscillator light using the quadrature components.",
+          "inventors": [
+            "Marron; Joseph"
+          ],
+          "assignee": [
+            "Raytheon Company"
+          ],
+          "claimsCount": "20",
+          "datePublished": "2018-06-19T00:00:00Z",
+          "applicationFilingDate": [
+            "2015-03-10T00:00:00Z"
+          ],
+          "guid": "US-10000000-B2",
+          "compositeId": "55456961!US-US-10000000",
+          "familyIdentifierCur": 55456961,
+          "documentId": "US 10000000 B2"
+        },
+        "target_requests": 5
+      }
+    }
+  ],
+  "expected": {
+    "result": {
+      "kind": "outcome",
+      "outcome_id": "get_patent_details_result",
+      "outcome_class": "success",
+      "case_id": "get_patent_details_ok",
+      "data": {
+        "title": "Coherent LADAR using intra-pixel quadrature detection",
+        "abstract": "A frequency modulated (coherent) laser detection and ranging system includes a read-out integrated circuit formed with a two-dimensional array of detector elements each including a photosensitive region receiving both return light reflected from a target and light from a local oscillator, and local processing circuitry sampling the output of the photosensitive region four times during each sample period clock cycle to obtain quadrature components. A data bus coupled to one or more outputs of each of the detector elements receives the quadrature components from each of the detector elements for each sample period and serializes the received quadrature components. A processor coupled to the data bus receives the serialized quadrature components and determines an amplitude and a phase for at least one interfering frequency corresponding to interference between the return light and the local oscillator light using the quadrature components.",
+        "inventors": [
+          "Marron; Joseph"
+        ],
+        "assignee": [
+          "Raytheon Company"
+        ],
+        "claimsCount": "20",
+        "datePublished": "2018-06-19T00:00:00Z",
+        "applicationFilingDate": [
+          "2015-03-10T00:00:00Z"
+        ],
+        "guid": "US-10000000-B2",
+        "compositeId": "55456961!US-US-10000000",
+        "familyIdentifierCur": 55456961,
+        "documentId": "US 10000000 B2"
+      },
+      "retry_after_ms": null,
+      "attempts": 5
+    }
+  },
+  "caller_bounds": null,
+  "input_mode_id": null
+}

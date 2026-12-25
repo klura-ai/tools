@@ -1,7 +1,7 @@
 {
   "fixture_schema_version": 1,
   "kind": "call",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "capability": "search_patents",
   "input": {
     "q": "solar panel",
@@ -18,290 +18,246 @@
         "media_type": "application/json",
         "body_kind": "json_object",
         "body": {
-          "totalResults": 20,
-          "numFound": 20,
+          "numFound": 74765,
           "page": 0,
           "pageSize": 20,
           "patents": [
             {
-              "guid": "US-12751625-B1",
-              "patentNumber": "12751625",
-              "documentId": "US 12751625 B1",
-              "title": "Embedded marker system and method for surface biopsy procedures and benign, malignant and suspicious lesions",
-              "datePublished": "2026-10-06T00:00:00Z",
+              "applicant": [],
               "assignee": [
-                "INTRADERM, LLC"
+                "Safety Technologies, Inc."
               ],
-              "applicant": [
-                "INTRADERM, LLC"
-              ],
-              "source": "USPAT"
+              "datePublished": "2026-12-22T00:00:00Z",
+              "documentId": "US 12837423 B1",
+              "guid": "US-12837423-B1",
+              "patentNumber": "12837423",
+              "source": "USPAT",
+              "title": "Tandem automated flagger trailer hitch coupling"
             },
             {
-              "guid": "US-12755819-B1",
-              "patentNumber": "12755819",
-              "documentId": "US 12755819 B1",
-              "title": "Macrophage activation syndromes severity prediction",
-              "datePublished": "2026-10-06T00:00:00Z",
+              "applicant": [],
               "assignee": [
-                "Cerner Innovation, Inc."
+                "United Services Automobile Association (USAA)"
               ],
-              "applicant": [
-                "CERNER INNOVATION, INC."
-              ],
-              "source": "USPAT"
+              "datePublished": "2026-12-22T00:00:00Z",
+              "documentId": "US 12836838 B1",
+              "guid": "US-12836838-B1",
+              "patentNumber": "12836838",
+              "source": "USPAT",
+              "title": "Automatic cash balancing using canister exchange hubs"
             },
             {
-              "guid": "US-12754304-B1",
-              "patentNumber": "12754304",
-              "documentId": "US 12754304 B1",
-              "title": "Postprocessing based high resolution RF systems",
-              "datePublished": "2026-10-06T00:00:00Z",
-              "assignee": [
-                "Scidea Research, Inc."
-              ],
-              "applicant": [
-                "Scidea Research, Inc."
-              ],
-              "source": "USPAT"
-            },
-            {
-              "guid": "US-12754972-B1",
-              "patentNumber": "12754972",
-              "documentId": "US 12754972 B1",
-              "title": "Machine learning modeling of software installation usage",
-              "datePublished": "2026-10-06T00:00:00Z",
-              "assignee": [
-                "Cisco Technology, Inc."
-              ],
-              "applicant": [
-                "Splunk Inc."
-              ],
-              "source": "USPAT"
-            },
-            {
-              "guid": "US-12754769-B1",
-              "patentNumber": "12754769",
-              "documentId": "US 12754769 B1",
-              "title": "Automated partitioning for one or more neural networks",
-              "datePublished": "2026-10-06T00:00:00Z",
-              "assignee": [
-                "NVIDIA Corporation"
-              ],
-              "applicant": [
-                "Nvidia Corporation"
-              ],
-              "source": "USPAT"
-            },
-            {
-              "guid": "US-12757358-B1",
-              "patentNumber": "12757358",
-              "documentId": "US 12757358 B1",
-              "title": "Data center cooling system using one or more cooling loops",
-              "datePublished": "2026-10-06T00:00:00Z",
-              "assignee": [
-                "NVIDIA Corporation"
-              ],
-              "applicant": [
-                "NVIDIA Corporation"
-              ],
-              "source": "USPAT"
-            },
-            {
-              "guid": "US-12755078-B1",
-              "patentNumber": "12755078",
-              "documentId": "US 12755078 B1",
-              "title": "Helper assertion guidance for circuit design verification",
-              "datePublished": "2026-10-06T00:00:00Z",
-              "assignee": [
-                "Cadence Design Systems, Inc."
-              ],
-              "applicant": [
-                "Cadence Design Systems, Inc."
-              ],
-              "source": "USPAT"
-            },
-            {
-              "guid": "US-12752964-B1",
-              "patentNumber": "12752964",
-              "documentId": "US 12752964 B1",
-              "title": "Standing tote with stacking or sliding lid",
-              "datePublished": "2026-10-06T00:00:00Z",
-              "assignee": [
-                "Packit, LLC"
-              ],
-              "applicant": [
-                "Packit, LLC"
-              ],
-              "source": "USPAT"
-            },
-            {
-              "guid": "US-12755201-B1",
-              "patentNumber": "12755201",
-              "documentId": "US 12755201 B1",
-              "title": "Training machine learning models using privacy preserving fairness regularization",
-              "datePublished": "2026-10-06T00:00:00Z",
+              "applicant": [],
               "assignee": [
                 "Amazon Technologies, Inc."
               ],
-              "applicant": [
-                "Amazon Technologies, Inc."
-              ],
-              "source": "USPAT"
+              "datePublished": "2026-12-22T00:00:00Z",
+              "documentId": "US 12840031 B1",
+              "guid": "US-12840031-B1",
+              "patentNumber": "12840031",
+              "source": "USPAT",
+              "title": "Acoustic event detection model selection"
             },
             {
-              "guid": "US-12754443-B1",
-              "patentNumber": "12754443",
-              "documentId": "US 12754443 B1",
-              "title": "Rapidly reversible and wavelength-tunable photochromic compositions, systems, and methods",
-              "datePublished": "2026-10-06T00:00:00Z",
+              "applicant": [],
               "assignee": [
-                "HRL Laboratories, LLC"
+                "Aurora Operations, Inc."
               ],
-              "applicant": [
-                "HRL Laboratories, LLC"
-              ],
-              "source": "USPAT"
+              "datePublished": "2026-12-22T00:00:00Z",
+              "documentId": "US 12838614 B1",
+              "guid": "US-12838614-B1",
+              "patentNumber": "12838614",
+              "source": "USPAT",
+              "title": "Autonomous vehicle remote teleoperations system with scenario selection"
             },
             {
-              "guid": "US-12754761-B1",
-              "patentNumber": "12754761",
-              "documentId": "US 12754761 B1",
-              "title": "Workflow orchestration based on idempotent activities and read-only activities",
-              "datePublished": "2026-10-06T00:00:00Z",
+              "applicant": [],
               "assignee": [
-                "STRIPE, LLC"
+                "Space Exploration Technologies Corp."
               ],
-              "applicant": [
-                "STRIPE, LLC"
-              ],
-              "source": "USPAT"
+              "datePublished": "2026-12-22T00:00:00Z",
+              "documentId": "US 12836748 B1",
+              "guid": "US-12836748-B1",
+              "patentNumber": "12836748",
+              "source": "USPAT",
+              "title": "Component attachment system for a spacecraft"
             },
             {
-              "guid": "US-12754424-B1",
-              "patentNumber": "12754424",
-              "documentId": "US 12754424 B1",
-              "title": "Display devices with one-dimensional pupil replication",
-              "datePublished": "2026-10-06T00:00:00Z",
+              "applicant": [],
               "assignee": [
-                "Apple Inc."
+                "Brunswick Corporation"
               ],
-              "applicant": [
-                "Apple Inc."
-              ],
-              "source": "USPAT"
+              "datePublished": "2026-12-22T00:00:00Z",
+              "documentId": "US 12836680 B1",
+              "guid": "US-12836680-B1",
+              "patentNumber": "12836680",
+              "source": "USPAT",
+              "title": "Storage systems for supplementing power for a marine vessel"
             },
             {
-              "guid": "US-RE51060-E",
-              "patentNumber": "RE51060",
-              "documentId": "US RE51060 E",
-              "title": "System providing faster and more efficient data communication",
-              "datePublished": "2026-10-06T00:00:00Z",
+              "applicant": [],
               "assignee": [
-                "BRIGHT DATA LTD."
+                "Emission Free Generators, Inc."
               ],
-              "applicant": [
-                "Bright Data Ltd."
-              ],
-              "source": "USPAT"
+              "datePublished": "2026-12-22T00:00:00Z",
+              "documentId": "US 12840266 B1",
+              "guid": "US-12840266-B1",
+              "patentNumber": "12840266",
+              "source": "USPAT",
+              "title": "Apparatus for generating electricity"
             },
             {
-              "guid": "US-12752169-B1",
-              "patentNumber": "12752169",
-              "documentId": "US 12752169 B1",
-              "title": "Swim stage trainer",
-              "datePublished": "2026-10-06T00:00:00Z",
+              "applicant": [],
+              "assignee": [
+                "Cornerstone Research Group, Inc."
+              ],
+              "datePublished": "2026-12-22T00:00:00Z",
+              "documentId": "US 12837694 B1",
+              "guid": "US-12837694-B1",
+              "patentNumber": "12837694",
+              "source": "USPAT",
+              "title": "Dust tolerant reversible joining device and method"
+            },
+            {
+              "applicant": [],
+              "assignee": [
+                "Cornerstone Research Group, Inc."
+              ],
+              "datePublished": "2026-12-22T00:00:00Z",
+              "documentId": "US 12837695 B1",
+              "guid": "US-12837695-B1",
+              "patentNumber": "12837695",
+              "source": "USPAT",
+              "title": "Reversible joining device and method"
+            },
+            {
+              "applicant": [],
               "assignee": [],
-              "applicant": [
-                "Trombetta; Todd"
-              ],
-              "source": "USPAT"
+              "datePublished": "2026-12-22T00:00:00Z",
+              "documentId": "US 12839485 B1",
+              "guid": "US-12839485-B1",
+              "patentNumber": "12839485",
+              "source": "USPAT",
+              "title": "Smart automated waste sorting system"
             },
             {
-              "guid": "US-12756104-B1",
-              "patentNumber": "12756104",
-              "documentId": "US 12756104 B1",
-              "title": "Low-profile magneto-electric dipole antenna",
-              "datePublished": "2026-10-06T00:00:00Z",
-              "assignee": [
-                "LOCKHEED MARTIN CORPORATION"
-              ],
-              "applicant": [
-                "Lockheed Martin Corporation"
-              ],
-              "source": "USPAT"
+              "applicant": [],
+              "assignee": [],
+              "datePublished": "2026-12-22T00:00:00Z",
+              "documentId": "US 12840561 B1",
+              "guid": "US-12840561-B1",
+              "patentNumber": "12840561",
+              "source": "USPAT",
+              "title": "Systems and methods for multi-turn contactless non current-transfer homopolar motor"
             },
             {
-              "guid": "US-12755513-B1",
-              "patentNumber": "12755513",
-              "documentId": "US 12755513 B1",
-              "title": "Non-product detection in smart shopping carts",
-              "datePublished": "2026-10-06T00:00:00Z",
+              "applicant": [],
               "assignee": [
-                "Amazon Technologies, Inc."
+                "King Fahd University of Petroleum and Minerals"
               ],
-              "applicant": [
-                "Amazon Technologies, Inc."
-              ],
-              "source": "USPAT"
+              "datePublished": "2026-12-22T00:00:00Z",
+              "documentId": "US 12837634 B1",
+              "guid": "US-12837634-B1",
+              "patentNumber": "12837634",
+              "source": "USPAT",
+              "title": "System and method for optimizing wind energy conversion using predictive wind speed data and an adaptive controller"
             },
             {
-              "guid": "US-12757255-B1",
-              "patentNumber": "12757255",
-              "documentId": "US 12757255 B1",
-              "title": "Network contention prediction",
-              "datePublished": "2026-10-06T00:00:00Z",
+              "applicant": [],
               "assignee": [
-                "NVIDIA Corporation"
+                "Guangzhou Kunpeng Cross-border E-commerce Co., Ltd."
               ],
-              "applicant": [
-                "NVIDIA Corporation"
-              ],
-              "source": "USPAT"
+              "datePublished": "2026-12-22T00:00:00Z",
+              "documentId": "US 12840618 B1",
+              "guid": "US-12840618-B1",
+              "patentNumber": "12840618",
+              "source": "USPAT",
+              "title": "Solar power generation device"
             },
             {
-              "guid": "US-12756150-B1",
-              "patentNumber": "12756150",
-              "documentId": "US 12756150 B1",
-              "title": "Ensemble light source",
-              "datePublished": "2026-10-06T00:00:00Z",
-              "assignee": [
-                "KYOCERA SLD Laser, Inc."
-              ],
-              "applicant": [
-                "KYOCERA SLD Laser, Inc."
-              ],
-              "source": "USPAT"
+              "applicant": [],
+              "assignee": [],
+              "datePublished": "2026-12-22T00:00:00Z",
+              "documentId": "US 12836407 B1",
+              "guid": "US-12836407-B1",
+              "patentNumber": "12836407",
+              "source": "USPAT",
+              "title": "Energy supplying system and method"
             },
             {
-              "guid": "US-12754602-B1",
-              "patentNumber": "12754602",
-              "documentId": "US 12754602 B1",
-              "title": "Unlocking XR glasses",
-              "datePublished": "2026-10-06T00:00:00Z",
+              "applicant": [],
               "assignee": [
-                "Snap Inc."
+                "UNITED ARAB EMIRATES UNIVERSITY"
               ],
-              "applicant": [
-                "Snap Inc."
-              ],
-              "source": "USPAT"
+              "datePublished": "2026-12-22T00:00:00Z",
+              "documentId": "US 12837924 B1",
+              "guid": "US-12837924-B1",
+              "patentNumber": "12837924",
+              "source": "USPAT",
+              "title": "Digital twin assisted radiative cooling system and method for auxiliary enclosures in concentrating solar power (CSP) plants"
             },
             {
-              "guid": "US-12752898-B1",
-              "patentNumber": "12752898",
-              "documentId": "US 12752898 B1",
-              "title": "Power systems and methods for controlling power for marine vessels",
-              "datePublished": "2026-10-06T00:00:00Z",
+              "applicant": [],
               "assignee": [
-                "Brunswick Corporation"
+                "U Scope Solutions Inc."
               ],
-              "applicant": [
-                "Brunswick Corporation"
+              "datePublished": "2026-12-22T00:00:00Z",
+              "documentId": "US 12839770 B1",
+              "guid": "US-12839770-B1",
+              "patentNumber": "12839770",
+              "source": "USPAT",
+              "title": "Dynamic property inspection platform with AI-generated hierarchical folder structures and multi-classifier photograph screening"
+            },
+            {
+              "applicant": [],
+              "assignee": [
+                "Alterno Pte. Ltd."
               ],
-              "source": "USPAT"
+              "datePublished": "2026-12-22T00:00:00Z",
+              "documentId": "US RE51156 E",
+              "guid": "US-RE51156-E",
+              "patentNumber": "RE51156",
+              "source": "USPAT",
+              "title": "Thermal storage batteries and thermal storage battery systems for drying agricultural and food products"
+            },
+            {
+              "applicant": [],
+              "assignee": [
+                "Caranda Holdings, LLC"
+              ],
+              "datePublished": "2026-12-22T00:00:00Z",
+              "documentId": "US 12835895 B1",
+              "guid": "US-12835895-B1",
+              "patentNumber": "12835895",
+              "source": "USPAT",
+              "title": "Apparatus for golf putting game"
+            },
+            {
+              "applicant": [],
+              "assignee": [
+                "DENSO CORPORATION"
+              ],
+              "datePublished": "2026-12-22T00:00:00Z",
+              "documentId": "US 12836331 B2",
+              "guid": "US-12836331-B2",
+              "patentNumber": "12836331",
+              "source": "USPAT",
+              "title": "Refrigeration cycle device"
+            },
+            {
+              "applicant": [],
+              "assignee": [
+                "QUALCOMM Incorporated"
+              ],
+              "datePublished": "2026-12-22T00:00:00Z",
+              "documentId": "US 12840516 B2",
+              "guid": "US-12840516-B2",
+              "patentNumber": "12840516",
+              "source": "USPAT",
+              "title": "Wireless energy transfer service"
             }
-          ]
+          ],
+          "totalResults": 74765
         },
         "target_requests": 3
       }
@@ -314,290 +270,246 @@
       "outcome_class": "success",
       "case_id": "search_patents_ok",
       "data": {
-        "totalResults": 20,
-        "numFound": 20,
+        "numFound": 74765,
         "page": 0,
         "pageSize": 20,
         "patents": [
           {
-            "guid": "US-12751625-B1",
-            "patentNumber": "12751625",
-            "documentId": "US 12751625 B1",
-            "title": "Embedded marker system and method for surface biopsy procedures and benign, malignant and suspicious lesions",
-            "datePublished": "2026-10-06T00:00:00Z",
+            "applicant": [],
             "assignee": [
-              "INTRADERM, LLC"
+              "Safety Technologies, Inc."
             ],
-            "applicant": [
-              "INTRADERM, LLC"
-            ],
-            "source": "USPAT"
+            "datePublished": "2026-12-22T00:00:00Z",
+            "documentId": "US 12837423 B1",
+            "guid": "US-12837423-B1",
+            "patentNumber": "12837423",
+            "source": "USPAT",
+            "title": "Tandem automated flagger trailer hitch coupling"
           },
           {
-            "guid": "US-12755819-B1",
-            "patentNumber": "12755819",
-            "documentId": "US 12755819 B1",
-            "title": "Macrophage activation syndromes severity prediction",
-            "datePublished": "2026-10-06T00:00:00Z",
+            "applicant": [],
             "assignee": [
-              "Cerner Innovation, Inc."
+              "United Services Automobile Association (USAA)"
             ],
-            "applicant": [
-              "CERNER INNOVATION, INC."
-            ],
-            "source": "USPAT"
+            "datePublished": "2026-12-22T00:00:00Z",
+            "documentId": "US 12836838 B1",
+            "guid": "US-12836838-B1",
+            "patentNumber": "12836838",
+            "source": "USPAT",
+            "title": "Automatic cash balancing using canister exchange hubs"
           },
           {
-            "guid": "US-12754304-B1",
-            "patentNumber": "12754304",
-            "documentId": "US 12754304 B1",
-            "title": "Postprocessing based high resolution RF systems",
-            "datePublished": "2026-10-06T00:00:00Z",
-            "assignee": [
-              "Scidea Research, Inc."
-            ],
-            "applicant": [
-              "Scidea Research, Inc."
-            ],
-            "source": "USPAT"
-          },
-          {
-            "guid": "US-12754972-B1",
-            "patentNumber": "12754972",
-            "documentId": "US 12754972 B1",
-            "title": "Machine learning modeling of software installation usage",
-            "datePublished": "2026-10-06T00:00:00Z",
-            "assignee": [
-              "Cisco Technology, Inc."
-            ],
-            "applicant": [
-              "Splunk Inc."
-            ],
-            "source": "USPAT"
-          },
-          {
-            "guid": "US-12754769-B1",
-            "patentNumber": "12754769",
-            "documentId": "US 12754769 B1",
-            "title": "Automated partitioning for one or more neural networks",
-            "datePublished": "2026-10-06T00:00:00Z",
-            "assignee": [
-              "NVIDIA Corporation"
-            ],
-            "applicant": [
-              "Nvidia Corporation"
-            ],
-            "source": "USPAT"
-          },
-          {
-            "guid": "US-12757358-B1",
-            "patentNumber": "12757358",
-            "documentId": "US 12757358 B1",
-            "title": "Data center cooling system using one or more cooling loops",
-            "datePublished": "2026-10-06T00:00:00Z",
-            "assignee": [
-              "NVIDIA Corporation"
-            ],
-            "applicant": [
-              "NVIDIA Corporation"
-            ],
-            "source": "USPAT"
-          },
-          {
-            "guid": "US-12755078-B1",
-            "patentNumber": "12755078",
-            "documentId": "US 12755078 B1",
-            "title": "Helper assertion guidance for circuit design verification",
-            "datePublished": "2026-10-06T00:00:00Z",
-            "assignee": [
-              "Cadence Design Systems, Inc."
-            ],
-            "applicant": [
-              "Cadence Design Systems, Inc."
-            ],
-            "source": "USPAT"
-          },
-          {
-            "guid": "US-12752964-B1",
-            "patentNumber": "12752964",
-            "documentId": "US 12752964 B1",
-            "title": "Standing tote with stacking or sliding lid",
-            "datePublished": "2026-10-06T00:00:00Z",
-            "assignee": [
-              "Packit, LLC"
-            ],
-            "applicant": [
-              "Packit, LLC"
-            ],
-            "source": "USPAT"
-          },
-          {
-            "guid": "US-12755201-B1",
-            "patentNumber": "12755201",
-            "documentId": "US 12755201 B1",
-            "title": "Training machine learning models using privacy preserving fairness regularization",
-            "datePublished": "2026-10-06T00:00:00Z",
+            "applicant": [],
             "assignee": [
               "Amazon Technologies, Inc."
             ],
-            "applicant": [
-              "Amazon Technologies, Inc."
-            ],
-            "source": "USPAT"
+            "datePublished": "2026-12-22T00:00:00Z",
+            "documentId": "US 12840031 B1",
+            "guid": "US-12840031-B1",
+            "patentNumber": "12840031",
+            "source": "USPAT",
+            "title": "Acoustic event detection model selection"
           },
           {
-            "guid": "US-12754443-B1",
-            "patentNumber": "12754443",
-            "documentId": "US 12754443 B1",
-            "title": "Rapidly reversible and wavelength-tunable photochromic compositions, systems, and methods",
-            "datePublished": "2026-10-06T00:00:00Z",
+            "applicant": [],
             "assignee": [
-              "HRL Laboratories, LLC"
+              "Aurora Operations, Inc."
             ],
-            "applicant": [
-              "HRL Laboratories, LLC"
-            ],
-            "source": "USPAT"
+            "datePublished": "2026-12-22T00:00:00Z",
+            "documentId": "US 12838614 B1",
+            "guid": "US-12838614-B1",
+            "patentNumber": "12838614",
+            "source": "USPAT",
+            "title": "Autonomous vehicle remote teleoperations system with scenario selection"
           },
           {
-            "guid": "US-12754761-B1",
-            "patentNumber": "12754761",
-            "documentId": "US 12754761 B1",
-            "title": "Workflow orchestration based on idempotent activities and read-only activities",
-            "datePublished": "2026-10-06T00:00:00Z",
+            "applicant": [],
             "assignee": [
-              "STRIPE, LLC"
+              "Space Exploration Technologies Corp."
             ],
-            "applicant": [
-              "STRIPE, LLC"
-            ],
-            "source": "USPAT"
+            "datePublished": "2026-12-22T00:00:00Z",
+            "documentId": "US 12836748 B1",
+            "guid": "US-12836748-B1",
+            "patentNumber": "12836748",
+            "source": "USPAT",
+            "title": "Component attachment system for a spacecraft"
           },
           {
-            "guid": "US-12754424-B1",
-            "patentNumber": "12754424",
-            "documentId": "US 12754424 B1",
-            "title": "Display devices with one-dimensional pupil replication",
-            "datePublished": "2026-10-06T00:00:00Z",
+            "applicant": [],
             "assignee": [
-              "Apple Inc."
+              "Brunswick Corporation"
             ],
-            "applicant": [
-              "Apple Inc."
-            ],
-            "source": "USPAT"
+            "datePublished": "2026-12-22T00:00:00Z",
+            "documentId": "US 12836680 B1",
+            "guid": "US-12836680-B1",
+            "patentNumber": "12836680",
+            "source": "USPAT",
+            "title": "Storage systems for supplementing power for a marine vessel"
           },
           {
-            "guid": "US-RE51060-E",
-            "patentNumber": "RE51060",
-            "documentId": "US RE51060 E",
-            "title": "System providing faster and more efficient data communication",
-            "datePublished": "2026-10-06T00:00:00Z",
+            "applicant": [],
             "assignee": [
-              "BRIGHT DATA LTD."
+              "Emission Free Generators, Inc."
             ],
-            "applicant": [
-              "Bright Data Ltd."
-            ],
-            "source": "USPAT"
+            "datePublished": "2026-12-22T00:00:00Z",
+            "documentId": "US 12840266 B1",
+            "guid": "US-12840266-B1",
+            "patentNumber": "12840266",
+            "source": "USPAT",
+            "title": "Apparatus for generating electricity"
           },
           {
-            "guid": "US-12752169-B1",
-            "patentNumber": "12752169",
-            "documentId": "US 12752169 B1",
-            "title": "Swim stage trainer",
-            "datePublished": "2026-10-06T00:00:00Z",
+            "applicant": [],
+            "assignee": [
+              "Cornerstone Research Group, Inc."
+            ],
+            "datePublished": "2026-12-22T00:00:00Z",
+            "documentId": "US 12837694 B1",
+            "guid": "US-12837694-B1",
+            "patentNumber": "12837694",
+            "source": "USPAT",
+            "title": "Dust tolerant reversible joining device and method"
+          },
+          {
+            "applicant": [],
+            "assignee": [
+              "Cornerstone Research Group, Inc."
+            ],
+            "datePublished": "2026-12-22T00:00:00Z",
+            "documentId": "US 12837695 B1",
+            "guid": "US-12837695-B1",
+            "patentNumber": "12837695",
+            "source": "USPAT",
+            "title": "Reversible joining device and method"
+          },
+          {
+            "applicant": [],
             "assignee": [],
-            "applicant": [
-              "Trombetta; Todd"
-            ],
-            "source": "USPAT"
+            "datePublished": "2026-12-22T00:00:00Z",
+            "documentId": "US 12839485 B1",
+            "guid": "US-12839485-B1",
+            "patentNumber": "12839485",
+            "source": "USPAT",
+            "title": "Smart automated waste sorting system"
           },
           {
-            "guid": "US-12756104-B1",
-            "patentNumber": "12756104",
-            "documentId": "US 12756104 B1",
-            "title": "Low-profile magneto-electric dipole antenna",
-            "datePublished": "2026-10-06T00:00:00Z",
-            "assignee": [
-              "LOCKHEED MARTIN CORPORATION"
-            ],
-            "applicant": [
-              "Lockheed Martin Corporation"
-            ],
-            "source": "USPAT"
+            "applicant": [],
+            "assignee": [],
+            "datePublished": "2026-12-22T00:00:00Z",
+            "documentId": "US 12840561 B1",
+            "guid": "US-12840561-B1",
+            "patentNumber": "12840561",
+            "source": "USPAT",
+            "title": "Systems and methods for multi-turn contactless non current-transfer homopolar motor"
           },
           {
-            "guid": "US-12755513-B1",
-            "patentNumber": "12755513",
-            "documentId": "US 12755513 B1",
-            "title": "Non-product detection in smart shopping carts",
-            "datePublished": "2026-10-06T00:00:00Z",
+            "applicant": [],
             "assignee": [
-              "Amazon Technologies, Inc."
+              "King Fahd University of Petroleum and Minerals"
             ],
-            "applicant": [
-              "Amazon Technologies, Inc."
-            ],
-            "source": "USPAT"
+            "datePublished": "2026-12-22T00:00:00Z",
+            "documentId": "US 12837634 B1",
+            "guid": "US-12837634-B1",
+            "patentNumber": "12837634",
+            "source": "USPAT",
+            "title": "System and method for optimizing wind energy conversion using predictive wind speed data and an adaptive controller"
           },
           {
-            "guid": "US-12757255-B1",
-            "patentNumber": "12757255",
-            "documentId": "US 12757255 B1",
-            "title": "Network contention prediction",
-            "datePublished": "2026-10-06T00:00:00Z",
+            "applicant": [],
             "assignee": [
-              "NVIDIA Corporation"
+              "Guangzhou Kunpeng Cross-border E-commerce Co., Ltd."
             ],
-            "applicant": [
-              "NVIDIA Corporation"
-            ],
-            "source": "USPAT"
+            "datePublished": "2026-12-22T00:00:00Z",
+            "documentId": "US 12840618 B1",
+            "guid": "US-12840618-B1",
+            "patentNumber": "12840618",
+            "source": "USPAT",
+            "title": "Solar power generation device"
           },
           {
-            "guid": "US-12756150-B1",
-            "patentNumber": "12756150",
-            "documentId": "US 12756150 B1",
-            "title": "Ensemble light source",
-            "datePublished": "2026-10-06T00:00:00Z",
-            "assignee": [
-              "KYOCERA SLD Laser, Inc."
-            ],
-            "applicant": [
-              "KYOCERA SLD Laser, Inc."
-            ],
-            "source": "USPAT"
+            "applicant": [],
+            "assignee": [],
+            "datePublished": "2026-12-22T00:00:00Z",
+            "documentId": "US 12836407 B1",
+            "guid": "US-12836407-B1",
+            "patentNumber": "12836407",
+            "source": "USPAT",
+            "title": "Energy supplying system and method"
           },
           {
-            "guid": "US-12754602-B1",
-            "patentNumber": "12754602",
-            "documentId": "US 12754602 B1",
-            "title": "Unlocking XR glasses",
-            "datePublished": "2026-10-06T00:00:00Z",
+            "applicant": [],
             "assignee": [
-              "Snap Inc."
+              "UNITED ARAB EMIRATES UNIVERSITY"
             ],
-            "applicant": [
-              "Snap Inc."
-            ],
-            "source": "USPAT"
+            "datePublished": "2026-12-22T00:00:00Z",
+            "documentId": "US 12837924 B1",
+            "guid": "US-12837924-B1",
+            "patentNumber": "12837924",
+            "source": "USPAT",
+            "title": "Digital twin assisted radiative cooling system and method for auxiliary enclosures in concentrating solar power (CSP) plants"
           },
           {
-            "guid": "US-12752898-B1",
-            "patentNumber": "12752898",
-            "documentId": "US 12752898 B1",
-            "title": "Power systems and methods for controlling power for marine vessels",
-            "datePublished": "2026-10-06T00:00:00Z",
+            "applicant": [],
             "assignee": [
-              "Brunswick Corporation"
+              "U Scope Solutions Inc."
             ],
-            "applicant": [
-              "Brunswick Corporation"
+            "datePublished": "2026-12-22T00:00:00Z",
+            "documentId": "US 12839770 B1",
+            "guid": "US-12839770-B1",
+            "patentNumber": "12839770",
+            "source": "USPAT",
+            "title": "Dynamic property inspection platform with AI-generated hierarchical folder structures and multi-classifier photograph screening"
+          },
+          {
+            "applicant": [],
+            "assignee": [
+              "Alterno Pte. Ltd."
             ],
-            "source": "USPAT"
+            "datePublished": "2026-12-22T00:00:00Z",
+            "documentId": "US RE51156 E",
+            "guid": "US-RE51156-E",
+            "patentNumber": "RE51156",
+            "source": "USPAT",
+            "title": "Thermal storage batteries and thermal storage battery systems for drying agricultural and food products"
+          },
+          {
+            "applicant": [],
+            "assignee": [
+              "Caranda Holdings, LLC"
+            ],
+            "datePublished": "2026-12-22T00:00:00Z",
+            "documentId": "US 12835895 B1",
+            "guid": "US-12835895-B1",
+            "patentNumber": "12835895",
+            "source": "USPAT",
+            "title": "Apparatus for golf putting game"
+          },
+          {
+            "applicant": [],
+            "assignee": [
+              "DENSO CORPORATION"
+            ],
+            "datePublished": "2026-12-22T00:00:00Z",
+            "documentId": "US 12836331 B2",
+            "guid": "US-12836331-B2",
+            "patentNumber": "12836331",
+            "source": "USPAT",
+            "title": "Refrigeration cycle device"
+          },
+          {
+            "applicant": [],
+            "assignee": [
+              "QUALCOMM Incorporated"
+            ],
+            "datePublished": "2026-12-22T00:00:00Z",
+            "documentId": "US 12840516 B2",
+            "guid": "US-12840516-B2",
+            "patentNumber": "12840516",
+            "source": "USPAT",
+            "title": "Wireless energy transfer service"
           }
-        ]
+        ],
+        "totalResults": 74765
       },
       "retry_after_ms": null,
       "attempts": 3
