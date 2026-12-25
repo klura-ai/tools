@@ -1,0 +1,63 @@
+{
+  "capabilities": {
+    "list_collection_items": {
+      "cases": [
+        {
+          "input": {
+            "collection_id": "nasa"
+          },
+          "expect": "nasa|space|apollo|earth"
+        },
+        {
+          "input": {
+            "collection_id": "gutenberg"
+          }
+        }
+      ]
+    },
+    "search_items": {
+      "cases": [
+        {
+          "input": {
+            "query": "grateful dead"
+          },
+          "expect": "grateful dead"
+        },
+        {
+          "input": {
+            "query": "moby dick"
+          },
+          "expect": "moby"
+        }
+      ]
+    },
+    "get_item_details": {
+      "cases": [
+        {
+          "input": {
+            "identifier": "alicesadventures19033gut"
+          },
+          "expect": "alice"
+        },
+        {
+          "input": {
+            "identifier": "adventuresoftoms00twaiiala"
+          },
+          "expect": "twain"
+        },
+        {
+          "input": {
+            "identifier": "no-such-item-zzqx"
+          },
+          "outcome": "item_not_found"
+        }
+      ]
+    }
+  },
+  "checked": {
+    "version": "0.1.2",
+    "date": "2026-12-25",
+    "source_sha256": "5083bd1b164bd183d40ffd72295dca22dff7c9c150cb18186dc639c1425ecbf0",
+    "cases_sha256": "d810d916dfe4b632ae61449e56f7e26cc342d97396217de71e1dca0ebd076d18"
+  }
+}

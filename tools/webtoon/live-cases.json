@@ -1,0 +1,26 @@
+{
+  "capabilities": {
+    "list_series_episodes": {
+      "cases": [
+        {
+          "input": {
+            "seriesUrl": "https://www.webtoons.com/en/fantasy/tower-of-god/list?title_no=95"
+          },
+          "expect": "tower of god|\\[season|ep\\."
+        },
+        {
+          "input": {
+            "seriesUrl": "https://www.webtoons.com/en/romance/lore-olympus/list?title_no=1320"
+          },
+          "expect": "lore|episode"
+        }
+      ]
+    }
+  },
+  "checked": {
+    "version": "0.1.0",
+    "date": "2026-12-25",
+    "source_sha256": "2edf484da29e7e96ab1a90d051f893518b1d712e1b8bb6ae137946350a817220",
+    "cases_sha256": "76559b324e4489534b358cf57d9266bf04089f33cf2a806b173756d8f9234b0a"
+  }
+}

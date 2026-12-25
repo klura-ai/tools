@@ -1,0 +1,69 @@
+{
+  "capabilities": {
+    "get_question": {
+      "cases": [
+        {
+          "input": {
+            "question_id": 927358
+          },
+          "expect": "undo|commit"
+        },
+        {
+          "input": {
+            "question_id": 231767
+          },
+          "expect": "yield"
+        }
+      ]
+    },
+    "search_questions": {
+      "cases": [
+        {
+          "input": {}
+        },
+        {
+          "input": {
+            "query": "pandas"
+          },
+          "expect": "pandas"
+        }
+      ]
+    },
+    "get_user": {
+      "cases": [
+        {
+          "input": {
+            "user_id": 22656
+          }
+        },
+        {
+          "input": {
+            "user_id": 1
+          }
+        }
+      ]
+    },
+    "list_question_answers": {
+      "cases": [
+        {
+          "input": {
+            "question_id": 927358
+          },
+          "expect": "927358|reset|answer"
+        },
+        {
+          "input": {
+            "question_id": 231767
+          },
+          "expect": "231767|generator|answer"
+        }
+      ]
+    }
+  },
+  "checked": {
+    "version": "1.0.0",
+    "date": "2026-12-25",
+    "source_sha256": "5f081bdd1e866d0b612a750617c7b480bea63d2d4509e240bb81d63965896169",
+    "cases_sha256": "db0e07effcb81bfad8a3ec845dcbbeb13fe75cff36494886868da6cb34737aae"
+  }
+}

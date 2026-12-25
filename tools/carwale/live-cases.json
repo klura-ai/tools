@@ -1,0 +1,26 @@
+{
+  "capabilities": {
+    "get_car_variants": {
+      "cases": [
+        {
+          "input": {
+            "url": "https://www.carwale.com/maruti-suzuki-cars/swift/"
+          },
+          "expect": "swift"
+        },
+        {
+          "input": {
+            "url": "https://www.carwale.com/tata-cars/nexon/"
+          },
+          "expect": "nexon"
+        }
+      ]
+    }
+  },
+  "checked": {
+    "version": "0.1.0",
+    "date": "2026-12-25",
+    "source_sha256": "deb07aaa9f71625b0f0fa033a0f0137aa3cd0622a9866abb4bcd19a0d378a304",
+    "cases_sha256": "c0dcc817fe1ed1ef62cf54988847674e160350e3323bda1b914225bab359463a"
+  }
+}

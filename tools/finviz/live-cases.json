@@ -1,0 +1,58 @@
+{
+  "capabilities": {
+    "screen_stocks": {
+      "cases": [
+        {
+          "input": {
+            "filters": "sec_technology"
+          },
+          "expect": "technology"
+        },
+        {
+          "input": {
+            "filters": "sec_energy"
+          },
+          "expect": "energy"
+        }
+      ]
+    },
+    "list_ticker_news": {
+      "cases": [
+        {
+          "input": {
+            "ticker": "MSFT"
+          },
+          "expect": "microsoft|MSFT"
+        },
+        {
+          "input": {
+            "ticker": "TSLA"
+          },
+          "expect": "tesla"
+        }
+      ]
+    },
+    "get_quote": {
+      "cases": [
+        {
+          "input": {
+            "ticker": "MSFT"
+          },
+          "expect": "microsoft"
+        },
+        {
+          "input": {
+            "ticker": "KO"
+          },
+          "expect": "coca"
+        }
+      ]
+    }
+  },
+  "checked": {
+    "version": "0.1.5",
+    "date": "2026-12-25",
+    "source_sha256": "e0bac90deac4774cac6cc0022defdf49e00d1196838b5ed4d8c66b93f73e1501",
+    "cases_sha256": "8b6aad614191fe4bd2117e15aa299812e2984e11b936df5f48ad210428e542ea"
+  }
+}

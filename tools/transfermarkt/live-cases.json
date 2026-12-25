@@ -1,0 +1,56 @@
+{
+  "capabilities": {
+    "search_players": {
+      "cases": [
+        {
+          "input": {
+            "query": "Haaland"
+          },
+          "expect": "haaland"
+        },
+        {
+          "input": {
+            "query": "Isak"
+          },
+          "expect": "isak"
+        }
+      ]
+    },
+    "get_player_profile": {
+      "cases": [
+        {
+          "input": {
+            "player_id": "418560"
+          },
+          "expect": "haaland"
+        },
+        {
+          "input": {
+            "player_id": "28003"
+          },
+          "expect": "messi"
+        }
+      ]
+    },
+    "list_team_squad": {
+      "cases": [
+        {
+          "input": {
+            "club_id": 281
+          }
+        },
+        {
+          "input": {
+            "club_id": 131
+          }
+        }
+      ]
+    }
+  },
+  "checked": {
+    "version": "0.1.5",
+    "date": "2026-12-25",
+    "source_sha256": "561524829335df37d5a536c39d67d430ca732c3a43a5c6ccfee411ea6a60a291",
+    "cases_sha256": "14f8093453d3dde0d53207b220271e4bc41a20c00048aa6e479384c9fd0ac914"
+  }
+}

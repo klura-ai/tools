@@ -1,0 +1,59 @@
+{
+  "capabilities": {
+    "search_articles": {
+      "cases": [
+        {
+          "input": {
+            "query": "volcano iceland"
+          },
+          "expect": "iceland|volcan"
+        },
+        {
+          "input": {
+            "query": "baroque music"
+          },
+          "expect": "baroque"
+        }
+      ],
+      "always_empty": {
+        "/query/pages/*/ns": "0 is the number of the article namespace"
+      }
+    },
+    "get_article": {
+      "cases": [
+        {
+          "input": {
+            "title": "Marie Curie"
+          },
+          "expect": "curie"
+        },
+        {
+          "input": {
+            "title": "Stockholm"
+          },
+          "expect": "stockholm"
+        }
+      ]
+    },
+    "list_article_links": {
+      "cases": [
+        {
+          "input": {
+            "page_title": "Stockholm"
+          }
+        },
+        {
+          "input": {
+            "page_title": "Marie_Curie"
+          }
+        }
+      ]
+    }
+  },
+  "checked": {
+    "version": "0.1.6",
+    "date": "2026-12-25",
+    "source_sha256": "95ba5f4b6c8f68f91e26741c4ba0cb8cfb561cb4471be7eae134685fb98ddb3b",
+    "cases_sha256": "aff2ae7dbdf2308d06d3d911fce190c519ef4c53f0275426f41ab2289b6e2605"
+  }
+}

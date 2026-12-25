@@ -1,0 +1,66 @@
+{
+  "capabilities": {
+    "get_historical_weather": {
+      "cases": [
+        {
+          "input": {
+            "latitude": "59.33",
+            "longitude": "18.07",
+            "start_date": "2023-07-01",
+            "end_date": "2023-07-03"
+          },
+          "expect": "2023-07-02"
+        },
+        {
+          "input": {
+            "latitude": "-33.87",
+            "longitude": "151.21",
+            "start_date": "2022-01-10",
+            "end_date": "2022-01-12"
+          },
+          "expect": "2022-01-11"
+        }
+      ]
+    },
+    "get_forecast": {
+      "cases": [
+        {
+          "input": {
+            "latitude": 59.33,
+            "longitude": 18.07
+          },
+          "expect": "59\\.3|18\\.0"
+        },
+        {
+          "input": {
+            "latitude": -33.87,
+            "longitude": 151.21
+          },
+          "expect": "-33\\.|151\\."
+        }
+      ]
+    },
+    "search_locations": {
+      "cases": [
+        {
+          "input": {
+            "name": "Uppsala"
+          },
+          "expect": "uppsala"
+        },
+        {
+          "input": {
+            "name": "Kyoto"
+          },
+          "expect": "kyoto"
+        }
+      ]
+    }
+  },
+  "checked": {
+    "version": "0.1.3",
+    "date": "2026-12-25",
+    "source_sha256": "392599e63043edd429aa59c1c8ff5c7387c444831038061a1c039cce20098ca6",
+    "cases_sha256": "9921b3820190b5da236157db49b3b7343f2aae3040e48c948639c652f109ba10"
+  }
+}

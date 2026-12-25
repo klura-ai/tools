@@ -1,0 +1,58 @@
+{
+  "capabilities": {
+    "get_paper_details": {
+      "cases": [
+        {
+          "input": {
+            "paper_id": "1810.04805"
+          },
+          "expect": "BERT"
+        },
+        {
+          "input": {
+            "paper_id": "1512.03385"
+          },
+          "expect": "residual learning"
+        }
+      ]
+    },
+    "search_papers": {
+      "cases": [
+        {
+          "input": {
+            "query": "graphene"
+          },
+          "expect": "graphene"
+        },
+        {
+          "input": {
+            "query": "black hole"
+          },
+          "expect": "black hole"
+        }
+      ]
+    },
+    "list_category_recent": {
+      "cases": [
+        {
+          "input": {
+            "category": "math.CO"
+          },
+          "expect": "math|graph|combin"
+        },
+        {
+          "input": {
+            "category": "astro-ph.GA"
+          },
+          "expect": "galax|astro"
+        }
+      ]
+    }
+  },
+  "checked": {
+    "version": "0.1.4",
+    "date": "2026-12-25",
+    "source_sha256": "94d8df0bcb683a24e016fb12118922436f660633b6e4378c31e6a26f70ea7bfb",
+    "cases_sha256": "da1ceacf4f15d27c80db831c5fae440001949933124f749f3f441e4bdd639a3c"
+  }
+}

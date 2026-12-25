@@ -1,0 +1,56 @@
+{
+  "capabilities": {
+    "list_category_products": {
+      "cases": [
+        {
+          "input": {
+            "categoryId": 1948
+          }
+        },
+        {
+          "input": {
+            "categoryId": 1950
+          }
+        }
+      ]
+    },
+    "get_product_details": {
+      "cases": [
+        {
+          "input": {
+            "productId": "2000018213"
+          },
+          "expect": "studsfri"
+        },
+        {
+          "input": {
+            "productId": "2000018122"
+          },
+          "expect": "cykell"
+        }
+      ]
+    },
+    "search_products": {
+      "cases": [
+        {
+          "input": {
+            "keyword": "hammare"
+          },
+          "expect": "hammare"
+        },
+        {
+          "input": {
+            "keyword": "cykellås"
+          },
+          "expect": "lås"
+        }
+      ]
+    }
+  },
+  "checked": {
+    "version": "0.1.2",
+    "date": "2026-12-25",
+    "source_sha256": "50821acc2f79e8fe2c838abfdc6060adc447e95433997f16fc90e8eab7ea3f22",
+    "cases_sha256": "607c3f91d50147a595e801b4c57205ac613c276974ba2ab4ad638d61af2f44b9"
+  }
+}

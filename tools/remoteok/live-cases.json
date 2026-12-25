@@ -1,0 +1,56 @@
+{
+  "capabilities": {
+    "search_jobs": {
+      "cases": [
+        {
+          "input": {
+            "query": "marketing"
+          },
+          "expect": "marketing"
+        },
+        {
+          "input": {
+            "query": "engineer"
+          },
+          "expect": "engineer"
+        }
+      ]
+    },
+    "list_recent_jobs": {
+      "cases": [
+        {
+          "input": {
+            "page": 1,
+            "page_size": 5
+          }
+        },
+        {
+          "input": {
+            "page": 2,
+            "page_size": 5
+          }
+        }
+      ]
+    },
+    "get_job_details": {
+      "cases": [
+        {
+          "from": {
+            "capability": "list_recent_jobs",
+            "input": {},
+            "take": {
+              "job_id": "id"
+            },
+            "expect": "title"
+          }
+        }
+      ]
+    }
+  },
+  "checked": {
+    "version": "0.1.1",
+    "date": "2026-12-25",
+    "source_sha256": "248b26de76e35bd446a8f77cbc9d0dea60262081b15f13ca22b786ee19469170",
+    "cases_sha256": "0717fb76f68b311870b4cd047e821db04d32d18f6a48e94be197e3abfc609d07"
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "capabilities": {
+    "get_table_data": {
+      "cases": [
+        {
+          "input": {
+            "table_id": "TAB638"
+          }
+        },
+        {
+          "input": {
+            "table_id": "TAB1267"
+          }
+        }
+      ]
+    },
+    "list_subject_tables": {
+      "cases": [
+        {
+          "input": {
+            "path": "AM/AM0401/AM0401A"
+          }
+        },
+        {
+          "input": {
+            "path": "BE/BE0101/BE0101H"
+          }
+        }
+      ]
+    },
+    "search_statistics": {
+      "cases": [
+        {
+          "input": {
+            "keyword": "bostad"
+          },
+          "expect": "bost"
+        },
+        {
+          "input": {
+            "keyword": "export"
+          },
+          "expect": "export"
+        },
+        {
+          "input": {
+            "keyword": "bostad",
+            "page_size": 3
+          }
+        }
+      ]
+    }
+  }
+}

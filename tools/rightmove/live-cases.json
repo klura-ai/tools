@@ -1,0 +1,26 @@
+{
+  "capabilities": {
+    "search_properties": {
+      "cases": [
+        {
+          "input": {
+            "area": "Manchester"
+          },
+          "expect": "manchester|M\\d"
+        },
+        {
+          "input": {
+            "area": "Bristol"
+          },
+          "expect": "bristol|BS\\d"
+        }
+      ]
+    }
+  },
+  "checked": {
+    "version": "0.1.0",
+    "date": "2026-12-25",
+    "source_sha256": "9818627d1d500867996354183bba7c54ce667bb87bda421266607df4b3622ad4",
+    "cases_sha256": "d3e43c4c67859c05a552bd57effd731d0c376315bb6e49e5da79eddebc420fe5"
+  }
+}

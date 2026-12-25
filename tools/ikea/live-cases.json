@@ -1,0 +1,27 @@
+{
+  "capabilities": {
+    "search_products": {
+      "cases": [
+        {
+          "input": {
+            "query": "lack"
+          },
+          "expect": "lack"
+        },
+        {
+          "input": {
+            "query": "desk",
+            "market": "us/en"
+          },
+          "expect": "desk"
+        }
+      ]
+    }
+  },
+  "checked": {
+    "version": "2.0.0",
+    "date": "2026-12-25",
+    "source_sha256": "513d9d5f5cb436808cf1ee7c036da83c0c14cd491c1a083c6d183bbb5b5f29ca",
+    "cases_sha256": "f3eb9b071dfb485ad8ae7449679fe487e8e40adf32b7427b3bae202f3211a9b5"
+  }
+}

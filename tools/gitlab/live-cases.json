@@ -1,0 +1,63 @@
+{
+  "capabilities": {
+    "search_projects": {
+      "cases": [
+        {
+          "input": {
+            "query": "inkscape"
+          },
+          "expect": "inkscape"
+        },
+        {
+          "input": {
+            "query": "terraform"
+          },
+          "expect": "terraform"
+        }
+      ],
+      "always_empty": {
+        "/*/star_count": "the newest projects come first and have no stars yet"
+      }
+    },
+    "get_project_details": {
+      "cases": [
+        {
+          "input": {
+            "project": "inkscape/inkscape"
+          },
+          "expect": "inkscape"
+        },
+        {
+          "input": {
+            "project": "gitlab-org/gitlab-runner"
+          },
+          "expect": "runner"
+        }
+      ]
+    },
+    "list_project_issues": {
+      "cases": [
+        {
+          "input": {
+            "project": "gitlab-org/gitlab-runner",
+            "labels": "type::bug"
+          },
+          "expect": "runner"
+        },
+        {
+          "input": {
+            "project": "inkscape/inkscape",
+            "labels": ""
+          },
+          "expect": "inkscape"
+        }
+      ]
+    }
+  },
+  "checked": {
+    "version": "0.1.1",
+    "date": "2026-12-25",
+    "source_sha256": "6075dfe068b1b037f2c133a88e14ca8dc08af516b5e0b85c1b3ba34eccb2b934",
+    "cases_sha256": "9d4821c93d04f789bbe852e209dce54beb3cf891c9bb8398b7ba050cf8f54356"
+  }
+}

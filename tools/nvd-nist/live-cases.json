@@ -1,0 +1,58 @@
+{
+  "capabilities": {
+    "search_vulnerabilities": {
+      "cases": [
+        {
+          "input": {
+            "keyword": "nginx"
+          },
+          "expect": "CVE-"
+        },
+        {
+          "input": {
+            "keyword": "wireshark"
+          },
+          "expect": "CVE-"
+        }
+      ]
+    },
+    "get_vulnerability_details": {
+      "cases": [
+        {
+          "input": {
+            "cveId": "CVE-2021-44228"
+          },
+          "expect": "log4j"
+        },
+        {
+          "input": {
+            "cveId": "CVE-2017-0144"
+          },
+          "expect": "smb"
+        }
+      ]
+    },
+    "list_recent_vulnerabilities": {
+      "cases": [
+        {
+          "input": {
+            "limit": "5"
+          },
+          "expect": "CVE-202"
+        },
+        {
+          "input": {
+            "limit": "10"
+          },
+          "expect": "CVE-202"
+        }
+      ]
+    }
+  },
+  "checked": {
+    "version": "0.1.0",
+    "date": "2026-12-25",
+    "source_sha256": "75b690319e3144cb56db77b3d0b68ada860c33d73d8cbb9abbd2b86e106dc0a3",
+    "cases_sha256": "11692380812df671ecc509892f60d70cb66bea9e900967961a1ac886c37edacb"
+  }
+}

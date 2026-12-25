@@ -1,0 +1,56 @@
+{
+  "capabilities": {
+    "search_articles": {
+      "cases": [
+        {
+          "input": {
+            "term": "malaria vaccine"
+          },
+          "expect": "malaria"
+        },
+        {
+          "input": {
+            "term": "zebrafish heart"
+          },
+          "expect": "zebrafish"
+        }
+      ]
+    },
+    "list_related_articles": {
+      "cases": [
+        {
+          "input": {
+            "pmid": "31452104"
+          }
+        },
+        {
+          "input": {
+            "pmid": "32015507"
+          },
+          "expect": "coronavirus|covid|sars"
+        }
+      ]
+    },
+    "get_article_details": {
+      "cases": [
+        {
+          "input": {
+            "pmid": "33684123"
+          }
+        },
+        {
+          "input": {
+            "pmid": "32015507"
+          },
+          "expect": "coronavirus|bat"
+        }
+      ]
+    }
+  },
+  "checked": {
+    "version": "0.1.3",
+    "date": "2026-12-25",
+    "source_sha256": "fddcb50b02c9856470b9fd121de0c4cd923115b3a460a1af9b7ef4187c06e3f1",
+    "cases_sha256": "6238c7a57f1eaa255097ac5a8f134fd4033800f88d248280a7796e3222d25eab"
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "capabilities": {
+    "search_gems": {
+      "cases": [
+        {
+          "input": {
+            "query": "redis"
+          },
+          "expect": "redis"
+        },
+        {
+          "input": {
+            "query": "devise"
+          },
+          "expect": "devise"
+        }
+      ]
+    },
+    "get_gem_details": {
+      "cases": [
+        {
+          "input": {
+            "gem_name": "devise"
+          },
+          "expect": "devise"
+        },
+        {
+          "input": {
+            "gem_name": "nokogiri"
+          },
+          "expect": "nokogiri"
+        }
+      ]
+    },
+    "list_gem_versions": {
+      "cases": [
+        {
+          "input": {
+            "gem_name": "devise"
+          },
+          "expect": "4\\.\\d"
+        },
+        {
+          "input": {
+            "gem_name": "nokogiri"
+          },
+          "expect": "1\\.\\d"
+        }
+      ]
+    }
+  },
+  "checked": {
+    "version": "0.1.1",
+    "date": "2026-12-25",
+    "source_sha256": "06e221cb654d1bbe22963fa6b18ab95d140ee9547a5fefc9d8dcbe57d5cabe29",
+    "cases_sha256": "fb2cafaa7b2986dc202da2abc7f39374b8727b5ab282e8b2cbee3209c32c4b15"
+  }
+}

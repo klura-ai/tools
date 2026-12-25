@@ -1,0 +1,76 @@
+{
+  "capabilities": {
+    "get_story": {
+      "cases": [
+        {
+          "input": {
+            "story_id": 1
+          },
+          "expect": "y combinator"
+        },
+        {
+          "input": {
+            "story_id": 121003
+          }
+        }
+      ]
+    },
+    "search_stories": {
+      "cases": [
+        {
+          "input": {
+            "query": "sqlite"
+          },
+          "expect": "sqlite"
+        },
+        {
+          "input": {
+            "query": "raspberry pi"
+          },
+          "expect": "raspberry"
+        }
+      ]
+    },
+    "get_user": {
+      "cases": [
+        {
+          "input": {
+            "username": "whoishiring"
+          }
+        },
+        {
+          "input": {
+            "username": "pg"
+          }
+        }
+      ]
+    },
+    "get_comment": {
+      "cases": [
+        {
+          "input": {
+            "comment_id": 15
+          }
+        },
+        {
+          "input": {
+            "comment_id": 9224
+          }
+        }
+      ]
+    },
+    "browse_front_page": {
+      "cases": [
+        {
+          "input": {}
+        }
+      ]
+    }
+  },
+  "checked": {
+    "version": "1.0.0",
+    "date": "2026-12-25",
+    "source_sha256": "7ab24e6e8bb3049ba58180f5f2d1d9e0d43687416cc17ff9bacffb7c6e02751d",
+    "cases_sha256": "2407681a0ac0e9e2c514f1b4a9fd16dd3740b8042a98fddcc2242a17ed684a6c"
+  }
+}

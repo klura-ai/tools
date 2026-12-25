@@ -1,0 +1,60 @@
+{
+  "capabilities": {
+    "search_packages": {
+      "cases": [
+        {
+          "input": {
+            "query": "guzzle"
+          },
+          "expect": "guzzle"
+        },
+        {
+          "input": {
+            "query": "twig"
+          },
+          "expect": "twig"
+        }
+      ]
+    },
+    "get_package_details": {
+      "cases": [
+        {
+          "input": {
+            "package": "guzzlehttp/guzzle"
+          },
+          "expect": "guzzle"
+        },
+        {
+          "input": {
+            "package": "twig/twig"
+          },
+          "expect": "twig"
+        }
+      ]
+    },
+    "list_package_versions": {
+      "cases": [
+        {
+          "input": {
+            "vendor": "guzzlehttp",
+            "package": "guzzle"
+          },
+          "expect": "7\\.\\d"
+        },
+        {
+          "input": {
+            "vendor": "twig",
+            "package": "twig"
+          },
+          "expect": "3\\.\\d"
+        }
+      ]
+    }
+  },
+  "checked": {
+    "version": "0.1.3",
+    "date": "2026-12-25",
+    "source_sha256": "d76ae23f7c700cd1e9ff078538c27e2411c90633d1a12e8ead177229427337ff",
+    "cases_sha256": "d431bf4ab5246a47c926baa69fe9eb17021bd8f6d91a1ab34ca88a0821a97cbc"
+  }
+}

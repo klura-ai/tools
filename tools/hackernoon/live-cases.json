@@ -1,0 +1,40 @@
+{
+  "capabilities": {
+    "get_story_content": {
+      "cases": [
+        {
+          "from": {
+            "capability": "list_tag_stories",
+            "input": {
+              "tag": "ai"
+            },
+            "take": {
+              "story_id": "slug"
+            },
+            "expect": "title"
+          }
+        }
+      ]
+    },
+    "list_tag_stories": {
+      "cases": [
+        {
+          "input": {
+            "tag": "blockchain"
+          }
+        },
+        {
+          "input": {
+            "tag": "cybersecurity"
+          }
+        }
+      ]
+    }
+  },
+  "checked": {
+    "version": "0.2.0",
+    "date": "2026-12-25",
+    "source_sha256": "623a04a57eb38ce4086c3ff813aef05b584ef577e57420347013a7ee3adfd15b",
+    "cases_sha256": "856b26bdb5b0d68f6703054f6b501d86263f2a4c2910b7960c11480734a4e2bb"
+  }
+}

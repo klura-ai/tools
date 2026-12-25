@@ -1,0 +1,34 @@
+{
+  "capabilities": {
+    "search_locations": {
+      "cases": [
+        {
+          "input": {
+            "query": "Lisbon"
+          },
+          "expect": "lisbon"
+        },
+        {
+          "input": {
+            "query": "Kyoto"
+          },
+          "expect": "kyoto"
+        }
+      ]
+    },
+    "get_location_details": {
+      "cases": [
+        {
+          "input": {},
+          "expect": "paris"
+        },
+        {
+          "input": {
+            "url": "https://www.tripadvisor.com/Tourism-g187791-Rome_Lazio-Vacations.html"
+          },
+          "expect": "rome"
+        }
+      ]
+    }
+  }
+}

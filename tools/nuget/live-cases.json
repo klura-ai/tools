@@ -1,0 +1,58 @@
+{
+  "capabilities": {
+    "list_package_versions": {
+      "cases": [
+        {
+          "input": {
+            "packageId": "Dapper"
+          },
+          "expect": "2\\.\\d"
+        },
+        {
+          "input": {
+            "packageId": "NUnit"
+          },
+          "expect": "3\\.\\d"
+        }
+      ]
+    },
+    "search_packages": {
+      "cases": [
+        {
+          "input": {
+            "keyword": "dapper"
+          },
+          "expect": "dapper"
+        },
+        {
+          "input": {
+            "keyword": "redis"
+          },
+          "expect": "redis"
+        }
+      ]
+    },
+    "get_package_details": {
+      "cases": [
+        {
+          "input": {
+            "package_id": "Dapper"
+          },
+          "expect": "dapper"
+        },
+        {
+          "input": {
+            "package_id": "NUnit"
+          },
+          "expect": "nunit"
+        }
+      ]
+    }
+  },
+  "checked": {
+    "version": "0.1.1",
+    "date": "2026-12-25",
+    "source_sha256": "567a82493491ffc9445cff0dfd3fa3eee669ed72c8d575b35a907ba57f489ae0",
+    "cases_sha256": "14f9f6605cc6e9fa006d9b349cf08c6b770c2c89fcc71268bc62cdd89fb0827e"
+  }
+}

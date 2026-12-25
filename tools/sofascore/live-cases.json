@@ -1,0 +1,58 @@
+{
+  "capabilities": {
+    "get_live_events": {
+      "cases": [
+        {
+          "input": {
+            "sport": "basketball"
+          }
+        },
+        {
+          "input": {
+            "sport": "tennis"
+          }
+        }
+      ]
+    },
+    "get_match_details": {
+      "cases": [
+        {
+          "from": {
+            "capability": "get_team_fixtures",
+            "input": {
+              "team_id": 17,
+              "page": 0,
+              "page_size": 5
+            },
+            "take": {
+              "match_id": "event_id"
+            }
+          },
+          "expect": "manchester city"
+        }
+      ]
+    },
+    "get_team_fixtures": {
+      "cases": [
+        {
+          "input": {
+            "team_id": 17
+          },
+          "expect": "manchester city"
+        },
+        {
+          "input": {
+            "team_id": 2817
+          },
+          "expect": "barcelona"
+        }
+      ]
+    }
+  },
+  "checked": {
+    "version": "0.1.7",
+    "date": "2026-12-25",
+    "source_sha256": "119a0494815bed5cea739326972b2cb888ab9e84abc41140e29657e8b65ebac1",
+    "cases_sha256": "06aada1eae1cd9167a6be560998f9430144983ff8a41cd2260f28539060bf32c"
+  }
+}

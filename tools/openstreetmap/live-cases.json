@@ -1,0 +1,62 @@
+{
+  "capabilities": {
+    "search_places": {
+      "cases": [
+        {
+          "input": {
+            "query": "Globen Stockholm"
+          },
+          "expect": "stockholm"
+        },
+        {
+          "input": {
+            "query": "Sydney Opera House"
+          },
+          "expect": "sydney"
+        }
+      ]
+    },
+    "get_element_details": {
+      "cases": [
+        {
+          "input": {
+            "elementType": "relation",
+            "elementId": "54391"
+          },
+          "expect": "stockholm"
+        },
+        {
+          "input": {
+            "elementType": "node",
+            "elementId": "240109189"
+          },
+          "expect": "berlin"
+        }
+      ]
+    },
+    "list_nearby_features": {
+      "cases": [
+        {
+          "input": {
+            "latitude": 52.5163,
+            "longitude": 13.3777
+          },
+          "expect": "branden|pariser|berlin"
+        },
+        {
+          "input": {
+            "latitude": 48.8584,
+            "longitude": 2.2945
+          },
+          "expect": "eiffel"
+        }
+      ]
+    }
+  },
+  "checked": {
+    "version": "0.1.6",
+    "date": "2026-12-25",
+    "source_sha256": "cb19dadf9d8653884d0292a31ff7c624fdaf5a24634df0ae5f16b7e2781c50e2",
+    "cases_sha256": "d3ca575b963701dea2a6fd7a0915922e93005db0386e02f0cf5bc9ec3b7e703d"
+  }
+}

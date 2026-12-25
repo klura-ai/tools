@@ -1,0 +1,42 @@
+{
+  "capabilities": {
+    "get_event_details": {
+      "cases": [
+        {
+          "from": {
+            "capability": "list_city_events",
+            "input": {
+              "city": "berlin"
+            },
+            "take": {
+              "event_url": "url"
+            },
+            "expect": "title"
+          }
+        }
+      ]
+    },
+    "list_city_events": {
+      "cases": [
+        {
+          "input": {
+            "city": "london"
+          },
+          "expect": "london"
+        },
+        {
+          "input": {
+            "city": "paris"
+          },
+          "expect": "paris"
+        }
+      ]
+    }
+  },
+  "checked": {
+    "version": "0.1.2",
+    "date": "2026-12-25",
+    "source_sha256": "32d71d5fb2164a2c81f208f8577c9379a8f3d7e4a16795802014647e7bcb3d80",
+    "cases_sha256": "dd028631a3f34ce29c5b4cda5748e9449ec9682f3ed645c791886bc9eeea3fc2"
+  }
+}

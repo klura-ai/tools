@@ -1,0 +1,74 @@
+{
+  "capabilities": {
+    "get_page_metadata": {
+      "cases": [
+        {
+          "input": {
+            "path": "/en-US/docs/Web/CSS/flex"
+          },
+          "expect": "flex"
+        },
+        {
+          "input": {
+            "path": "/en-US/docs/Web/HTTP/Headers/ETag"
+          },
+          "expect": "etag"
+        }
+      ]
+    },
+    "list_page_links": {
+      "cases": [
+        {
+          "input": {
+            "path": "/en-US/docs/Web/HTTP"
+          },
+          "expect": "http"
+        },
+        {
+          "input": {
+            "path": "/en-US/docs/Web/JavaScript"
+          },
+          "expect": "javascript"
+        }
+      ]
+    },
+    "crawl_section": {
+      "cases": [
+        {
+          "input": {
+            "section": "Web/HTTP"
+          },
+          "expect": "http"
+        },
+        {
+          "input": {
+            "section": "Web/SVG"
+          },
+          "expect": "svg"
+        }
+      ]
+    },
+    "get_page_content": {
+      "cases": [
+        {
+          "input": {
+            "path": "/en-US/docs/Web/CSS/flex"
+          },
+          "expect": "flex"
+        },
+        {
+          "input": {
+            "path": "/en-US/docs/Web/HTTP/Headers/ETag"
+          },
+          "expect": "etag"
+        }
+      ]
+    }
+  },
+  "checked": {
+    "version": "1.0.4",
+    "date": "2026-12-25",
+    "source_sha256": "d34c1d52566d1d9aecfa393a7edb28635c5d4e8c7b20d5b6c800eb5f2d35e375",
+    "cases_sha256": "4fc6d14a70068e7d769ada950a3b4edaa3e3f3aa3ef42d2f631544934c890100"
+  }
+}

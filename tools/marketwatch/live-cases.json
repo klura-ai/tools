@@ -1,0 +1,20 @@
+{
+  "capabilities": {
+    "list_market_news": {
+      "cases": [
+        {
+          "input": {
+            "page": 1,
+            "page_size": 5
+          }
+        },
+        {
+          "input": {
+            "page": 2,
+            "page_size": 5
+          }
+        }
+      ]
+    }
+  }
+}

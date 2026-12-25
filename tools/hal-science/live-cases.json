@@ -1,0 +1,58 @@
+{
+  "capabilities": {
+    "get_document_details": {
+      "cases": [
+        {
+          "input": {
+            "halId": "hal-05358397"
+          },
+          "expect": "malaria"
+        },
+        {
+          "input": {
+            "halId": "tel-04632628"
+          },
+          "expect": "neutrino"
+        }
+      ]
+    },
+    "search_documents": {
+      "cases": [
+        {
+          "input": {
+            "query": "malaria",
+            "rows": "10"
+          },
+          "expect": "malaria|paludisme"
+        },
+        {
+          "input": {
+            "query": "neutrino",
+            "rows": "10"
+          },
+          "expect": "neutrino"
+        }
+      ]
+    },
+    "list_lab_documents": {
+      "cases": [
+        {
+          "input": {
+            "laboratory": "Institut Fourier"
+          }
+        },
+        {
+          "input": {
+            "laboratory": "Laboratoire de Physique des Solides"
+          }
+        }
+      ]
+    }
+  },
+  "checked": {
+    "version": "0.1.1",
+    "date": "2026-12-25",
+    "source_sha256": "c9584f2d76a5769fdc69930d7a61b8a56e9d344fd4a525fff4050944d330b87b",
+    "cases_sha256": "986dc0a51db291eecc520c71309df0de97bc1d1c5e2f7bb09241bf6c92095cf1"
+  }
+}

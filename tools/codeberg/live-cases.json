@@ -1,0 +1,60 @@
+{
+  "capabilities": {
+    "get_repository_details": {
+      "cases": [
+        {
+          "input": {
+            "owner": "dnkl",
+            "repo": "foot"
+          },
+          "expect": "foot"
+        },
+        {
+          "input": {
+            "owner": "Codeberg",
+            "repo": "pages-server"
+          },
+          "expect": "pages"
+        }
+      ]
+    },
+    "search_repositories": {
+      "cases": [
+        {
+          "input": {
+            "keyword": "wayland"
+          },
+          "expect": "way"
+        },
+        {
+          "input": {
+            "keyword": "matrix"
+          },
+          "expect": "matrix"
+        }
+      ]
+    },
+    "list_repository_issues": {
+      "cases": [
+        {
+          "input": {
+            "owner": "dnkl",
+            "repository": "foot"
+          }
+        },
+        {
+          "input": {
+            "owner": "Codeberg",
+            "repository": "Community"
+          }
+        }
+      ]
+    }
+  },
+  "checked": {
+    "version": "0.1.7",
+    "date": "2026-12-25",
+    "source_sha256": "a3805c6ede21e1db49b9285fc95a09fc291b596a99825dad63a537325dbcb4d4",
+    "cases_sha256": "998a70ceff38695fe57178769d29bdd1f1bde94014efad3a61f4ce2989b7dd4a"
+  }
+}

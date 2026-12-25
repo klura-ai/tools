@@ -1,0 +1,58 @@
+{
+  "capabilities": {
+    "search_web": {
+      "cases": [
+        {
+          "input": {
+            "q": "sourdough starter recipe"
+          },
+          "expect": "sourdough"
+        },
+        {
+          "input": {
+            "q": "fjällräven kånken"
+          },
+          "expect": "k[åa]nken"
+        }
+      ]
+    },
+    "search_news": {
+      "cases": [
+        {
+          "input": {
+            "query": "electric cars"
+          },
+          "expect": "electric|EV"
+        },
+        {
+          "input": {
+            "query": "volcano"
+          },
+          "expect": "volcan"
+        }
+      ]
+    },
+    "get_instant_answer": {
+      "cases": [
+        {
+          "input": {
+            "query": "Alan Turing"
+          },
+          "expect": "turing"
+        },
+        {
+          "input": {
+            "query": "Stockholm"
+          },
+          "expect": "stockholm|sweden"
+        }
+      ]
+    }
+  },
+  "checked": {
+    "version": "0.1.3",
+    "date": "2026-12-25",
+    "source_sha256": "d1373d9b54a0ed932bc19954732513ae54dfe4a44982ca96fd10f4efce335812",
+    "cases_sha256": "a0a7206bb68df1815b6cc157b2b0096912fb2d81b73e96a34fae76551e9aa6ad"
+  }
+}

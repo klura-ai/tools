@@ -1,0 +1,96 @@
+{
+  "capabilities": {
+    "get_repository": {
+      "cases": [
+        {
+          "input": {
+            "owner": "django",
+            "repository": "django"
+          },
+          "expect": "django"
+        },
+        {
+          "input": {
+            "owner": "rust-lang",
+            "repository": "rust"
+          },
+          "expect": "rust"
+        }
+      ]
+    },
+    "get_latest_release": {
+      "cases": [
+        {
+          "input": {
+            "owner": "cli",
+            "repository": "cli"
+          },
+          "expect": "cli"
+        },
+        {
+          "input": {
+            "owner": "denoland",
+            "repository": "deno"
+          },
+          "expect": "deno"
+        }
+      ]
+    },
+    "search_repositories": {
+      "cases": [
+        {
+          "input": {
+            "query": "topic:rust"
+          },
+          "expect": "rust"
+        },
+        {
+          "input": {
+            "query": "jellyfin"
+          },
+          "expect": "jellyfin"
+        }
+      ]
+    },
+    "get_user": {
+      "cases": [
+        {
+          "input": {
+            "username": "torvalds"
+          },
+          "expect": "torvalds"
+        },
+        {
+          "input": {
+            "username": "denoland"
+          },
+          "expect": "deno"
+        }
+      ]
+    },
+    "list_releases": {
+      "cases": [
+        {
+          "input": {
+            "owner": "cli",
+            "repository": "cli"
+          },
+          "expect": "cli"
+        },
+        {
+          "input": {
+            "owner": "denoland",
+            "repository": "deno"
+          },
+          "expect": "deno"
+        }
+      ]
+    }
+  },
+  "checked": {
+    "version": "1.0.0",
+    "date": "2026-12-25",
+    "source_sha256": "e436349737b09296e9a6c298f0d733593ca590ebbf3ad9979ca8e0f45b2e2efe",
+    "cases_sha256": "3057649ee8bc5f80baea8511cc776753ff807c943203c93abe9ba64ed0b0cdac"
+  }
+}
