@@ -7,7 +7,7 @@
         },
         {
           "input": {
-            "company": "wealthfront"
+            "company": "matchgroup"
           }
         }
       ]
@@ -37,5 +37,11 @@
         }
       ]
     }
+  },
+  "checked": {
+    "version": "0.1.2",
+    "date": "2026-12-25",
+    "source_sha256": "7970199aa89be48d5e03c418538c5d3fe4b57d2363246d5af1db1c4527ee72b8",
+    "cases_sha256": "37d1b2688fadbfa50a8dd951a7ba479bb4f213b29ae5f3f4af59e372eeb2fae0"
   }
 }

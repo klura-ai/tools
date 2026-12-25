@@ -1,0 +1,351 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "call",
+  "version": "0.1.1",
+  "capability": "list_company_jobs",
+  "input": {
+    "company": "leverdemo"
+  },
+  "responses": [
+    {
+      "strategy_id": "list_company_jobs_v1",
+      "response": {
+        "status": 200,
+        "headers": {},
+        "media_type": "application/json",
+        "body_kind": "json_object",
+        "body": {
+          "groups": [
+            {
+              "department": "Business Development",
+              "team": "Special Sales Development",
+              "postingIds": [
+                "58db3f8e-b108-47d1-9e6e-87a1712497cd"
+              ]
+            },
+            {
+              "department": "Customer Success",
+              "team": "Customer Success Team",
+              "postingIds": [
+                "ad208490-4052-4f91-a57e-433f2d1e484b",
+                "72c48fc7-e770-495d-98ca-996ea89650c1"
+              ]
+            },
+            {
+              "department": "Executive",
+              "team": "Executive",
+              "postingIds": [
+                "1dbf02a6-d434-4e47-8d66-3aba2c17bed1"
+              ]
+            },
+            {
+              "department": "Finance",
+              "team": "Accounting Advisory",
+              "postingIds": [
+                "5243ea1b-f2c0-4f43-8f02-a5dbb97e24cb"
+              ]
+            },
+            {
+              "department": "People (HR)",
+              "team": "People",
+              "postingIds": [
+                "120b5976-ee4e-4dc5-b31b-2b1ca124460c"
+              ]
+            },
+            {
+              "department": "Sales",
+              "team": "Sales Engineering",
+              "postingIds": [
+                "7e10ea46-98be-4bd1-a3ca-57d153b25c61",
+                "d3afdff4-3005-4d29-a548-3b106436eabe"
+              ]
+            },
+            {
+              "department": null,
+              "team": "Operations",
+              "postingIds": [
+                "681fbc53-1e34-4a46-8677-3a78118674eb"
+              ]
+            },
+            {
+              "department": null,
+              "team": "Product",
+              "postingIds": [
+                "82fbbecc-5535-466b-a84b-7957cf49e443"
+              ]
+            },
+            {
+              "department": null,
+              "team": "Uncategorized",
+              "postingIds": [
+                "93db84be-2f79-4264-b521-510409fd0225"
+              ]
+            }
+          ],
+          "postings": [
+            {
+              "id": "58db3f8e-b108-47d1-9e6e-87a1712497cd",
+              "title": "Sales Engineer AH",
+              "location": "Atlanta, Georgia / Arlington, TX / Boston, MA",
+              "commitment": "Regular Full Time (Salary)",
+              "workplaceType": "Remote —",
+              "applyUrl": "https://jobs.lever.co/leverdemo/58db3f8e-b108-47d1-9e6e-87a1712497cd"
+            },
+            {
+              "id": "ad208490-4052-4f91-a57e-433f2d1e484b",
+              "title": "Customer Success Manager",
+              "location": "Atlanta, Georgia",
+              "commitment": "Regular Full Time (Salary)",
+              "workplaceType": "Hybrid —",
+              "applyUrl": "https://jobs.lever.co/leverdemo/ad208490-4052-4f91-a57e-433f2d1e484b"
+            },
+            {
+              "id": "72c48fc7-e770-495d-98ca-996ea89650c1",
+              "title": "Sr. Customer Success Manager ST",
+              "location": "Atlanta, Georgia",
+              "commitment": "Regular Full Time (Salary)",
+              "workplaceType": "Hybrid —",
+              "applyUrl": "https://jobs.lever.co/leverdemo/72c48fc7-e770-495d-98ca-996ea89650c1"
+            },
+            {
+              "id": "1dbf02a6-d434-4e47-8d66-3aba2c17bed1",
+              "title": "Director of Diversity, Equity, and Inclusion",
+              "location": "London, UK",
+              "commitment": "Regular Full Time (Salary)",
+              "workplaceType": "On-site —",
+              "applyUrl": "https://jobs.lever.co/leverdemo/1dbf02a6-d434-4e47-8d66-3aba2c17bed1"
+            },
+            {
+              "id": "5243ea1b-f2c0-4f43-8f02-a5dbb97e24cb",
+              "title": "Staff Accountant",
+              "location": "New York, New York",
+              "commitment": "Regular Full Time (Salary)",
+              "workplaceType": "Hybrid —",
+              "applyUrl": "https://jobs.lever.co/leverdemo/5243ea1b-f2c0-4f43-8f02-a5dbb97e24cb"
+            },
+            {
+              "id": "120b5976-ee4e-4dc5-b31b-2b1ca124460c",
+              "title": "Dentist",
+              "location": "Houston, TX",
+              "commitment": "Regular Full Time (Salary)",
+              "workplaceType": "On-site —",
+              "applyUrl": "https://jobs.lever.co/leverdemo/120b5976-ee4e-4dc5-b31b-2b1ca124460c"
+            },
+            {
+              "id": "7e10ea46-98be-4bd1-a3ca-57d153b25c61",
+              "title": "Sales Engineer",
+              "location": "New York, New York",
+              "commitment": "Remote",
+              "workplaceType": "Remote —",
+              "applyUrl": "https://jobs.lever.co/leverdemo/7e10ea46-98be-4bd1-a3ca-57d153b25c61"
+            },
+            {
+              "id": "d3afdff4-3005-4d29-a548-3b106436eabe",
+              "title": "Senior Sales Engineer",
+              "location": "Toronto, Ontario",
+              "commitment": null,
+              "workplaceType": "On-site —",
+              "applyUrl": "https://jobs.lever.co/leverdemo/d3afdff4-3005-4d29-a548-3b106436eabe"
+            },
+            {
+              "id": "681fbc53-1e34-4a46-8677-3a78118674eb",
+              "title": "Approved Professional 3",
+              "location": "Baltimore, MD",
+              "commitment": null,
+              "workplaceType": "Remote —",
+              "applyUrl": "https://jobs.lever.co/leverdemo/681fbc53-1e34-4a46-8677-3a78118674eb"
+            },
+            {
+              "id": "82fbbecc-5535-466b-a84b-7957cf49e443",
+              "title": "Senior Software Developer, Platform",
+              "location": "Irvine, CA",
+              "commitment": null,
+              "workplaceType": "Remote —",
+              "applyUrl": "https://jobs.lever.co/leverdemo/82fbbecc-5535-466b-a84b-7957cf49e443"
+            },
+            {
+              "id": "93db84be-2f79-4264-b521-510409fd0225",
+              "title": "Stephanie Test Posting A",
+              "location": "Baltimore, MD",
+              "commitment": null,
+              "workplaceType": null,
+              "applyUrl": "https://jobs.lever.co/leverdemo/93db84be-2f79-4264-b521-510409fd0225"
+            }
+          ]
+        },
+        "target_requests": 1
+      }
+    }
+  ],
+  "expected": {
+    "result": {
+      "kind": "outcome",
+      "outcome_id": "list_company_jobs_result",
+      "outcome_class": "success",
+      "case_id": "list_company_jobs_ok",
+      "data": {
+        "groups": [
+          {
+            "department": "Business Development",
+            "team": "Special Sales Development",
+            "postingIds": [
+              "58db3f8e-b108-47d1-9e6e-87a1712497cd"
+            ]
+          },
+          {
+            "department": "Customer Success",
+            "team": "Customer Success Team",
+            "postingIds": [
+              "ad208490-4052-4f91-a57e-433f2d1e484b",
+              "72c48fc7-e770-495d-98ca-996ea89650c1"
+            ]
+          },
+          {
+            "department": "Executive",
+            "team": "Executive",
+            "postingIds": [
+              "1dbf02a6-d434-4e47-8d66-3aba2c17bed1"
+            ]
+          },
+          {
+            "department": "Finance",
+            "team": "Accounting Advisory",
+            "postingIds": [
+              "5243ea1b-f2c0-4f43-8f02-a5dbb97e24cb"
+            ]
+          },
+          {
+            "department": "People (HR)",
+            "team": "People",
+            "postingIds": [
+              "120b5976-ee4e-4dc5-b31b-2b1ca124460c"
+            ]
+          },
+          {
+            "department": "Sales",
+            "team": "Sales Engineering",
+            "postingIds": [
+              "7e10ea46-98be-4bd1-a3ca-57d153b25c61",
+              "d3afdff4-3005-4d29-a548-3b106436eabe"
+            ]
+          },
+          {
+            "department": null,
+            "team": "Operations",
+            "postingIds": [
+              "681fbc53-1e34-4a46-8677-3a78118674eb"
+            ]
+          },
+          {
+            "department": null,
+            "team": "Product",
+            "postingIds": [
+              "82fbbecc-5535-466b-a84b-7957cf49e443"
+            ]
+          },
+          {
+            "department": null,
+            "team": "Uncategorized",
+            "postingIds": [
+              "93db84be-2f79-4264-b521-510409fd0225"
+            ]
+          }
+        ],
+        "postings": [
+          {
+            "id": "58db3f8e-b108-47d1-9e6e-87a1712497cd",
+            "title": "Sales Engineer AH",
+            "location": "Atlanta, Georgia / Arlington, TX / Boston, MA",
+            "commitment": "Regular Full Time (Salary)",
+            "workplaceType": "Remote —",
+            "applyUrl": "https://jobs.lever.co/leverdemo/58db3f8e-b108-47d1-9e6e-87a1712497cd"
+          },
+          {
+            "id": "ad208490-4052-4f91-a57e-433f2d1e484b",
+            "title": "Customer Success Manager",
+            "location": "Atlanta, Georgia",
+            "commitment": "Regular Full Time (Salary)",
+            "workplaceType": "Hybrid —",
+            "applyUrl": "https://jobs.lever.co/leverdemo/ad208490-4052-4f91-a57e-433f2d1e484b"
+          },
+          {
+            "id": "72c48fc7-e770-495d-98ca-996ea89650c1",
+            "title": "Sr. Customer Success Manager ST",
+            "location": "Atlanta, Georgia",
+            "commitment": "Regular Full Time (Salary)",
+            "workplaceType": "Hybrid —",
+            "applyUrl": "https://jobs.lever.co/leverdemo/72c48fc7-e770-495d-98ca-996ea89650c1"
+          },
+          {
+            "id": "1dbf02a6-d434-4e47-8d66-3aba2c17bed1",
+            "title": "Director of Diversity, Equity, and Inclusion",
+            "location": "London, UK",
+            "commitment": "Regular Full Time (Salary)",
+            "workplaceType": "On-site —",
+            "applyUrl": "https://jobs.lever.co/leverdemo/1dbf02a6-d434-4e47-8d66-3aba2c17bed1"
+          },
+          {
+            "id": "5243ea1b-f2c0-4f43-8f02-a5dbb97e24cb",
+            "title": "Staff Accountant",
+            "location": "New York, New York",
+            "commitment": "Regular Full Time (Salary)",
+            "workplaceType": "Hybrid —",
+            "applyUrl": "https://jobs.lever.co/leverdemo/5243ea1b-f2c0-4f43-8f02-a5dbb97e24cb"
+          },
+          {
+            "id": "120b5976-ee4e-4dc5-b31b-2b1ca124460c",
+            "title": "Dentist",
+            "location": "Houston, TX",
+            "commitment": "Regular Full Time (Salary)",
+            "workplaceType": "On-site —",
+            "applyUrl": "https://jobs.lever.co/leverdemo/120b5976-ee4e-4dc5-b31b-2b1ca124460c"
+          },
+          {
+            "id": "7e10ea46-98be-4bd1-a3ca-57d153b25c61",
+            "title": "Sales Engineer",
+            "location": "New York, New York",
+            "commitment": "Remote",
+            "workplaceType": "Remote —",
+            "applyUrl": "https://jobs.lever.co/leverdemo/7e10ea46-98be-4bd1-a3ca-57d153b25c61"
+          },
+          {
+            "id": "d3afdff4-3005-4d29-a548-3b106436eabe",
+            "title": "Senior Sales Engineer",
+            "location": "Toronto, Ontario",
+            "commitment": null,
+            "workplaceType": "On-site —",
+            "applyUrl": "https://jobs.lever.co/leverdemo/d3afdff4-3005-4d29-a548-3b106436eabe"
+          },
+          {
+            "id": "681fbc53-1e34-4a46-8677-3a78118674eb",
+            "title": "Approved Professional 3",
+            "location": "Baltimore, MD",
+            "commitment": null,
+            "workplaceType": "Remote —",
+            "applyUrl": "https://jobs.lever.co/leverdemo/681fbc53-1e34-4a46-8677-3a78118674eb"
+          },
+          {
+            "id": "82fbbecc-5535-466b-a84b-7957cf49e443",
+            "title": "Senior Software Developer, Platform",
+            "location": "Irvine, CA",
+            "commitment": null,
+            "workplaceType": "Remote —",
+            "applyUrl": "https://jobs.lever.co/leverdemo/82fbbecc-5535-466b-a84b-7957cf49e443"
+          },
+          {
+            "id": "93db84be-2f79-4264-b521-510409fd0225",
+            "title": "Stephanie Test Posting A",
+            "location": "Baltimore, MD",
+            "commitment": null,
+            "workplaceType": null,
+            "applyUrl": "https://jobs.lever.co/leverdemo/93db84be-2f79-4264-b521-510409fd0225"
+          }
+        ]
+      },
+      "retry_after_ms": null,
+      "attempts": 1
+    }
+  },
+  "caller_bounds": null,
+  "input_mode_id": null
+}
