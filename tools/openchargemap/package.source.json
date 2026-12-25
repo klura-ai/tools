@@ -3,7 +3,7 @@
   "package": {
     "package_schema_version": 1,
     "package_id": "openchargemap",
-    "version": "0.1.3",
+    "version": "0.1.4",
     "authentication_contracts": {},
     "capabilities": {
       "list_country_stations": {
@@ -212,7 +212,7 @@
             },
             "interaction": null,
             "program": {
-              "source": "async (args) => { for (const k of [\"page\",\"page_size\"]) { if (args[k] === '' || args[k] === null) delete args[k]; } return (async (args) => JSON.parse(await (async (args) => await ((async () => { const country = args.country_code; const page = parseInt(args.page) || 1; const pageSize = Math.min(parseInt(args.page_size) || 20, 100); const maxresults = page * pageSize; const url = `https://api.openchargemap.io/v3/poi/?output=json&compact=true&verbose=false&countrycode=${encodeURIComponent(country)}&maxresults=${maxresults}`; const res = await fetch(url, {headers: {'X-API-Key': '9bb03e5b-0fb2-4916-9b2b-26c6bd27a56a'}}); const data = await res.json(); const start = (page - 1) * pageSize; const slice = data.slice(start, start + pageSize); const stations = slice.map(p => ({id: p.ID, uuid: p.UUID, title: p.AddressInfo ? p.AddressInfo.Title : null, town: p.AddressInfo ? p.AddressInfo.Town : null})); return JSON.stringify(stations); })()))(args)))(args); }",
+              "source": "async (args) => { for (const k of [\"page\",\"page_size\"]) { if (args[k] === '' || args[k] === null) delete args[k]; } return (async (args) => JSON.parse(await (async (args) => await ((async () => { const country = args.country_code; const page = parseInt(args.page) || 1; const pageSize = Math.min(parseInt(args.page_size) || 20, 100); const maxresults = page * pageSize; const url = `https://api.openchargemap.io/v3/poi/?output=json&compact=false&verbose=true&countrycode=${encodeURIComponent(country)}&maxresults=${maxresults}`; const res = await fetch(url, {headers: {'X-API-Key': '9bb03e5b-0fb2-4916-9b2b-26c6bd27a56a'}}); const data = await res.json(); if (data.some(p => p.AddressInfo?.Country?.ISOCode !== String(country).trim().toUpperCase())) throw new Error('Unknown country code'); const start = (page - 1) * pageSize; const slice = data.slice(start, start + pageSize); const stations = slice.map(p => ({id: p.ID, uuid: p.UUID, title: p.AddressInfo ? p.AddressInfo.Title : null, town: p.AddressInfo ? p.AddressInfo.Town : null})); return JSON.stringify(stations); })()))(args)))(args); }",
               "source_digest": null,
               "arguments": {
                 "op": "input",

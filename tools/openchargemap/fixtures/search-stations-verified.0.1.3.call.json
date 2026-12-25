@@ -1,0 +1,223 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "call",
+  "version": "0.1.3",
+  "capability": "search_stations",
+  "input": {
+    "latitude": 59.3293,
+    "longitude": 18.0686,
+    "distance_km": 10,
+    "page": 1,
+    "page_size": 5
+  },
+  "responses": [
+    {
+      "strategy_id": "search_stations_v1",
+      "response": {
+        "status": 200,
+        "headers": {},
+        "media_type": "application/json",
+        "body_kind": "json_array",
+        "body": [
+          {
+            "station_id": 175175,
+            "station_uuid": "7BD01B39-EB75-4950-BB99-08D802E4F926",
+            "title": "E.On Gustav Adolfs Torg",
+            "operator": {
+              "operator_id": 3379,
+              "title": "Freshmile"
+            },
+            "connection_types": [
+              {
+                "connection_type_id": 1036,
+                "title": "Type 2 (Tethered Connector) "
+              },
+              {
+                "connection_type_id": 33,
+                "title": "CCS (Type 2)"
+              },
+              {
+                "connection_type_id": 2,
+                "title": "CHAdeMO"
+              }
+            ]
+          },
+          {
+            "station_id": 45917,
+            "station_uuid": "C828EC25-1242-4AB9-9269-A0F5F162FE91",
+            "title": "P-hus Gallerian",
+            "operator": {
+              "operator_id": null,
+              "title": ""
+            },
+            "connection_types": [
+              {
+                "connection_type_id": 0,
+                "title": "Unknown"
+              }
+            ]
+          },
+          {
+            "station_id": 215221,
+            "station_uuid": "FF5DB87E-D334-4560-AA51-0438D7109A03",
+            "title": "Torsgränd 30",
+            "operator": {
+              "operator_id": null,
+              "title": ""
+            },
+            "connection_types": [
+              {
+                "connection_type_id": 25,
+                "title": "Type 2 (Socket Only)"
+              }
+            ]
+          },
+          {
+            "station_id": 261651,
+            "station_uuid": "F9CD285E-D058-4D75-83A3-BD6600890F89",
+            "title": "Södra Gallerian, P-hus",
+            "operator": {
+              "operator_id": null,
+              "title": ""
+            },
+            "connection_types": [
+              {
+                "connection_type_id": 25,
+                "title": "Type 2 (Socket Only)"
+              }
+            ]
+          },
+          {
+            "station_id": 90833,
+            "station_uuid": "37B18C05-F651-4A5B-B1B7-1F50CFB18567",
+            "title": "Laddgata Slottskajen - E.ON",
+            "operator": {
+              "operator_id": 1,
+              "title": "(Unknown Operator)"
+            },
+            "connection_types": [
+              {
+                "connection_type_id": 33,
+                "title": "CCS (Type 2)"
+              },
+              {
+                "connection_type_id": 2,
+                "title": "CHAdeMO"
+              },
+              {
+                "connection_type_id": 25,
+                "title": "Type 2 (Socket Only)"
+              }
+            ]
+          }
+        ],
+        "target_requests": 2
+      }
+    }
+  ],
+  "expected": {
+    "result": {
+      "kind": "outcome",
+      "outcome_id": "search_stations_result",
+      "outcome_class": "success",
+      "case_id": "search_stations_ok",
+      "data": [
+        {
+          "station_id": 175175,
+          "station_uuid": "7BD01B39-EB75-4950-BB99-08D802E4F926",
+          "title": "E.On Gustav Adolfs Torg",
+          "operator": {
+            "operator_id": 3379,
+            "title": "Freshmile"
+          },
+          "connection_types": [
+            {
+              "connection_type_id": 1036,
+              "title": "Type 2 (Tethered Connector) "
+            },
+            {
+              "connection_type_id": 33,
+              "title": "CCS (Type 2)"
+            },
+            {
+              "connection_type_id": 2,
+              "title": "CHAdeMO"
+            }
+          ]
+        },
+        {
+          "station_id": 45917,
+          "station_uuid": "C828EC25-1242-4AB9-9269-A0F5F162FE91",
+          "title": "P-hus Gallerian",
+          "operator": {
+            "operator_id": null,
+            "title": ""
+          },
+          "connection_types": [
+            {
+              "connection_type_id": 0,
+              "title": "Unknown"
+            }
+          ]
+        },
+        {
+          "station_id": 215221,
+          "station_uuid": "FF5DB87E-D334-4560-AA51-0438D7109A03",
+          "title": "Torsgränd 30",
+          "operator": {
+            "operator_id": null,
+            "title": ""
+          },
+          "connection_types": [
+            {
+              "connection_type_id": 25,
+              "title": "Type 2 (Socket Only)"
+            }
+          ]
+        },
+        {
+          "station_id": 261651,
+          "station_uuid": "F9CD285E-D058-4D75-83A3-BD6600890F89",
+          "title": "Södra Gallerian, P-hus",
+          "operator": {
+            "operator_id": null,
+            "title": ""
+          },
+          "connection_types": [
+            {
+              "connection_type_id": 25,
+              "title": "Type 2 (Socket Only)"
+            }
+          ]
+        },
+        {
+          "station_id": 90833,
+          "station_uuid": "37B18C05-F651-4A5B-B1B7-1F50CFB18567",
+          "title": "Laddgata Slottskajen - E.ON",
+          "operator": {
+            "operator_id": 1,
+            "title": "(Unknown Operator)"
+          },
+          "connection_types": [
+            {
+              "connection_type_id": 33,
+              "title": "CCS (Type 2)"
+            },
+            {
+              "connection_type_id": 2,
+              "title": "CHAdeMO"
+            },
+            {
+              "connection_type_id": 25,
+              "title": "Type 2 (Socket Only)"
+            }
+          ]
+        }
+      ],
+      "retry_after_ms": null,
+      "attempts": 2
+    }
+  },
+  "caller_bounds": null,
+  "input_mode_id": null
+}
