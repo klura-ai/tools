@@ -1,0 +1,237 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "call",
+  "version": "0.1.2",
+  "capability": "search_products",
+  "input": {
+    "query": "usb kabel"
+  },
+  "responses": [
+    {
+      "strategy_id": "search_products_v1",
+      "response": {
+        "status": 200,
+        "headers": {},
+        "media_type": "application/json",
+        "body_kind": "json_array",
+        "body": [
+          {
+            "name": "Linocell USB-C-kabel 2.0 Vit 2 m",
+            "articleNumber": "22830",
+            "price": 179.9
+          },
+          {
+            "name": "Linocell Flätad USB-C- till USB-C-kabel 60W Vit 1 m",
+            "articleNumber": "26471",
+            "price": 199.9
+          },
+          {
+            "name": "Linocell Flätad USB-C- till USB-C-kabel 240 W Svart 2m",
+            "articleNumber": "24700",
+            "price": 299.9
+          },
+          {
+            "name": "Linocell Flätad USB-C- till USB-C-kabel 240 W Vit 2m",
+            "articleNumber": "24701",
+            "price": 299.9
+          },
+          {
+            "name": "Linocell Flätad USB-C- till USB-C-kabel 60W Svart 1 m",
+            "articleNumber": "26472",
+            "price": 199.9
+          },
+          {
+            "name": "Linocell USB-C-kabel 2.0 Vit 1 m",
+            "articleNumber": "22829",
+            "price": 149.9
+          },
+          {
+            "name": "Linocell Flätad USB-C- till USB-C-kabel 60W Rosa 2 m",
+            "articleNumber": "26482",
+            "price": 249.9
+          },
+          {
+            "name": "Linocell Premium Kevlar USB-C 3.2-kabel Svart 3 m",
+            "articleNumber": "22996",
+            "price": 349.9
+          },
+          {
+            "name": "Linocell USB-C-kabel 2.0 Svart 0,5 m",
+            "articleNumber": "89332",
+            "price": 139.9
+          },
+          {
+            "name": "Linocell Flätad USB-C- till USB-C-kabel 240 W Svart 1m",
+            "articleNumber": "24452",
+            "price": 249.9
+          },
+          {
+            "name": "Linocell Premium Kevlar USB-C 3.2-kabel Svart 2 m",
+            "articleNumber": "22995",
+            "price": 299.9
+          },
+          {
+            "name": "Linocell Flätad USB-C- till USB-C-kabel 60W Vit 2 m",
+            "articleNumber": "26467",
+            "price": 249.9
+          },
+          {
+            "name": "Luxorparts USB-C-kabel 0,5 m",
+            "articleNumber": "61682",
+            "price": 179.9
+          },
+          {
+            "name": "Linocell Flätad USB-C- till USB-C-kabel 60W Vit 0,5 m",
+            "articleNumber": "24409",
+            "price": 179.9
+          },
+          {
+            "name": "Apple 240 W USB-C-laddningskabel 2 m",
+            "articleNumber": "80364",
+            "price": 399
+          },
+          {
+            "name": "Linocell Flätad USB-C- till USB-C-kabel 60W Rosa 1 m",
+            "articleNumber": "26491",
+            "price": 199.9
+          },
+          {
+            "name": "Linocell Premium Kevlar USB-C 3.2-kabel Vit 2 m",
+            "articleNumber": "22998",
+            "price": 299.9
+          },
+          {
+            "name": "Linocell USB-C-kabel 2.0 Svart 0,2 m",
+            "articleNumber": "26492",
+            "price": 129.9
+          },
+          {
+            "name": "Vonmählen Allroundo Eco 6-i-1-laddkabel Svart",
+            "articleNumber": "21427",
+            "price": 169
+          },
+          {
+            "name": "Linocell Premium Kevlar USB-C 3.2-kabel Svart 1 m",
+            "articleNumber": "26456",
+            "price": 249.9
+          }
+        ],
+        "target_requests": 2
+      }
+    }
+  ],
+  "expected": {
+    "result": {
+      "kind": "outcome",
+      "outcome_id": "search_products_result",
+      "outcome_class": "success",
+      "case_id": "search_products_ok",
+      "data": [
+        {
+          "name": "Linocell USB-C-kabel 2.0 Vit 2 m",
+          "articleNumber": "22830",
+          "price": 179.9
+        },
+        {
+          "name": "Linocell Flätad USB-C- till USB-C-kabel 60W Vit 1 m",
+          "articleNumber": "26471",
+          "price": 199.9
+        },
+        {
+          "name": "Linocell Flätad USB-C- till USB-C-kabel 240 W Svart 2m",
+          "articleNumber": "24700",
+          "price": 299.9
+        },
+        {
+          "name": "Linocell Flätad USB-C- till USB-C-kabel 240 W Vit 2m",
+          "articleNumber": "24701",
+          "price": 299.9
+        },
+        {
+          "name": "Linocell Flätad USB-C- till USB-C-kabel 60W Svart 1 m",
+          "articleNumber": "26472",
+          "price": 199.9
+        },
+        {
+          "name": "Linocell USB-C-kabel 2.0 Vit 1 m",
+          "articleNumber": "22829",
+          "price": 149.9
+        },
+        {
+          "name": "Linocell Flätad USB-C- till USB-C-kabel 60W Rosa 2 m",
+          "articleNumber": "26482",
+          "price": 249.9
+        },
+        {
+          "name": "Linocell Premium Kevlar USB-C 3.2-kabel Svart 3 m",
+          "articleNumber": "22996",
+          "price": 349.9
+        },
+        {
+          "name": "Linocell USB-C-kabel 2.0 Svart 0,5 m",
+          "articleNumber": "89332",
+          "price": 139.9
+        },
+        {
+          "name": "Linocell Flätad USB-C- till USB-C-kabel 240 W Svart 1m",
+          "articleNumber": "24452",
+          "price": 249.9
+        },
+        {
+          "name": "Linocell Premium Kevlar USB-C 3.2-kabel Svart 2 m",
+          "articleNumber": "22995",
+          "price": 299.9
+        },
+        {
+          "name": "Linocell Flätad USB-C- till USB-C-kabel 60W Vit 2 m",
+          "articleNumber": "26467",
+          "price": 249.9
+        },
+        {
+          "name": "Luxorparts USB-C-kabel 0,5 m",
+          "articleNumber": "61682",
+          "price": 179.9
+        },
+        {
+          "name": "Linocell Flätad USB-C- till USB-C-kabel 60W Vit 0,5 m",
+          "articleNumber": "24409",
+          "price": 179.9
+        },
+        {
+          "name": "Apple 240 W USB-C-laddningskabel 2 m",
+          "articleNumber": "80364",
+          "price": 399
+        },
+        {
+          "name": "Linocell Flätad USB-C- till USB-C-kabel 60W Rosa 1 m",
+          "articleNumber": "26491",
+          "price": 199.9
+        },
+        {
+          "name": "Linocell Premium Kevlar USB-C 3.2-kabel Vit 2 m",
+          "articleNumber": "22998",
+          "price": 299.9
+        },
+        {
+          "name": "Linocell USB-C-kabel 2.0 Svart 0,2 m",
+          "articleNumber": "26492",
+          "price": 129.9
+        },
+        {
+          "name": "Vonmählen Allroundo Eco 6-i-1-laddkabel Svart",
+          "articleNumber": "21427",
+          "price": 169
+        },
+        {
+          "name": "Linocell Premium Kevlar USB-C 3.2-kabel Svart 1 m",
+          "articleNumber": "26456",
+          "price": 249.9
+        }
+      ],
+      "retry_after_ms": null,
+      "attempts": 2
+    }
+  },
+  "caller_bounds": null,
+  "input_mode_id": null
+}

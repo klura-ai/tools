@@ -1,0 +1,343 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "call",
+  "version": "0.1.2",
+  "capability": "get_product_details",
+  "input": {
+    "product_id": "66975"
+  },
+  "responses": [
+    {
+      "strategy_id": "get_product_details_v1",
+      "response": {
+        "status": 200,
+        "headers": {},
+        "media_type": "application/json",
+        "body_kind": "json_object",
+        "body": {
+          "id": "66975",
+          "name": "Eufy eufyCam S4 Solo 3-i-1 övervakningskamera med solpanel",
+          "model_number": "T81723W1",
+          "brand": "Eufy",
+          "description": "eufyCam S4 Solo är utvecklad för dig som vill bevaka en större tomt, uppfart eller gårdsplan med en enda kamera. Den kombinerar en fast 4K-vidvinkelkamera med en rörlig Pan-Tilt-Zoom-modul i samma enhet. Den fasta 4K-kameran övervakar området kontinuerligt med 130° synfält, medan PTZ-modulen panorerar runt hela ytan och zoomar in med 8× hybridzoom för att följa rörelser i detalj. Den avtagbara 5,5 W SolarPlus™ 2.0-panelen laddar det utbytbara 10 000 mAh-batteriet, vilket gör kameran redo för drift året runt och ger dig större frihet att placera den där den gör mest nytta.",
+          "price_incl_vat": 4490,
+          "price_excl_vat": 3592,
+          "currency": "SEK",
+          "availability": "inStock",
+          "stock_level": "medium",
+          "available_quantity": -1,
+          "stocked_stores_count": 59,
+          "url": "https://www.kjell.com/se/produkter/sakerhet-overvakning/kameraovervakning/overvakningskameror/natverkskameror/eufy-eufycam-s4-solo-3-i-1-overvakningskamera-med-solpanel-p66975",
+          "specifications": [
+            {
+              "category": "Bild & video",
+              "name": "Upplösning",
+              "value": "8.3",
+              "unit": "MP"
+            },
+            {
+              "category": "Bild & video",
+              "name": "Bildvinkel",
+              "value": "130",
+              "unit": "°"
+            },
+            {
+              "category": "Bild & video",
+              "name": "AI-videoanalys",
+              "value": "Ja",
+              "unit": null
+            },
+            {
+              "category": "Bild & video",
+              "name": "Färgbild i mörker",
+              "value": "Ja",
+              "unit": null
+            },
+            {
+              "category": "Installation & användning",
+              "name": "Strömkälla",
+              "value": "Batteri, Nätadapter, Solpanel, USB",
+              "unit": null
+            },
+            {
+              "category": "Installation & användning",
+              "name": "Plug & play-installation",
+              "value": "Ja",
+              "unit": null
+            },
+            {
+              "category": "Installation & användning",
+              "name": "Fungerar utan internet (lokalt)",
+              "value": "Ja",
+              "unit": null
+            },
+            {
+              "category": "Konstruktion & miljö",
+              "name": "Passar utomhus",
+              "value": "Ja",
+              "unit": null
+            },
+            {
+              "category": "Konstruktion & miljö",
+              "name": "IP-klassning",
+              "value": "IP65",
+              "unit": null
+            },
+            {
+              "category": "Lagring & anslutning",
+              "name": "Lagringsalternativ",
+              "value": "SD-kort i kameran",
+              "unit": null
+            },
+            {
+              "category": "Lagring & anslutning",
+              "name": "Max SD-kortstorlek",
+              "value": "256",
+              "unit": "GB"
+            },
+            {
+              "category": "Lagring & anslutning",
+              "name": "NVR-kompatibel",
+              "value": "Nej",
+              "unit": null
+            },
+            {
+              "category": "Lagring & anslutning",
+              "name": "Nätverksanslutning",
+              "value": "Wi‑Fi",
+              "unit": null
+            },
+            {
+              "category": "Ljud & larm",
+              "name": "Inbyggd mikrofon",
+              "value": "Ja",
+              "unit": null
+            },
+            {
+              "category": "Ljud & larm",
+              "name": "Inbyggd högtalare (tvåvägsljud)",
+              "value": "Ja",
+              "unit": null
+            },
+            {
+              "category": "Ljud & larm",
+              "name": "Inbyggd siren",
+              "value": "Ja",
+              "unit": null
+            },
+            {
+              "category": "Ljud & larm",
+              "name": "Push-notiser vid rörelse",
+              "value": "Ja",
+              "unit": null
+            },
+            {
+              "category": "Mörkerseende & IR",
+              "name": "IR-mörkerseende",
+              "value": "Ja",
+              "unit": null
+            },
+            {
+              "category": "Mörkerseende & IR",
+              "name": "Inbyggd strålkastare",
+              "value": "Ja",
+              "unit": null
+            },
+            {
+              "category": "Smart styrning",
+              "name": "App-styrning (iOS / Android)",
+              "value": "Ja",
+              "unit": null
+            },
+            {
+              "category": "Smart styrning",
+              "name": "PTZ-styrning via app",
+              "value": "Ja",
+              "unit": null
+            },
+            {
+              "category": "Smart styrning",
+              "name": "Röststyrning",
+              "value": "Ja",
+              "unit": null
+            },
+            {
+              "category": "Smart styrning",
+              "name": "Smart hem-kompatibilitet",
+              "value": "Google Home, Amazon Alexa",
+              "unit": null
+            }
+          ]
+        },
+        "target_requests": 2
+      }
+    }
+  ],
+  "expected": {
+    "result": {
+      "kind": "outcome",
+      "outcome_id": "get_product_details_result",
+      "outcome_class": "success",
+      "case_id": "get_product_details_ok",
+      "data": {
+        "id": "66975",
+        "name": "Eufy eufyCam S4 Solo 3-i-1 övervakningskamera med solpanel",
+        "model_number": "T81723W1",
+        "brand": "Eufy",
+        "description": "eufyCam S4 Solo är utvecklad för dig som vill bevaka en större tomt, uppfart eller gårdsplan med en enda kamera. Den kombinerar en fast 4K-vidvinkelkamera med en rörlig Pan-Tilt-Zoom-modul i samma enhet. Den fasta 4K-kameran övervakar området kontinuerligt med 130° synfält, medan PTZ-modulen panorerar runt hela ytan och zoomar in med 8× hybridzoom för att följa rörelser i detalj. Den avtagbara 5,5 W SolarPlus™ 2.0-panelen laddar det utbytbara 10 000 mAh-batteriet, vilket gör kameran redo för drift året runt och ger dig större frihet att placera den där den gör mest nytta.",
+        "price_incl_vat": 4490,
+        "price_excl_vat": 3592,
+        "currency": "SEK",
+        "availability": "inStock",
+        "stock_level": "medium",
+        "available_quantity": -1,
+        "stocked_stores_count": 59,
+        "url": "https://www.kjell.com/se/produkter/sakerhet-overvakning/kameraovervakning/overvakningskameror/natverkskameror/eufy-eufycam-s4-solo-3-i-1-overvakningskamera-med-solpanel-p66975",
+        "specifications": [
+          {
+            "category": "Bild & video",
+            "name": "Upplösning",
+            "value": "8.3",
+            "unit": "MP"
+          },
+          {
+            "category": "Bild & video",
+            "name": "Bildvinkel",
+            "value": "130",
+            "unit": "°"
+          },
+          {
+            "category": "Bild & video",
+            "name": "AI-videoanalys",
+            "value": "Ja",
+            "unit": null
+          },
+          {
+            "category": "Bild & video",
+            "name": "Färgbild i mörker",
+            "value": "Ja",
+            "unit": null
+          },
+          {
+            "category": "Installation & användning",
+            "name": "Strömkälla",
+            "value": "Batteri, Nätadapter, Solpanel, USB",
+            "unit": null
+          },
+          {
+            "category": "Installation & användning",
+            "name": "Plug & play-installation",
+            "value": "Ja",
+            "unit": null
+          },
+          {
+            "category": "Installation & användning",
+            "name": "Fungerar utan internet (lokalt)",
+            "value": "Ja",
+            "unit": null
+          },
+          {
+            "category": "Konstruktion & miljö",
+            "name": "Passar utomhus",
+            "value": "Ja",
+            "unit": null
+          },
+          {
+            "category": "Konstruktion & miljö",
+            "name": "IP-klassning",
+            "value": "IP65",
+            "unit": null
+          },
+          {
+            "category": "Lagring & anslutning",
+            "name": "Lagringsalternativ",
+            "value": "SD-kort i kameran",
+            "unit": null
+          },
+          {
+            "category": "Lagring & anslutning",
+            "name": "Max SD-kortstorlek",
+            "value": "256",
+            "unit": "GB"
+          },
+          {
+            "category": "Lagring & anslutning",
+            "name": "NVR-kompatibel",
+            "value": "Nej",
+            "unit": null
+          },
+          {
+            "category": "Lagring & anslutning",
+            "name": "Nätverksanslutning",
+            "value": "Wi‑Fi",
+            "unit": null
+          },
+          {
+            "category": "Ljud & larm",
+            "name": "Inbyggd mikrofon",
+            "value": "Ja",
+            "unit": null
+          },
+          {
+            "category": "Ljud & larm",
+            "name": "Inbyggd högtalare (tvåvägsljud)",
+            "value": "Ja",
+            "unit": null
+          },
+          {
+            "category": "Ljud & larm",
+            "name": "Inbyggd siren",
+            "value": "Ja",
+            "unit": null
+          },
+          {
+            "category": "Ljud & larm",
+            "name": "Push-notiser vid rörelse",
+            "value": "Ja",
+            "unit": null
+          },
+          {
+            "category": "Mörkerseende & IR",
+            "name": "IR-mörkerseende",
+            "value": "Ja",
+            "unit": null
+          },
+          {
+            "category": "Mörkerseende & IR",
+            "name": "Inbyggd strålkastare",
+            "value": "Ja",
+            "unit": null
+          },
+          {
+            "category": "Smart styrning",
+            "name": "App-styrning (iOS / Android)",
+            "value": "Ja",
+            "unit": null
+          },
+          {
+            "category": "Smart styrning",
+            "name": "PTZ-styrning via app",
+            "value": "Ja",
+            "unit": null
+          },
+          {
+            "category": "Smart styrning",
+            "name": "Röststyrning",
+            "value": "Ja",
+            "unit": null
+          },
+          {
+            "category": "Smart styrning",
+            "name": "Smart hem-kompatibilitet",
+            "value": "Google Home, Amazon Alexa",
+            "unit": null
+          }
+        ]
+      },
+      "retry_after_ms": null,
+      "attempts": 2
+    }
+  },
+  "caller_bounds": null,
+  "input_mode_id": null
+}
