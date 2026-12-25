@@ -1,7 +1,7 @@
 {
   "fixture_schema_version": 1,
   "kind": "call",
-  "version": "0.1.6",
+  "version": "0.1.7",
   "capability": "list_country_indicators",
   "input": {
     "country": "US"
@@ -19,95 +19,141 @@
         "body": [
           {
             "code": "SP.DYN.LE00.IN",
-            "name": "Life expectancy at birth, total (years)"
+            "name": "Life expectancy at birth, total (years)",
+            "value": "79",
+            "year": "2024"
           },
           {
             "code": "SI.POV.DDAY",
-            "name": "Poverty headcount ratio at $3.00 a day (2021 PPP) (% of population)"
+            "name": "Poverty headcount ratio at $3.00 a day (2021 PPP) (% of population)",
+            "value": "1.1",
+            "year": "2024"
           },
           {
             "code": "SP.POP.TOTL",
-            "name": "Population, total"
+            "name": "Population, total",
+            "value": "341,784,857",
+            "year": "2025"
           },
           {
             "code": "SP.POP.GROW",
-            "name": "Population growth (annual %)"
+            "name": "Population growth (annual %)",
+            "value": "0.522",
+            "year": "2025"
           },
           {
             "code": "SM.POP.NETM",
-            "name": "Net migration"
+            "name": "Net migration",
+            "value": "1,230,663",
+            "year": "2025"
           },
           {
             "code": "NY.GDP.MKTP.CD",
-            "name": "GDP (current US$)"
+            "name": "GDP (current US$)",
+            "value": "30.77",
+            "year": "2025"
           },
           {
             "code": "NY.GDP.PCAP.CD",
-            "name": "GDP per capita (current US$)"
+            "name": "GDP per capita (current US$)",
+            "value": "90,026.516",
+            "year": "2025"
           },
           {
             "code": "NY.GDP.MKTP.KD.ZG",
-            "name": "GDP growth (annual %)"
+            "name": "GDP growth (annual %)",
+            "value": "2.2",
+            "year": "2025"
           },
           {
             "code": "SL.UEM.TOTL.ZS",
-            "name": "Unemployment, total (% of total labor force) (modeled ILO estimate)"
+            "name": "Unemployment, total (% of total labor force) (modeled ILO estimate)",
+            "value": "4.198",
+            "year": "2025"
           },
           {
             "code": "FP.CPI.TOTL.ZG",
-            "name": "Inflation, consumer prices (annual %)"
+            "name": "Inflation, consumer prices (annual %)",
+            "value": "2.95",
+            "year": "2024"
           },
           {
             "code": "BX.TRF.PWKR.DT.GD.ZS",
-            "name": "Personal remittances, received (% of GDP)"
+            "name": "Personal remittances, received (% of GDP)",
+            "value": "0.03",
+            "year": "2025"
           },
           {
             "code": "EG.ELC.ACCS.ZS",
-            "name": "Access to electricity (% of population)"
+            "name": "Access to electricity (% of population)",
+            "value": "100.0",
+            "year": "2024"
           },
           {
             "code": "AG.LND.FRST.ZS",
-            "name": "Forest area (% of land area)"
+            "name": "Forest area (% of land area)",
+            "value": "33.8",
+            "year": "2024"
           },
           {
             "code": "EN.GHG.CO2.PC.CE.AR5",
-            "name": "Carbon dioxide (CO2) emissions excluding LULUCF per capita (t CO2e/capita)"
+            "name": "Carbon dioxide (CO2) emissions excluding LULUCF per capita (t CO2e/capita)",
+            "value": "13.6",
+            "year": "2024"
           },
           {
             "code": "ER.H2O.FWTL.ZS",
-            "name": "Annual freshwater withdrawals, total (% of internal resources)"
+            "name": "Annual freshwater withdrawals, total (% of internal resources)",
+            "value": "15.766",
+            "year": "2022"
           },
           {
             "code": "EG.ELC.RNWX.ZS",
-            "name": "Electricity production from renewable sources, excluding hydroelectric (% of total)"
+            "name": "Electricity production from renewable sources, excluding hydroelectric (% of total)",
+            "value": "14.008",
+            "year": "2021"
           },
           {
             "code": "SH.STA.SMSS.ZS",
-            "name": "People using safely managed sanitation services (% of population)"
+            "name": "People using safely managed sanitation services (% of population)",
+            "value": "97",
+            "year": "2024"
           },
           {
             "code": "IT.NET.USER.ZS",
-            "name": "Individuals using the Internet (% of population)"
+            "name": "Individuals using the Internet (% of population)",
+            "value": "94.694",
+            "year": "2024"
           },
           {
             "code": "VC.IHR.PSRC.P5",
-            "name": "Intentional homicides (per 100,000 people)"
+            "name": "Intentional homicides (per 100,000 people)",
+            "value": "5.763",
+            "year": "2023"
           },
           {
             "code": "SG.GEN.PARL.ZS",
-            "name": "Proportion of seats held by women in national parliaments (%)"
+            "name": "Proportion of seats held by women in national parliaments (%)",
+            "value": "29",
+            "year": "2025"
           },
           {
             "code": "GC.DOD.TOTL.GD.ZS",
-            "name": "Central government debt, total (% of GDP)"
+            "name": "Central government debt, total (% of GDP)",
+            "value": "115.8",
+            "year": "2024"
           },
           {
             "code": "IQ.SPI.OVRL",
-            "name": "Statistical performance indicators (SPI): Overall score (scale 0-100)"
+            "name": "Statistical performance indicators (SPI): Overall score (scale 0-100)",
+            "value": "90.1",
+            "year": "2024"
           },
           {
             "code": "BX.KLT.DINV.WD.GD.ZS",
-            "name": "Foreign direct investment, net inflows (% of GDP)"
+            "name": "Foreign direct investment, net inflows (% of GDP)",
+            "value": "1.0",
+            "year": "2025"
           }
         ],
         "target_requests": 1
@@ -123,95 +169,141 @@
       "data": [
         {
           "code": "SP.DYN.LE00.IN",
-          "name": "Life expectancy at birth, total (years)"
+          "name": "Life expectancy at birth, total (years)",
+          "value": "79",
+          "year": "2024"
         },
         {
           "code": "SI.POV.DDAY",
-          "name": "Poverty headcount ratio at $3.00 a day (2021 PPP) (% of population)"
+          "name": "Poverty headcount ratio at $3.00 a day (2021 PPP) (% of population)",
+          "value": "1.1",
+          "year": "2024"
         },
         {
           "code": "SP.POP.TOTL",
-          "name": "Population, total"
+          "name": "Population, total",
+          "value": "341,784,857",
+          "year": "2025"
         },
         {
           "code": "SP.POP.GROW",
-          "name": "Population growth (annual %)"
+          "name": "Population growth (annual %)",
+          "value": "0.522",
+          "year": "2025"
         },
         {
           "code": "SM.POP.NETM",
-          "name": "Net migration"
+          "name": "Net migration",
+          "value": "1,230,663",
+          "year": "2025"
         },
         {
           "code": "NY.GDP.MKTP.CD",
-          "name": "GDP (current US$)"
+          "name": "GDP (current US$)",
+          "value": "30.77",
+          "year": "2025"
         },
         {
           "code": "NY.GDP.PCAP.CD",
-          "name": "GDP per capita (current US$)"
+          "name": "GDP per capita (current US$)",
+          "value": "90,026.516",
+          "year": "2025"
         },
         {
           "code": "NY.GDP.MKTP.KD.ZG",
-          "name": "GDP growth (annual %)"
+          "name": "GDP growth (annual %)",
+          "value": "2.2",
+          "year": "2025"
         },
         {
           "code": "SL.UEM.TOTL.ZS",
-          "name": "Unemployment, total (% of total labor force) (modeled ILO estimate)"
+          "name": "Unemployment, total (% of total labor force) (modeled ILO estimate)",
+          "value": "4.198",
+          "year": "2025"
         },
         {
           "code": "FP.CPI.TOTL.ZG",
-          "name": "Inflation, consumer prices (annual %)"
+          "name": "Inflation, consumer prices (annual %)",
+          "value": "2.95",
+          "year": "2024"
         },
         {
           "code": "BX.TRF.PWKR.DT.GD.ZS",
-          "name": "Personal remittances, received (% of GDP)"
+          "name": "Personal remittances, received (% of GDP)",
+          "value": "0.03",
+          "year": "2025"
         },
         {
           "code": "EG.ELC.ACCS.ZS",
-          "name": "Access to electricity (% of population)"
+          "name": "Access to electricity (% of population)",
+          "value": "100.0",
+          "year": "2024"
         },
         {
           "code": "AG.LND.FRST.ZS",
-          "name": "Forest area (% of land area)"
+          "name": "Forest area (% of land area)",
+          "value": "33.8",
+          "year": "2024"
         },
         {
           "code": "EN.GHG.CO2.PC.CE.AR5",
-          "name": "Carbon dioxide (CO2) emissions excluding LULUCF per capita (t CO2e/capita)"
+          "name": "Carbon dioxide (CO2) emissions excluding LULUCF per capita (t CO2e/capita)",
+          "value": "13.6",
+          "year": "2024"
         },
         {
           "code": "ER.H2O.FWTL.ZS",
-          "name": "Annual freshwater withdrawals, total (% of internal resources)"
+          "name": "Annual freshwater withdrawals, total (% of internal resources)",
+          "value": "15.766",
+          "year": "2022"
         },
         {
           "code": "EG.ELC.RNWX.ZS",
-          "name": "Electricity production from renewable sources, excluding hydroelectric (% of total)"
+          "name": "Electricity production from renewable sources, excluding hydroelectric (% of total)",
+          "value": "14.008",
+          "year": "2021"
         },
         {
           "code": "SH.STA.SMSS.ZS",
-          "name": "People using safely managed sanitation services (% of population)"
+          "name": "People using safely managed sanitation services (% of population)",
+          "value": "97",
+          "year": "2024"
         },
         {
           "code": "IT.NET.USER.ZS",
-          "name": "Individuals using the Internet (% of population)"
+          "name": "Individuals using the Internet (% of population)",
+          "value": "94.694",
+          "year": "2024"
         },
         {
           "code": "VC.IHR.PSRC.P5",
-          "name": "Intentional homicides (per 100,000 people)"
+          "name": "Intentional homicides (per 100,000 people)",
+          "value": "5.763",
+          "year": "2023"
         },
         {
           "code": "SG.GEN.PARL.ZS",
-          "name": "Proportion of seats held by women in national parliaments (%)"
+          "name": "Proportion of seats held by women in national parliaments (%)",
+          "value": "29",
+          "year": "2025"
         },
         {
           "code": "GC.DOD.TOTL.GD.ZS",
-          "name": "Central government debt, total (% of GDP)"
+          "name": "Central government debt, total (% of GDP)",
+          "value": "115.8",
+          "year": "2024"
         },
         {
           "code": "IQ.SPI.OVRL",
-          "name": "Statistical performance indicators (SPI): Overall score (scale 0-100)"
+          "name": "Statistical performance indicators (SPI): Overall score (scale 0-100)",
+          "value": "90.1",
+          "year": "2024"
         },
         {
           "code": "BX.KLT.DINV.WD.GD.ZS",
-          "name": "Foreign direct investment, net inflows (% of GDP)"
+          "name": "Foreign direct investment, net inflows (% of GDP)",
+          "value": "1.0",
+          "year": "2025"
         }
       ],
       "retry_after_ms": null,
