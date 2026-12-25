@@ -1,0 +1,311 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "call",
+  "version": "0.1.5",
+  "capability": "list_coin_markets",
+  "input": {
+    "coin_id": 1,
+    "page": 1,
+    "page_size": 10
+  },
+  "responses": [
+    {
+      "strategy_id": "list_coin_markets_v1",
+      "response": {
+        "status": 200,
+        "headers": {},
+        "media_type": "application/json",
+        "body_kind": "json_object",
+        "body": {
+          "coin_id": 1,
+          "coin_name": "Bitcoin",
+          "coin_symbol": "BTC",
+          "total_market_pairs": 3420,
+          "markets": [
+            {
+              "rank": 1,
+              "market_id": 9933,
+              "exchange_id": 270,
+              "exchange_name": "Binance",
+              "exchange_slug": "binance",
+              "pair": "BTC/USDT",
+              "base_currency_id": 1,
+              "quote_currency_id": 825,
+              "price": 50688.85724465,
+              "volume_usd_24h": 4765746731.657839,
+              "last_updated": "2026-12-04T16:59:42.000Z"
+            },
+            {
+              "rank": 2,
+              "market_id": 30688,
+              "exchange_id": 270,
+              "exchange_name": "Binance",
+              "exchange_slug": "binance",
+              "pair": "BTC/USDC",
+              "base_currency_id": 1,
+              "quote_currency_id": 3408,
+              "price": 50695.65365334,
+              "volume_usd_24h": 1179898046.411193,
+              "last_updated": "2026-12-04T16:59:42.000Z"
+            },
+            {
+              "rank": 3,
+              "market_id": 2744,
+              "exchange_id": 89,
+              "exchange_name": "Coinbase Exchange",
+              "exchange_slug": "coinbase-exchange",
+              "pair": "BTC/USD",
+              "base_currency_id": 1,
+              "quote_currency_id": 2781,
+              "price": 50707.37,
+              "volume_usd_24h": 2589301257.069303,
+              "last_updated": "2026-12-04T16:59:29.000Z"
+            },
+            {
+              "rank": 4,
+              "market_id": 13258,
+              "exchange_id": 294,
+              "exchange_name": "OKX",
+              "exchange_slug": "okx",
+              "pair": "BTC/USDT",
+              "base_currency_id": 1,
+              "quote_currency_id": 825,
+              "price": 50725.07797862,
+              "volume_usd_24h": 1745170848.7500532,
+              "last_updated": "2026-12-04T16:59:23.000Z"
+            },
+            {
+              "rank": 5,
+              "market_id": 15306,
+              "exchange_id": 351,
+              "exchange_name": "Upbit",
+              "exchange_slug": "upbit",
+              "pair": "BTC/KRW",
+              "base_currency_id": 1,
+              "quote_currency_id": 2798,
+              "price": 52692.56601891,
+              "volume_usd_24h": 353484112.93783057,
+              "last_updated": "2026-12-04T16:57:53.000Z"
+            },
+            {
+              "rank": 6,
+              "market_id": 146051,
+              "exchange_id": 521,
+              "exchange_name": "Bybit",
+              "exchange_slug": "bybit",
+              "pair": "BTC/USDT",
+              "base_currency_id": 1,
+              "quote_currency_id": 825,
+              "price": 50736.05541361,
+              "volume_usd_24h": 1580371731.7612724,
+              "last_updated": "2026-12-04T16:57:09.000Z"
+            },
+            {
+              "rank": 7,
+              "market_id": 66134,
+              "exchange_id": 513,
+              "exchange_name": "Bitget",
+              "exchange_slug": "bitget",
+              "pair": "BTC/USDT",
+              "base_currency_id": 1,
+              "quote_currency_id": 825,
+              "price": 50709.82087768,
+              "volume_usd_24h": 1141360748.4818203,
+              "last_updated": "2026-12-04T16:58:19.000Z"
+            },
+            {
+              "rank": 8,
+              "market_id": 11233,
+              "exchange_id": 302,
+              "exchange_name": "Gate",
+              "exchange_slug": "gate",
+              "pair": "BTC/USDT",
+              "base_currency_id": 1,
+              "quote_currency_id": 825,
+              "price": 50721.08369715,
+              "volume_usd_24h": 2122909746.7644434,
+              "last_updated": "2026-12-04T16:59:24.000Z"
+            },
+            {
+              "rank": 9,
+              "market_id": 11579,
+              "exchange_id": 311,
+              "exchange_name": "KuCoin",
+              "exchange_slug": "kucoin",
+              "pair": "BTC/USDT",
+              "base_currency_id": 1,
+              "quote_currency_id": 825,
+              "price": 50744.97132231,
+              "volume_usd_24h": 804657668.8117827,
+              "last_updated": "2026-12-04T16:57:23.000Z"
+            },
+            {
+              "rank": 10,
+              "market_id": 40484,
+              "exchange_id": 544,
+              "exchange_name": "MEXC",
+              "exchange_slug": "mexc",
+              "pair": "BTC/USDT",
+              "base_currency_id": 1,
+              "quote_currency_id": 825,
+              "price": 50696.11719492,
+              "volume_usd_24h": 506686268.29509246,
+              "last_updated": "2026-12-04T16:51:07.000Z"
+            }
+          ]
+        },
+        "target_requests": 2
+      }
+    }
+  ],
+  "expected": {
+    "result": {
+      "kind": "outcome",
+      "outcome_id": "list_coin_markets_result",
+      "outcome_class": "success",
+      "case_id": "list_coin_markets_ok",
+      "data": {
+        "coin_id": 1,
+        "coin_name": "Bitcoin",
+        "coin_symbol": "BTC",
+        "total_market_pairs": 3420,
+        "markets": [
+          {
+            "rank": 1,
+            "market_id": 9933,
+            "exchange_id": 270,
+            "exchange_name": "Binance",
+            "exchange_slug": "binance",
+            "pair": "BTC/USDT",
+            "base_currency_id": 1,
+            "quote_currency_id": 825,
+            "price": 50688.85724465,
+            "volume_usd_24h": 4765746731.657839,
+            "last_updated": "2026-12-04T16:59:42.000Z"
+          },
+          {
+            "rank": 2,
+            "market_id": 30688,
+            "exchange_id": 270,
+            "exchange_name": "Binance",
+            "exchange_slug": "binance",
+            "pair": "BTC/USDC",
+            "base_currency_id": 1,
+            "quote_currency_id": 3408,
+            "price": 50695.65365334,
+            "volume_usd_24h": 1179898046.411193,
+            "last_updated": "2026-12-04T16:59:42.000Z"
+          },
+          {
+            "rank": 3,
+            "market_id": 2744,
+            "exchange_id": 89,
+            "exchange_name": "Coinbase Exchange",
+            "exchange_slug": "coinbase-exchange",
+            "pair": "BTC/USD",
+            "base_currency_id": 1,
+            "quote_currency_id": 2781,
+            "price": 50707.37,
+            "volume_usd_24h": 2589301257.069303,
+            "last_updated": "2026-12-04T16:59:29.000Z"
+          },
+          {
+            "rank": 4,
+            "market_id": 13258,
+            "exchange_id": 294,
+            "exchange_name": "OKX",
+            "exchange_slug": "okx",
+            "pair": "BTC/USDT",
+            "base_currency_id": 1,
+            "quote_currency_id": 825,
+            "price": 50725.07797862,
+            "volume_usd_24h": 1745170848.7500532,
+            "last_updated": "2026-12-04T16:59:23.000Z"
+          },
+          {
+            "rank": 5,
+            "market_id": 15306,
+            "exchange_id": 351,
+            "exchange_name": "Upbit",
+            "exchange_slug": "upbit",
+            "pair": "BTC/KRW",
+            "base_currency_id": 1,
+            "quote_currency_id": 2798,
+            "price": 52692.56601891,
+            "volume_usd_24h": 353484112.93783057,
+            "last_updated": "2026-12-04T16:57:53.000Z"
+          },
+          {
+            "rank": 6,
+            "market_id": 146051,
+            "exchange_id": 521,
+            "exchange_name": "Bybit",
+            "exchange_slug": "bybit",
+            "pair": "BTC/USDT",
+            "base_currency_id": 1,
+            "quote_currency_id": 825,
+            "price": 50736.05541361,
+            "volume_usd_24h": 1580371731.7612724,
+            "last_updated": "2026-12-04T16:57:09.000Z"
+          },
+          {
+            "rank": 7,
+            "market_id": 66134,
+            "exchange_id": 513,
+            "exchange_name": "Bitget",
+            "exchange_slug": "bitget",
+            "pair": "BTC/USDT",
+            "base_currency_id": 1,
+            "quote_currency_id": 825,
+            "price": 50709.82087768,
+            "volume_usd_24h": 1141360748.4818203,
+            "last_updated": "2026-12-04T16:58:19.000Z"
+          },
+          {
+            "rank": 8,
+            "market_id": 11233,
+            "exchange_id": 302,
+            "exchange_name": "Gate",
+            "exchange_slug": "gate",
+            "pair": "BTC/USDT",
+            "base_currency_id": 1,
+            "quote_currency_id": 825,
+            "price": 50721.08369715,
+            "volume_usd_24h": 2122909746.7644434,
+            "last_updated": "2026-12-04T16:59:24.000Z"
+          },
+          {
+            "rank": 9,
+            "market_id": 11579,
+            "exchange_id": 311,
+            "exchange_name": "KuCoin",
+            "exchange_slug": "kucoin",
+            "pair": "BTC/USDT",
+            "base_currency_id": 1,
+            "quote_currency_id": 825,
+            "price": 50744.97132231,
+            "volume_usd_24h": 804657668.8117827,
+            "last_updated": "2026-12-04T16:57:23.000Z"
+          },
+          {
+            "rank": 10,
+            "market_id": 40484,
+            "exchange_id": 544,
+            "exchange_name": "MEXC",
+            "exchange_slug": "mexc",
+            "pair": "BTC/USDT",
+            "base_currency_id": 1,
+            "quote_currency_id": 825,
+            "price": 50696.11719492,
+            "volume_usd_24h": 506686268.29509246,
+            "last_updated": "2026-12-04T16:51:07.000Z"
+          }
+        ]
+      },
+      "retry_after_ms": null,
+      "attempts": 2
+    }
+  },
+  "caller_bounds": null,
+  "input_mode_id": null
+}
