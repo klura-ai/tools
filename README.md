@@ -86,6 +86,7 @@ klura run github.search_repositories --input '{"query":"web scraping"}' --output
 | Finviz | `finviz.screen_stocks`, `finviz.list_ticker_news`, `finviz.get_quote` | Stock screener, one ticker's quote and headlines | No |
 | Google Play | `google-play.search_apps`, `google-play.get_app_details`, `google-play.list_app_reviews` | App search, app details and user reviews | No |
 | Indeed | `indeed.search_jobs`, `indeed.get_job` | Job search and one posting | No |
+| HackerNoon | `hackernoon.list_tag_stories`, `hackernoon.get_story_content` | The newest stories under a tag and one story's text | No |
 | Indie Hackers | `indiehackers.get_post_content`, `indiehackers.list_posts` | Recent posts and one post with comments | No |
 | Letterboxd | `letterboxd.search_films`, `letterboxd.get_film_details`, `letterboxd.list_film_reviews` | Film search, film details and member reviews | No |
 | Marca | `marca.list_team_news` | Recent headlines for one club | No |
