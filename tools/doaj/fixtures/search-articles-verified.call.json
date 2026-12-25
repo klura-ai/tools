@@ -1,7 +1,7 @@
 {
   "fixture_schema_version": 1,
   "kind": "call",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "capability": "search_articles",
   "input": {
     "query": "climate"
@@ -841,7 +841,6 @@
                   "url": "https://doi.org/10.1002/ece3.8411"
                 }
               ],
-              "abstract": "Abstract Since 1960, landings of Atlantic herring have been the greatest of any marine species in Canada, surpassing Atlantic cod and accounting for 24% of the total seafood harvested in Atlantic Canada. The Scotian Shelf‐Bay of Fundy herring fisheries (NAFO Division 4VWX) is among Canada's oldest and drives this productivity, accounting for up to 75% of the total herring catch in some years. The stocks’ productivity and overall health have declined since 1965. Despite management measures to promote recovery implemented since 2003, biomass remains low and is declining. The factors that drive the productivity of 4VWX herring are primarily unresolved, likely impeding the effectiveness of management actions on this stock. We evaluated potential drivers of herring variability by analyzing 52 time‐series that describe the temporal and spatial evolution of the 4VWX herring population and the physical, ecological, and anthropogenic factors that could affect them using structural equation models. Variation in herring biomass was best accounted for by the exploitation rate's negative effect and the geographic distribution of fishing and recruitment. Thermal phenology and temperature adversely and egg predation positively impacted the early life stage mortality rate and, ultimately, adult biomass. These findings are broadly relevant to fisheries management, but particularly for 4VWX herring, where the current management approach does not consider their early life stage dynamics or assess them within the ecosystem or climate change contexts.",
               "title": "Fishing, predation, and temperature drive herring decline in a large marine ecosystem"
             },
             "id": "000004687a3a411cb466625281f2ceb0",
@@ -898,11 +897,603 @@
                   "url": "http://agrimaroc.org/index.php/Actes_IAVH2/article/view/383/347"
                 }
               ],
-              "abstract": "In the context of a dedicated entomological survey mission of mobile sandy formations (dunes, nebkhas ...) and fixed by various perennial grasses in eastern Morocco, a newly identified specimen of the genus Scarabaeus of male sex has particularly caught our attention. Indeed, the great family of Scarabaeoidea whose species are mostly attracted to dung feces dominates the dune ecosystems in terms of number of species and individuals. The great taxonomic richness is denoted in Bouârfa region. It is the same for the abundance of which the high values are noted in this desertic station (Bouârfa). The low numbers of beetles in Saïdia region is related to the isolation of this type of dune in the region it is due primarily to the influence of the Mediterranean climate.",
               "title": "Une espèce nouvelle du genre Scarabaeus d’Afrique du Nord (Coleoptera : Scarabaeidae, Scarabaeini)"
             },
             "created_date": "2017-01-14T22:50:16Z",
             "id": "00003e9989f84eaebc36f9ce9273a611"
+          },
+          {
+            "last_updated": "2025-08-19T16:50:34Z",
+            "bibjson": {
+              "identifier": [
+                {
+                  "id": "2300-357X",
+                  "type": "eissn"
+                },
+                {
+                  "id": "10.5586/aa.1752",
+                  "type": "doi"
+                }
+              ],
+              "journal": {
+                "volume": "71",
+                "number": "4",
+                "country": "PL",
+                "issns": [
+                  "0065-0951",
+                  "2300-357X"
+                ],
+                "publisher": "Polish Botanical Society",
+                "language": [
+                  "EN"
+                ],
+                "title": "Acta Agrobotanica"
+              },
+              "month": "12",
+              "keywords": [
+                "Ascophyllum nodosum",
+                "abiotic stress",
+                "Solanum melongena",
+                "yield"
+              ],
+              "year": "2018",
+              "subject": [
+                {
+                  "code": "S1-972",
+                  "scheme": "LCC",
+                  "term": "Agriculture (General)"
+                }
+              ],
+              "author": [
+                {
+                  "affiliation": "Department of Vegetable and Medicinal Plants, Faculty of Biotechnology and Horticulture, University of Agriculture in Krakow, Al. 29 Listopada 54, 31-425 Krakow",
+                  "name": "Alicja Pohl"
+                },
+                {
+                  "affiliation": "Department of Vegetable and Medicinal Plants, Faculty of Biotechnology and Horticulture, University of Agriculture in Krakow, Al. 29 Listopada 54, 31-425 Krakow",
+                  "name": "Aneta Grabowska"
+                },
+                {
+                  "affiliation": "Department of Vegetable and Medicinal Plants, Faculty of Biotechnology and Horticulture, University of Agriculture in Krakow, Al. 29 Listopada 54, 31-425 Krakow",
+                  "name": "Andrzej Kalisz"
+                },
+                {
+                  "affiliation": "Department of Vegetable and Medicinal Plants, Faculty of Biotechnology and Horticulture, University of Agriculture in Krakow, Al. 29 Listopada 54, 31-425 Krakow",
+                  "name": "Agnieszka Sękara"
+                }
+              ],
+              "link": [
+                {
+                  "content_type": "html",
+                  "type": "fulltext",
+                  "url": "https://pbsociety.org.pl/journals/index.php/aa/article/view/8351"
+                }
+              ],
+              "title": "Preliminary screening of biostimulative effects of Göemar BM-86 on eggplant cultivars grown under field conditions in Poland"
+            },
+            "created_date": "2019-01-09T10:53:59Z",
+            "id": "0000dd5181804ae5b53076ffc69a831b"
+          },
+          {
+            "last_updated": "2025-08-19T22:20:17Z",
+            "bibjson": {
+              "identifier": [
+                {
+                  "id": "10.1186/s12544-023-00577-2",
+                  "type": "doi"
+                },
+                {
+                  "id": "1866-8887",
+                  "type": "eissn"
+                }
+              ],
+              "journal": {
+                "volume": "15",
+                "number": "1",
+                "country": "GB",
+                "issns": [
+                  "1866-8887",
+                  "1867-0717"
+                ],
+                "publisher": "SpringerOpen",
+                "language": [
+                  "EN"
+                ],
+                "title": "European Transport Research Review"
+              },
+              "month": "3",
+              "end_page": "14",
+              "keywords": [
+                "15-min city",
+                "Compact city",
+                "Accessibility, Mobility",
+                "Social disadvantage",
+                "Environmental pollution",
+                "Traffic noise"
+              ],
+              "year": "2023",
+              "start_page": "1",
+              "subject": [
+                {
+                  "code": "TA1001-1280",
+                  "scheme": "LCC",
+                  "term": "Transportation engineering"
+                },
+                {
+                  "code": "HE1-9990",
+                  "scheme": "LCC",
+                  "term": "Transportation and communications"
+                }
+              ],
+              "author": [
+                {
+                  "affiliation": "Technische Universität Dresden, Chair of Transport Ecology",
+                  "name": "Jan-Peter Glock"
+                },
+                {
+                  "affiliation": "Technische Universität Dresden, Chair of Transport Ecology",
+                  "name": "Julia Gerlach"
+                }
+              ],
+              "link": [
+                {
+                  "content_type": "HTML",
+                  "type": "fulltext",
+                  "url": "https://doi.org/10.1186/s12544-023-00577-2"
+                }
+              ],
+              "title": "Berlin Pankow: a 15-min city for everyone? A case study combining accessibility, traffic noise, air pollution, and socio-structural data"
+            },
+            "id": "00014186c13b43e5bbaaf71187a02e9c",
+            "created_date": "2023-03-22T10:18:42Z"
+          },
+          {
+            "last_updated": "2025-08-19T17:58:35Z",
+            "bibjson": {
+              "identifier": [
+                {
+                  "id": "2405-6766",
+                  "type": "pissn"
+                },
+                {
+                  "id": "10.1016/j.fawpar.2022.e00154",
+                  "type": "doi"
+                }
+              ],
+              "journal": {
+                "volume": "27",
+                "number": "",
+                "country": "US",
+                "issns": [
+                  "2405-6766"
+                ],
+                "publisher": "Elsevier",
+                "language": [
+                  "EN"
+                ],
+                "title": "Food and Waterborne Parasitology"
+              },
+              "month": "06",
+              "end_page": "",
+              "keywords": [
+                "Globalization",
+                "Climate change",
+                "Trichinella",
+                "Epidemiology",
+                "Human",
+                "Zoonosis"
+              ],
+              "year": "2022",
+              "start_page": "e00154",
+              "subject": [
+                {
+                  "code": "RC109-216",
+                  "scheme": "LCC",
+                  "term": "Infectious and parasitic diseases"
+                }
+              ],
+              "author": [
+                {
+                  "affiliation": "Department of Infectious Diseases, Istituto Superiore di Sanità, Rome, Italy",
+                  "name": "Edoardo Pozio"
+                }
+              ],
+              "link": [
+                {
+                  "type": "fulltext",
+                  "url": "http://www.sciencedirect.com/science/article/pii/S2405676622000117"
+                }
+              ],
+              "title": "The impact of globalization and climate change on Trichinella spp. epidemiology"
+            },
+            "id": "0001461d7b4c44d09f88e19085a321e8",
+            "created_date": "2022-04-25T04:32:46Z"
+          },
+          {
+            "last_updated": "2025-08-19T19:18:09Z",
+            "bibjson": {
+              "identifier": [
+                {
+                  "id": "0023-5830",
+                  "type": "pissn"
+                },
+                {
+                  "id": "2570-8619",
+                  "type": "eissn"
+                },
+                {
+                  "id": "10.18832/kp2006025",
+                  "type": "doi"
+                }
+              ],
+              "journal": {
+                "volume": "52",
+                "number": "9",
+                "country": "CZ",
+                "issns": [
+                  "2570-8619"
+                ],
+                "publisher": "Research Institute of Brewing and Malting, Plc.",
+                "language": [
+                  "CS",
+                  "EN"
+                ],
+                "title": "Kvasný průmysl"
+              },
+              "month": "9",
+              "end_page": "294",
+              "keywords": [
+                "sustainable development"
+              ],
+              "year": "2006",
+              "start_page": "293",
+              "subject": [
+                {
+                  "code": "TP500-660",
+                  "scheme": "LCC",
+                  "term": "Fermentation industries. Beverages. Alcohol"
+                }
+              ],
+              "author": [
+                {
+                  "name": "Lubomír NÁTR"
+                }
+              ],
+              "link": [
+                {
+                  "content_type": "html",
+                  "type": "fulltext",
+                  "url": "https://kvasnyprumysl.cz/en/artkey/kpr-200609-0002_Rozvoj_trvale_neudrzitelny_Oxid_uhlicity_rostliny_a_klima.php"
+                }
+              ],
+              "title": "Non sustainable development. CO2, Plants and Climate."
+            },
+            "created_date": "2019-03-05T13:45:45Z",
+            "id": "00015757652e452fbb4dc9abb42925d4"
+          },
+          {
+            "last_updated": "2025-12-24T14:39:39Z",
+            "bibjson": {
+              "identifier": [
+                {
+                  "id": "10.3390/buildings15244463",
+                  "type": "doi"
+                },
+                {
+                  "id": "2075-5309",
+                  "type": "eissn"
+                }
+              ],
+              "journal": {
+                "volume": "15",
+                "number": "24",
+                "country": "CH",
+                "issns": [
+                  "2075-5309"
+                ],
+                "publisher": "MDPI AG",
+                "language": [
+                  "EN"
+                ],
+                "title": "Buildings"
+              },
+              "month": "12",
+              "keywords": [
+                "building-integrated photovoltaics",
+                "climate change",
+                "performance simulation",
+                "sensitivity analysis",
+                "uncertainty analysis"
+              ],
+              "year": "2025",
+              "start_page": "4463",
+              "subject": [
+                {
+                  "code": "TH1-9745",
+                  "scheme": "LCC",
+                  "term": "Building construction"
+                }
+              ],
+              "author": [
+                {
+                  "affiliation": "State Key Laboratory of Building Safety and Built Environment, Beijing 100013, China",
+                  "name": "Ran Wang"
+                },
+                {
+                  "affiliation": "School of Environmental Science and Engineering, Tianjin University, Tianjin 300072, China",
+                  "name": "Caibo Tang"
+                },
+                {
+                  "affiliation": "School of Environmental Science and Engineering, Tianjin University, Tianjin 300072, China",
+                  "name": "Yuge Ma"
+                },
+                {
+                  "affiliation": "School of Environmental Science and Engineering, Tianjin University, Tianjin 300072, China",
+                  "name": "Shilei Lu"
+                },
+                {
+                  "affiliation": "School of Environmental Science and Engineering, Tianjin University, Tianjin 300072, China",
+                  "name": "Quanyi Lin"
+                }
+              ],
+              "link": [
+                {
+                  "content_type": "text/html",
+                  "type": "fulltext",
+                  "url": "https://www.mdpi.com/2075-5309/15/24/4463"
+                }
+              ],
+              "title": "Research on a Comprehensive Performance Analysis Method for Building-Integrated Photovoltaics Considering Global Climate Change"
+            },
+            "id": "00016e52983b46efb0872c664a6aaf8b",
+            "created_date": "2025-12-24T14:39:39Z"
+          },
+          {
+            "last_updated": "2025-08-19T23:35:52Z",
+            "bibjson": {
+              "identifier": [
+                {
+                  "id": "10.3390/rs16091631",
+                  "type": "doi"
+                },
+                {
+                  "id": "2072-4292",
+                  "type": "eissn"
+                }
+              ],
+              "journal": {
+                "volume": "16",
+                "number": "9",
+                "country": "CH",
+                "issns": [
+                  "2072-4292"
+                ],
+                "publisher": "MDPI AG",
+                "language": [
+                  "EN"
+                ],
+                "title": "Remote Sensing"
+              },
+              "month": "05",
+              "keywords": [
+                "urban climate",
+                "cloud base height",
+                "cloud persistence",
+                "urban heat island"
+              ],
+              "year": "2024",
+              "start_page": "1631",
+              "subject": [
+                {
+                  "code": "Q",
+                  "scheme": "LCC",
+                  "term": "Science"
+                }
+              ],
+              "author": [
+                {
+                  "affiliation": "Department of Meteorology and Geophysics, Faculty of Physics, Sofia University, 1164 Sofia, Bulgaria",
+                  "name": "Ventsislav Danchovski"
+                }
+              ],
+              "link": [
+                {
+                  "content_type": "text/html",
+                  "type": "fulltext",
+                  "url": "https://www.mdpi.com/2072-4292/16/9/1631"
+                }
+              ],
+              "title": "Impact of Urbanization on Cloud Characteristics over Sofia, Bulgaria"
+            },
+            "id": "0001a9f021594f77a4b79242181b1948",
+            "created_date": "2024-05-10T13:30:44Z"
+          },
+          {
+            "last_updated": "2025-08-20T03:31:54Z",
+            "bibjson": {
+              "identifier": [
+                {
+                  "id": "10.5194/acp-25-8163-2025",
+                  "type": "doi"
+                },
+                {
+                  "id": "1680-7316",
+                  "type": "pissn"
+                },
+                {
+                  "id": "1680-7324",
+                  "type": "eissn"
+                }
+              ],
+              "journal": {
+                "volume": "25",
+                "country": "DE",
+                "issns": [
+                  "1680-7316",
+                  "1680-7324"
+                ],
+                "publisher": "Copernicus Publications",
+                "language": [
+                  "EN"
+                ],
+                "title": "Atmospheric Chemistry and Physics"
+              },
+              "month": "07",
+              "end_page": "8183",
+              "year": "2025",
+              "start_page": "8163",
+              "subject": [
+                {
+                  "code": "QC1-999",
+                  "scheme": "LCC",
+                  "term": "Physics"
+                },
+                {
+                  "code": "QD1-999",
+                  "scheme": "LCC",
+                  "term": "Chemistry"
+                }
+              ],
+              "author": [
+                {
+                  "affiliation": "Joint International Research Laboratory of Atmospheric and Earth System Sciences, School of Atmospheric Sciences, Jiangsu Provincial Collaborative Innovation Center of Climate Change, Nanjing University, Nanjing, 210023, China",
+                  "name": "S. Lou"
+                },
+                {
+                  "affiliation": "Frontiers Science Center for Critical Earth Material Cycling, Nanjing University, Nanjing 210023, China",
+                  "name": "S. Lou"
+                },
+                {
+                  "affiliation": "State Key Laboratory of Severe Weather Meteorological Science and Technology, Nanjing University, Nanjing 210023, China",
+                  "name": "S. Lou"
+                },
+                {
+                  "affiliation": "Pacific Northwest National Laboratory, Richland, WA 99354, USA",
+                  "name": "M. Shrivastava"
+                },
+                {
+                  "affiliation": "Institut National de l'Environnement industriel et des RISques (INERIS), 60550, Verneuil-en-Halatte, France",
+                  "name": "A. Albinet"
+                },
+                {
+                  "affiliation": "Institut National de l'Environnement industriel et des RISques (INERIS), 60550, Verneuil-en-Halatte, France",
+                  "name": "S. Tomaz"
+                },
+                {
+                  "affiliation": "now at: INRS, 1 rue du Morvan CS 60027, 54519, Vandœuvre-lès-Nancy, France",
+                  "name": "S. Tomaz"
+                },
+                {
+                  "affiliation": "Institut National de l'Environnement industriel et des RISques (INERIS), 60550, Verneuil-en-Halatte, France",
+                  "name": "D. Srivastava"
+                },
+                {
+                  "affiliation": "now at: School of Geography Earth and Environmental Science, University of Birmingham, Edgbaston, Birmingham, B15 2TT, UK",
+                  "name": "D. Srivastava"
+                },
+                {
+                  "affiliation": "Institut National de l'Environnement industriel et des RISques (INERIS), 60550, Verneuil-en-Halatte, France",
+                  "name": "O. Favez"
+                },
+                {
+                  "affiliation": "Shenzhen Key Laboratory of Precision Measurement and Early Warning Technology for Urban Environmental Health Risks, School of Environmental Science and Engineering, Southern University of Science and Technology, Shenzhen 518055, China",
+                  "name": "H. Shen"
+                },
+                {
+                  "affiliation": "Joint International Research Laboratory of Atmospheric and Earth System Sciences, School of Atmospheric Sciences, Jiangsu Provincial Collaborative Innovation Center of Climate Change, Nanjing University, Nanjing, 210023, China",
+                  "name": "A. Ding"
+                },
+                {
+                  "affiliation": "Frontiers Science Center for Critical Earth Material Cycling, Nanjing University, Nanjing 210023, China",
+                  "name": "A. Ding"
+                },
+                {
+                  "affiliation": "State Key Laboratory of Severe Weather Meteorological Science and Technology, Nanjing University, Nanjing 210023, China",
+                  "name": "A. Ding"
+                }
+              ],
+              "link": [
+                {
+                  "content_type": "PDF",
+                  "type": "fulltext",
+                  "url": "https://acp.copernicus.org/articles/25/8163/2025/acp-25-8163-2025.pdf"
+                }
+              ],
+              "title": "Uncertainties in the effects of organic aerosol coatings on polycyclic aromatic hydrocarbon concentrations and their estimated health effects"
+            },
+            "id": "0001fb2d1bbe4fa78a118de2fe02b99a",
+            "created_date": "2025-07-30T07:32:26Z"
+          },
+          {
+            "last_updated": "2025-08-19T21:15:37Z",
+            "bibjson": {
+              "identifier": [
+                {
+                  "id": "10.15407/socium2020.02.110",
+                  "type": "doi"
+                },
+                {
+                  "id": "1681-116X",
+                  "type": "pissn"
+                },
+                {
+                  "id": "2518-735X",
+                  "type": "eissn"
+                }
+              ],
+              "journal": {
+                "volume": "2",
+                "number": "73",
+                "country": "UA",
+                "issns": [
+                  "1681-116X",
+                  "2518-735X"
+                ],
+                "publisher": "NGO “Ukrainian Institute for Social Research after Olexander Yaremenko”",
+                "language": [
+                  "EN",
+                  "UK"
+                ],
+                "title": "Український соціум"
+              },
+              "month": "7",
+              "end_page": "122",
+              "keywords": [
+                "generation values",
+                "job values",
+                "ideal supervisor",
+                "generations x and y and z"
+              ],
+              "year": "2020",
+              "start_page": "110",
+              "subject": [
+                {
+                  "code": "HM401-1281",
+                  "scheme": "LCC",
+                  "term": "Sociology (General)"
+                },
+                {
+                  "code": "J",
+                  "scheme": "LCC",
+                  "term": "Political science"
+                }
+              ],
+              "author": [
+                {
+                  "affiliation": "Academy DTEK",
+                  "name": "Nagorniak K. M."
+                }
+              ],
+              "link": [
+                {
+                  "type": "fulltext",
+                  "url": "https://ukr-socium.org.ua/archive/no-2-73-2020/generation-x-y-and-z-values-in-ukraine/"
+                }
+              ],
+              "title": "Generation X, Y and Z values in Ukraine"
+            },
+            "id": "000221bffa6a4d5a83cb6da32017ca2a",
+            "created_date": "2023-02-06T15:22:19Z"
           }
         ],
         "next": "https://doaj.org/api/v4/search/articles/climate?page=2&pageSize=10",

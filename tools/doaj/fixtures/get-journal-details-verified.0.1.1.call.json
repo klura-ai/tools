@@ -1,0 +1,311 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "call",
+  "version": "0.1.1",
+  "capability": "get_journal_details",
+  "input": {
+    "issn": "2050-084X"
+  },
+  "responses": [
+    {
+      "strategy_id": "get_journal_details_v1",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "media_type": "application/json",
+        "body_kind": "json_object",
+        "body": {
+          "total": 1,
+          "page": 1,
+          "pageSize": 10,
+          "timestamp": "2026-11-23T14:30:33.357772Z",
+          "query": "issn:2050-084X",
+          "results": [
+            {
+              "last_updated": "2026-09-17T10:55:31Z",
+              "bibjson": {
+                "editorial": {
+                  "review_process": [
+                    "Single anonymous peer review"
+                  ],
+                  "review_url": "https://elife-rp.msubmit.net/cgi-bin/main.plex?form_type=display_rev_instructions#policies",
+                  "board_url": "https://elifesciences.org/about/people"
+                },
+                "pid_scheme": {
+                  "scheme": [
+                    "DOI"
+                  ],
+                  "has_pid_scheme": true
+                },
+                "copyright": {
+                  "author_retains": true,
+                  "url": "https://elife-rp.msubmit.net/html/elife-rp_author_instructions.html#policies"
+                },
+                "keywords": [
+                  "biomedicine",
+                  "life sciences"
+                ],
+                "plagiarism": {
+                  "detection": true,
+                  "url": "https://elife-rp.msubmit.net/html/elife-rp_author_instructions.html#policies"
+                },
+                "subject": [
+                  {
+                    "code": "R",
+                    "scheme": "LCC",
+                    "term": "Medicine"
+                  },
+                  {
+                    "code": "Q",
+                    "scheme": "LCC",
+                    "term": "Science"
+                  },
+                  {
+                    "code": "QH301-705.5",
+                    "scheme": "LCC",
+                    "term": "Biology (General)"
+                  }
+                ],
+                "eissn": "2050-084X",
+                "language": [
+                  "EN"
+                ],
+                "title": "eLife",
+                "article": {
+                  "license_display_example_url": "https://elifesciences.org/articles/73155",
+                  "license_display": [
+                    "Embed"
+                  ]
+                },
+                "preservation": {
+                  "has_preservation": true,
+                  "service": [
+                    "CLOCKSS",
+                    "LOCKSS",
+                    "PMC"
+                  ],
+                  "url": "https://portal.issn.org/resource/ISSN/2050-084X"
+                },
+                "license": [
+                  {
+                    "NC": false,
+                    "ND": false,
+                    "BY": true,
+                    "type": "CC BY",
+                    "SA": false,
+                    "url": "https://creativecommons.org/licenses/by/4.0/"
+                  },
+                  {
+                    "NC": false,
+                    "ND": false,
+                    "BY": false,
+                    "type": "CC0",
+                    "SA": false,
+                    "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+                  }
+                ],
+                "ref": {
+                  "aims_scope": "https://elifesciences.org/about/aims-scope",
+                  "journal": "https://elifesciences.org",
+                  "oa_statement": "https://elife-rp.msubmit.net/html/elife-rp_author_instructions.html#policies",
+                  "author_instructions": "https://elife-rp.msubmit.net/html/elife-rp_author_instructions.html",
+                  "license_terms": "https://elife-rp.msubmit.net/html/elife-rp_author_instructions.html#policies"
+                },
+                "oa_start": 2013,
+                "apc": {
+                  "has_apc": true,
+                  "max": [
+                    {
+                      "price": 3750,
+                      "currency": "USD"
+                    }
+                  ],
+                  "url": "https://elife-rp.msubmit.net/html/elife-rp_author_instructions.html#fees"
+                },
+                "other_charges": {
+                  "has_other_charges": false
+                },
+                "publication_time_weeks": 29,
+                "deposit_policy": {
+                  "service": [
+                    "Open Policy Finder"
+                  ],
+                  "url": "https://openpolicyfinder.jisc.ac.uk/id/publication/24404",
+                  "has_policy": true
+                },
+                "publisher": {
+                  "country": "GB",
+                  "name": "eLife Sciences Publications Ltd"
+                },
+                "boai": true,
+                "waiver": {
+                  "has_waiver": true,
+                  "url": "https://elife-rp.msubmit.net/html/elife-rp_author_instructions.html#fees"
+                }
+              },
+              "admin": {
+                "ticked": true
+              },
+              "id": "bfafe68df1ed44d08a7a9df796bf6c85",
+              "created_date": "2013-05-17T10:57:33Z"
+            }
+          ],
+          "last": "https://doaj.org/api/v4/search/journals/issn:2050-084X?page=1&pageSize=10"
+        },
+        "target_requests": 1
+      }
+    }
+  ],
+  "expected": {
+    "result": {
+      "kind": "outcome",
+      "outcome_id": "get_journal_details_result",
+      "outcome_class": "success",
+      "case_id": "get_journal_details_ok",
+      "data": {
+        "total": 1,
+        "page": 1,
+        "pageSize": 10,
+        "timestamp": "2026-11-23T14:30:33.357772Z",
+        "query": "issn:2050-084X",
+        "results": [
+          {
+            "last_updated": "2026-09-17T10:55:31Z",
+            "bibjson": {
+              "editorial": {
+                "review_process": [
+                  "Single anonymous peer review"
+                ],
+                "review_url": "https://elife-rp.msubmit.net/cgi-bin/main.plex?form_type=display_rev_instructions#policies",
+                "board_url": "https://elifesciences.org/about/people"
+              },
+              "pid_scheme": {
+                "scheme": [
+                  "DOI"
+                ],
+                "has_pid_scheme": true
+              },
+              "copyright": {
+                "author_retains": true,
+                "url": "https://elife-rp.msubmit.net/html/elife-rp_author_instructions.html#policies"
+              },
+              "keywords": [
+                "biomedicine",
+                "life sciences"
+              ],
+              "plagiarism": {
+                "detection": true,
+                "url": "https://elife-rp.msubmit.net/html/elife-rp_author_instructions.html#policies"
+              },
+              "subject": [
+                {
+                  "code": "R",
+                  "scheme": "LCC",
+                  "term": "Medicine"
+                },
+                {
+                  "code": "Q",
+                  "scheme": "LCC",
+                  "term": "Science"
+                },
+                {
+                  "code": "QH301-705.5",
+                  "scheme": "LCC",
+                  "term": "Biology (General)"
+                }
+              ],
+              "eissn": "2050-084X",
+              "language": [
+                "EN"
+              ],
+              "title": "eLife",
+              "article": {
+                "license_display_example_url": "https://elifesciences.org/articles/73155",
+                "license_display": [
+                  "Embed"
+                ]
+              },
+              "preservation": {
+                "has_preservation": true,
+                "service": [
+                  "CLOCKSS",
+                  "LOCKSS",
+                  "PMC"
+                ],
+                "url": "https://portal.issn.org/resource/ISSN/2050-084X"
+              },
+              "license": [
+                {
+                  "NC": false,
+                  "ND": false,
+                  "BY": true,
+                  "type": "CC BY",
+                  "SA": false,
+                  "url": "https://creativecommons.org/licenses/by/4.0/"
+                },
+                {
+                  "NC": false,
+                  "ND": false,
+                  "BY": false,
+                  "type": "CC0",
+                  "SA": false,
+                  "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+                }
+              ],
+              "ref": {
+                "aims_scope": "https://elifesciences.org/about/aims-scope",
+                "journal": "https://elifesciences.org",
+                "oa_statement": "https://elife-rp.msubmit.net/html/elife-rp_author_instructions.html#policies",
+                "author_instructions": "https://elife-rp.msubmit.net/html/elife-rp_author_instructions.html",
+                "license_terms": "https://elife-rp.msubmit.net/html/elife-rp_author_instructions.html#policies"
+              },
+              "oa_start": 2013,
+              "apc": {
+                "has_apc": true,
+                "max": [
+                  {
+                    "price": 3750,
+                    "currency": "USD"
+                  }
+                ],
+                "url": "https://elife-rp.msubmit.net/html/elife-rp_author_instructions.html#fees"
+              },
+              "other_charges": {
+                "has_other_charges": false
+              },
+              "publication_time_weeks": 29,
+              "deposit_policy": {
+                "service": [
+                  "Open Policy Finder"
+                ],
+                "url": "https://openpolicyfinder.jisc.ac.uk/id/publication/24404",
+                "has_policy": true
+              },
+              "publisher": {
+                "country": "GB",
+                "name": "eLife Sciences Publications Ltd"
+              },
+              "boai": true,
+              "waiver": {
+                "has_waiver": true,
+                "url": "https://elife-rp.msubmit.net/html/elife-rp_author_instructions.html#fees"
+              }
+            },
+            "admin": {
+              "ticked": true
+            },
+            "id": "bfafe68df1ed44d08a7a9df796bf6c85",
+            "created_date": "2013-05-17T10:57:33Z"
+          }
+        ],
+        "last": "https://doaj.org/api/v4/search/journals/issn:2050-084X?page=1&pageSize=10"
+      },
+      "retry_after_ms": null,
+      "attempts": 1
+    }
+  },
+  "caller_bounds": null,
+  "input_mode_id": null
+}

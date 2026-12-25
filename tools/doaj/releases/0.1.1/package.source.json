@@ -1,0 +1,1385 @@
+{
+  "package_source_schema_version": 1,
+  "package": {
+    "package_schema_version": 1,
+    "package_id": "doaj",
+    "version": "0.1.1",
+    "authentication_contracts": {},
+    "capabilities": {
+      "search_articles": {
+        "description": "Keyword search returning open-access articles with title, journal and publication date.",
+        "visibility": "public",
+        "effect": "read",
+        "authentication": {
+          "mode": "none"
+        },
+        "request_origins": [
+          "https://doaj.org"
+        ],
+        "navigation_origins": [],
+        "origin_traffic_policies": [
+          {
+            "origin": "https://doaj.org",
+            "max_concurrency": 1,
+            "requests_per_second": 1,
+            "burst": 1,
+            "min_delay_ms": 1000,
+            "max_redirect_hops": 2,
+            "circuit_breaker": {
+              "transient_failure_threshold": 2,
+              "transient_window_ms": 30000,
+              "cooldown_ms": 60000
+            }
+          }
+        ],
+        "browser_resources": null,
+        "max_target_requests_per_call": 2,
+        "max_encoded_outcome_bytes": 16384,
+        "call_timeouts": {
+          "per_request_timeout_ms": 15000,
+          "total_timeout_ms": 30000
+        },
+        "call_retry_policy": {
+          "max_retries": 1,
+          "on": [
+            "transport_failure"
+          ],
+          "base_delay_ms": 1000,
+          "max_delay_ms": 5000,
+          "jitter_ratio": 0.2,
+          "honor_structural_retry_after": true
+        },
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "query": {
+              "type": "string"
+            },
+            "page": {
+              "type": "string"
+            },
+            "pageSize": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "query"
+          ],
+          "additionalProperties": false
+        },
+        "outcomes": [
+          {
+            "outcome_id": "search_articles_result",
+            "class": "success",
+            "output_schema": {
+              "type": "object",
+              "properties": {
+                "total": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "page": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "pageSize": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "timestamp": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "query": {
+                  "type": "string"
+                },
+                "results": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "last_updated": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "bibjson": {
+                        "type": "object",
+                        "properties": {
+                          "identifier": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "id": {
+                                  "type": "string",
+                                  "nullable": true
+                                },
+                                "type": {
+                                  "type": "string",
+                                  "nullable": true
+                                }
+                              },
+                              "required": [],
+                              "additionalProperties": false
+                            }
+                          },
+                          "journal": {
+                            "type": "object",
+                            "properties": {
+                              "volume": {
+                                "type": "string",
+                                "nullable": true
+                              },
+                              "number": {
+                                "type": "string",
+                                "nullable": true
+                              },
+                              "country": {
+                                "type": "string",
+                                "nullable": true
+                              },
+                              "issns": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string"
+                                },
+                                "nullable": true
+                              },
+                              "publisher": {
+                                "type": "string",
+                                "nullable": true
+                              },
+                              "language": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string"
+                                },
+                                "nullable": true
+                              },
+                              "title": {
+                                "type": "string",
+                                "nullable": true
+                              }
+                            },
+                            "required": [],
+                            "additionalProperties": false
+                          },
+                          "month": {
+                            "type": "string",
+                            "nullable": true
+                          },
+                          "end_page": {
+                            "type": "string",
+                            "nullable": true
+                          },
+                          "keywords": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            },
+                            "nullable": true
+                          },
+                          "year": {
+                            "type": "string",
+                            "nullable": true
+                          },
+                          "start_page": {
+                            "type": "string",
+                            "nullable": true
+                          },
+                          "subject": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "code": {
+                                  "type": "string",
+                                  "nullable": true
+                                },
+                                "scheme": {
+                                  "type": "string",
+                                  "nullable": true
+                                },
+                                "term": {
+                                  "type": "string",
+                                  "nullable": true
+                                }
+                              },
+                              "required": [],
+                              "additionalProperties": false
+                            }
+                          },
+                          "author": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "affiliation": {
+                                  "type": "string",
+                                  "nullable": true
+                                },
+                                "name": {
+                                  "type": "string",
+                                  "nullable": true
+                                }
+                              },
+                              "required": [],
+                              "additionalProperties": false
+                            }
+                          },
+                          "link": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "content_type": {
+                                  "type": "string",
+                                  "nullable": true
+                                },
+                                "type": {
+                                  "type": "string",
+                                  "nullable": true
+                                },
+                                "url": {
+                                  "type": "string",
+                                  "nullable": true
+                                }
+                              },
+                              "required": [],
+                              "additionalProperties": false
+                            }
+                          },
+                          "abstract": {
+                            "type": "string",
+                            "nullable": true
+                          },
+                          "title": {
+                            "type": "string",
+                            "nullable": true
+                          }
+                        },
+                        "required": [
+                          "identifier",
+                          "journal",
+                          "subject",
+                          "author",
+                          "link"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "id": {
+                        "type": "string"
+                      },
+                      "created_date": {
+                        "type": "string",
+                        "nullable": true
+                      }
+                    },
+                    "required": [
+                      "bibjson",
+                      "id"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "next": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "last": {
+                  "type": "string",
+                  "nullable": true
+                }
+              },
+              "required": [
+                "query",
+                "results"
+              ],
+              "additionalProperties": false
+            },
+            "cases": [
+              {
+                "case_id": "search_articles_ok",
+                "strategy_ids": [
+                  "search_articles_v1"
+                ],
+                "matcher": {
+                  "op": "all",
+                  "items": [
+                    {
+                      "op": "status_in",
+                      "values": [
+                        200
+                      ]
+                    },
+                    {
+                      "op": "body_kind",
+                      "value": "json_object"
+                    }
+                  ]
+                },
+                "projection": {
+                  "kind": "json_object",
+                  "entries": {
+                    "total": {
+                      "kind": "json_pointer",
+                      "pointer": "/total"
+                    },
+                    "page": {
+                      "kind": "json_pointer",
+                      "pointer": "/page"
+                    },
+                    "pageSize": {
+                      "kind": "json_pointer",
+                      "pointer": "/pageSize"
+                    },
+                    "timestamp": {
+                      "kind": "json_pointer",
+                      "pointer": "/timestamp"
+                    },
+                    "query": {
+                      "kind": "json_pointer",
+                      "pointer": "/query"
+                    },
+                    "results": {
+                      "kind": "json_array_map",
+                      "items_pointer": "/results",
+                      "include_when": null,
+                      "projection": {
+                        "op": "get",
+                        "from": "raw_item",
+                        "pointer": ""
+                      },
+                      "limit": 2
+                    },
+                    "next": {
+                      "kind": "json_pointer",
+                      "pointer": "/next"
+                    },
+                    "last": {
+                      "kind": "json_pointer",
+                      "pointer": "/last"
+                    }
+                  }
+                },
+                "assertions": [],
+                "retry_after": null
+              }
+            ]
+          }
+        ],
+        "control": null,
+        "collection": null,
+        "strategies": [
+          {
+            "kind": "http_request",
+            "context": "node",
+            "request": {
+              "strategy_id": "search_articles_v1",
+              "method": "GET",
+              "base_url": "https://doaj.org",
+              "endpoint": {
+                "op": "concat",
+                "values": [
+                  {
+                    "op": "literal",
+                    "value": "/api/search/articles/"
+                  },
+                  {
+                    "op": "to_string",
+                    "value": {
+                      "op": "input",
+                      "pointer": "/query"
+                    }
+                  }
+                ]
+              },
+              "headers": {},
+              "query": {
+                "page": {
+                  "op": "optional_input",
+                  "pointer": "/page"
+                },
+                "pageSize": {
+                  "op": "optional_input",
+                  "pointer": "/pageSize"
+                }
+              },
+              "body": null,
+              "response_body_limit_bytes": 1000000
+            },
+            "projection": {
+              "kind": "json"
+            },
+            "prerequisites": [],
+            "replay": "safe_read"
+          }
+        ]
+      },
+      "get_journal_details": {
+        "description": "One journal with title, publisher, subjects, licence and ISSN.",
+        "visibility": "public",
+        "effect": "read",
+        "authentication": {
+          "mode": "none"
+        },
+        "request_origins": [
+          "https://doaj.org"
+        ],
+        "navigation_origins": [],
+        "origin_traffic_policies": [
+          {
+            "origin": "https://doaj.org",
+            "max_concurrency": 1,
+            "requests_per_second": 1,
+            "burst": 1,
+            "min_delay_ms": 1000,
+            "max_redirect_hops": 2,
+            "circuit_breaker": {
+              "transient_failure_threshold": 2,
+              "transient_window_ms": 30000,
+              "cooldown_ms": 60000
+            }
+          }
+        ],
+        "browser_resources": null,
+        "max_target_requests_per_call": 2,
+        "max_encoded_outcome_bytes": 8192,
+        "call_timeouts": {
+          "per_request_timeout_ms": 15000,
+          "total_timeout_ms": 30000
+        },
+        "call_retry_policy": {
+          "max_retries": 1,
+          "on": [
+            "transport_failure"
+          ],
+          "base_delay_ms": 1000,
+          "max_delay_ms": 5000,
+          "jitter_ratio": 0.2,
+          "honor_structural_retry_after": true
+        },
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "issn": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "issn"
+          ],
+          "additionalProperties": false
+        },
+        "outcomes": [
+          {
+            "outcome_id": "get_journal_details_result",
+            "class": "success",
+            "output_schema": {
+              "type": "object",
+              "properties": {
+                "total": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "page": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "pageSize": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "timestamp": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "query": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "results": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "last_updated": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "bibjson": {
+                        "type": "object",
+                        "properties": {
+                          "editorial": {
+                            "type": "object",
+                            "properties": {
+                              "review_process": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string"
+                                },
+                                "nullable": true
+                              },
+                              "review_url": {
+                                "type": "string",
+                                "nullable": true
+                              },
+                              "board_url": {
+                                "type": "string",
+                                "nullable": true
+                              }
+                            },
+                            "required": [],
+                            "additionalProperties": false
+                          },
+                          "pid_scheme": {
+                            "type": "object",
+                            "properties": {
+                              "scheme": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string"
+                                },
+                                "nullable": true
+                              },
+                              "has_pid_scheme": {
+                                "type": "boolean",
+                                "nullable": true
+                              }
+                            },
+                            "required": [],
+                            "additionalProperties": false
+                          },
+                          "copyright": {
+                            "type": "object",
+                            "properties": {
+                              "author_retains": {
+                                "type": "boolean",
+                                "nullable": true
+                              },
+                              "url": {
+                                "type": "string",
+                                "nullable": true
+                              }
+                            },
+                            "required": [],
+                            "additionalProperties": false
+                          },
+                          "keywords": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            },
+                            "nullable": true
+                          },
+                          "plagiarism": {
+                            "type": "object",
+                            "properties": {
+                              "detection": {
+                                "type": "boolean",
+                                "nullable": true
+                              },
+                              "url": {
+                                "type": "string",
+                                "nullable": true
+                              }
+                            },
+                            "required": [],
+                            "additionalProperties": false
+                          },
+                          "subject": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "code": {
+                                  "type": "string",
+                                  "nullable": true
+                                },
+                                "scheme": {
+                                  "type": "string",
+                                  "nullable": true
+                                },
+                                "term": {
+                                  "type": "string",
+                                  "nullable": true
+                                }
+                              },
+                              "required": [],
+                              "additionalProperties": false
+                            }
+                          },
+                          "eissn": {
+                            "type": "string"
+                          },
+                          "language": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            },
+                            "nullable": true
+                          },
+                          "title": {
+                            "type": "string",
+                            "nullable": true
+                          },
+                          "article": {
+                            "type": "object",
+                            "properties": {
+                              "license_display_example_url": {
+                                "type": "string",
+                                "nullable": true
+                              },
+                              "license_display": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string"
+                                },
+                                "nullable": true
+                              }
+                            },
+                            "required": [],
+                            "additionalProperties": false
+                          },
+                          "preservation": {
+                            "type": "object",
+                            "properties": {
+                              "has_preservation": {
+                                "type": "boolean",
+                                "nullable": true
+                              },
+                              "service": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string"
+                                },
+                                "nullable": true
+                              },
+                              "url": {
+                                "type": "string",
+                                "nullable": true
+                              }
+                            },
+                            "required": [],
+                            "additionalProperties": false
+                          },
+                          "license": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "NC": {
+                                  "type": "boolean",
+                                  "nullable": true
+                                },
+                                "ND": {
+                                  "type": "boolean",
+                                  "nullable": true
+                                },
+                                "BY": {
+                                  "type": "boolean",
+                                  "nullable": true
+                                },
+                                "type": {
+                                  "type": "string",
+                                  "nullable": true
+                                },
+                                "SA": {
+                                  "type": "boolean",
+                                  "nullable": true
+                                },
+                                "url": {
+                                  "type": "string",
+                                  "nullable": true
+                                }
+                              },
+                              "required": [],
+                              "additionalProperties": false
+                            }
+                          },
+                          "ref": {
+                            "type": "object",
+                            "properties": {
+                              "aims_scope": {
+                                "type": "string",
+                                "nullable": true
+                              },
+                              "journal": {
+                                "type": "string",
+                                "nullable": true
+                              },
+                              "oa_statement": {
+                                "type": "string",
+                                "nullable": true
+                              },
+                              "author_instructions": {
+                                "type": "string",
+                                "nullable": true
+                              },
+                              "license_terms": {
+                                "type": "string",
+                                "nullable": true
+                              }
+                            },
+                            "required": [],
+                            "additionalProperties": false
+                          },
+                          "oa_start": {
+                            "type": "number",
+                            "nullable": true
+                          },
+                          "apc": {
+                            "type": "object",
+                            "properties": {
+                              "has_apc": {
+                                "type": "boolean",
+                                "nullable": true
+                              },
+                              "max": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "price": {
+                                      "type": "number",
+                                      "nullable": true
+                                    },
+                                    "currency": {
+                                      "type": "string",
+                                      "nullable": true
+                                    }
+                                  },
+                                  "required": [],
+                                  "additionalProperties": false
+                                }
+                              },
+                              "url": {
+                                "type": "string",
+                                "nullable": true
+                              }
+                            },
+                            "required": [
+                              "max"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "other_charges": {
+                            "type": "object",
+                            "properties": {
+                              "has_other_charges": {
+                                "type": "boolean",
+                                "nullable": true
+                              }
+                            },
+                            "required": [],
+                            "additionalProperties": false
+                          },
+                          "publication_time_weeks": {
+                            "type": "number",
+                            "nullable": true
+                          },
+                          "deposit_policy": {
+                            "type": "object",
+                            "properties": {
+                              "service": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string"
+                                },
+                                "nullable": true
+                              },
+                              "url": {
+                                "type": "string",
+                                "nullable": true
+                              },
+                              "has_policy": {
+                                "type": "boolean",
+                                "nullable": true
+                              }
+                            },
+                            "required": [],
+                            "additionalProperties": false
+                          },
+                          "publisher": {
+                            "type": "object",
+                            "properties": {
+                              "country": {
+                                "type": "string",
+                                "nullable": true
+                              },
+                              "name": {
+                                "type": "string",
+                                "nullable": true
+                              }
+                            },
+                            "required": [],
+                            "additionalProperties": false
+                          },
+                          "boai": {
+                            "type": "boolean",
+                            "nullable": true
+                          },
+                          "waiver": {
+                            "type": "object",
+                            "properties": {
+                              "has_waiver": {
+                                "type": "boolean",
+                                "nullable": true
+                              },
+                              "url": {
+                                "type": "string",
+                                "nullable": true
+                              }
+                            },
+                            "required": [],
+                            "additionalProperties": false
+                          }
+                        },
+                        "required": [
+                          "editorial",
+                          "pid_scheme",
+                          "copyright",
+                          "plagiarism",
+                          "subject",
+                          "eissn",
+                          "article",
+                          "preservation",
+                          "license",
+                          "ref",
+                          "apc",
+                          "other_charges",
+                          "deposit_policy",
+                          "publisher",
+                          "waiver"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "admin": {
+                        "type": "object",
+                        "properties": {
+                          "ticked": {
+                            "type": "boolean",
+                            "nullable": true
+                          }
+                        },
+                        "required": [],
+                        "additionalProperties": false
+                      },
+                      "id": {
+                        "type": "string"
+                      },
+                      "created_date": {
+                        "type": "string",
+                        "nullable": true
+                      }
+                    },
+                    "required": [
+                      "bibjson",
+                      "admin",
+                      "id"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "last": {
+                  "type": "string",
+                  "nullable": true
+                }
+              },
+              "required": [
+                "results"
+              ],
+              "additionalProperties": false
+            },
+            "cases": [
+              {
+                "case_id": "get_journal_details_ok",
+                "strategy_ids": [
+                  "get_journal_details_v1"
+                ],
+                "matcher": {
+                  "op": "all",
+                  "items": [
+                    {
+                      "op": "status_in",
+                      "values": [
+                        200
+                      ]
+                    },
+                    {
+                      "op": "body_kind",
+                      "value": "json_object"
+                    }
+                  ]
+                },
+                "projection": {
+                  "kind": "body"
+                },
+                "assertions": [],
+                "retry_after": null
+              }
+            ]
+          }
+        ],
+        "control": null,
+        "collection": null,
+        "strategies": [
+          {
+            "kind": "http_request",
+            "context": "node",
+            "request": {
+              "strategy_id": "get_journal_details_v1",
+              "method": "GET",
+              "base_url": "https://doaj.org",
+              "endpoint": {
+                "op": "concat",
+                "values": [
+                  {
+                    "op": "literal",
+                    "value": "/api/search/journals/issn%3A"
+                  },
+                  {
+                    "op": "to_string",
+                    "value": {
+                      "op": "input",
+                      "pointer": "/issn"
+                    }
+                  }
+                ]
+              },
+              "headers": {
+                "accept": {
+                  "op": "literal",
+                  "value": "application/json"
+                }
+              },
+              "query": {},
+              "body": null,
+              "response_body_limit_bytes": 1000000
+            },
+            "projection": {
+              "kind": "json"
+            },
+            "prerequisites": [],
+            "replay": "safe_read"
+          }
+        ]
+      },
+      "list_journal_articles": {
+        "description": "Articles in one journal with title and date.",
+        "visibility": "public",
+        "effect": "read",
+        "authentication": {
+          "mode": "none"
+        },
+        "request_origins": [
+          "https://doaj.org"
+        ],
+        "navigation_origins": [],
+        "origin_traffic_policies": [
+          {
+            "origin": "https://doaj.org",
+            "max_concurrency": 1,
+            "requests_per_second": 1,
+            "burst": 1,
+            "min_delay_ms": 1000,
+            "max_redirect_hops": 2,
+            "circuit_breaker": {
+              "transient_failure_threshold": 2,
+              "transient_window_ms": 30000,
+              "cooldown_ms": 60000
+            }
+          }
+        ],
+        "browser_resources": null,
+        "max_target_requests_per_call": 2,
+        "max_encoded_outcome_bytes": 16384,
+        "call_timeouts": {
+          "per_request_timeout_ms": 15000,
+          "total_timeout_ms": 30000
+        },
+        "call_retry_policy": {
+          "max_retries": 1,
+          "on": [
+            "transport_failure"
+          ],
+          "base_delay_ms": 1000,
+          "max_delay_ms": 5000,
+          "jitter_ratio": 0.2,
+          "honor_structural_retry_after": true
+        },
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "issn": {
+              "type": "string"
+            },
+            "page": {
+              "type": "string"
+            },
+            "pageSize": {
+              "type": "string"
+            },
+            "sort": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "issn"
+          ],
+          "additionalProperties": false
+        },
+        "outcomes": [
+          {
+            "outcome_id": "list_journal_articles_result",
+            "class": "success",
+            "output_schema": {
+              "type": "object",
+              "properties": {
+                "total": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "page": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "pageSize": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "timestamp": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "query": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "results": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "last_updated": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "bibjson": {
+                        "type": "object",
+                        "properties": {
+                          "identifier": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "id": {
+                                  "type": "string"
+                                },
+                                "type": {
+                                  "type": "string",
+                                  "nullable": true
+                                }
+                              },
+                              "required": [
+                                "id"
+                              ],
+                              "additionalProperties": false
+                            }
+                          },
+                          "journal": {
+                            "type": "object",
+                            "properties": {
+                              "volume": {
+                                "type": "string",
+                                "nullable": true
+                              },
+                              "country": {
+                                "type": "string",
+                                "nullable": true
+                              },
+                              "issns": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string"
+                                },
+                                "nullable": true
+                              },
+                              "publisher": {
+                                "type": "string",
+                                "nullable": true
+                              },
+                              "language": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string"
+                                },
+                                "nullable": true
+                              },
+                              "title": {
+                                "type": "string",
+                                "nullable": true
+                              }
+                            },
+                            "required": [],
+                            "additionalProperties": false
+                          },
+                          "month": {
+                            "type": "string",
+                            "nullable": true
+                          },
+                          "keywords": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            },
+                            "nullable": true
+                          },
+                          "year": {
+                            "type": "string",
+                            "nullable": true
+                          },
+                          "subject": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "code": {
+                                  "type": "string",
+                                  "nullable": true
+                                },
+                                "scheme": {
+                                  "type": "string",
+                                  "nullable": true
+                                },
+                                "term": {
+                                  "type": "string",
+                                  "nullable": true
+                                }
+                              },
+                              "required": [],
+                              "additionalProperties": false
+                            }
+                          },
+                          "author": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "orcid_id": {
+                                  "type": "string",
+                                  "nullable": true
+                                },
+                                "affiliation": {
+                                  "type": "string",
+                                  "nullable": true
+                                },
+                                "name": {
+                                  "type": "string",
+                                  "nullable": true
+                                }
+                              },
+                              "required": [],
+                              "additionalProperties": false
+                            }
+                          },
+                          "link": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "content_type": {
+                                  "type": "string",
+                                  "nullable": true
+                                },
+                                "type": {
+                                  "type": "string",
+                                  "nullable": true
+                                },
+                                "url": {
+                                  "type": "string",
+                                  "nullable": true
+                                }
+                              },
+                              "required": [],
+                              "additionalProperties": false
+                            }
+                          },
+                          "abstract": {
+                            "type": "string",
+                            "nullable": true
+                          },
+                          "title": {
+                            "type": "string",
+                            "nullable": true
+                          }
+                        },
+                        "required": [
+                          "identifier",
+                          "journal",
+                          "subject",
+                          "author",
+                          "link"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "id": {
+                        "type": "string"
+                      },
+                      "created_date": {
+                        "type": "string",
+                        "nullable": true
+                      }
+                    },
+                    "required": [
+                      "bibjson",
+                      "id"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "next": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "last": {
+                  "type": "string",
+                  "nullable": true
+                }
+              },
+              "required": [
+                "results"
+              ],
+              "additionalProperties": false
+            },
+            "cases": [
+              {
+                "case_id": "list_journal_articles_ok",
+                "strategy_ids": [
+                  "list_journal_articles_v1"
+                ],
+                "matcher": {
+                  "op": "all",
+                  "items": [
+                    {
+                      "op": "status_in",
+                      "values": [
+                        200
+                      ]
+                    },
+                    {
+                      "op": "body_kind",
+                      "value": "json_object"
+                    }
+                  ]
+                },
+                "projection": {
+                  "kind": "json_object",
+                  "entries": {
+                    "total": {
+                      "kind": "json_pointer",
+                      "pointer": "/total"
+                    },
+                    "page": {
+                      "kind": "json_pointer",
+                      "pointer": "/page"
+                    },
+                    "pageSize": {
+                      "kind": "json_pointer",
+                      "pointer": "/pageSize"
+                    },
+                    "timestamp": {
+                      "kind": "json_pointer",
+                      "pointer": "/timestamp"
+                    },
+                    "query": {
+                      "kind": "json_pointer",
+                      "pointer": "/query"
+                    },
+                    "results": {
+                      "kind": "json_array_map",
+                      "items_pointer": "/results",
+                      "include_when": null,
+                      "projection": {
+                        "op": "get",
+                        "from": "raw_item",
+                        "pointer": ""
+                      },
+                      "limit": 3
+                    },
+                    "next": {
+                      "kind": "json_pointer",
+                      "pointer": "/next"
+                    },
+                    "last": {
+                      "kind": "json_pointer",
+                      "pointer": "/last"
+                    }
+                  }
+                },
+                "assertions": [],
+                "retry_after": null
+              }
+            ]
+          }
+        ],
+        "control": null,
+        "collection": null,
+        "strategies": [
+          {
+            "kind": "http_request",
+            "context": "node",
+            "request": {
+              "strategy_id": "list_journal_articles_v1",
+              "method": "GET",
+              "base_url": "https://doaj.org",
+              "endpoint": {
+                "op": "concat",
+                "values": [
+                  {
+                    "op": "literal",
+                    "value": "/api/search/articles/issn:"
+                  },
+                  {
+                    "op": "to_string",
+                    "value": {
+                      "op": "input",
+                      "pointer": "/issn"
+                    }
+                  }
+                ]
+              },
+              "headers": {
+                "accept": {
+                  "op": "literal",
+                  "value": "application/json"
+                }
+              },
+              "query": {
+                "page": {
+                  "op": "optional_input",
+                  "pointer": "/page"
+                },
+                "pageSize": {
+                  "op": "optional_input",
+                  "pointer": "/pageSize"
+                },
+                "sort": {
+                  "op": "optional_input",
+                  "pointer": "/sort"
+                }
+              },
+              "body": null,
+              "response_body_limit_bytes": 1000000
+            },
+            "projection": {
+              "kind": "json"
+            },
+            "prerequisites": [],
+            "replay": "safe_read"
+          }
+        ]
+      }
+    }
+  }
+}
