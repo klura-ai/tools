@@ -1,0 +1,92 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "call",
+  "version": "0.1.2",
+  "capability": "get_city_weather",
+  "input": {
+    "city": "Paris"
+  },
+  "responses": [
+    {
+      "strategy_id": "get_city_weather_v1",
+      "response": {
+        "status": 200,
+        "headers": {},
+        "media_type": "application/json",
+        "body_kind": "json_object",
+        "body": {
+          "query": "Paris",
+          "location": {
+            "name": "Paris",
+            "country": "FR",
+            "state": "Ile-de-France",
+            "lat": 48.8588897,
+            "lon": 2.3200410217200766
+          },
+          "observed_at_unix": 1791246470,
+          "timezone": "Europe/Paris",
+          "timezone_offset_sec": 7200,
+          "temperature_c": 14.26,
+          "feels_like_c": 13.52,
+          "humidity_pct": 68,
+          "pressure_hpa": 1021,
+          "dew_point_c": 8.44,
+          "uv_index": 0,
+          "cloud_cover_pct": 0,
+          "visibility_m": 10000,
+          "wind": {
+            "speed_mps": 2.57,
+            "deg": 360,
+            "gust_mps": null
+          },
+          "weather_condition_id": 800,
+          "weather_main": "Clear",
+          "weather_description": "clear sky",
+          "weather_icon": "01n"
+        },
+        "target_requests": 3
+      }
+    }
+  ],
+  "expected": {
+    "result": {
+      "kind": "outcome",
+      "outcome_id": "get_city_weather_result",
+      "outcome_class": "success",
+      "case_id": "get_city_weather_ok",
+      "data": {
+        "query": "Paris",
+        "location": {
+          "name": "Paris",
+          "country": "FR",
+          "state": "Ile-de-France",
+          "lat": 48.8588897,
+          "lon": 2.3200410217200766
+        },
+        "observed_at_unix": 1791246470,
+        "timezone": "Europe/Paris",
+        "timezone_offset_sec": 7200,
+        "temperature_c": 14.26,
+        "feels_like_c": 13.52,
+        "humidity_pct": 68,
+        "pressure_hpa": 1021,
+        "dew_point_c": 8.44,
+        "uv_index": 0,
+        "cloud_cover_pct": 0,
+        "visibility_m": 10000,
+        "wind": {
+          "speed_mps": 2.57,
+          "deg": 360
+        },
+        "weather_condition_id": 800,
+        "weather_main": "Clear",
+        "weather_description": "clear sky",
+        "weather_icon": "01n"
+      },
+      "retry_after_ms": null,
+      "attempts": 3
+    }
+  },
+  "caller_bounds": null,
+  "input_mode_id": null
+}

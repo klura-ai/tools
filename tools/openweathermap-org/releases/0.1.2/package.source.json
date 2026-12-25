@@ -1,0 +1,1012 @@
+{
+  "package_source_schema_version": 1,
+  "package": {
+    "package_schema_version": 1,
+    "package_id": "openweathermap-org",
+    "version": "0.1.2",
+    "authentication_contracts": {},
+    "capabilities": {
+      "get_city_weather": {
+        "description": "Current conditions for one city with temperature, humidity, wind and description.",
+        "visibility": "public",
+        "effect": "read",
+        "authentication": {
+          "mode": "none"
+        },
+        "request_origins": [],
+        "navigation_origins": [
+          "https://openweathermap.org"
+        ],
+        "origin_traffic_policies": [
+          {
+            "origin": "https://openweathermap.org",
+            "max_concurrency": 1,
+            "requests_per_second": 1,
+            "burst": 1,
+            "min_delay_ms": 1000,
+            "max_redirect_hops": 2,
+            "circuit_breaker": {
+              "transient_failure_threshold": 2,
+              "transient_window_ms": 30000,
+              "cooldown_ms": 60000
+            }
+          }
+        ],
+        "browser_resources": {
+          "egress_rules": [
+            {
+              "rule_id": "navigation_root",
+              "phase": "navigation",
+              "origin": "https://openweathermap.org",
+              "methods": [
+                "GET"
+              ],
+              "route": {
+                "path": {
+                  "kind": "exact",
+                  "value": "/"
+                },
+                "query": {
+                  "kind": "none"
+                }
+              },
+              "resource_types": [
+                "document"
+              ],
+              "max_requests": 4,
+              "max_encoded_request_body_bytes": 0,
+              "max_encoded_response_bytes": 8388608
+            },
+            {
+              "rule_id": "page_script_api_widget_geo",
+              "phase": "page_script",
+              "origin": "https://openweathermap.org",
+              "methods": [
+                "GET"
+              ],
+              "route": {
+                "path": {
+                  "kind": "exact",
+                  "value": "/api/widget/geo"
+                },
+                "query": {
+                  "kind": "keys",
+                  "required": [],
+                  "allowed": [
+                    "limit",
+                    "q"
+                  ]
+                }
+              },
+              "resource_types": [
+                "fetch",
+                "xhr"
+              ],
+              "max_requests": 6,
+              "max_encoded_request_body_bytes": 0,
+              "max_encoded_response_bytes": 8388608
+            },
+            {
+              "rule_id": "page_script_api_widget_onecall",
+              "phase": "page_script",
+              "origin": "https://openweathermap.org",
+              "methods": [
+                "GET"
+              ],
+              "route": {
+                "path": {
+                  "kind": "exact",
+                  "value": "/api/widget/onecall"
+                },
+                "query": {
+                  "kind": "keys",
+                  "required": [],
+                  "allowed": [
+                    "lat",
+                    "lon",
+                    "units"
+                  ]
+                }
+              },
+              "resource_types": [
+                "fetch",
+                "xhr"
+              ],
+              "max_requests": 6,
+              "max_encoded_request_body_bytes": 0,
+              "max_encoded_response_bytes": 8388608
+            }
+          ],
+          "max_requests_per_browser_task": 16,
+          "max_encoded_request_body_bytes_per_browser_task": 0,
+          "max_encoded_response_bytes_per_browser_task": 33554432,
+          "max_proxy_wire_bytes_per_browser_task": 67108864,
+          "max_single_request_body_bytes": 0,
+          "max_single_response_bytes": 8388608,
+          "service_workers": "block",
+          "downloads": "block",
+          "popups": "block",
+          "websockets": "block",
+          "webtransport": "block",
+          "webrtc_direct_egress": "block",
+          "browser_cache": "block"
+        },
+        "max_target_requests_per_call": 16,
+        "max_encoded_outcome_bytes": 4096,
+        "call_timeouts": {
+          "per_request_timeout_ms": 30000,
+          "total_timeout_ms": 90000
+        },
+        "call_retry_policy": {
+          "max_retries": 0,
+          "on": [],
+          "base_delay_ms": 100,
+          "max_delay_ms": 100,
+          "jitter_ratio": 0,
+          "honor_structural_retry_after": false
+        },
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "city": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "city"
+          ],
+          "additionalProperties": false
+        },
+        "outcomes": [
+          {
+            "outcome_id": "get_city_weather_result",
+            "class": "success",
+            "output_schema": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                },
+                "location": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string"
+                    },
+                    "country": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "state": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "lat": {
+                      "type": "number",
+                      "nullable": true
+                    },
+                    "lon": {
+                      "type": "number",
+                      "nullable": true
+                    }
+                  },
+                  "required": [
+                    "name"
+                  ],
+                  "additionalProperties": false
+                },
+                "observed_at_unix": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "timezone": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "timezone_offset_sec": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "temperature_c": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "feels_like_c": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "humidity_pct": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "pressure_hpa": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "dew_point_c": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "uv_index": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "cloud_cover_pct": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "visibility_m": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "wind": {
+                  "type": "object",
+                  "properties": {
+                    "speed_mps": {
+                      "type": "number",
+                      "nullable": true
+                    },
+                    "deg": {
+                      "type": "number",
+                      "nullable": true
+                    }
+                  },
+                  "required": [],
+                  "additionalProperties": false
+                },
+                "weather_condition_id": {
+                  "type": "number"
+                },
+                "weather_main": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "weather_description": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "weather_icon": {
+                  "type": "string",
+                  "nullable": true
+                }
+              },
+              "required": [
+                "query",
+                "location",
+                "wind",
+                "weather_condition_id"
+              ],
+              "additionalProperties": false
+            },
+            "cases": [
+              {
+                "case_id": "get_city_weather_ok",
+                "strategy_ids": [
+                  "get_city_weather_v1"
+                ],
+                "matcher": {
+                  "op": "all",
+                  "items": [
+                    {
+                      "op": "status_in",
+                      "values": [
+                        200
+                      ]
+                    },
+                    {
+                      "op": "body_kind",
+                      "value": "json_object"
+                    }
+                  ]
+                },
+                "projection": {
+                  "kind": "body"
+                },
+                "assertions": [],
+                "retry_after": null
+              }
+            ]
+          }
+        ],
+        "control": null,
+        "collection": null,
+        "strategies": [
+          {
+            "kind": "browser_page_script",
+            "strategy_id": "get_city_weather_v1",
+            "url": {
+              "op": "literal",
+              "value": "https://openweathermap.org/"
+            },
+            "wait": {
+              "kind": "dom_content_loaded"
+            },
+            "interaction": null,
+            "program": {
+              "source": "async (args) => { const city = (args && args.city) || ''; if (!city) return { error: 'missing_city' }; const geoRes = await fetch(`/api/widget/geo?q=${encodeURIComponent(city)}&limit=1`); const geoJson = await geoRes.json(); if (!Array.isArray(geoJson) || geoJson.length === 0) { return { error: 'city_not_found', query: city }; } const match = geoJson[0]; const lat = match.lat; const lon = match.lon; const wRes = await fetch(`/api/widget/onecall?lat=${lat}&lon=${lon}&units=metric`); const w = await wRes.json(); const current = (w && w.current) || {}; const weather = (current.weather && current.weather[0]) || {}; return { query: city, location: { name: match.name, country: match.country || null, state: match.state || null, lat: lat, lon: lon }, observed_at_unix: current.dt, timezone: w.timezone, timezone_offset_sec: w.timezone_offset, temperature_c: current.temp, feels_like_c: current.feels_like, humidity_pct: current.humidity, pressure_hpa: current.pressure, dew_point_c: current.dew_point, uv_index: current.uvi, cloud_cover_pct: current.clouds, visibility_m: current.visibility, wind: { speed_mps: current.wind_speed, deg: current.wind_deg, gust_mps: current.wind_gust || null }, weather_condition_id: weather.id, weather_main: weather.main, weather_description: weather.description, weather_icon: weather.icon }; }",
+              "source_digest": null,
+              "arguments": {
+                "op": "object",
+                "fields": {
+                  "city": {
+                    "op": "to_string",
+                    "value": {
+                      "op": "input",
+                      "pointer": "/city"
+                    }
+                  }
+                }
+              },
+              "result_shape": {
+                "kind": "object",
+                "required_keys": [
+                  "location",
+                  "wind"
+                ]
+              },
+              "expect": {
+                "wait": null,
+                "egress_rule_ids": [
+                  "page_script_api_widget_geo",
+                  "page_script_api_widget_onecall"
+                ],
+                "minimum_matching_requests": 0,
+                "maximum_matching_requests": 12
+              },
+              "request_body_limits": {
+                "max_encoded_request_body_bytes_per_script": 0,
+                "max_single_request_body_bytes": 0,
+                "max_encoded_request_body_bytes_by_rule": {
+                  "page_script_api_widget_geo": 0,
+                  "page_script_api_widget_onecall": 0
+                }
+              }
+            },
+            "prerequisites": [],
+            "replay": "safe_read"
+          }
+        ]
+      },
+      "list_city_forecast": {
+        "description": "Forecast entries for one city with time, temperature and conditions.",
+        "visibility": "public",
+        "effect": "read",
+        "authentication": {
+          "mode": "none"
+        },
+        "request_origins": [],
+        "navigation_origins": [
+          "https://openweathermap.org"
+        ],
+        "origin_traffic_policies": [
+          {
+            "origin": "https://openweathermap.org",
+            "max_concurrency": 1,
+            "requests_per_second": 1,
+            "burst": 1,
+            "min_delay_ms": 1000,
+            "max_redirect_hops": 2,
+            "circuit_breaker": {
+              "transient_failure_threshold": 2,
+              "transient_window_ms": 30000,
+              "cooldown_ms": 60000
+            }
+          }
+        ],
+        "browser_resources": {
+          "egress_rules": [
+            {
+              "rule_id": "navigation_root",
+              "phase": "navigation",
+              "origin": "https://openweathermap.org",
+              "methods": [
+                "GET"
+              ],
+              "route": {
+                "path": {
+                  "kind": "exact",
+                  "value": "/"
+                },
+                "query": {
+                  "kind": "none"
+                }
+              },
+              "resource_types": [
+                "document"
+              ],
+              "max_requests": 4,
+              "max_encoded_request_body_bytes": 0,
+              "max_encoded_response_bytes": 8388608
+            },
+            {
+              "rule_id": "page_script_api_widget_geo",
+              "phase": "page_script",
+              "origin": "https://openweathermap.org",
+              "methods": [
+                "GET"
+              ],
+              "route": {
+                "path": {
+                  "kind": "exact",
+                  "value": "/api/widget/geo"
+                },
+                "query": {
+                  "kind": "keys",
+                  "required": [],
+                  "allowed": [
+                    "limit",
+                    "q"
+                  ]
+                }
+              },
+              "resource_types": [
+                "fetch",
+                "xhr"
+              ],
+              "max_requests": 6,
+              "max_encoded_request_body_bytes": 0,
+              "max_encoded_response_bytes": 8388608
+            },
+            {
+              "rule_id": "page_script_api_widget_hourly",
+              "phase": "page_script",
+              "origin": "https://openweathermap.org",
+              "methods": [
+                "GET"
+              ],
+              "route": {
+                "path": {
+                  "kind": "exact",
+                  "value": "/api/widget/hourly"
+                },
+                "query": {
+                  "kind": "keys",
+                  "required": [],
+                  "allowed": [
+                    "cnt",
+                    "lat",
+                    "lon",
+                    "units"
+                  ]
+                }
+              },
+              "resource_types": [
+                "fetch",
+                "xhr"
+              ],
+              "max_requests": 6,
+              "max_encoded_request_body_bytes": 0,
+              "max_encoded_response_bytes": 8388608
+            }
+          ],
+          "max_requests_per_browser_task": 16,
+          "max_encoded_request_body_bytes_per_browser_task": 0,
+          "max_encoded_response_bytes_per_browser_task": 33554432,
+          "max_proxy_wire_bytes_per_browser_task": 67108864,
+          "max_single_request_body_bytes": 0,
+          "max_single_response_bytes": 8388608,
+          "service_workers": "block",
+          "downloads": "block",
+          "popups": "block",
+          "websockets": "block",
+          "webtransport": "block",
+          "webrtc_direct_egress": "block",
+          "browser_cache": "block"
+        },
+        "max_target_requests_per_call": 16,
+        "max_encoded_outcome_bytes": 16384,
+        "call_timeouts": {
+          "per_request_timeout_ms": 30000,
+          "total_timeout_ms": 90000
+        },
+        "call_retry_policy": {
+          "max_retries": 0,
+          "on": [],
+          "base_delay_ms": 100,
+          "max_delay_ms": 100,
+          "jitter_ratio": 0,
+          "honor_structural_retry_after": false
+        },
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "city": {
+              "type": "string"
+            },
+            "page": {
+              "type": "number"
+            },
+            "page_size": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "city"
+          ],
+          "additionalProperties": false
+        },
+        "outcomes": [
+          {
+            "outcome_id": "list_city_forecast_result",
+            "class": "success",
+            "output_schema": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                },
+                "location": {
+                  "type": "object",
+                  "properties": {
+                    "city_id": {
+                      "type": "number"
+                    },
+                    "name": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "country": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "lat": {
+                      "type": "number",
+                      "nullable": true
+                    },
+                    "lon": {
+                      "type": "number",
+                      "nullable": true
+                    }
+                  },
+                  "required": [
+                    "city_id"
+                  ],
+                  "additionalProperties": false
+                },
+                "timezone_offset_sec": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "page": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "page_size": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "total_entries": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "entries": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "time_unix": {
+                        "type": "number",
+                        "nullable": true
+                      },
+                      "time_text": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "temperature_c": {
+                        "type": "number",
+                        "nullable": true
+                      },
+                      "feels_like_c": {
+                        "type": "number",
+                        "nullable": true
+                      },
+                      "temp_min_c": {
+                        "type": "number",
+                        "nullable": true
+                      },
+                      "temp_max_c": {
+                        "type": "number",
+                        "nullable": true
+                      },
+                      "humidity_pct": {
+                        "type": "number",
+                        "nullable": true
+                      },
+                      "pressure_hpa": {
+                        "type": "number",
+                        "nullable": true
+                      },
+                      "weather_condition_id": {
+                        "type": "number"
+                      },
+                      "weather_main": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "weather_description": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "weather_icon": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "wind_speed_mps": {
+                        "type": "number",
+                        "nullable": true
+                      },
+                      "wind_deg": {
+                        "type": "number",
+                        "nullable": true
+                      },
+                      "wind_gust_mps": {
+                        "type": "number",
+                        "nullable": true
+                      },
+                      "clouds_pct": {
+                        "type": "number",
+                        "nullable": true
+                      },
+                      "visibility_m": {
+                        "type": "number",
+                        "nullable": true
+                      },
+                      "precipitation_probability": {
+                        "type": "number",
+                        "nullable": true
+                      }
+                    },
+                    "required": [
+                      "weather_condition_id"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "query",
+                "location",
+                "entries"
+              ],
+              "additionalProperties": false
+            },
+            "cases": [
+              {
+                "case_id": "list_city_forecast_ok",
+                "strategy_ids": [
+                  "list_city_forecast_v1"
+                ],
+                "matcher": {
+                  "op": "all",
+                  "items": [
+                    {
+                      "op": "status_in",
+                      "values": [
+                        200
+                      ]
+                    },
+                    {
+                      "op": "body_kind",
+                      "value": "json_object"
+                    }
+                  ]
+                },
+                "projection": {
+                  "kind": "body"
+                },
+                "assertions": [],
+                "retry_after": null
+              }
+            ]
+          }
+        ],
+        "control": null,
+        "collection": null,
+        "strategies": [
+          {
+            "kind": "browser_page_script",
+            "strategy_id": "list_city_forecast_v1",
+            "url": {
+              "op": "literal",
+              "value": "https://openweathermap.org/"
+            },
+            "wait": {
+              "kind": "dom_content_loaded"
+            },
+            "interaction": null,
+            "program": {
+              "source": "async (args) => { for (const k of [\"page\",\"page_size\"]) { if (args[k] === '' || args[k] === null) delete args[k]; } return (async (args) => { const city = (args && args.city) || ''; if (!city) return { error: 'missing_city' }; const pageNum = (args && Number(args.page)) || 1; const pageSizeNum = Math.min(Math.max((args && Number(args.page_size)) || 16, 1), 40); const geoRes = await fetch(`/api/widget/geo?q=${encodeURIComponent(city)}&limit=1`); const geoJson = await geoRes.json(); if (!Array.isArray(geoJson) || geoJson.length === 0) { return { error: 'city_not_found', query: city }; } const match = geoJson[0]; const lat = match.lat; const lon = match.lon; const fRes = await fetch(`/api/widget/hourly?cnt=384&lat=${lat}&lon=${lon}&units=metric`); const f = await fRes.json(); const fullList = Array.isArray(f.list) ? f.list : []; const total = fullList.length; const start = (pageNum - 1) * pageSizeNum; const pageItems = fullList.slice(start, start + pageSizeNum); const cityInfo = f.city || {}; const entries = pageItems.map(item => { const w = (item.weather && item.weather[0]) || {}; const main = item.main || {}; const wind = item.wind || {}; const clouds = item.clouds || {}; return { time_unix: item.dt, time_text: item.dt_txt || null, temperature_c: main.temp, feels_like_c: main.feels_like, temp_min_c: main.temp_min, temp_max_c: main.temp_max, humidity_pct: main.humidity, pressure_hpa: main.pressure, weather_condition_id: w.id, weather_main: w.main, weather_description: w.description, weather_icon: w.icon || null, wind_speed_mps: wind.speed, wind_deg: wind.deg, wind_gust_mps: (wind.gust === undefined ? null : wind.gust), clouds_pct: (clouds.all === undefined ? null : clouds.all), visibility_m: (item.visibility === undefined ? null : item.visibility), precipitation_probability: (item.pop === undefined ? null : item.pop) }; }); return { query: city, location: { city_id: cityInfo.id || null, name: cityInfo.name || match.name, country: cityInfo.country || match.country || null, lat: lat, lon: lon }, timezone_offset_sec: (cityInfo.timezone === undefined ? null : cityInfo.timezone), page: pageNum, page_size: pageSizeNum, total_entries: total, entries: entries }; })(args); }",
+              "source_digest": null,
+              "arguments": {
+                "op": "input",
+                "pointer": ""
+              },
+              "result_shape": {
+                "kind": "object",
+                "required_keys": [
+                  "entries",
+                  "location"
+                ]
+              },
+              "expect": {
+                "wait": null,
+                "egress_rule_ids": [
+                  "page_script_api_widget_geo",
+                  "page_script_api_widget_hourly"
+                ],
+                "minimum_matching_requests": 0,
+                "maximum_matching_requests": 12
+              },
+              "request_body_limits": {
+                "max_encoded_request_body_bytes_per_script": 0,
+                "max_single_request_body_bytes": 0,
+                "max_encoded_request_body_bytes_by_rule": {
+                  "page_script_api_widget_geo": 0,
+                  "page_script_api_widget_hourly": 0
+                }
+              }
+            },
+            "prerequisites": [],
+            "replay": "safe_read"
+          }
+        ]
+      },
+      "search_cities": {
+        "description": "City name search returning matches with country and coordinates.",
+        "visibility": "public",
+        "effect": "read",
+        "authentication": {
+          "mode": "none"
+        },
+        "request_origins": [],
+        "navigation_origins": [
+          "https://openweathermap.org"
+        ],
+        "origin_traffic_policies": [
+          {
+            "origin": "https://openweathermap.org",
+            "max_concurrency": 1,
+            "requests_per_second": 1,
+            "burst": 1,
+            "min_delay_ms": 1000,
+            "max_redirect_hops": 2,
+            "circuit_breaker": {
+              "transient_failure_threshold": 2,
+              "transient_window_ms": 30000,
+              "cooldown_ms": 60000
+            }
+          }
+        ],
+        "browser_resources": {
+          "egress_rules": [
+            {
+              "rule_id": "navigation_root",
+              "phase": "navigation",
+              "origin": "https://openweathermap.org",
+              "methods": [
+                "GET"
+              ],
+              "route": {
+                "path": {
+                  "kind": "exact",
+                  "value": "/"
+                },
+                "query": {
+                  "kind": "none"
+                }
+              },
+              "resource_types": [
+                "document"
+              ],
+              "max_requests": 4,
+              "max_encoded_request_body_bytes": 0,
+              "max_encoded_response_bytes": 8388608
+            },
+            {
+              "rule_id": "page_script_api_widget_geo",
+              "phase": "page_script",
+              "origin": "https://openweathermap.org",
+              "methods": [
+                "GET"
+              ],
+              "route": {
+                "path": {
+                  "kind": "exact",
+                  "value": "/api/widget/geo"
+                },
+                "query": {
+                  "kind": "keys",
+                  "required": [],
+                  "allowed": [
+                    "limit",
+                    "q"
+                  ]
+                }
+              },
+              "resource_types": [
+                "fetch",
+                "xhr"
+              ],
+              "max_requests": 6,
+              "max_encoded_request_body_bytes": 0,
+              "max_encoded_response_bytes": 8388608
+            }
+          ],
+          "max_requests_per_browser_task": 10,
+          "max_encoded_request_body_bytes_per_browser_task": 0,
+          "max_encoded_response_bytes_per_browser_task": 33554432,
+          "max_proxy_wire_bytes_per_browser_task": 67108864,
+          "max_single_request_body_bytes": 0,
+          "max_single_response_bytes": 8388608,
+          "service_workers": "block",
+          "downloads": "block",
+          "popups": "block",
+          "websockets": "block",
+          "webtransport": "block",
+          "webrtc_direct_egress": "block",
+          "browser_cache": "block"
+        },
+        "max_target_requests_per_call": 10,
+        "max_encoded_outcome_bytes": 4096,
+        "call_timeouts": {
+          "per_request_timeout_ms": 30000,
+          "total_timeout_ms": 90000
+        },
+        "call_retry_policy": {
+          "max_retries": 0,
+          "on": [],
+          "base_delay_ms": 100,
+          "max_delay_ms": 100,
+          "jitter_ratio": 0,
+          "honor_structural_retry_after": false
+        },
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "city": {
+              "type": "string"
+            },
+            "limit": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "city"
+          ],
+          "additionalProperties": false
+        },
+        "outcomes": [
+          {
+            "outcome_id": "search_cities_result",
+            "class": "success",
+            "output_schema": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                },
+                "limit": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "count": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "matches": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "country": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "state": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "lat": {
+                        "type": "number",
+                        "nullable": true
+                      },
+                      "lon": {
+                        "type": "number",
+                        "nullable": true
+                      }
+                    },
+                    "required": [
+                      "name"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "query",
+                "matches"
+              ],
+              "additionalProperties": false
+            },
+            "cases": [
+              {
+                "case_id": "search_cities_ok",
+                "strategy_ids": [
+                  "search_cities_v1"
+                ],
+                "matcher": {
+                  "op": "all",
+                  "items": [
+                    {
+                      "op": "status_in",
+                      "values": [
+                        200
+                      ]
+                    },
+                    {
+                      "op": "body_kind",
+                      "value": "json_object"
+                    }
+                  ]
+                },
+                "projection": {
+                  "kind": "body"
+                },
+                "assertions": [],
+                "retry_after": null
+              }
+            ]
+          }
+        ],
+        "control": null,
+        "collection": null,
+        "strategies": [
+          {
+            "kind": "browser_page_script",
+            "strategy_id": "search_cities_v1",
+            "url": {
+              "op": "literal",
+              "value": "https://openweathermap.org/"
+            },
+            "wait": {
+              "kind": "dom_content_loaded"
+            },
+            "interaction": null,
+            "program": {
+              "source": "async (args) => { for (const k of [\"limit\"]) { if (args[k] === '' || args[k] === null) delete args[k]; } return (async (args) => JSON.parse(await (async (args) => { const city = (args && args.city) || ''; if (!city) { return JSON.stringify({ error: 'missing_city' }); } const limitNum = Math.min(Math.max(parseInt((args && args.limit) || 5, 10) || 5, 1), 20); const res = await fetch('/api/widget/geo?q=' + encodeURIComponent(city) + '&limit=' + limitNum); if (!res.ok) { return JSON.stringify({ error: 'request_failed', status: res.status }); } const json = await res.json(); const matches = Array.isArray(json) ? json.slice(0, limitNum).map(function(m) { return { name: m.name, country: m.country || null, state: m.state || null, lat: m.lat, lon: m.lon }; }) : []; return JSON.stringify({ query: city, limit: limitNum, count: matches.length, matches: matches }); })(args)))(args); }",
+              "source_digest": null,
+              "arguments": {
+                "op": "input",
+                "pointer": ""
+              },
+              "result_shape": {
+                "kind": "object",
+                "required_keys": []
+              },
+              "expect": {
+                "wait": null,
+                "egress_rule_ids": [
+                  "page_script_api_widget_geo"
+                ],
+                "minimum_matching_requests": 0,
+                "maximum_matching_requests": 6
+              },
+              "request_body_limits": {
+                "max_encoded_request_body_bytes_per_script": 0,
+                "max_single_request_body_bytes": 0,
+                "max_encoded_request_body_bytes_by_rule": {
+                  "page_script_api_widget_geo": 0
+                }
+              }
+            },
+            "prerequisites": [],
+            "replay": "safe_read"
+          }
+        ]
+      }
+    }
+  }
+}
