@@ -8,10 +8,11 @@
     "node": ">=20.0.0"
   },
   "scripts": {
-    "check": "node --check scripts/build-static-registry.js && node --check scripts/check-pr-paths.js && node --check scripts/verify-tool-fixtures.js && node --check scripts/package-review.js && node --check scripts/render-review-diff.js && node --check scripts/verify-deployment.js && node --check scripts/check-fixture-people.js && npm run test && node scripts/check-fixture-people.js",
+    "check": "node --check scripts/build-static-registry.js && node --check scripts/check-pr-paths.js && node --check scripts/verify-tool-fixtures.js && node --check scripts/package-review.js && node --check scripts/render-review-diff.js && node --check scripts/verify-deployment.js && node --check scripts/check-fixture-people.js && node --check scripts/check-new-inputs.js && npm run test && node scripts/check-fixture-people.js && node scripts/live-cases.js",
     "test": "node --test scripts/*.test.js",
     "build:unsigned": "node scripts/build-static-registry.js --registry-origin https://registry.klura.ai --output public --unsigned",
     "build:release": "node scripts/build-static-registry.js --registry-origin https://registry.klura.ai --output public",
+    "check:new-inputs": "node scripts/check-new-inputs.js",
     "check:pr-paths": "node scripts/check-pr-paths.js"
   },
   "dependencies": {

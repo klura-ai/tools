@@ -122,6 +122,7 @@ Each package lives at `tools/<package-id>/`:
 tools/<package-id>/
   registry.json
   package.source.json
+  live-cases.json
   releases/<older-version>/package.source.json
   fixtures/
     <fixture-id>.json
@@ -129,7 +130,40 @@ tools/<package-id>/
 
 `package.source.json` is the current stable package source. `registry.json` holds explicit human-reviewed catalog metadata and every released version's immutable source path, state, and runtime range. A version's source file is never edited after release; a new package version adds another source file and updates `stable_version` in the same pull request.
 
-The pull-request workflow has no Pages or signing credential. It permits only a package's `registry.json`, current or immutable release source, and direct JSON fixtures; workflow, package, script, policy, and arbitrary package-file changes fail the source-only check. It compiles every source through `@klura/runtime/factory-compiler`, runs its fixtures through the public consumer runtime, and verifies the unsigned static artifact. It then writes an exact machine-derived diff of permissions, origins, request budgets, browser resource rules, and collection run limits into the pull-request summary. After a maintainer merges, the protected workflow repeats those checks, creates the content-addressed package JSON files, signs only the RFC-8785 registry payload, and deploys GitHub Pages. The private key is supplied only to that protected workflow as `KLURA_REGISTRY_SIGNING_KEY`.
+The pull-request workflow has no Pages or signing credential. It permits only a package's `registry.json`, `live-cases.json`, current or immutable release source, and direct JSON fixtures; workflow, package, script, policy, and arbitrary package-file changes fail the source-only check. It compiles every source through `@klura/runtime/factory-compiler`, runs its fixtures through the public consumer runtime, and verifies the unsigned static artifact. It then writes an exact machine-derived diff of permissions, origins, request budgets, browser resource rules, and collection run limits into the pull-request summary. After a maintainer merges, the protected workflow repeats those checks, creates the content-addressed package JSON files, signs only the RFC-8785 registry payload, and deploys GitHub Pages. The private key is supplied only to that protected workflow as `KLURA_REGISTRY_SIGNING_KEY`.
+
+## New inputs
+
+A fixture replays one recorded answer, so it cannot show that a tool ignores its input or only works for the example. `live-cases.json` therefore holds at least two different inputs per public capability. Each `input` is laid over the input of the capability's call fixture:
+
+```json
+{
+  "capabilities": {
+    "find_stores": {
+      "cases": [
+        { "input": { "town": "Malmö" }, "expect": "malmö" },
+        { "input": { "town": "Umeå" }, "expect": "umeå" }
+      ]
+    }
+  }
+}
+```
+
+| Key | Meaning |
+| --- | --- |
+| `expect` | A regular expression, without regard to case, that a right answer matches. `{{today}}` is today's date in UTC. Parts of the answer that only repeat the input do not count. |
+| `outcome` | The domain error this input must give, such as `item_not_found`. |
+| `from` | Takes the inputs from what a listing of the same package holds now, for ids that do not last: `capability`, `input`, `take` (input name to field) and `expect` (a field, such as the title). |
+| `single_case` | The reason a capability has only one input to try. |
+| `always_empty` | Fields that are rightly 0 or empty in every answer, each with the reason. |
+
+Before opening a pull request, call the changed packages with them:
+
+```bash
+npm run check:new-inputs -- <package-id>
+```
+
+It builds the packages in your working tree into a temporary local registry, calls the live sites, and fails when a call fails, an answer is empty or lacks the expected text, two inputs get the same answer, or a field is 0 or an empty text in every answer. It also names the inputs that no case changes. When everything holds up it writes a `checked` record to `live-cases.json`; commit it. The pull-request workflow refuses a changed package source without a record for exactly that source and those cases. It does not call the sites itself, because several of them refuse GitHub's runners, so the record is the contributor's word and not a proof.
 
 ## Fixtures
 

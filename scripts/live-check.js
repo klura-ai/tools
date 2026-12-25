@@ -428,6 +428,8 @@ if (require.main === module) {
 }
 
 module.exports = {
+  cliPath,
+  runCli,
   unreadableOutput,
   plannedCalls,
   failureOf,
