@@ -20,6 +20,10 @@ jobs:
       - run: npm ci
       - run: node scripts/check-pr-paths.js "${{ github.event.pull_request.base.sha }}" "${{ github.event.pull_request.head.sha }}"
       - run: npm run check
+      # The sites themselves are called before the pull request, not from here:
+      # several refuse GitHub's runners. This asks for the record of that.
+      - name: Changed packages were called with new inputs
+        run: node scripts/live-cases.js "${{ github.event.pull_request.base.sha }}"
       - run: node scripts/build-static-registry.js --registry-origin https://registry.klura.ai --output "$RUNNER_TEMP/head-registry" --unsigned
       - run: node scripts/package-review.js --deployment "$RUNNER_TEMP/head-registry" --output "$RUNNER_TEMP/head-review.json"
       - run: git worktree add --detach "$RUNNER_TEMP/base-worktree" "${{ github.event.pull_request.base.sha }}"
