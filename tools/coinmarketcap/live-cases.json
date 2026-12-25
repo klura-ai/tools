@@ -48,14 +48,21 @@
             "coin_id": 5426
           },
           "expect": "SOL"
+        },
+        {
+          "input": {
+            "page": 2,
+            "page_size": 5
+          },
+          "expect": "\"rank\":6\\b"
         }
       ]
     }
   },
   "checked": {
-    "version": "0.1.5",
+    "version": "0.1.6",
     "date": "2026-12-25",
-    "source_sha256": "f51649765d59105f003543c0a2e640ae62c29bf83e0acdc02f10f93cd58c8992",
-    "cases_sha256": "7fd042549602622f0b3eee64e39533ed379fc5c305a098278867d15871dec536"
+    "source_sha256": "aee21edee183d086e33371d26b41546bbce0c3d1b2b18078f7fe2df051343586",
+    "cases_sha256": "2a71037f4b1b772277178cc742fc064fc6d69edcd4af31653db190e030e1ab23"
   }
 }

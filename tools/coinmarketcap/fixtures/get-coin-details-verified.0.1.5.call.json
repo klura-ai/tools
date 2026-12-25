@@ -1,0 +1,131 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "call",
+  "version": "0.1.5",
+  "capability": "get_coin_details",
+  "input": {
+    "slug": "tron"
+  },
+  "responses": [
+    {
+      "strategy_id": "get_coin_details_v1",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "media_type": "application/json",
+        "body_kind": "json_object",
+        "body": {
+          "id": 1958,
+          "name": "TRON",
+          "symbol": "TRX",
+          "slug": "tron",
+          "rank": 8,
+          "price": 0.3102513364018253,
+          "marketCap": 29490745612.408756,
+          "fullyDilutedMarketCap": 29490745881.79,
+          "circulatingSupply": 95054370931.74516,
+          "totalSupply": 95054371799.99986,
+          "maxSupply": 0,
+          "urls": {
+            "website": [
+              "https://trondao.org/",
+              "https://tron.network/"
+            ],
+            "technical_doc": [
+              "https://tron.network/static/doc/white_paper.pdf"
+            ],
+            "explorer": [
+              "https://tronscan.org/#/token/0/transfers",
+              "https://bscscan.com/token/0xCE7de646e7208a4Ef112cb6ed5038FA6cC6b12e3",
+              "https://etherscan.io/token/0x50327c6c5a14DCaDE707ABad2E27eB517df87AB5"
+            ],
+            "source_code": [
+              "https://github.com/tronprotocol/java-tron"
+            ],
+            "message_board": [
+              "https://medium.com/@Tronfoundation"
+            ],
+            "chat": [
+              "http://t.me/tronnetworkEN"
+            ],
+            "announcement": [
+              "https://trondao.org/press/"
+            ],
+            "reddit": [
+              "https://reddit.com/r/Tronix"
+            ],
+            "facebook": [
+              "https://www.facebook.com/trondaoofficial"
+            ],
+            "twitter": [
+              "https://twitter.com/trondao"
+            ]
+          }
+        },
+        "target_requests": 1
+      }
+    }
+  ],
+  "expected": {
+    "result": {
+      "kind": "outcome",
+      "outcome_id": "get_coin_details_result",
+      "outcome_class": "success",
+      "case_id": "get_coin_details_ok",
+      "data": {
+        "id": 1958,
+        "name": "TRON",
+        "symbol": "TRX",
+        "slug": "tron",
+        "rank": 8,
+        "price": 0.3102513364018253,
+        "marketCap": 29490745612.408756,
+        "fullyDilutedMarketCap": 29490745881.79,
+        "circulatingSupply": 95054370931.74516,
+        "totalSupply": 95054371799.99986,
+        "maxSupply": 0,
+        "urls": {
+          "website": [
+            "https://trondao.org/",
+            "https://tron.network/"
+          ],
+          "technical_doc": [
+            "https://tron.network/static/doc/white_paper.pdf"
+          ],
+          "explorer": [
+            "https://tronscan.org/#/token/0/transfers",
+            "https://bscscan.com/token/0xCE7de646e7208a4Ef112cb6ed5038FA6cC6b12e3",
+            "https://etherscan.io/token/0x50327c6c5a14DCaDE707ABad2E27eB517df87AB5"
+          ],
+          "source_code": [
+            "https://github.com/tronprotocol/java-tron"
+          ],
+          "message_board": [
+            "https://medium.com/@Tronfoundation"
+          ],
+          "chat": [
+            "http://t.me/tronnetworkEN"
+          ],
+          "announcement": [
+            "https://trondao.org/press/"
+          ],
+          "reddit": [
+            "https://reddit.com/r/Tronix"
+          ],
+          "facebook": [
+            "https://www.facebook.com/trondaoofficial"
+          ],
+          "twitter": [
+            "https://twitter.com/trondao"
+          ]
+        }
+      },
+      "retry_after_ms": null,
+      "attempts": 1
+    }
+  },
+  "caller_bounds": null,
+  "input_mode_id": null
+}

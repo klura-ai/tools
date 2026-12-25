@@ -3,7 +3,7 @@
   "package": {
     "package_schema_version": 1,
     "package_id": "coinmarketcap",
-    "version": "0.1.5",
+    "version": "0.1.6",
     "authentication_contracts": {},
     "capabilities": {
       "list_top_coins": {
@@ -880,7 +880,7 @@
             },
             "interaction": null,
             "program": {
-              "source": "async (args) => { const q=new URLSearchParams({isMobile:\"false\",id:String(args.coin_id),start:String(args.page),limit:String(args.page_size),category:\"spot\",centerType:\"all\",sort:\"cmc_rank_advanced\",direction:\"desc\",spotUntracked:\"true\"});const r=await fetch(\"/aggr/v3.1/cryptocurrency/market-pairs/latest?\"+q,{headers:{Accept:\"application/json\",platform:\"web\"}});if(!r.ok)throw new Error(\"HTTP \"+r.status);const j=await r.json();const d=j.data;return {coin_id:d.id,coin_name:d.name,coin_symbol:d.symbol,total_market_pairs:d.numMarketPairs,markets:d.marketPairs.map(x=>({rank:x.rank,market_id:x.marketId,exchange_id:x.exchangeId,exchange_name:x.exchangeName,exchange_slug:x.exchangeSlug,pair:x.marketPair,base_currency_id:x.baseCurrencyId,quote_currency_id:x.quoteCurrencyId,price:x.price,volume_usd_24h:x.volumeUsd,last_updated:x.lastUpdated}))}; }",
+              "source": "async (args) => { const q=new URLSearchParams({isMobile:\"false\",id:String(args.coin_id),start:String((Number(args.page)-1)*Number(args.page_size)+1),limit:String(args.page_size),category:\"spot\",centerType:\"all\",sort:\"cmc_rank_advanced\",direction:\"desc\",spotUntracked:\"true\"});const r=await fetch(\"/aggr/v3.1/cryptocurrency/market-pairs/latest?\"+q,{headers:{Accept:\"application/json\",platform:\"web\"}});if(!r.ok)throw new Error(\"HTTP \"+r.status);const j=await r.json();const d=j.data;return {coin_id:d.id,coin_name:d.name,coin_symbol:d.symbol,total_market_pairs:d.numMarketPairs,markets:d.marketPairs.map(x=>({rank:x.rank,market_id:x.marketId,exchange_id:x.exchangeId,exchange_name:x.exchangeName,exchange_slug:x.exchangeSlug,pair:x.marketPair,base_currency_id:x.baseCurrencyId,quote_currency_id:x.quoteCurrencyId,price:x.price,volume_usd_24h:x.volumeUsd,last_updated:x.lastUpdated}))}; }",
               "source_digest": null,
               "arguments": {
                 "op": "object",
