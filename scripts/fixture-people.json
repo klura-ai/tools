@@ -86,10 +86,6 @@
   "rubygems": {
     "get_gem_details.authors": "Published authorship: the name is part of the public record of the work."
   },
-  "seriouseats": {
-    "get_article_content.author_name": "Published authorship: the name is part of the public record of the work.",
-    "search_recipes.byline": "Published authorship: the name is part of the public record of the work."
-  },
   "stackoverflow": {
     "get_user.user_id": "A well-known public account that is the input of the test."
   },
