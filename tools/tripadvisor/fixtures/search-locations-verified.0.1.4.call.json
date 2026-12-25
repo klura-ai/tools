@@ -1,0 +1,109 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "call",
+  "version": "0.1.4",
+  "capability": "search_locations",
+  "input": {
+    "query": "Stockholm",
+    "page": 1,
+    "page_size": 5
+  },
+  "responses": [
+    {
+      "strategy_id": "search_locations_v1",
+      "response": {
+        "status": 200,
+        "headers": {},
+        "media_type": "application/json",
+        "body_kind": "json_object",
+        "body": {
+          "query": "Stockholm",
+          "page": 1,
+          "page_size": 5,
+          "results": [
+            {
+              "rank": 1,
+              "document_id": "loc;189852;g189852",
+              "location_id": 189852,
+              "category": "CITY",
+              "name": "Stockholm",
+              "context": "Stockholm, Sweden",
+              "parent_hierarchy": "Stockholm County, Sweden",
+              "url": "https://www.tripadvisor.com/Tourism-g189852-Stockholm-Vacations.html"
+            },
+            {
+              "rank": 2,
+              "document_id": "loc;189850;g189850",
+              "location_id": 189850,
+              "category": "COUNTY",
+              "name": "Stockholm County",
+              "context": "Stockholm County, Sweden",
+              "parent_hierarchy": "Sweden, Europe",
+              "url": "https://www.tripadvisor.com/Tourism-g189850-Stockholm_County-Vacations.html"
+            },
+            {
+              "rank": 3,
+              "document_id": "loc;20159589;g20159589",
+              "location_id": 20159589,
+              "category": "CITY",
+              "name": "Stockholm-Arlanda",
+              "context": "Stockholm-Arlanda, Sweden",
+              "parent_hierarchy": "Stockholm County, Sweden",
+              "url": "https://www.tripadvisor.com/Tourism-g20159589-Stockholm_Arlanda_Sigtuna_Municipality-Vacations.html"
+            }
+          ]
+        },
+        "target_requests": 2
+      }
+    }
+  ],
+  "expected": {
+    "result": {
+      "kind": "outcome",
+      "outcome_id": "search_locations_result",
+      "outcome_class": "success",
+      "case_id": "search_locations_ok",
+      "data": {
+        "query": "Stockholm",
+        "page": 1,
+        "page_size": 5,
+        "results": [
+          {
+            "rank": 1,
+            "document_id": "loc;189852;g189852",
+            "location_id": 189852,
+            "category": "CITY",
+            "name": "Stockholm",
+            "context": "Stockholm, Sweden",
+            "parent_hierarchy": "Stockholm County, Sweden",
+            "url": "https://www.tripadvisor.com/Tourism-g189852-Stockholm-Vacations.html"
+          },
+          {
+            "rank": 2,
+            "document_id": "loc;189850;g189850",
+            "location_id": 189850,
+            "category": "COUNTY",
+            "name": "Stockholm County",
+            "context": "Stockholm County, Sweden",
+            "parent_hierarchy": "Sweden, Europe",
+            "url": "https://www.tripadvisor.com/Tourism-g189850-Stockholm_County-Vacations.html"
+          },
+          {
+            "rank": 3,
+            "document_id": "loc;20159589;g20159589",
+            "location_id": 20159589,
+            "category": "CITY",
+            "name": "Stockholm-Arlanda",
+            "context": "Stockholm-Arlanda, Sweden",
+            "parent_hierarchy": "Stockholm County, Sweden",
+            "url": "https://www.tripadvisor.com/Tourism-g20159589-Stockholm_Arlanda_Sigtuna_Municipality-Vacations.html"
+          }
+        ]
+      },
+      "retry_after_ms": null,
+      "attempts": 2
+    }
+  },
+  "caller_bounds": null,
+  "input_mode_id": null
+}

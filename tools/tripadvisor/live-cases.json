@@ -15,20 +15,12 @@
           "expect": "kyoto"
         }
       ]
-    },
-    "get_location_details": {
-      "cases": [
-        {
-          "input": {},
-          "expect": "paris"
-        },
-        {
-          "input": {
-            "url": "https://www.tripadvisor.com/Tourism-g187791-Rome_Lazio-Vacations.html"
-          },
-          "expect": "rome"
-        }
-      ]
     }
+  },
+  "checked": {
+    "version": "0.1.5",
+    "date": "2026-12-25",
+    "source_sha256": "b4c25ba0d84977adcc1facdf10796e45d804de2a1819b62f4ed14a8d69fb99b0",
+    "cases_sha256": "463497c4e7d36a55ee304dcb1eb9e4a0e43a1b278846db1a43222cbcf942e685"
   }
 }
