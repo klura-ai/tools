@@ -1,0 +1,129 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "call",
+  "version": "0.1.1",
+  "capability": "list_collection_items",
+  "input": {
+    "collection_id": "opensource_movies",
+    "page": 1,
+    "page_size": 5
+  },
+  "responses": [
+    {
+      "strategy_id": "list_collection_items_v1",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "media_type": "application/json",
+        "body_kind": "json_object",
+        "body": {
+          "responseHeader": {
+            "status": 0,
+            "QTime": 1674,
+            "params": {
+              "query": "collection:opensource_movies",
+              "qin": "collection:opensource_movies",
+              "fields": "identifier,title,creator,date",
+              "wt": "json",
+              "rows": 5,
+              "start": 0
+            }
+          },
+          "response": {
+            "numFound": 2727944,
+            "start": 0,
+            "docs": [
+              {
+                "identifier": "33MinecraftWiiUSuperMarioSeriesLOVEATFIRSTSIGHT192",
+                "title": "33 Minecraft Wii U Super Mario Series LOVE AT FIRST SIGHT [ 192]"
+              },
+              {
+                "identifier": "31_20201127_202011",
+                "title": "31"
+              },
+              {
+                "creator": "WDR",
+                "date": "2024-04-15T00:00:00Z",
+                "identifier": "3102795-56994590",
+                "title": "Lokalzeit Münsterland | 15.04.2024"
+              },
+              {
+                "creator": "WDR",
+                "date": "2024-04-22T00:00:00Z",
+                "identifier": "3106397-57095284",
+                "title": "Lokalzeit Münsterland | 22.04.2024"
+              },
+              {
+                "creator": "WDR",
+                "date": "2024-02-12T00:00:00Z",
+                "identifier": "3071148-56120195",
+                "title": "Lokalzeit aus Duisburg | 12.02.2024"
+              }
+            ]
+          }
+        },
+        "target_requests": 1
+      }
+    }
+  ],
+  "expected": {
+    "result": {
+      "kind": "outcome",
+      "outcome_id": "list_collection_items_result",
+      "outcome_class": "success",
+      "case_id": "list_collection_items_ok",
+      "data": {
+        "responseHeader": {
+          "status": 0,
+          "QTime": 1674,
+          "params": {
+            "query": "collection:opensource_movies",
+            "qin": "collection:opensource_movies",
+            "fields": "identifier,title,creator,date",
+            "wt": "json",
+            "rows": 5,
+            "start": 0
+          }
+        },
+        "response": {
+          "numFound": 2727944,
+          "start": 0,
+          "docs": [
+            {
+              "identifier": "33MinecraftWiiUSuperMarioSeriesLOVEATFIRSTSIGHT192",
+              "title": "33 Minecraft Wii U Super Mario Series LOVE AT FIRST SIGHT [ 192]"
+            },
+            {
+              "identifier": "31_20201127_202011",
+              "title": "31"
+            },
+            {
+              "creator": "WDR",
+              "date": "2024-04-15T00:00:00Z",
+              "identifier": "3102795-56994590",
+              "title": "Lokalzeit Münsterland | 15.04.2024"
+            },
+            {
+              "creator": "WDR",
+              "date": "2024-04-22T00:00:00Z",
+              "identifier": "3106397-57095284",
+              "title": "Lokalzeit Münsterland | 22.04.2024"
+            },
+            {
+              "creator": "WDR",
+              "date": "2024-02-12T00:00:00Z",
+              "identifier": "3071148-56120195",
+              "title": "Lokalzeit aus Duisburg | 12.02.2024"
+            }
+          ]
+        }
+      },
+      "retry_after_ms": null,
+      "attempts": 1
+    }
+  },
+  "caller_bounds": null,
+  "input_mode_id": null
+}

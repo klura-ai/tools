@@ -1,7 +1,7 @@
 {
   "fixture_schema_version": 1,
   "kind": "call",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "capability": "get_item_details",
   "input": {
     "identifier": "adventuresoftoms00twaiiala",
@@ -17,57 +17,57 @@
         "media_type": "application/json",
         "body_kind": "json_object",
         "body": {
-          "identifier": "adventuresoftoms00twaiiala",
-          "title": "The adventures of Tom Sawyer",
           "creator": [
             "Twain, Mark, 1835-1910"
           ],
           "description": "Special Collections copy 1 = Blue cloth over boards blocked in gold and black; upper board partially detached. Gift of Wilbur Jordan Smith. Printed and illustrated label, Paul Jordan Smith, on upper paste-down. 2 other printed labels on upper paste-down, indicating copy 1 is \"second issue...with the frontispiece on verso of the half-title, and the first page of Contents printed on the verso of the leaf of Preface.\"\n\n<p>Special Collections copy 2 = Blue cloth over boards blocked in gold and black. In blue case. Ex libris Olive Percival.</p>\n\n<p>For a great audio version of Tom Sawyer, check out this <a href=\"http://www.archive.org/details/tom_sawyer_librivox\" rel=\"ugc nofollow\">LibriVox edition</a>.</p>",
-          "subjects": [
-            "Adventure and adventurers",
-            "Mississippi River -- Juvenile literature",
-            "Missouri -- Juvenile literature"
-          ],
           "file_page": 1,
           "file_page_size": 5,
           "file_total": 29,
           "files": [
             {
-              "name": "__ia_thumb.jpg",
-              "source": "original",
               "format": "Item Tile",
+              "md5": "c35fef6e0e9e9b4ff1b158f5bbf34376",
+              "name": "__ia_thumb.jpg",
               "size_bytes": "17258",
-              "md5": "c35fef6e0e9e9b4ff1b158f5bbf34376"
+              "source": "original"
             },
             {
-              "name": "_cloth_detection.log",
-              "source": "derivative",
               "format": "Cloth Cover Detection Log",
+              "md5": "7eaa6de5737971c5767c3d7405a57447",
+              "name": "_cloth_detection.log",
               "size_bytes": "717",
-              "md5": "7eaa6de5737971c5767c3d7405a57447"
+              "source": "derivative"
             },
             {
-              "name": "adventuresoftoms00twaiiala.djvu",
-              "source": "derivative",
               "format": "DjVu",
+              "md5": "239d21ee8913ea988dce90c3ae009360",
+              "name": "adventuresoftoms00twaiiala.djvu",
               "size_bytes": "15073373",
-              "md5": "239d21ee8913ea988dce90c3ae009360"
+              "source": "derivative"
             },
             {
-              "name": "adventuresoftoms00twaiiala.epub",
-              "source": "derivative",
               "format": "EPUB",
+              "md5": "be6cf0895f3773b0d4e2b87971e79a7e",
+              "name": "adventuresoftoms00twaiiala.epub",
               "size_bytes": "67145607",
-              "md5": "be6cf0895f3773b0d4e2b87971e79a7e"
+              "source": "derivative"
             },
             {
-              "name": "adventuresoftoms00twaiiala.gif",
-              "source": "derivative",
               "format": "Animated GIF",
+              "md5": "df78395a0ca841d2524ca6a2e4415bb6",
+              "name": "adventuresoftoms00twaiiala.gif",
               "size_bytes": "297127",
-              "md5": "df78395a0ca841d2524ca6a2e4415bb6"
+              "source": "derivative"
             }
-          ]
+          ],
+          "identifier": "adventuresoftoms00twaiiala",
+          "subjects": [
+            "Adventure and adventurers",
+            "Mississippi River -- Juvenile literature",
+            "Missouri -- Juvenile literature"
+          ],
+          "title": "The adventures of Tom Sawyer"
         },
         "target_requests": 2
       }
@@ -80,57 +80,57 @@
       "outcome_class": "success",
       "case_id": "get_item_details_ok",
       "data": {
-        "identifier": "adventuresoftoms00twaiiala",
-        "title": "The adventures of Tom Sawyer",
         "creator": [
           "Twain, Mark, 1835-1910"
         ],
         "description": "Special Collections copy 1 = Blue cloth over boards blocked in gold and black; upper board partially detached. Gift of Wilbur Jordan Smith. Printed and illustrated label, Paul Jordan Smith, on upper paste-down. 2 other printed labels on upper paste-down, indicating copy 1 is \"second issue...with the frontispiece on verso of the half-title, and the first page of Contents printed on the verso of the leaf of Preface.\"\n\n<p>Special Collections copy 2 = Blue cloth over boards blocked in gold and black. In blue case. Ex libris Olive Percival.</p>\n\n<p>For a great audio version of Tom Sawyer, check out this <a href=\"http://www.archive.org/details/tom_sawyer_librivox\" rel=\"ugc nofollow\">LibriVox edition</a>.</p>",
-        "subjects": [
-          "Adventure and adventurers",
-          "Mississippi River -- Juvenile literature",
-          "Missouri -- Juvenile literature"
-        ],
         "file_page": 1,
         "file_page_size": 5,
         "file_total": 29,
         "files": [
           {
-            "name": "__ia_thumb.jpg",
-            "source": "original",
             "format": "Item Tile",
+            "md5": "c35fef6e0e9e9b4ff1b158f5bbf34376",
+            "name": "__ia_thumb.jpg",
             "size_bytes": "17258",
-            "md5": "c35fef6e0e9e9b4ff1b158f5bbf34376"
+            "source": "original"
           },
           {
-            "name": "_cloth_detection.log",
-            "source": "derivative",
             "format": "Cloth Cover Detection Log",
+            "md5": "7eaa6de5737971c5767c3d7405a57447",
+            "name": "_cloth_detection.log",
             "size_bytes": "717",
-            "md5": "7eaa6de5737971c5767c3d7405a57447"
+            "source": "derivative"
           },
           {
-            "name": "adventuresoftoms00twaiiala.djvu",
-            "source": "derivative",
             "format": "DjVu",
+            "md5": "239d21ee8913ea988dce90c3ae009360",
+            "name": "adventuresoftoms00twaiiala.djvu",
             "size_bytes": "15073373",
-            "md5": "239d21ee8913ea988dce90c3ae009360"
+            "source": "derivative"
           },
           {
-            "name": "adventuresoftoms00twaiiala.epub",
-            "source": "derivative",
             "format": "EPUB",
+            "md5": "be6cf0895f3773b0d4e2b87971e79a7e",
+            "name": "adventuresoftoms00twaiiala.epub",
             "size_bytes": "67145607",
-            "md5": "be6cf0895f3773b0d4e2b87971e79a7e"
+            "source": "derivative"
           },
           {
-            "name": "adventuresoftoms00twaiiala.gif",
-            "source": "derivative",
             "format": "Animated GIF",
+            "md5": "df78395a0ca841d2524ca6a2e4415bb6",
+            "name": "adventuresoftoms00twaiiala.gif",
             "size_bytes": "297127",
-            "md5": "df78395a0ca841d2524ca6a2e4415bb6"
+            "source": "derivative"
           }
-        ]
+        ],
+        "identifier": "adventuresoftoms00twaiiala",
+        "subjects": [
+          "Adventure and adventurers",
+          "Mississippi River -- Juvenile literature",
+          "Missouri -- Juvenile literature"
+        ],
+        "title": "The adventures of Tom Sawyer"
       },
       "retry_after_ms": null,
       "attempts": 2
