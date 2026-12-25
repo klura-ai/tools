@@ -1,0 +1,277 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "call",
+  "version": "0.1.3",
+  "capability": "list_country_stations",
+  "input": {
+    "country_code": "DE"
+  },
+  "responses": [
+    {
+      "strategy_id": "list_country_stations_v1",
+      "response": {
+        "status": 200,
+        "headers": {},
+        "media_type": "application/json",
+        "body_kind": "json_array",
+        "body": [
+          {
+            "id": 515801,
+            "uuid": "04B371F6-1804-4F39-BE3F-6F05C6E5A6EF",
+            "title": "LEAP24 Charging Station - Oberlandstraße",
+            "town": "Berlin"
+          },
+          {
+            "id": 515800,
+            "uuid": "E5C4D369-1494-4B6E-9539-93CD21CCD825",
+            "title": "LEAP24 Charging Station - Chemnitzer Straße",
+            "town": "Ronnenberg"
+          },
+          {
+            "id": 515798,
+            "uuid": "87496D46-DA26-4CBF-90A6-FAEFA8640C3E",
+            "title": "LEAP24 - Über dem Feldgarten",
+            "town": "Erfurt"
+          },
+          {
+            "id": 515522,
+            "uuid": "724C6124-C867-4112-8EAC-D4F64D7DD381",
+            "title": "KERAMUNDO Nürnberg",
+            "town": "Nürnberg"
+          },
+          {
+            "id": 515489,
+            "uuid": "2CF887FB-F55B-4D88-93DC-112CEEAAB24E",
+            "title": "EDEKA Meyers Frischemarkt Pinneberg",
+            "town": "Pinneberg"
+          },
+          {
+            "id": 515364,
+            "uuid": "9ECBBB87-9E26-4CAF-8499-7A621A43C8AC",
+            "title": "EnBW Schwentinetal",
+            "town": "Schwentinental"
+          },
+          {
+            "id": 515169,
+            "uuid": "3A70650C-920B-4712-A796-94541E9C4D0B",
+            "title": "Ladestation 22 KW GORLICKI-IT",
+            "town": "Kiel"
+          },
+          {
+            "id": 515023,
+            "uuid": "BCC843CE-9C9B-4BF2-92ED-133C33BECB3D",
+            "title": "Zollstraße",
+            "town": "Weil am Rhein"
+          },
+          {
+            "id": 514868,
+            "uuid": "E4A0FD04-9A96-4751-B933-65A0086AA007",
+            "title": "ChargePoint-Ladestation LIDL Schweich",
+            "town": "Schweich"
+          },
+          {
+            "id": 514777,
+            "uuid": "8CB3D04D-43FF-4F12-A326-141A8627DF9A",
+            "title": "Gasthof Bodensteiner",
+            "town": "Stulln"
+          },
+          {
+            "id": 513843,
+            "uuid": "BF607C7A-6DCC-4E30-A0C9-898D205E43BE",
+            "title": "Maxim-Gorki-Platz",
+            "town": "Bad Doberan"
+          },
+          {
+            "id": 513304,
+            "uuid": "7EF08BF4-7960-464B-872B-0AB93AF249BB",
+            "title": "EnBW Rewe Kemel",
+            "town": "Heidenrod-Kemel"
+          },
+          {
+            "id": 513297,
+            "uuid": "51511758-4221-41DE-A75C-ECFF93489A33",
+            "title": "EweGO Mc Donalds Bad Schwalbach",
+            "town": "Bad Schwalbach"
+          },
+          {
+            "id": 513296,
+            "uuid": "93684F6A-D7C8-4B74-92D2-ED4CCD64EAE4",
+            "title": "EnBW Bad Schwalbach Nikolaus-August-Otto-Straße 27",
+            "town": "Bad Schwalbach"
+          },
+          {
+            "id": 512771,
+            "uuid": "D29BECE7-0925-4040-9ECD-510BFB852931",
+            "title": "Angerstraße",
+            "town": "Schwabach"
+          },
+          {
+            "id": 512770,
+            "uuid": "BCC67F92-6CC5-4277-939E-B656E382BA27",
+            "title": "Rother Straße",
+            "town": "Schwabach"
+          },
+          {
+            "id": 512769,
+            "uuid": "080D35E1-D1D1-4ABB-826E-98F70F9EC157",
+            "title": "Albrecht-Achilles-Straße",
+            "town": "Schwabach"
+          },
+          {
+            "id": 512767,
+            "uuid": "3BF80D04-C419-49EC-973B-1B68830802E0",
+            "title": "Haydnstraße",
+            "town": "Schwabach"
+          },
+          {
+            "id": 512568,
+            "uuid": "3E4DC57D-D1A9-4D9F-B0A3-1AA56BEC174C",
+            "title": "Holiday Inn Frankfurt - Alte Oper",
+            "town": "Frankfurt am Main"
+          },
+          {
+            "id": 512121,
+            "uuid": "4F05DB2E-0502-4D70-8735-B6765C1AFBBC",
+            "title": "Broziat Ladestation",
+            "town": "Lübeck"
+          }
+        ],
+        "target_requests": 2
+      }
+    }
+  ],
+  "expected": {
+    "result": {
+      "kind": "outcome",
+      "outcome_id": "list_country_stations_result",
+      "outcome_class": "success",
+      "case_id": "list_country_stations_ok",
+      "data": [
+        {
+          "id": 515801,
+          "uuid": "04B371F6-1804-4F39-BE3F-6F05C6E5A6EF",
+          "title": "LEAP24 Charging Station - Oberlandstraße",
+          "town": "Berlin"
+        },
+        {
+          "id": 515800,
+          "uuid": "E5C4D369-1494-4B6E-9539-93CD21CCD825",
+          "title": "LEAP24 Charging Station - Chemnitzer Straße",
+          "town": "Ronnenberg"
+        },
+        {
+          "id": 515798,
+          "uuid": "87496D46-DA26-4CBF-90A6-FAEFA8640C3E",
+          "title": "LEAP24 - Über dem Feldgarten",
+          "town": "Erfurt"
+        },
+        {
+          "id": 515522,
+          "uuid": "724C6124-C867-4112-8EAC-D4F64D7DD381",
+          "title": "KERAMUNDO Nürnberg",
+          "town": "Nürnberg"
+        },
+        {
+          "id": 515489,
+          "uuid": "2CF887FB-F55B-4D88-93DC-112CEEAAB24E",
+          "title": "EDEKA Meyers Frischemarkt Pinneberg",
+          "town": "Pinneberg"
+        },
+        {
+          "id": 515364,
+          "uuid": "9ECBBB87-9E26-4CAF-8499-7A621A43C8AC",
+          "title": "EnBW Schwentinetal",
+          "town": "Schwentinental"
+        },
+        {
+          "id": 515169,
+          "uuid": "3A70650C-920B-4712-A796-94541E9C4D0B",
+          "title": "Ladestation 22 KW GORLICKI-IT",
+          "town": "Kiel"
+        },
+        {
+          "id": 515023,
+          "uuid": "BCC843CE-9C9B-4BF2-92ED-133C33BECB3D",
+          "title": "Zollstraße",
+          "town": "Weil am Rhein"
+        },
+        {
+          "id": 514868,
+          "uuid": "E4A0FD04-9A96-4751-B933-65A0086AA007",
+          "title": "ChargePoint-Ladestation LIDL Schweich",
+          "town": "Schweich"
+        },
+        {
+          "id": 514777,
+          "uuid": "8CB3D04D-43FF-4F12-A326-141A8627DF9A",
+          "title": "Gasthof Bodensteiner",
+          "town": "Stulln"
+        },
+        {
+          "id": 513843,
+          "uuid": "BF607C7A-6DCC-4E30-A0C9-898D205E43BE",
+          "title": "Maxim-Gorki-Platz",
+          "town": "Bad Doberan"
+        },
+        {
+          "id": 513304,
+          "uuid": "7EF08BF4-7960-464B-872B-0AB93AF249BB",
+          "title": "EnBW Rewe Kemel",
+          "town": "Heidenrod-Kemel"
+        },
+        {
+          "id": 513297,
+          "uuid": "51511758-4221-41DE-A75C-ECFF93489A33",
+          "title": "EweGO Mc Donalds Bad Schwalbach",
+          "town": "Bad Schwalbach"
+        },
+        {
+          "id": 513296,
+          "uuid": "93684F6A-D7C8-4B74-92D2-ED4CCD64EAE4",
+          "title": "EnBW Bad Schwalbach Nikolaus-August-Otto-Straße 27",
+          "town": "Bad Schwalbach"
+        },
+        {
+          "id": 512771,
+          "uuid": "D29BECE7-0925-4040-9ECD-510BFB852931",
+          "title": "Angerstraße",
+          "town": "Schwabach"
+        },
+        {
+          "id": 512770,
+          "uuid": "BCC67F92-6CC5-4277-939E-B656E382BA27",
+          "title": "Rother Straße",
+          "town": "Schwabach"
+        },
+        {
+          "id": 512769,
+          "uuid": "080D35E1-D1D1-4ABB-826E-98F70F9EC157",
+          "title": "Albrecht-Achilles-Straße",
+          "town": "Schwabach"
+        },
+        {
+          "id": 512767,
+          "uuid": "3BF80D04-C419-49EC-973B-1B68830802E0",
+          "title": "Haydnstraße",
+          "town": "Schwabach"
+        },
+        {
+          "id": 512568,
+          "uuid": "3E4DC57D-D1A9-4D9F-B0A3-1AA56BEC174C",
+          "title": "Holiday Inn Frankfurt - Alte Oper",
+          "town": "Frankfurt am Main"
+        },
+        {
+          "id": 512121,
+          "uuid": "4F05DB2E-0502-4D70-8735-B6765C1AFBBC",
+          "title": "Broziat Ladestation",
+          "town": "Lübeck"
+        }
+      ],
+      "retry_after_ms": null,
+      "attempts": 2
+    }
+  },
+  "caller_bounds": null,
+  "input_mode_id": null
+}
