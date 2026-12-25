@@ -1,0 +1,117 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "call",
+  "version": "0.1.2",
+  "capability": "search_cities",
+  "input": {
+    "city": "Paris"
+  },
+  "responses": [
+    {
+      "strategy_id": "search_cities_v1",
+      "response": {
+        "status": 200,
+        "headers": {},
+        "media_type": "application/json",
+        "body_kind": "json_object",
+        "body": {
+          "query": "Paris",
+          "limit": 5,
+          "count": 5,
+          "matches": [
+            {
+              "name": "Paris",
+              "country": "FR",
+              "state": "Ile-de-France",
+              "lat": 48.8588897,
+              "lon": 2.3200410217200766
+            },
+            {
+              "name": "Paris",
+              "country": "FR",
+              "state": "Ile-de-France",
+              "lat": 48.8534951,
+              "lon": 2.3483915
+            },
+            {
+              "name": "Paris",
+              "country": "US",
+              "state": "Texas",
+              "lat": 33.6617962,
+              "lon": -95.555513
+            },
+            {
+              "name": "Paris",
+              "country": "US",
+              "state": "Kentucky",
+              "lat": 38.2097987,
+              "lon": -84.2529869
+            },
+            {
+              "name": "Paris",
+              "country": "FR",
+              "state": "Ile-de-France",
+              "lat": 48.8588897,
+              "lon": 2.3200410217200766
+            }
+          ]
+        },
+        "target_requests": 2
+      }
+    }
+  ],
+  "expected": {
+    "result": {
+      "kind": "outcome",
+      "outcome_id": "search_cities_result",
+      "outcome_class": "success",
+      "case_id": "search_cities_ok",
+      "data": {
+        "query": "Paris",
+        "limit": 5,
+        "count": 5,
+        "matches": [
+          {
+            "name": "Paris",
+            "country": "FR",
+            "state": "Ile-de-France",
+            "lat": 48.8588897,
+            "lon": 2.3200410217200766
+          },
+          {
+            "name": "Paris",
+            "country": "FR",
+            "state": "Ile-de-France",
+            "lat": 48.8534951,
+            "lon": 2.3483915
+          },
+          {
+            "name": "Paris",
+            "country": "US",
+            "state": "Texas",
+            "lat": 33.6617962,
+            "lon": -95.555513
+          },
+          {
+            "name": "Paris",
+            "country": "US",
+            "state": "Kentucky",
+            "lat": 38.2097987,
+            "lon": -84.2529869
+          },
+          {
+            "name": "Paris",
+            "country": "FR",
+            "state": "Ile-de-France",
+            "lat": 48.8588897,
+            "lon": 2.3200410217200766
+          }
+        ]
+      },
+      "retry_after_ms": null,
+      "attempts": 2
+    }
+  },
+  "caller_bounds": null,
+  "input_mode_id": null
+}
