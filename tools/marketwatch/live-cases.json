@@ -16,5 +16,11 @@
         }
       ]
     }
+  },
+  "checked": {
+    "version": "0.1.2",
+    "date": "2026-12-25",
+    "source_sha256": "5a47a282056a33ca3fcd129d9695e2e7ca184dc0da1e21ef507b6a3eede0800d",
+    "cases_sha256": "e67cf0bca0f15a2f05c7d857d43062d87b451baa22bde1dc54932262bde4bbcf"
   }
 }
