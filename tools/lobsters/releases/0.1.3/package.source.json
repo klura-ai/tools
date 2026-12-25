@@ -1,0 +1,746 @@
+{
+  "package_source_schema_version": 1,
+  "package": {
+    "package_schema_version": 1,
+    "package_id": "lobsters",
+    "version": "0.1.3",
+    "authentication_contracts": {},
+    "capabilities": {
+      "list_tag_stories": {
+        "description": "Stories under one tag with title, score and date.",
+        "visibility": "public",
+        "effect": "read",
+        "authentication": {
+          "mode": "none"
+        },
+        "request_origins": [],
+        "navigation_origins": [
+          "https://lobste.rs"
+        ],
+        "origin_traffic_policies": [
+          {
+            "origin": "https://lobste.rs",
+            "max_concurrency": 1,
+            "requests_per_second": 1,
+            "burst": 1,
+            "min_delay_ms": 1000,
+            "max_redirect_hops": 2,
+            "circuit_breaker": {
+              "transient_failure_threshold": 2,
+              "transient_window_ms": 30000,
+              "cooldown_ms": 60000
+            }
+          }
+        ],
+        "browser_resources": {
+          "egress_rules": [
+            {
+              "rule_id": "navigation_t_tag",
+              "phase": "navigation",
+              "origin": "https://lobste.rs",
+              "methods": [
+                "GET"
+              ],
+              "route": {
+                "path": {
+                  "kind": "prefix",
+                  "value": "/t/"
+                },
+                "query": {
+                  "kind": "none"
+                }
+              },
+              "resource_types": [
+                "document"
+              ],
+              "max_requests": 4,
+              "max_encoded_request_body_bytes": 0,
+              "max_encoded_response_bytes": 8388608
+            }
+          ],
+          "max_requests_per_browser_task": 4,
+          "max_encoded_request_body_bytes_per_browser_task": 0,
+          "max_encoded_response_bytes_per_browser_task": 16777216,
+          "max_proxy_wire_bytes_per_browser_task": 33554432,
+          "max_single_request_body_bytes": 0,
+          "max_single_response_bytes": 8388608,
+          "service_workers": "block",
+          "downloads": "block",
+          "popups": "block",
+          "websockets": "block",
+          "webtransport": "block",
+          "webrtc_direct_egress": "block",
+          "browser_cache": "block"
+        },
+        "max_target_requests_per_call": 4,
+        "max_encoded_outcome_bytes": 16384,
+        "call_timeouts": {
+          "per_request_timeout_ms": 30000,
+          "total_timeout_ms": 90000
+        },
+        "call_retry_policy": {
+          "max_retries": 0,
+          "on": [],
+          "base_delay_ms": 100,
+          "max_delay_ms": 100,
+          "jitter_ratio": 0,
+          "honor_structural_retry_after": false
+        },
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "tag": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "tag"
+          ],
+          "additionalProperties": false
+        },
+        "outcomes": [
+          {
+            "outcome_id": "list_tag_stories_result",
+            "class": "success",
+            "output_schema": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "short_id": {
+                    "type": "string"
+                  },
+                  "title": {
+                    "type": "string",
+                    "nullable": true
+                  },
+                  "url": {
+                    "type": "string"
+                  },
+                  "score": {
+                    "type": "number",
+                    "nullable": true
+                  },
+                  "created_at_unix": {
+                    "type": "number",
+                    "nullable": true
+                  },
+                  "created_at": {
+                    "type": "string",
+                    "nullable": true
+                  }
+                },
+                "required": [
+                  "short_id",
+                  "url"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "cases": [
+              {
+                "case_id": "list_tag_stories_ok",
+                "strategy_ids": [
+                  "list_tag_stories_v1"
+                ],
+                "matcher": {
+                  "op": "all",
+                  "items": [
+                    {
+                      "op": "status_in",
+                      "values": [
+                        200
+                      ]
+                    },
+                    {
+                      "op": "body_kind",
+                      "value": "json_array"
+                    }
+                  ]
+                },
+                "projection": {
+                  "kind": "body"
+                },
+                "assertions": [],
+                "retry_after": null
+              }
+            ]
+          }
+        ],
+        "control": null,
+        "collection": null,
+        "strategies": [
+          {
+            "kind": "browser_page_script",
+            "strategy_id": "list_tag_stories_v1",
+            "url": {
+              "op": "concat",
+              "values": [
+                {
+                  "op": "literal",
+                  "value": "https://lobste.rs/t/"
+                },
+                {
+                  "op": "to_string",
+                  "value": {
+                    "op": "input",
+                    "pointer": "/tag"
+                  }
+                }
+              ]
+            },
+            "wait": {
+              "kind": "dom_content_loaded"
+            },
+            "interaction": null,
+            "program": {
+              "source": "async (args) => await (Array.from(document.querySelectorAll('li.story')).map(li => { const t = li.querySelector('.details .link a.u-url'); const tm = li.querySelector('time'); const v = li.querySelector('.voters a.upvoter'); return { short_id: li.getAttribute('data-shortid'), title: t ? t.textContent.trim() : null, url: t ? t.getAttribute('href') : null, score: v ? parseInt(v.textContent.trim(), 10) : null, created_at_unix: tm ? parseInt(tm.getAttribute('data-at-unix'), 10) : null, created_at: tm ? tm.getAttribute('datetime') : null }; }))",
+              "source_digest": null,
+              "arguments": {
+                "op": "object",
+                "fields": {}
+              },
+              "result_shape": {
+                "kind": "array",
+                "required_keys": []
+              },
+              "expect": {
+                "wait": null,
+                "egress_rule_ids": [],
+                "minimum_matching_requests": 0,
+                "maximum_matching_requests": 0
+              },
+              "request_body_limits": {
+                "max_encoded_request_body_bytes_per_script": 0,
+                "max_single_request_body_bytes": 0,
+                "max_encoded_request_body_bytes_by_rule": {}
+              }
+            },
+            "prerequisites": [],
+            "replay": "safe_read"
+          }
+        ]
+      },
+      "get_story": {
+        "description": "One story with title, url, text, score and comments.",
+        "visibility": "public",
+        "effect": "read",
+        "authentication": {
+          "mode": "none"
+        },
+        "request_origins": [],
+        "navigation_origins": [
+          "https://lobste.rs"
+        ],
+        "origin_traffic_policies": [
+          {
+            "origin": "https://lobste.rs",
+            "max_concurrency": 1,
+            "requests_per_second": 1,
+            "burst": 1,
+            "min_delay_ms": 1000,
+            "max_redirect_hops": 2,
+            "circuit_breaker": {
+              "transient_failure_threshold": 2,
+              "transient_window_ms": 30000,
+              "cooldown_ms": 60000
+            }
+          }
+        ],
+        "browser_resources": {
+          "egress_rules": [
+            {
+              "rule_id": "navigation_s_short_id_json",
+              "phase": "navigation",
+              "origin": "https://lobste.rs",
+              "methods": [
+                "GET"
+              ],
+              "route": {
+                "path": {
+                  "kind": "prefix",
+                  "value": "/s/"
+                },
+                "query": {
+                  "kind": "none"
+                }
+              },
+              "resource_types": [
+                "document"
+              ],
+              "max_requests": 4,
+              "max_encoded_request_body_bytes": 0,
+              "max_encoded_response_bytes": 8388608
+            }
+          ],
+          "max_requests_per_browser_task": 4,
+          "max_encoded_request_body_bytes_per_browser_task": 0,
+          "max_encoded_response_bytes_per_browser_task": 16777216,
+          "max_proxy_wire_bytes_per_browser_task": 33554432,
+          "max_single_request_body_bytes": 0,
+          "max_single_response_bytes": 8388608,
+          "service_workers": "block",
+          "downloads": "block",
+          "popups": "block",
+          "websockets": "block",
+          "webtransport": "block",
+          "webrtc_direct_egress": "block",
+          "browser_cache": "block"
+        },
+        "max_target_requests_per_call": 4,
+        "max_encoded_outcome_bytes": 8192,
+        "call_timeouts": {
+          "per_request_timeout_ms": 30000,
+          "total_timeout_ms": 90000
+        },
+        "call_retry_policy": {
+          "max_retries": 0,
+          "on": [],
+          "base_delay_ms": 100,
+          "max_delay_ms": 100,
+          "jitter_ratio": 0,
+          "honor_structural_retry_after": false
+        },
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "short_id": {
+              "type": "string"
+            },
+            "max_comments": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "short_id",
+            "max_comments"
+          ],
+          "additionalProperties": false
+        },
+        "outcomes": [
+          {
+            "outcome_id": "get_story_result",
+            "class": "success",
+            "output_schema": {
+              "type": "object",
+              "properties": {
+                "short_id": {
+                  "type": "string"
+                },
+                "title": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "url": {
+                  "type": "string"
+                },
+                "text": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "score": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "comment_count": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "tags": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "nullable": true
+                },
+                "comments": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "short_id": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "author": {
+                        "type": "string",
+                        "nullable": true,
+                        "privacy": "personal"
+                      },
+                      "score": {
+                        "type": "number",
+                        "nullable": true
+                      },
+                      "depth": {
+                        "type": "number",
+                        "nullable": true
+                      },
+                      "parent_short_id": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "created_at": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "text": {
+                        "type": "string",
+                        "nullable": true
+                      }
+                    },
+                    "required": [],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "short_id",
+                "url",
+                "comments"
+              ],
+              "additionalProperties": false
+            },
+            "cases": [
+              {
+                "case_id": "get_story_ok",
+                "strategy_ids": [
+                  "get_story_v1"
+                ],
+                "matcher": {
+                  "op": "all",
+                  "items": [
+                    {
+                      "op": "status_in",
+                      "values": [
+                        200
+                      ]
+                    },
+                    {
+                      "op": "body_kind",
+                      "value": "json_object"
+                    }
+                  ]
+                },
+                "projection": {
+                  "kind": "body"
+                },
+                "assertions": [],
+                "retry_after": null
+              }
+            ]
+          }
+        ],
+        "control": null,
+        "collection": null,
+        "strategies": [
+          {
+            "kind": "browser_page_script",
+            "strategy_id": "get_story_v1",
+            "url": {
+              "op": "concat",
+              "values": [
+                {
+                  "op": "literal",
+                  "value": "https://lobste.rs/s/"
+                },
+                {
+                  "op": "to_string",
+                  "value": {
+                    "op": "input",
+                    "pointer": "/short_id"
+                  }
+                },
+                {
+                  "op": "literal",
+                  "value": ".json"
+                }
+              ]
+            },
+            "wait": {
+              "kind": "dom_content_loaded"
+            },
+            "interaction": null,
+            "program": {
+              "source": "async (args) => await ((() => { const data = JSON.parse(document.body.innerText); const n = Math.max(0, Math.min(50, Number(args.max_comments) || 10)); const trunc = (s) => { if (!s) return s || ''; return s.length > 500 ? s.slice(0, 500) + '…' : s; }; const comments = (data.comments || []).slice(0, n).map(c => ({ short_id: c.short_id, author: c.commenting_user, score: c.score, depth: c.depth, parent_short_id: c.parent_comment, created_at: c.created_at, text: trunc(c.comment_plain) })); return { short_id: data.short_id, title: data.title, url: data.url, text: trunc(data.description_plain), score: data.score, comment_count: data.comment_count, tags: data.tags, comments: comments }; })())",
+              "source_digest": null,
+              "arguments": {
+                "op": "object",
+                "fields": {
+                  "max_comments": {
+                    "op": "input",
+                    "pointer": "/max_comments"
+                  }
+                }
+              },
+              "result_shape": {
+                "kind": "object",
+                "required_keys": [
+                  "comments",
+                  "short_id",
+                  "url"
+                ]
+              },
+              "expect": {
+                "wait": null,
+                "egress_rule_ids": [],
+                "minimum_matching_requests": 0,
+                "maximum_matching_requests": 0
+              },
+              "request_body_limits": {
+                "max_encoded_request_body_bytes_per_script": 0,
+                "max_single_request_body_bytes": 0,
+                "max_encoded_request_body_bytes_by_rule": {}
+              }
+            },
+            "prerequisites": [],
+            "replay": "safe_read"
+          }
+        ]
+      },
+      "list_front_page": {
+        "description": "Current front page stories with title, url, score, tags and comment count.",
+        "visibility": "public",
+        "effect": "read",
+        "authentication": {
+          "mode": "none"
+        },
+        "request_origins": [],
+        "navigation_origins": [
+          "https://lobste.rs"
+        ],
+        "origin_traffic_policies": [
+          {
+            "origin": "https://lobste.rs",
+            "max_concurrency": 1,
+            "requests_per_second": 1,
+            "burst": 1,
+            "min_delay_ms": 1000,
+            "max_redirect_hops": 2,
+            "circuit_breaker": {
+              "transient_failure_threshold": 2,
+              "transient_window_ms": 30000,
+              "cooldown_ms": 60000
+            }
+          }
+        ],
+        "browser_resources": {
+          "egress_rules": [
+            {
+              "rule_id": "navigation_root",
+              "phase": "navigation",
+              "origin": "https://lobste.rs",
+              "methods": [
+                "GET"
+              ],
+              "route": {
+                "path": {
+                  "kind": "exact",
+                  "value": "/"
+                },
+                "query": {
+                  "kind": "none"
+                }
+              },
+              "resource_types": [
+                "document"
+              ],
+              "max_requests": 4,
+              "max_encoded_request_body_bytes": 0,
+              "max_encoded_response_bytes": 8388608
+            }
+          ],
+          "max_requests_per_browser_task": 4,
+          "max_encoded_request_body_bytes_per_browser_task": 0,
+          "max_encoded_response_bytes_per_browser_task": 16777216,
+          "max_proxy_wire_bytes_per_browser_task": 33554432,
+          "max_single_request_body_bytes": 0,
+          "max_single_response_bytes": 8388608,
+          "service_workers": "block",
+          "downloads": "block",
+          "popups": "block",
+          "websockets": "block",
+          "webtransport": "block",
+          "webrtc_direct_egress": "block",
+          "browser_cache": "block"
+        },
+        "max_target_requests_per_call": 4,
+        "max_encoded_outcome_bytes": 8192,
+        "call_timeouts": {
+          "per_request_timeout_ms": 30000,
+          "total_timeout_ms": 90000
+        },
+        "call_retry_policy": {
+          "max_retries": 0,
+          "on": [],
+          "base_delay_ms": 100,
+          "max_delay_ms": 100,
+          "jitter_ratio": 0,
+          "honor_structural_retry_after": false
+        },
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "page": {
+              "type": "number"
+            },
+            "page_size": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "page",
+            "page_size"
+          ],
+          "additionalProperties": false
+        },
+        "outcomes": [
+          {
+            "outcome_id": "list_front_page_result",
+            "class": "success",
+            "output_schema": {
+              "type": "object",
+              "properties": {
+                "page": {
+                  "type": "number"
+                },
+                "page_size": {
+                  "type": "number"
+                },
+                "stories": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "title": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "url": {
+                        "type": "string"
+                      },
+                      "score": {
+                        "type": "number",
+                        "nullable": true
+                      },
+                      "tags": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        },
+                        "nullable": true
+                      },
+                      "comment_count": {
+                        "type": "number"
+                      },
+                      "discussion_url": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "url",
+                      "comment_count",
+                      "discussion_url"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "page",
+                "page_size",
+                "stories"
+              ],
+              "additionalProperties": false
+            },
+            "cases": [
+              {
+                "case_id": "list_front_page_ok",
+                "strategy_ids": [
+                  "list_front_page_v1"
+                ],
+                "matcher": {
+                  "op": "all",
+                  "items": [
+                    {
+                      "op": "status_in",
+                      "values": [
+                        200
+                      ]
+                    },
+                    {
+                      "op": "body_kind",
+                      "value": "json_object"
+                    }
+                  ]
+                },
+                "projection": {
+                  "kind": "body"
+                },
+                "assertions": [],
+                "retry_after": null
+              }
+            ]
+          }
+        ],
+        "control": null,
+        "collection": null,
+        "strategies": [
+          {
+            "kind": "browser_page_script",
+            "strategy_id": "list_front_page_v1",
+            "url": {
+              "op": "literal",
+              "value": "https://lobste.rs/"
+            },
+            "wait": {
+              "kind": "dom_content_loaded"
+            },
+            "interaction": null,
+            "program": {
+              "source": "async (args) => await ((()=>{const page=Math.max(1,Number(args.page)||1),pageSize=Math.min(25,Math.max(1,Number(args.page_size)||10)),start=(page-1)*pageSize;const stories=[...document.querySelectorAll('li.story')].slice(start,start+pageSize).map(row=>{const titleLink=row.querySelector('h2.link a.u-url'),discussion=row.querySelector('.comments_label a'),id=row.dataset.shortid||row.id.replace(/^story_/,'');return {id,title:(titleLink?.textContent||'').trim(),url:titleLink?.href||'',score:Number((row.querySelector('.upvoter')?.textContent||'0').trim()),tags:[...row.querySelectorAll('ul.tags a.tag')].map(a=>a.textContent.trim()),comment_count:Number((row.querySelector('a.mobile_comments span')?.textContent||'0').trim()),discussion_url:discussion?new URL(discussion.getAttribute('href'),location.origin).href:''}});return {page,page_size:pageSize,stories}})())",
+              "source_digest": null,
+              "arguments": {
+                "op": "object",
+                "fields": {
+                  "page": {
+                    "op": "input",
+                    "pointer": "/page"
+                  },
+                  "page_size": {
+                    "op": "input",
+                    "pointer": "/page_size"
+                  }
+                }
+              },
+              "result_shape": {
+                "kind": "object",
+                "required_keys": [
+                  "page",
+                  "page_size",
+                  "stories"
+                ]
+              },
+              "expect": {
+                "wait": null,
+                "egress_rule_ids": [],
+                "minimum_matching_requests": 0,
+                "maximum_matching_requests": 0
+              },
+              "request_body_limits": {
+                "max_encoded_request_body_bytes_per_script": 0,
+                "max_single_request_body_bytes": 0,
+                "max_encoded_request_body_bytes_by_rule": {}
+              }
+            },
+            "prerequisites": [],
+            "replay": "safe_read"
+          }
+        ]
+      }
+    }
+  }
+}

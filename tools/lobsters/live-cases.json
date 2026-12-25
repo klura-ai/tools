@@ -40,14 +40,19 @@
           "input": {
             "page": 2
           }
+        },
+        {
+          "input": {
+            "page": 3
+          }
         }
       ]
     }
   },
   "checked": {
-    "version": "0.1.3",
+    "version": "0.1.4",
     "date": "2026-12-25",
-    "source_sha256": "9f24dcc821a9e5e422e1de73a8b9881d85139faf624ad277fb63e44a970e54a2",
-    "cases_sha256": "b1538e782b6974aba84640413e64a631275f5a912d14cc9b69a058429cd4ba9d"
+    "source_sha256": "5f31ec2f37edbd5a2133065665f9d448bbe7f71119cc1f6dcc2e9b15ea1852cd",
+    "cases_sha256": "62544607a9a930fe0fa5538e33dea9448130de37ad55139439763511e51d789d"
   }
 }
