@@ -1,0 +1,68 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "call",
+  "version": "0.1.2",
+  "capability": "list_jobs_by_team",
+  "input": {
+    "company": "leverdemo",
+    "team": "Sales Engineering"
+  },
+  "responses": [
+    {
+      "strategy_id": "list_jobs_by_team_v1",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "media_type": "application/json",
+        "body_kind": "json_array",
+        "body": [
+          {
+            "id": "7e10ea46-98be-4bd1-a3ca-57d153b25c61",
+            "title": "Sales Engineer",
+            "location": "New York, New York",
+            "hostedUrl": "https://jobs.lever.co/leverdemo/7e10ea46-98be-4bd1-a3ca-57d153b25c61",
+            "applyUrl": "https://jobs.lever.co/leverdemo/7e10ea46-98be-4bd1-a3ca-57d153b25c61/apply"
+          },
+          {
+            "id": "d3afdff4-3005-4d29-a548-3b106436eabe",
+            "title": "Senior Sales Engineer",
+            "location": "Toronto, Ontario",
+            "hostedUrl": "https://jobs.lever.co/leverdemo/d3afdff4-3005-4d29-a548-3b106436eabe",
+            "applyUrl": "https://jobs.lever.co/leverdemo/d3afdff4-3005-4d29-a548-3b106436eabe/apply"
+          }
+        ],
+        "target_requests": 1
+      }
+    }
+  ],
+  "expected": {
+    "result": {
+      "kind": "outcome",
+      "outcome_id": "list_jobs_by_team_result",
+      "outcome_class": "success",
+      "case_id": "list_jobs_by_team_ok",
+      "data": [
+        {
+          "id": "7e10ea46-98be-4bd1-a3ca-57d153b25c61",
+          "title": "Sales Engineer",
+          "location": "New York, New York",
+          "hostedUrl": "https://jobs.lever.co/leverdemo/7e10ea46-98be-4bd1-a3ca-57d153b25c61",
+          "applyUrl": "https://jobs.lever.co/leverdemo/7e10ea46-98be-4bd1-a3ca-57d153b25c61/apply"
+        },
+        {
+          "id": "d3afdff4-3005-4d29-a548-3b106436eabe",
+          "title": "Senior Sales Engineer",
+          "location": "Toronto, Ontario",
+          "hostedUrl": "https://jobs.lever.co/leverdemo/d3afdff4-3005-4d29-a548-3b106436eabe",
+          "applyUrl": "https://jobs.lever.co/leverdemo/d3afdff4-3005-4d29-a548-3b106436eabe/apply"
+        }
+      ],
+      "retry_after_ms": null,
+      "attempts": 1
+    }
+  },
+  "caller_bounds": null,
+  "input_mode_id": null
+}
