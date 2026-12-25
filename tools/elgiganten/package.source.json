@@ -3,11 +3,11 @@
   "package": {
     "package_schema_version": 1,
     "package_id": "elgiganten",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "authentication_contracts": {},
     "capabilities": {
       "find_stores": {
-        "description": "Find stores by town, with store names, addresses, opening hours and store links where displayed.",
+        "description": "Find stores in one Swedish town, or all stores when no town is given, with store names, addresses and store links.",
         "visibility": "public",
         "effect": "read",
         "authentication": {
@@ -168,11 +168,11 @@
             },
             "interaction": null,
             "program": {
-              "source": "async (args) => { const links = document.querySelectorAll('a[href^=\"/store/elgiganten-\"]'); const stores = []; for (const link of links) { if (link.textContent.startsWith('Elgiganten ')) { const parent = link.closest('li') || link.parentElement; const text = parent?.textContent || link.textContent; stores.push({ name: link.textContent, url: link.href, info: text }); } } return stores; }",
+              "source": "async (args) => {\n  const plain = (text) => String(text || '').normalize('NFC').toLocaleLowerCase('sv-SE').replace(/\\s+/g, ' ').trim();\n  const town = plain(args.town);\n  const stores = new Map();\n  for (const link of document.querySelectorAll('a[href^=\"/store/elgiganten-\"]')) {\n    if (!link.textContent.startsWith('Elgiganten ') || stores.has(link.href)) continue;\n    const info = (link.closest('li') || link.parentElement)?.textContent || link.textContent;\n    const city = plain(info.match(/\\d{3} ?\\d{2} (.+?)(?:Öppna i kartor|$)/)?.[1]);\n    if (town && city !== town && !(' ' + plain(link.textContent) + ' ').includes(' ' + town + ' ')) continue;\n    stores.set(link.href, { name: link.textContent, url: link.href, info });\n  }\n  return [...stores.values()];\n}",
               "source_digest": null,
               "arguments": {
-                "op": "object",
-                "fields": {}
+                "op": "input",
+                "pointer": ""
               },
               "result_shape": {
                 "kind": "array",
