@@ -1,0 +1,157 @@
+{
+  "fixture_schema_version": 1,
+  "kind": "call",
+  "version": "0.1.5",
+  "capability": "list_author_texts",
+  "input": {
+    "author_id": "Author:William_Shakespeare_(1564-1616)",
+    "page": 1,
+    "page_size": 10
+  },
+  "responses": [
+    {
+      "strategy_id": "list_author_texts_v1",
+      "response": {
+        "status": 200,
+        "headers": {},
+        "media_type": "application/json",
+        "body_kind": "json_object",
+        "body": {
+          "author": {
+            "id": "Author:William_Shakespeare_(1564-1616)",
+            "title": "William Shakespeare (1564-1616)"
+          },
+          "page": 1,
+          "page_size": 10,
+          "total": 44,
+          "texts": [
+            {
+              "id": "All's_Well_That_Ends_Well_(Shakespeare)",
+              "title": "All's Well That Ends Well",
+              "year": 1598
+            },
+            {
+              "id": "As_You_Like_It_(Shakespeare)",
+              "title": "As You Like It",
+              "year": 1598
+            },
+            {
+              "id": "Comedy_of_Errors_(Shakespeare)",
+              "title": "The Comedy of Errors",
+              "year": 1591
+            },
+            {
+              "id": "Love's_Labour's_Lost_(Shakespeare)",
+              "title": "Love's Labour's Lost",
+              "year": 1590
+            },
+            {
+              "id": "Measure_for_Measure_(Shakespeare)",
+              "title": "Measure for Measure",
+              "year": 1604
+            },
+            {
+              "id": "Merchant_of_Venice_(Shakespeare)",
+              "title": "The Merchant of Venice",
+              "year": 1594
+            },
+            {
+              "id": "Merry_Wives_of_Windsor_(Shakespeare)",
+              "title": "The Merry Wives of Windsor",
+              "year": 1599
+            },
+            {
+              "id": "Midsummer_Night's_Dream_(Shakespeare)",
+              "title": "A Midsummer Night's Dream",
+              "year": 1594
+            },
+            {
+              "id": "Much_Ado_About_Nothing_(Shakespeare)",
+              "title": "Much Ado About Nothing",
+              "year": 1600
+            },
+            {
+              "id": "Taming_of_the_Shrew_(Shakespeare)",
+              "title": "The Taming of the Shrew",
+              "year": 1594
+            }
+          ]
+        },
+        "target_requests": 1
+      }
+    }
+  ],
+  "expected": {
+    "result": {
+      "kind": "outcome",
+      "outcome_id": "list_author_texts_result",
+      "outcome_class": "success",
+      "case_id": "list_author_texts_ok",
+      "data": {
+        "author": {
+          "id": "Author:William_Shakespeare_(1564-1616)",
+          "title": "William Shakespeare (1564-1616)"
+        },
+        "page": 1,
+        "page_size": 10,
+        "total": 44,
+        "texts": [
+          {
+            "id": "All's_Well_That_Ends_Well_(Shakespeare)",
+            "title": "All's Well That Ends Well",
+            "year": 1598
+          },
+          {
+            "id": "As_You_Like_It_(Shakespeare)",
+            "title": "As You Like It",
+            "year": 1598
+          },
+          {
+            "id": "Comedy_of_Errors_(Shakespeare)",
+            "title": "The Comedy of Errors",
+            "year": 1591
+          },
+          {
+            "id": "Love's_Labour's_Lost_(Shakespeare)",
+            "title": "Love's Labour's Lost",
+            "year": 1590
+          },
+          {
+            "id": "Measure_for_Measure_(Shakespeare)",
+            "title": "Measure for Measure",
+            "year": 1604
+          },
+          {
+            "id": "Merchant_of_Venice_(Shakespeare)",
+            "title": "The Merchant of Venice",
+            "year": 1594
+          },
+          {
+            "id": "Merry_Wives_of_Windsor_(Shakespeare)",
+            "title": "The Merry Wives of Windsor",
+            "year": 1599
+          },
+          {
+            "id": "Midsummer_Night's_Dream_(Shakespeare)",
+            "title": "A Midsummer Night's Dream",
+            "year": 1594
+          },
+          {
+            "id": "Much_Ado_About_Nothing_(Shakespeare)",
+            "title": "Much Ado About Nothing",
+            "year": 1600
+          },
+          {
+            "id": "Taming_of_the_Shrew_(Shakespeare)",
+            "title": "The Taming of the Shrew",
+            "year": 1594
+          }
+        ]
+      },
+      "retry_after_ms": null,
+      "attempts": 1
+    }
+  },
+  "caller_bounds": null,
+  "input_mode_id": null
+}
