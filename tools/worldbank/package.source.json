@@ -3,11 +3,11 @@
   "package": {
     "package_schema_version": 1,
     "package_id": "worldbank",
-    "version": "0.1.6",
+    "version": "0.1.7",
     "authentication_contracts": {},
     "capabilities": {
       "list_country_indicators": {
-        "description": "Indicators available for one country with name and code.",
+        "description": "The headline indicators the World Bank shows for one country, each with name, code, most recent value and its year.",
         "visibility": "public",
         "effect": "read",
         "authentication": {
@@ -114,6 +114,14 @@
                   "name": {
                     "type": "string",
                     "nullable": true
+                  },
+                  "value": {
+                    "type": "string",
+                    "nullable": true
+                  },
+                  "year": {
+                    "type": "string",
+                    "nullable": true
                   }
                 },
                 "required": [],
@@ -180,7 +188,7 @@
             },
             "interaction": null,
             "program": {
-              "source": "async (args) => { const seen = new Set(); const indicators = []; for (const anchor of document.querySelectorAll('a[href^=\"/indicator/\"]')) { const href = anchor.getAttribute('href') || ''; const match = href.match(/^\\/indicator\\/([^/?#]+)/); if (!match) continue; const code = decodeURIComponent(match[1]); const name = (anchor.textContent || '').trim(); if (code && name && !seen.has(code)) { seen.add(code); indicators.push({ code, name }); } } return indicators; }",
+              "source": "async () => {\n  const seen = new Set();\n  const indicators = [];\n  for (const row of document.querySelectorAll('.indicator-item__wrapper')) {\n    const link = [...row.querySelectorAll('a[href^=\"/indicator/\"]')].find((anchor) => anchor.textContent.trim());\n    if (!link) continue;\n    const code = decodeURIComponent(link.getAttribute('href').split('/')[2].split(/[?#]/)[0]);\n    if (seen.has(code)) continue;\n    seen.add(code);\n    const value = row.querySelector('.indicator-item__data-info')?.textContent.trim() || null;\n    const year = row.querySelector('.indicator-item__data-info-year')?.textContent.match(/\\d{4}/)?.[0] || null;\n    indicators.push({ code, name: link.textContent.trim(), value, year });\n  }\n  if (indicators.length === 0) throw new Error('no indicators on the country page');\n  return indicators;\n}",
               "source_digest": null,
               "arguments": {
                 "op": "object",
